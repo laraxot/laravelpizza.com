@@ -25,7 +25,7 @@ jobs:
         # ("file changed as we read it") e il job fallisce a ogni push.
         run: tar --exclude=.git -czf "$RUNNER_TEMP/project-artifact.tgz" .
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ runner.temp }}/project-artifact.tgz
       - name: Bump version and push tag
