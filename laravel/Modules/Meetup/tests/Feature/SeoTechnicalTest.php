@@ -111,3 +111,21 @@ test('anonymous visitors get the light stylesheet without Filament, login pages 
         ->and($login)->toMatch('#themes/Meetup/assets/app-[^"]+\.css#')
         ->toContain('js/filament/support');
 });
+
+test('the events list is rendered by the server: links and titles are in the HTML, headings in order', function (): void {
+    $event = seoEvent();
+    $html = (string) $this->get('/it/events')->assertOk()->getContent();
+
+    // Google legge link e titoli senza eseguire JavaScript; prima arrivavano da un <template x-for> di Alpine
+    expect($html)->toContain('href="'.url('/it/events/'.$event->slug).'"')
+        ->and($html)->toMatch('#<h2[^>]*>\s*'.preg_quote(e($event->title), '#').'\s*</h2>#')
+        ->and($html)->not->toContain('x-for="event in');
+});
+
+test('the language switcher uses lazy flag images, not inline SVG', function (): void {
+    $html = (string) $this->get('/it/events')->assertOk()->getContent();
+
+    // La bandiera spagnola inline pesava 50 KB per ogni copia del selettore (desktop e mobile)
+    expect($html)->toContain('/images/flags/es.svg" alt="" width="20" height="15" loading="lazy"')
+        ->and(strlen($html))->toBeLessThan(120_000);
+});

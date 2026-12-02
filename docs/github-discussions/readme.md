@@ -13,3 +13,4 @@ Dopo averla pubblicata, aggiungere il link in fondo al file e segnare `pubblicat
 | [profilo-e-cancellazione-account.md](profilo-e-cancellazione-account.md) | Modifica del profilo, cancellazione dell'account, bug trovati | no |
 | [sync-moduli-e-back-office.md](sync-moduli-e-back-office.md) | Dopo un sync dei moduli: cosa si è rotto e come accorgersene | no |
 | [agenti-ai-mcp-e-iscrizione-in-un-passo.md](agenti-ai-mcp-e-iscrizione-in-un-passo.md) | Server MCP, iscrizione in un passo, chat AI nel sito? | no |
+| [seo-primo-risultato-su-google.md](seo-primo-risultato-su-google.md) | SEO: codice pronto, servono deploy ed elenchi della community | no |

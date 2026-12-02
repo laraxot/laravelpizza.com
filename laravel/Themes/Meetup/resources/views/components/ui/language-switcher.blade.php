@@ -69,8 +69,10 @@
                        ? 'bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-400 font-medium' 
                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800' 
                }} transition-colors mx-1 rounded-lg outline-none focus-visible:bg-slate-50 dark:focus-visible:bg-slate-800">
+                {{-- Bandiere come <img> lazy, non SVG inline: quella spagnola da sola pesava 50 KB per ogni copia del
+                     selettore (Themes/Meetup/docs/seo.md). Si scaricano solo quando il menu si apre. --}}
                 @php $flagCode = $code === 'en' ? 'gb' : $code; @endphp
-                <x-filament::icon :icon="'ui-flags.' . $flagCode" class="h-5 w-5 shrink-0 opacity-80" />
+                <img src="{{ asset('themes/'.\Modules\Xot\Datas\MetatagData::make()->getPubTheme().'/images/flags/'.$flagCode.'.svg') }}" alt="" width="20" height="15" loading="lazy" decoding="async" class="h-[15px] w-5 shrink-0 rounded-sm object-cover opacity-80">
                 <span class="truncate">{{ $locale['native'] ?? $code }}</span>
                 
                 @if($code === $currentLocale)

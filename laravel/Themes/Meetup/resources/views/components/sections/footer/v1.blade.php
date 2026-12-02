@@ -17,7 +17,7 @@
             </div>
 
             <nav aria-label="{{ __('pub_theme::navigation.footer.community_links.label') }}">
-                <h4 class="font-bold text-white mb-4">{{ __('pub_theme::navigation.footer.community.label') }}</h4>
+                <h2 class="font-bold text-white mb-4">{{ __('pub_theme::navigation.footer.community.label') }}</h2>
                 <ul class="space-y-2 text-gray-400 text-sm">
                     <li><a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="hover:text-white transition-colors focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">{{ __('pub_theme::navigation.footer.events.label') }}</a></li>
                     {{-- "Chat della Community" rimossa: nessuna pagina /chat esiste (404) — riattivare con il modulo chat --}}
@@ -31,7 +31,7 @@
             </nav>
 
             <nav aria-label="{{ __('pub_theme::navigation.footer.resources_links.label') }}">
-                <h4 class="font-bold text-white mb-4">{{ __('pub_theme::navigation.footer.resources.label') }}</h4>
+                <h2 class="font-bold text-white mb-4">{{ __('pub_theme::navigation.footer.resources.label') }}</h2>
                 <ul class="space-y-2 text-gray-400 text-sm">
                     <li><a href="https://laravel.com/docs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">Laravel Docs<span class="sr-only"> ({{ __('pub_theme::navigation.footer.opens_in_new_tab.label') }})</span></a></li>
                     <li><a href="https://filamentphp.com/docs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">Filament Docs<span class="sr-only"> ({{ __('pub_theme::navigation.footer.opens_in_new_tab.label') }})</span></a></li>
@@ -41,7 +41,7 @@
             </nav>
 
             <div>
-                <h4 class="font-bold text-white mb-4">{{ __('pub_theme::navigation.footer.follow_us.label') }}</h4>
+                <h2 class="font-bold text-white mb-4">{{ __('pub_theme::navigation.footer.follow_us.label') }}</h2>
                 <div class="flex space-x-4">
                     <a href="#" class="text-gray-400 hover:text-white transition-colors focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1" aria-label="Facebook">
                         <x-filament::icon icon="meetup-facebook" class="w-6 h-6" aria-hidden="true" />

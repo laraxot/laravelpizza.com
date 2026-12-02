@@ -29,9 +29,10 @@
 
         {{-- Features Grid --}}
         @if(isset($features) && is_array($features))
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
+            {{-- Lista vera (ul/li): role="listitem" non e' ammesso su <article> (axe aria-allowed-role) --}}
+            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
                 @foreach($features as $feature)
-                    <article class="group bg-slate-800/50 backdrop-blur-sm rounded-xl transition-all duration-300 p-8 border border-slate-700 hover:border-red-500" role="listitem">
+                    <li class="group bg-slate-800/50 backdrop-blur-sm rounded-xl transition-all duration-300 p-8 border border-slate-700 hover:border-red-500">
                         {{-- Icon --}}
                         @if(isset($feature['icon']))
                             <div class="w-16 h-16 bg-red-600/20 rounded-lg flex items-center justify-center mb-6 transition-colors duration-300" aria-hidden="true">
@@ -55,9 +56,9 @@
                                 {{ $feature['description'] }}
                             </p>
                         @endif
-                    </article>
+                    </li>
                 @endforeach
-            </div>
+            </ul>
         @endif
     </div>
 </section>

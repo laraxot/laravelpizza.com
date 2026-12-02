@@ -55,14 +55,31 @@
 
     $title = $title ?? ($data['title'] ?? null);
     $description = $description ?? ($data['description'] ?? null);
-    $eventsJson = Js::from(array_values($eventsData));
+    // Ogni card con le stesse chiavi: i dati possono venire anche dal JSON del CMS, con chiavi mancanti
+    $events = array_map(static fn (array $event): array => [
+        'url' => (string) ($event['url'] ?? '#'),
+        'timing_status' => ($event['timing_status'] ?? 'past') === 'upcoming' ? 'upcoming' : 'past',
+        'image' => is_string($event['image'] ?? null) && $event['image'] !== '' ? $event['image'] : null,
+        'title' => (string) ($event['title'] ?? ''),
+        'description' => (string) ($event['description'] ?? ''),
+        'date' => (string) ($event['date'] ?? ''),
+        'time' => (string) ($event['time'] ?? ''),
+        'location' => (string) ($event['location'] ?? ''),
+    ], array_values(array_filter($eventsData, 'is_array')));
+    $counts = [
+        'all' => count($events),
+        'upcoming' => count(array_filter($events, static fn (array $event): bool => $event['timing_status'] === 'upcoming')),
+        'past' => count(array_filter($events, static fn (array $event): bool => $event['timing_status'] === 'past')),
+    ];
     $baseUrl = LaravelLocalization::localizeUrl('/'.($timing === SearchPublicEventsAction::PAST ? 'events/past' : 'events'));
     $otherUrl = LaravelLocalization::localizeUrl('/'.($timing === SearchPublicEventsAction::PAST ? 'events' : 'events/past'));
     $showTimingFilter = $source === null && (bool) ($data['show_filters'] ?? true);
+    // Titoli delle card un livello sotto quello del blocco (h1 -> h2, h2 -> h3): ordine dei titoli valido
+    $cardHeading = $title && ($data['heading_level'] ?? 'h1') === 'h2' ? 'h3' : 'h2';
 @endphp
 
 <section class="py-12 md:py-16 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white transition-colors"
-         x-data="{ filter: 'all', events: {{ $eventsJson }}, get filteredEvents() { if (this.filter === 'all') return this.events; return this.events.filter(event => event.timing_status === this.filter); } }">
+         x-data="{ filter: 'all', counts: {{ Js::from($counts) }} }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
             <div>
@@ -136,63 +153,64 @@
             </div>
         @endif
 
+        {{-- Card generate dal server: link e titoli sono nell'HTML che Google legge subito, senza eseguire JavaScript
+             (Themes/Meetup/docs/seo.md). Alpine filtra solo con x-show. --}}
         <div class="grid md:grid-cols-3 gap-8">
-            <template x-for="event in filteredEvents" :key="event.id">
-                <a :href="event.url"
+            @foreach($events as $index => $event)
+                <a href="{{ $event['url'] }}"
+                    @if($showTimingFilter) x-show="filter === 'all' || filter === '{{ $event['timing_status'] }}'" @endif
                     class="block bg-white dark:bg-slate-800 border border-slate-200 dark:border-red-900/20 rounded-lg overflow-hidden hover:border-red-500/50 hover:shadow-lg transition-all group h-full">
                     <div class="relative">
                         <div class="aspect-video bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
-                            <template x-if="event.image">
-                                <img :src="event.image" :alt="event.title" class="h-full w-full object-cover" loading="lazy">
-                            </template>
-                            <template x-if="!event.image">
+                            @if($event['image'])
+                                <img src="{{ $event['image'] }}" alt="" class="h-full w-full object-cover" width="640" height="360" @if($index >= 3) loading="lazy" @endif decoding="async">
+                            @else
                                 <x-filament::icon icon="meetup-icon-calendar" class="w-16 h-16 text-slate-500 dark:text-gray-400" />
-                            </template>
+                            @endif
                         </div>
-                        <template x-if="event.timing_status === 'upcoming'">
+                        @if($event['timing_status'] === 'upcoming')
                             <span class="absolute top-4 right-4 bg-green-700 text-white px-3 py-1 rounded-full text-xs font-semibold">{{ __('pub_theme::event.status.upcoming.label') }}</span>
-                        </template>
-                        <template x-if="event.timing_status !== 'upcoming'">
+                        @else
                             <span class="absolute top-4 right-4 bg-slate-500 text-white px-3 py-1 rounded-full text-xs font-semibold">{{ __('pub_theme::event.status.past.label') }}</span>
-                        </template>
+                        @endif
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" x-text="event.title"></h3>
-                        <template x-if="event.description">
-                            <p class="text-slate-600 dark:text-gray-400 mb-4 line-clamp-3" x-text="event.description"></p>
-                        </template>
+                        <{{ $cardHeading }} class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">{{ $event['title'] }}</{{ $cardHeading }}>
+                        @if($event['description'])
+                            <p class="text-slate-600 dark:text-gray-400 mb-4 line-clamp-3">{{ $event['description'] }}</p>
+                        @endif
                         <div class="space-y-2 text-sm text-slate-500 dark:text-gray-400">
-                            <template x-if="event.date">
+                            @if($event['date'])
                                 <div class="flex items-center">
                                     <x-filament::icon icon="meetup-icon-calendar" class="w-5 h-5 mr-2 shrink-0" />
-                                    <span x-text="event.date"></span>
+                                    <span>{{ $event['date'] }}</span>
                                 </div>
-                            </template>
-                            <template x-if="event.time">
+                            @endif
+                            @if($event['time'])
                                 <div class="flex items-center">
                                     <x-filament::icon icon="heroicon-o-clock" class="w-5 h-5 mr-2 shrink-0" />
-                                    <span x-text="event.time"></span>
+                                    <span>{{ $event['time'] }}</span>
                                 </div>
-                            </template>
-                            <template x-if="event.location">
+                            @endif
+                            @if($event['location'])
                                 <div class="flex items-center">
                                     <x-filament::icon icon="heroicon-o-map-pin" class="w-5 h-5 mr-2 shrink-0" />
-                                    <span x-text="event.location"></span>
+                                    <span>{{ $event['location'] }}</span>
                                 </div>
-                            </template>
+                            @endif
                         </div>
                     </div>
                 </a>
-            </template>
+            @endforeach
         </div>
 
-        <div x-show="filteredEvents.length === 0" x-cloak class="text-center py-12">
+        <div x-show="counts[filter] === 0" @if($counts['all'] > 0) style="display: none" @endif class="text-center py-12">
             <x-filament::icon icon="meetup-icon-calendar" class="mx-auto h-12 w-12 text-gray-400" />
             @if($hasActiveFilters)
-                <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::events.search.no_results') }}</h3>
+                <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::events.search.no_results') }}</{{ $cardHeading }}>
                 <a href="{{ $baseUrl }}" class="mt-2 inline-block text-sm font-medium text-red-600 hover:underline dark:text-red-400">{{ __('pub_theme::events.search.reset') }}</a>
             @else
-                <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::event.messages.no_events_found.label') }}</h3>
+                <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::event.messages.no_events_found.label') }}</{{ $cardHeading }}>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('pub_theme::event.messages.check_back_later.label') }}</p>
             @endif
         </div>
