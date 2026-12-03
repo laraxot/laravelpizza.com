@@ -9,9 +9,9 @@ use Modules\Meetup\Tests\TestCase as MeetupTestCase;
 
 uses(MeetupTestCase::class);
 
-// Solo AppServiceProvider e' registrato in bootstrap/providers.php: Folio e Volt
-// sono montati dal solo owner Modules\Cms\Providers\FolioVoltServiceProvider
-// (vedi Modules/Cms/tests/Unit/Providers/FolioVoltSoleOwnerTest.php).
+// In bootstrap/providers.php ci sono AppServiceProvider (controlli di salute), HttpsServiceProvider (https e
+// proxy, test in ProductionReadinessTest) e il pannello admin. Folio e Volt sono montati dal solo owner
+// Modules\Cms\Providers\FolioVoltServiceProvider (vedi Modules/Cms/tests/Unit/Providers/FolioVoltSoleOwnerTest.php).
 
 test('app service provider can be instantiated', function (): void {
     $provider = new AppServiceProvider(app());

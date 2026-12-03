@@ -1,6 +1,8 @@
 # Runbook di rilascio e operatività — LaravelPizza
 
-Procedura per mettere in produzione `laraxot/laravelpizza.com` e tenerlo in salute. Ogni comando è stato provato sull'ambiente di sviluppo il 10–11 novembre 2026; i punti marcati **da verificare in produzione** dipendono dal server reale.
+Procedura per mettere in produzione `laraxot/laravelpizza.com` e tenerlo in salute.
+
+**Provata da zero il 3/12/2026** (issue #606): clone pulito, `composer install --no-dev`, `.env` di produzione con `APP_URL=https://laravelpizza.com`, database MySQL vuoti, HTTPS davanti con un proxy. Registrazione, iscrizione a un evento, email (verifica, conferma con `.ics`, promemoria, contatti, reset password), pannelli, MCP, scheduler, manutenzione e controlli di salute funzionano. La prova ha trovato e fatto correggere quattro problemi che in sviluppo non si vedevano (§12). I punti marcati **da verificare in produzione** dipendono dal server reale.
 
 ## 1. Requisiti del server
 
@@ -9,7 +11,8 @@ Procedura per mettere in produzione `laraxot/laravelpizza.com` e tenerlo in salu
 | PHP | 8.4 con `pdo_mysql`, `mbstring`, `intl`, `gd`, `zip`, `bcmath`, `opcache` |
 | MySQL / MariaDB | MySQL 8.0+ — **due database**: dati (`DB_DATABASE`) e utenti (`DB_DATABASE_USER`) |
 | Node | 22 (solo se si ricompila il tema sul server; gli asset compilati sono già nel repository) |
-| Web server | document root = **`public_html/`** (non `laravel/public`); deve seguire i symlink (`public_html/themes/<Tema>`, `public_html/assets/<modulo>`) |
+| Web server | document root = **`public_html/`** (non `laravel/public`); deve seguire i symlink (`public_html/themes/<Tema>`, `public_html/assets/<modulo>`). Apache: `mod_rewrite`, `mod_headers`, `mod_deflate` (o `mod_brotli`); nginx: regole in `docs/seo/performance.md` |
+| HTTPS | obbligatorio: `public_html/.htaccess` porta `http://` e `www.` su `https://laravelpizza.com` (301) e manda le intestazioni di sicurezza (HSTS, nosniff, frame, referrer) |
 | Cron | `* * * * * cd /percorso/laravel && php artisan schedule:run >> /dev/null 2>&1` |
 | Coda | un worker permanente (supervisor o systemd), vedi §5 |
 
@@ -20,7 +23,7 @@ Partire da `laravel/.env.example`. Valori obbligatori in produzione:
 ```dotenv
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://laravelpizza.com        # determina il tenant: config/local/laravelpizza
+APP_URL=https://laravelpizza.com        # determina il tenant: config/com/laravelpizza -> local/laravelpizza (symlink)
 APP_KEY=                                # php artisan key:generate --force (una volta sola)
 
 DB_CONNECTION=mysql
@@ -41,6 +44,19 @@ GROQ_API_KEY=                 # primo fornitore provato (modelli gratuiti)
 OPENROUTER_API_KEY=           # alternativa, modelli ":free"
 ```
 
+Valori da considerare in produzione:
+
+```dotenv
+LOG_LEVEL=warning             # debug riempie il disco
+TRUSTED_PROXIES=              # solo se HTTPS termina su un proxy (Cloudflare, bilanciatore): i suoi IP, separati da virgola,
+                              # oppure * se l'app è raggiungibile solo dal proxy. Serve per l'IP reale dei visitatori
+                              # (limite ai tentativi di accesso). Vuoto = nessun proxy.
+```
+
+Automatici con `APP_URL` in `https`, senza altre variabili: link e asset sempre `https` (anche dietro un proxy che parla http), cookie di sessione `Secure`. `ASSET_URL` e `SESSION_SECURE_COOKIE` servono solo per forzare un valore diverso.
+
+**Il dominio decide la configurazione** (modulo Tenant): `laravelpizza.com` e `www.laravelpizza.com` leggono `laravel/config/com/laravelpizza`, che è un symlink (tracciato da git) a `local/laravelpizza`. Un dominio nuovo, per esempio uno staging `staging.laravelpizza.com`, funziona da solo (ricade su `com/laravelpizza`); un dominio diverso richiede il suo symlink, altrimenti il sito usa la configurazione `localhost` e tutte le pagine CMS rispondono 404.
+
 Mai committare `.env`. I file `.env.*` presenti nel repository sono solo per sviluppo e test: la chiave di `.env.latest` è stata tolta; se in passato è stata usata su un server, **rigenerarla** (`php artisan key:generate --force`) invalida sessioni e dati cifrati con la vecchia.
 
 ## 3. Primo rilascio
@@ -48,14 +64,23 @@ Mai committare `.env`. I file `.env.*` presenti nel repository sono solo per svi
 ```bash
 git clone git@github.com:laraxot/laravelpizza.com.git && cd laravelpizza.com/laravel
 git checkout dev            # o il ramo di rilascio
-composer install --no-dev --optimize-autoloader   # esegue anche filament:upgrade (asset Filament in public_html)
-cp .env.example .env && php artisan key:generate --force    # poi completare .env (§2)
-php artisan migrate --force
+cp .env.example .env        # poi completare .env (§2) PRIMA di composer: i suoi script avviano l'app
+composer install --no-dev --optimize-autoloader   # esegue anche package:discover e filament:upgrade (asset Filament in public_html)
+php artisan key:generate --force
+php artisan migrate --force # database vuoti: crea tutte le tabelle (223 migrazioni il 3/12/2026)
 php artisan storage:link    # public_html/storage -> storage/app/public (copertine degli eventi)
+php artisan passport:keys   # chiavi OAuth per API e server MCP: senza, /api/mcp risponde 500
+php artisan passport:client --personal --name="Laravel Pizza MCP" --provider=users --no-interaction
 php artisan optimize        # config, route, view, eventi in cache
 ```
 
-Poi creare l'utente organizzatore e assegnargli il ruolo `meetup::admin` (pannello `/meetup/admin`); il super-admin entra in `/admin`.
+**Primo amministratore.** Registrarsi dal sito (`/it/auth/register`), poi:
+
+```bash
+php artisan user:super-admin email@dell.amministratore
+```
+
+Assegna `super-admin` (pannello `/admin`) e il ruolo di amministratore di ogni modulo, compreso `meetup::admin` (pannello `/meetup/admin`). Gli organizzatori successivi li nomina l'amministratore dal pannello (manuale utente, capitolo 4).
 
 **Da verificare in produzione prima del primo `migrate` su un database esistente** (audit D-10b):
 `SHOW COLUMNS FROM profiles;` sui due database. La migrazione `2026_10_16_000001_fix_profiles_id_autoincrement` converte `profiles.id` in auto-increment **solo se la tabella è vuota**; con dati presenti non tocca nulla e va valutata a mano.
@@ -87,6 +112,14 @@ user=www-data
 stopwaitsecs=3600
 stdout_logfile=/percorso/laravel/storage/logs/worker.log
 ```
+
+**Hosting condiviso senza supervisor** (Hostinger e simili): il worker si avvia dal cron ogni minuto e si ferma da solo quando la coda è vuota:
+
+```cron
+* * * * * cd /percorso/laravel && php artisan queue:work --stop-when-empty --tries=3 --max-time=55 >> /dev/null 2>&1
+```
+
+Le email arrivano con al massimo un minuto di ritardo. Senza worker né cron il sito risponde "Messaggio inviato" ma il messaggio resta in coda (verificato il 3/12/2026 con il modulo contatti).
 
 **Scheduler** (cron del §1). Pianificati in `laravel/routes/console.php`:
 
@@ -141,7 +174,7 @@ php artisan optimize:clear && php artisan optimize && php artisan up
 - [ ] DevTools → Rete: nessuna richiesta a domini terzi al primo caricamento (niente Google Fonts)
 - [ ] Accessibilità: `cd laravel/Themes/Meetup && BASE_URL=https://laravelpizza.com npm run a11y` → 0 violazioni WCAG 2.1 AA
 - [ ] Audit del front office (ospite e loggato, desktop e mobile): `BASE_URL=https://laravelpizza.com USER_EMAIL=... USER_PASSWORD=... npm run audit:fo` → "Nessun problema trovato" (`laravel/Themes/Meetup/docs/front-office-audit.md`)
-- [ ] Passport (API e server MCP `/api/mcp`): `php artisan passport:keys` (oppure `PASSPORT_PRIVATE_KEY`/`PASSPORT_PUBLIC_KEY` nell'ambiente) e, una volta, `php artisan passport:client --personal --name="Laravel Pizza MCP" --provider=users`. Senza chiavi ogni richiesta con `auth:api` risponde 500 invece di 401. Verifica: `curl -X POST https://<dominio>/api/mcp` → 401
+- [ ] Passport (API e server MCP `/api/mcp`): `php artisan passport:keys` (oppure `PASSPORT_PRIVATE_KEY`/`PASSPORT_PUBLIC_KEY` nell'ambiente) e, una volta, `php artisan passport:client --personal --name="Laravel Pizza MCP" --provider=users`. Senza chiavi ogni richiesta con `auth:api` risponde 500 invece di 401. Verifica: `curl -X POST -H 'Accept: application/json' https://<dominio>/api/mcp` → 401 con `WWW-Authenticate: Bearer` (senza l'intestazione `Accept` risponde 302 verso la pagina di accesso, che è normale per un browser)
 - [ ] Assistente AI (solo se è impostata `GROQ_API_KEY` o `OPENROUTER_API_KEY`): il modulo `AI` è attivo in `modules_statuses.json`, `php artisan migrate --force` ha creato `ai_agent_messages` e `ai_agent_runs`; da loggato compare "Chiedi all'assistente" in basso a destra, la domanda "Che meetup ci sono a Bologna?" mostra le schede, "Iscrivimi" chiede conferma prima di iscrivere (`laravel/Modules/Meetup/docs/assistant.md`)
 - [ ] Audit del back office (tutte le pagine dei pannelli Filament come super-admin): `PHP_BIN=php ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run audit:bo` → "0 con problemi". In locale, dopo l'audit, ripristinare i file lang (vedi l'intestazione di `scripts/back-office-audit.cjs`)
 
@@ -161,3 +194,18 @@ php artisan optimize:clear && php artisan optimize && php artisan up
 5. Le pagine Folio dei moduli non devono usare nomi `@volt(...)` del tema (`UniqueVoltFragmentNamesTest`).
 
 Storia dei problemi trovati: `laravel/Modules/Xot/docs/lessons/module-sync-merge-conflicts.md`.
+
+## 12. Problemi trovati dalla prova di rilascio da zero (3/12/2026)
+
+In sviluppo nessuno si vedeva: il database era già migrato, `APP_URL` era `laravelpizza.local` e non c'era un proxy HTTPS.
+
+| Problema | Effetto in produzione | Correzione |
+|---|---|---|
+| Nessuna configurazione per il dominio `laravelpizza.com` | tenant `localhost`: **tutte le pagine tranne la home 404** | symlink `config/com/laravelpizza` → `local/laravelpizza` |
+| laravel-data leggeva la sua cache dal database all'avvio | su database vuoto **nessun comando artisan partiva**, nemmeno `migrate` | `config/data.php`: cache delle strutture su `file` |
+| URL calcolati prima di sapere che il sito è https | dietro un proxy https: CSS/JS dei pannelli e link `http://`, bloccati dal browser | `asset_url` e `URL::forceScheme('https')` da `APP_URL`; `TRUSTED_PROXIES` |
+| Chiavi `gdpr::register.benefits.*` tolte dal modulo condiviso | la pagina di registrazione mostrava chiavi grezze | testi nel tema (`pub_theme::auth.register.benefits`) |
+
+Più cookie `Secure` e intestazioni di sicurezza. Test di guardia: `laravel/Modules/Meetup/tests/Feature/App/ProductionReadinessTest.php`.
+
+Per ripetere la prova: clone pulito in una cartella nuova, `.env` di produzione con due database vuoti, i comandi del §3, poi il §9.

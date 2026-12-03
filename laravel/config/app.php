@@ -55,6 +55,19 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
+    | Proxy fidati (Cloudflare, bilanciatore): IP separati da virgola, oppure '*' se l'app e' raggiungibile solo
+    | dal proxy. Vuoto = nessuno. Applicato in AppServiceProvider; docs/deploy/runbook.md (§2).
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
+    | Prefisso di asset() e Vite::asset(). Con APP_URL https vale APP_URL: i pannelli Filament dei moduli calcolano
+    | gli URL dei loro CSS/JS mentre si registrano, prima di qualsiasi forceScheme; dietro un proxy https non
+    | dichiarato in TRUSTED_PROXIES uscivano in http e il browser li bloccava (contenuto misto). Issue #606.
+    */
+    'asset_url' => env('ASSET_URL', str_starts_with((string) env('APP_URL', ''), 'https://') ? env('APP_URL') : null),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------

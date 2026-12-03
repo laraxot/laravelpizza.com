@@ -126,7 +126,10 @@ return [
         'enabled' => true,
         'directories' => [app_path('Data')],
         'cache' => [
-            'store' => env('CACHE_STORE', env('CACHE_DRIVER', 'file')),
+            // Sempre su file, mai sul database: laravel-data legge questa cache all'avvio dell'app, quindi con
+            // CACHE_STORE=database su un database vuoto falliva ogni comando, anche `migrate` (issue #606).
+            // Sono metadati ricavati dal codice, non dati: docs/deploy/runbook.md.
+            'store' => 'file',
             'prefix' => 'laravel-data',
             'duration' => null,
         ],

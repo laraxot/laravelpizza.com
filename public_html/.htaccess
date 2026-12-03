@@ -16,12 +16,32 @@
     </FilesMatch>
 </IfModule>
 
+# Sicurezza (issue #606): su ogni risposta, anche le pagine d'errore. Niente CSP: Alpine e Livewire usano script
+# inline e una politica sbagliata rompe il sito; da valutare a parte. Equivalente nginx: docs/seo/performance.md.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    # HSTS solo su https: il browser usera' sempre https per un anno
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # Un solo indirizzo per Google e per i cookie: http e www vanno su https://laravelpizza.com (301).
+    # Limitato al dominio di produzione: in locale (laravelpizza.local) e negli staging non fa nulla.
+    RewriteCond %{HTTP_HOST} ^(www\.)?laravelpizza\.com$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteRule ^ https://laravelpizza.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^www\.laravelpizza\.com$ [NC]
+    RewriteRule ^ https://laravelpizza.com%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

@@ -31,3 +31,11 @@ test('a container path with no model and no CMS page is a 404, not an empty page
     // Prima ResolvePageAction ripiegava su uno slug inesistente e la pagina usciva vuota con 200 (soft 404).
     $this->get('/it/'.$path)->assertNotFound();
 })->with(['genesis/about', 'area-personale/pratiche', 'pages/does-not-exist']);
+
+test('the home page is full width when it has no sidebar blocks', function (): void {
+    // home.json non ha sidebar_blocks: niente colonna laterale vuota accanto al hero (Themes/Meetup/docs/home-layout.md)
+    $html = (string) $this->get('/it')->assertOk()->getContent();
+
+    expect($html)->not->toContain('lg:col-span-3')
+        ->and($html)->not->toContain('min-h-screen bg-gray-100');
+});

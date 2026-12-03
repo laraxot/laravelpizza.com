@@ -24,6 +24,13 @@ return [
         ],
     ],
     'register' => [
+        // Vantaggi accanto al modulo di registrazione (prima in gdpr::register, tolti dal modulo condiviso)
+        'benefits' => [
+            'heading' => 'Why sign up',
+            'community' => ['title' => 'Join the community', 'cta' => 'Free registration for every meetup'],
+            'tutorials' => ['title' => 'Talks and workshops', 'cta' => 'Learn from people who use Laravel every day'],
+            'networking' => ['title' => 'Networking', 'cta' => 'Meet other developers over a pizza'],
+        ],
         'toggle_password' => [
             'label' => 'Toggle password visibility',
         ],

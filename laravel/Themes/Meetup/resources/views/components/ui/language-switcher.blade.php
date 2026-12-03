@@ -60,8 +60,11 @@
          x-transition:leave-end="opacity-0 translate-y-1"
          aria-label="{{ __('pub_theme::navigation.select_language') }}"
          class="{{ $isMobile ? 'left-0' : 'right-0' }} absolute mt-2 w-52 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl dark:shadow-black/20 z-50 lang-dropdown">
+        {{-- url(getRequestUri()) e non request()->fullUrl(): dietro un proxy https la richiesta arriva in http e i link
+             uscivano http://; url() rispetta APP_URL https (forceScheme, issue #606). Query string conservata. --}}
+        @php $currentUrl = url(request()->getRequestUri()); @endphp
         @foreach($locales as $code => $locale)
-            <a href="{{ LaravelLocalization::getLocalizedURL($code, request()->fullUrl(), [], true) }}" 
+            <a href="{{ LaravelLocalization::getLocalizedURL($code, $currentUrl, [], true) }}" 
                hreflang="{{ $code }}" lang="{{ $code }}"
                @if($code === $currentLocale) aria-current="true" @endif
                class="flex items-center gap-3 px-4 py-2.5 text-sm {{ 

@@ -84,7 +84,7 @@ name('register');
 
                 <!-- Benefits Section (compact for mobile) -->
                 <section aria-labelledby="benefits-heading" class="mx-0 md:mx-0">
-                    <h2 id="benefits-heading" class="sr-only">{{ __('gdpr::register.sections.benefits') }}</h2>
+                    <h2 id="benefits-heading" class="sr-only">{{ __('pub_theme::auth.register.benefits.heading') }}</h2>
                     
                     <div class="space-y-2 md:space-y-3">
                         <!-- Benefit 1 (compact) -->
@@ -95,8 +95,8 @@ name('register');
                                 </svg>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <h3 class="font-bold text-white text-xs md:text-sm">{{ __('gdpr::register.benefits.community.title') }}</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">{{ __('gdpr::register.benefits.community.cta') }}</p>
+                                <h3 class="font-bold text-white text-xs md:text-sm">{{ __('pub_theme::auth.register.benefits.community.title') }}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">{{ __('pub_theme::auth.register.benefits.community.cta') }}</p>
                             </div>
                         </article>
 
@@ -108,8 +108,8 @@ name('register');
                                 </svg>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <h3 class="font-bold text-white text-xs md:text-sm">{{ __('gdpr::register.benefits.tutorials.title') }}</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">{{ __('gdpr::register.benefits.tutorials.cta') }}</p>
+                                <h3 class="font-bold text-white text-xs md:text-sm">{{ __('pub_theme::auth.register.benefits.tutorials.title') }}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">{{ __('pub_theme::auth.register.benefits.tutorials.cta') }}</p>
                             </div>
                         </article>
 
@@ -121,8 +121,8 @@ name('register');
                                 </svg>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <h3 class="font-bold text-white text-xs md:text-sm">{{ __('gdpr::register.benefits.networking.title') }}</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">{{ __('gdpr::register.benefits.networking.cta') }}</p>
+                                <h3 class="font-bold text-white text-xs md:text-sm">{{ __('pub_theme::auth.register.benefits.networking.title') }}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">{{ __('pub_theme::auth.register.benefits.networking.cta') }}</p>
                             </div>
                         </article>
                     </div>

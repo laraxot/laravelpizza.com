@@ -42,4 +42,13 @@ return [
         'resend' => 'Rien reçu ? Envoyer un autre lien',
         'logout' => 'Se déconnecter',
     ],
+    'register' => [
+        // Vantaggi accanto al modulo di registrazione (prima in gdpr::register, tolti dal modulo condiviso)
+        'benefits' => [
+            'heading' => 'Pourquoi s\'inscrire',
+            'community' => ['title' => 'Rejoignez la communauté', 'cta' => 'Inscription gratuite à tous les meetups'],
+            'tutorials' => ['title' => 'Talks et ateliers', 'cta' => 'Apprenez de ceux qui utilisent Laravel chaque jour'],
+            'networking' => ['title' => 'Networking', 'cta' => 'Rencontrez d\'autres développeurs autour d\'une pizza'],
+        ],
+    ],
 ];
