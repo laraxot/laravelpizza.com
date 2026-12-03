@@ -34,7 +34,8 @@ CACHE_STORE=database          # o redis
 SESSION_DRIVER=database
 QUEUE_CONNECTION=database     # le email partono in coda: senza worker non arrivano
 
-MAIL_MAILER=smtp              # credenziali del provider reale
+MAIL_MAILER=smtp              # credenziali del provider reale; nel DNS del dominio SPF, DKIM e DMARC del provider,
+                              # altrimenti conferme e promemoria finiscono nello spam (da verificare in produzione)
 MAIL_FROM_ADDRESS=...  MAIL_FROM_NAME="Laravel Pizza Meetups"
 CONTACT_EMAIL=...             # riceve i messaggi della pagina Contatti
 HEALTH_NOTIFY_EMAIL=...       # riceve gli avvisi dei controlli di salute

@@ -1,7 +1,7 @@
 ---
-aggiornato: 2026-12-02
+aggiornato: 2026-12-03
 autore: Claude
-issue: laraxot/laravelpizza.com#584, laraxot/bashscripts_fila5#54
+issue: laraxot/laravelpizza.com#584, laraxot/laravelpizza.com#606, laraxot/bashscripts_fila5#54
 ---
 
 # Riepilogo da incollare in una nuova chat
@@ -26,6 +26,7 @@ Portare LaravelPizza (repo `laraxot/laravelpizza.com`, branch `dev`) al livello 
 - **Pannelli nella lingua dell'utente (#583)**, manuale utente in inglese (`laravel/Themes/Meetup/docs/manuale-utente/en/`, md + pdf), assistente AI in chat e server MCP (story 7-4, 7-5).
 - **Milestone** riorganizzate: v1.0.0 Lancio pubblico, v1.1.0 Esperienza e community, v2.0.0 Ecosistema, Qualità continua; 206 issue duplicate o generate da bot chiuse con rimando all'issue canonica.
 - **Flotta (bashscripts #54)**: Actions `commit-issue-check` e `conflict-markers-fix` con i loro script distribuite ai 16 repo di moduli e tema con `bashscripts/templates/sync-github-workflows.sh`; corretto lo script perché in 7 repo `.github/scripts` era in `.gitignore`. Hook git deprecati nei prompt (`docs/prompts/agent-workflow.md`, vincolo "Niente hook git").
+- **Prontezza alla produzione (#606, story 7-8)**: prova di rilascio da zero riuscita dopo 4 correzioni che in sviluppo non si vedevano (tenant del dominio `config/com/laravelpizza`, cache di laravel-data su file, https dietro proxy, chiavi di traduzione tolte dal modulo Gdpr). Runbook `docs/deploy/runbook.md` (§3 primo rilascio, §12 problemi trovati).
 - **Qualità**: `phpstan analyse Modules` a 0 errori; suite `Project` di Pest verde.
 
 ## 4. Dati e codice chiave
@@ -52,7 +53,7 @@ npx lighthouse http://laravelpizza.local/it/events --quiet --output=json --outpu
 
 ## 5. Prossimo passo
 
-1. Marco: sistemare la fatturazione GitHub (Actions dei repo privati) e decidere chi fa il **deploy** di questo progetto su laravelpizza.com con HTTPS.
+1. Marco: sistemare la fatturazione GitHub (Actions dei repo privati) e fare il **deploy** su laravelpizza.com seguendo `docs/deploy/runbook.md` §3: il codice è pronto (#606); servono hosting, DNS, certificato, SMTP con SPF/DKIM/DMARC.
 2. Dopo il deploy: Search Console (sitemap, rapporto Eventi), PageSpeed Insights sul dominio vero, registrazione su laravel.com/community, dev.events, Luma, meetup.com.
 3. Pubblicare le bozze in `docs/github-discussions/` (GraphQL non è raggiungibile dalle sessioni di Claude).
 4. Code review BMAD delle story 7-1…7-7 con un agente diverso.
