@@ -201,3 +201,9 @@ Questo repo è il passo successivo:
 Se vuoi far parte di questa cosa, **forka il repo, apri una PR e raccontaci cosa hai fatto nelle docs.**
 
 Ci vediamo al prossimo meetup. 🍕
+
+## Confini
+Starter meetup Laravel Pizza: moduli Meetup/Cms composti su Laraxot, tema Meetup per il frontend.
+
+## Documentazione
+Manuali per tipo di utente in [`docs/manuals/`](docs/manuals/).
