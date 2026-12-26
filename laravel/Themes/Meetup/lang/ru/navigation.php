@@ -48,6 +48,33 @@ return [
         ],
     ],
     'footer' => [
+        'events' => [
+            'label' => 'Мероприятия',
+        ],
+        'past_events' => [
+            'label' => 'Прошедшие мероприятия',
+        ],
+        'community_links' => [
+            'label' => 'Ссылки сообщества',
+        ],
+        'resources_links' => [
+            'label' => 'Полезные ссылки',
+        ],
+        'legal_links' => [
+            'label' => 'Правовая информация',
+        ],
+        'privacy' => [
+            'label' => 'Конфиденциальность',
+        ],
+        'terms' => [
+            'label' => 'Условия использования',
+        ],
+        'cookies' => [
+            'label' => 'Политика cookie',
+        ],
+        'github' => [
+            'label' => 'Исходный код на GitHub',
+        ],
         'community' => [
             'label' => 'Сообщество',
             'description' => 'Сообщество разработчиков Laravel, увлеченных кодом и пиццей.',

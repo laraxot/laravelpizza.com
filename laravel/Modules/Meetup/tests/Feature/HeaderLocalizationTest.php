@@ -42,5 +42,8 @@ test('header guest auth ctas keep secondary primary visual hierarchy', function 
 
     expect(headerOf($response))
         ->toContain('border-white/15 bg-white/5')
-        ->toContain('bg-gradient-to-r from-red-500 via-red-600 to-orange-500');
+        // Primario rosso pieno: bianco su red-600/red-700 >= 4,5:1 (il vecchio red-500 -> orange-500 scendeva a 2,8:1).
+        // Themes/Meetup/docs/front-office-audit-fixes.md
+        ->toContain('bg-gradient-to-r from-red-600 to-red-700')
+        ->not->toContain('to-orange-500');
 });

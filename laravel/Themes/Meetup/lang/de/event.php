@@ -59,7 +59,7 @@ return [
             'color' => 'primary',
         ],
         'people_joined' => [
-            'label' => ':count Personen beigetreten',
+            'label' => ':count Person hat sich angemeldet|:count Personen haben sich angemeldet',
             'placeholder' => '',
             'tooltip' => 'Gesamtzahl der Personen, die ihre Teilnahme bestätigt haben',
             'helper_text' => '',
@@ -132,6 +132,9 @@ return [
         ],
     ],
     'actions' => [
+        'browse_events' => [
+            'label' => 'Kommende Meetups entdecken',
+        ],
         'share_event' => [
             'label' => 'Veranstaltung teilen',
             'placeholder' => 'Zum Teilen klicken',
@@ -200,6 +203,9 @@ return [
         'upcoming' => [
             'label' => 'Bevorstehend',
         ],
+        'ongoing' => [
+            'label' => 'Läuft gerade',
+        ],
         'past' => [
             'label' => 'Vergangene Veranstaltung',
         ],
@@ -211,6 +217,12 @@ return [
         'label' => 'Entschuldigung, die gesuchte Veranstaltung existiert nicht oder wurde entfernt.',
     ],
     'messages' => [
+        'no_registrations' => [
+            'label' => 'Du hast dich noch für keine Veranstaltung angemeldet',
+        ],
+        'date_tba' => [
+            'label' => 'Datum folgt',
+        ],
         'spots_filling_fast' => [
             'label' => 'Plätze werden schnell belegt!',
             'description' => 'Warnung wenn die Kapazität der Veranstaltung fast erreicht ist',

@@ -17,13 +17,19 @@
 
     $eventsIndexUrl = \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/events');
 
-    $isUpcoming = $eventModel?->start_date
-        ? \Illuminate\Support\Carbon::parse($eventModel->start_date)->isFuture()
-        : false;
+    // Stato temporale a tre valori (in arrivo / in corso / concluso): Modules/Meetup/docs/event-timing-status.md
+    $timingStatus = $eventModel?->timingStatus() ?? 'upcoming';
+    $isUpcoming = $timingStatus === 'upcoming';
+    $statusBadgeClass = match ($timingStatus) {
+        'upcoming' => 'bg-green-700',
+        'ongoing' => 'bg-amber-700',
+        default => 'bg-slate-600',
+    };
 
+    // Senza data non si inventa "oggi": si dice che la data e' da definire
     $eventDate = $eventModel?->start_date
         ? \Illuminate\Support\Carbon::parse($eventModel->start_date)->translatedFormat('l, j F Y')
-        : \Illuminate\Support\Carbon::now()->translatedFormat('l, j F Y');
+        : __('pub_theme::event.messages.date_tba.label');
 
     $eventTime = '';
     if ($eventModel?->start_date) {
@@ -111,33 +117,31 @@
     $bookingInfoOnly = $isUpcoming && ! $hasRegistrationUrl;
 @endphp
 
-<div class="min-h-screen overflow-x-hidden bg-slate-50 dark:bg-slate-900 relative">
+{{-- overflow-x-clip, non hidden: hidden crea un contenitore di scorrimento e la colonna laterale non resta più sticky --}}
+<div class="min-h-screen overflow-x-clip bg-slate-50 dark:bg-slate-900 relative">
     @include('pub_theme::components.ui.particles')
 
     @if($eventModel)
         <div class="relative z-0 h-[400px] bg-slate-900 md:h-[500px]">
             @if($eventModel->coverImageUrl())
-                <img src="{{ $eventModel->coverImageUrl() }}" alt="{{ $eventModel->title }}" class="h-full w-full object-cover opacity-70">
+                {{-- alt vuoto: il titolo e' gia' nell'h1 subito sotto, lo screen reader non lo legge due volte --}}
+                <img src="{{ $eventModel->coverImageUrl() }}" alt="" class="h-full w-full object-cover opacity-70">
             @else
                 <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-red-600 via-red-700 to-slate-900">
-                    <svg class="h-32 w-32 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+                    <x-filament::icon icon="meetup-icon-calendar" class="h-32 w-32 text-white/20" aria-hidden="true" />
                 </div>
             @endif
 
             <div class="absolute inset-0 flex items-end bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent">
                 <div class="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
                     <a href="{{ $eventsIndexUrl }}" class="mb-4 inline-flex items-center text-white/80 transition-colors hover:text-white">
-                        <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                        </svg>
+                        <x-heroicon-o-chevron-left class="mr-2 h-5 w-5" aria-hidden="true" />
                         {{ __('pub_theme::event.actions.back_to_events.label') }}
                     </a>
 
                     <div class="mb-4 flex flex-wrap gap-3">
-                        <span class="{{ $isUpcoming ? 'bg-green-700' : 'bg-slate-500' }} inline-flex rounded-full px-4 py-1 text-sm font-semibold text-white">
-                            {{ $isUpcoming ? __('pub_theme::event.status.upcoming.label') : __('pub_theme::event.status.past.label') }}
+                        <span class="{{ $statusBadgeClass }} inline-flex rounded-full px-4 py-1 text-sm font-semibold text-white" data-timing-status="{{ $timingStatus }}">
+                            {{ __('pub_theme::event.status.'.$timingStatus.'.label') }}
                         </span>
 
                         @if($attendanceModeLabel !== '')
@@ -167,7 +171,7 @@
                         <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                             <div class="flex items-start">
                                 <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/30">
-                                    <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    <x-filament::icon icon="meetup-icon-calendar" class="h-6 w-6 text-red-600 dark:text-red-400" aria-hidden="true" />
                                 </div>
                                 <div class="ml-4">
                                     <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('pub_theme::event.fields.date.label') }}</p>
@@ -178,7 +182,7 @@
                             @if($eventTime !== '')
                                 <div class="flex items-start">
                                     <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/30">
-                                        <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                        <x-heroicon-o-clock class="h-6 w-6 text-red-600 dark:text-red-400" aria-hidden="true" />
                                     </div>
                                     <div class="ml-4">
                                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('pub_theme::event.fields.time.label') }}</p>
@@ -189,7 +193,7 @@
 
                             <div class="flex items-start">
                                 <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/30">
-                                    <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                    <x-heroicon-o-map-pin class="h-6 w-6 text-red-600 dark:text-red-400" aria-hidden="true" />
                                 </div>
                                 <div class="ml-4">
                                     <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('pub_theme::event.fields.location.label') }}</p>
@@ -201,7 +205,7 @@
                                             rel="noopener noreferrer"
                                             class="mt-2 inline-flex items-center text-sm font-medium text-red-600 transition-colors hover:text-red-700 dark:text-red-400"
                                         >
-                                            {{ __('pub_theme::event.actions.view_map.label') }}
+                                            {{ __('pub_theme::event.actions.view_map.label') }}<span class="sr-only"> ({{ __('pub_theme::navigation.footer.opens_in_new_tab.label') }})</span>
                                         </a>
                                     @endif
                                 </div>
@@ -210,7 +214,7 @@
                             @if($attendanceModeLabel !== '')
                                 <div class="flex items-start">
                                     <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/30">
-                                        <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
+                                        <x-heroicon-o-bars-3-bottom-left class="h-6 w-6 text-red-600 dark:text-red-400" aria-hidden="true" />
                                     </div>
                                     <div class="ml-4">
                                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ __('pub_theme::event.fields.attendance_mode.label') }}</p>
@@ -292,17 +296,12 @@
                         </div>
 
                         @if($attendeesCount > 0)
-                            <div class="flex items-center">
-                                <div class="flex -space-x-3">
-                                    @php($maxDisplay = min($attendeesCount, 8))
-                                    @for($i = 0; $i < $maxDisplay; $i++)
-                                        <div class="flex h-12 w-12 items-center justify-center rounded-full border-3 border-white bg-gradient-to-br from-red-500 to-red-600 text-sm font-semibold text-white shadow-md dark:border-slate-800">{{ chr(65 + ($i % 26)) }}</div>
-                                    @endfor
-                                    @if($attendeesCount > 8)
-                                        <div class="flex h-12 w-12 items-center justify-center rounded-full border-3 border-white bg-slate-200 text-xs font-semibold text-slate-700 shadow-md dark:border-slate-800 dark:bg-slate-600 dark:text-slate-300">+{{ $attendeesCount - 8 }}</div>
-                                    @endif
-                                </div>
-                                <span class="ml-4 text-sm text-slate-500 dark:text-slate-400">{{ __('pub_theme::event.fields.people_joined.label', ['count' => $attendeesCount]) }}</span>
+                            {{-- Solo il numero reale di iscritti: niente avatar con iniziali inventate --}}
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30" aria-hidden="true">
+                                    <x-heroicon-o-user-group class="h-6 w-6 text-red-600 dark:text-red-400" />
+                                </span>
+                                <span class="text-sm text-slate-600 dark:text-slate-300">{{ trans_choice('pub_theme::event.fields.people_joined.label', $attendeesCount, ['count' => $attendeesCount]) }}</span>
                             </div>
                         @else
                             <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-300">
@@ -314,10 +313,11 @@
                 </div>
 
                 <div class="lg:col-span-1">
-                    <div class="sticky top-8 space-y-6">
+                    {{-- Sotto l'header fisso (h-16): top-24 lascia 32px di respiro; su mobile niente sticky --}}
+                    <div class="space-y-6 lg:sticky lg:top-24">
                         @if($isUpcoming)
                             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800">
-                                <h3 class="mb-2 text-xl font-bold text-slate-900 dark:text-white">{{ __('pub_theme::event.actions.rsvp_now.label') }}</h3>
+                                <h2 class="mb-2 text-xl font-bold text-slate-900 dark:text-white">{{ __('pub_theme::event.actions.rsvp_now.label') }}</h2>
                                 <div class="mb-6">
                                     <p class="mb-1 text-sm text-slate-600 dark:text-slate-400">{{ __('pub_theme::event.fields.spots_available.label') }}</p>
                                     <p class="text-4xl font-bold text-red-600 dark:text-red-400">{{ $availableSpots }}</p>
@@ -370,7 +370,7 @@
 
                         @if($organizerName)
                             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-                                <h3 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">{{ __('pub_theme::event.fields.organizer.label') }}</h3>
+                                <h2 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">{{ __('pub_theme::event.fields.organizer.label') }}</h2>
                                 @if($organizerProfileUrl)
                                     <a href="{{ $organizerProfileUrl }}" class="text-base font-semibold text-slate-900 dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors">
                                         {{ $organizerName }}
@@ -382,7 +382,7 @@
                         @endif
 
                         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-                            <h3 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">{{ __('pub_theme::event.actions.share_event.label') }}</h3>
+                            <h2 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">{{ __('pub_theme::event.actions.share_event.label') }}</h2>
                             <div class="flex flex-col gap-4">
                                 <x-seo::social-share :data="$socialShareData" />
                             </div>

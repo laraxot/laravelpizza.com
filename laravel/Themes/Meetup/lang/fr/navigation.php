@@ -48,6 +48,33 @@ return [
         ],
     ],
     'footer' => [
+        'events' => [
+            'label' => 'Événements',
+        ],
+        'past_events' => [
+            'label' => 'Événements passés',
+        ],
+        'community_links' => [
+            'label' => 'Liens de la communauté',
+        ],
+        'resources_links' => [
+            'label' => 'Liens vers les ressources',
+        ],
+        'legal_links' => [
+            'label' => 'Informations légales',
+        ],
+        'privacy' => [
+            'label' => 'Confidentialité',
+        ],
+        'terms' => [
+            'label' => 'Conditions d\'utilisation',
+        ],
+        'cookies' => [
+            'label' => 'Politique de cookies',
+        ],
+        'github' => [
+            'label' => 'Code source sur GitHub',
+        ],
         'community' => [
             'label' => 'Communauté',
             'description' => 'Communauté de développeurs Laravel passionnés par le code et la pizza.',

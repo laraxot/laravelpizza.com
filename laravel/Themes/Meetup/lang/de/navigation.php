@@ -48,6 +48,24 @@ return [
         ],
     ],
     'footer' => [
+        'past_events' => [
+            'label' => 'Vergangene Veranstaltungen',
+        ],
+        'legal_links' => [
+            'label' => 'Rechtliche Hinweise',
+        ],
+        'privacy' => [
+            'label' => 'Datenschutz',
+        ],
+        'terms' => [
+            'label' => 'Nutzungsbedingungen',
+        ],
+        'cookies' => [
+            'label' => 'Cookie-Richtlinie',
+        ],
+        'github' => [
+            'label' => 'Quellcode auf GitHub',
+        ],
         'community' => [
             'label' => 'Community',
             'description' => 'Community von Laravel-Entwicklern mit Leidenschaft für Code und Pizza.',
