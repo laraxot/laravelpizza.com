@@ -138,7 +138,7 @@ final class QueryNominatimAction
         if (RateLimiter::tooManyAttempts(self::RATE_LIMIT_KEY, 1)) {
             return false;
         }
-        RateLimiter::hit(self::RATE_LIMIT_KEY, 1);
+        RateLimiter::increment(self::RATE_LIMIT_KEY, 1);
 
         return true;
     }

@@ -69,7 +69,7 @@ class ContactForm extends Component
         }
 
         $this->validate();
-        RateLimiter::hit($key, self::DECAY_SECONDS);
+        RateLimiter::increment($key, self::DECAY_SECONDS);
 
         // Un bot ha compilato il campo esca: risposta identica, nessun invio.
         if ($this->website === '') {

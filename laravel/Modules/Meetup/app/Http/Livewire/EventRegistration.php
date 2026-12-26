@@ -77,7 +77,7 @@ class EventRegistration extends Component
 
             return;
         }
-        RateLimiter::hit($throttleKey, 60);
+        RateLimiter::increment($throttleKey, 60);
 
         $isNewAccount = ! User::query()->where('email', mb_strtolower(trim($this->email)))->exists();
         $this->validate(

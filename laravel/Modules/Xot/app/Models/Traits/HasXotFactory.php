@@ -40,12 +40,17 @@ trait HasXotFactory
     public static function factory(callable|array|int|null $count = null, callable|array $state = []): Factory
     {
         $factory = (new GetFactoryAction)->execute(static::class);
-        $factoryState = is_callable($count)
-            ? $count
-            : (is_array($count) ? self::normalizeState($count) : $state);
+
+        // Prima gli array: anche [classe, metodo] e' callable, ma factory(['campo' => valore]) e' uno stato da
+        // normalizzare (con is_callable prima, un array di due elementi poteva finire in state() come callback).
+        $factoryState = match (true) {
+            \is_array($count) => self::normalizeState($count),
+            $count === null, \is_int($count) => $state,
+            default => $count,
+        };
 
         return $factory
-            ->count(is_numeric($count) ? (int) $count : null)
+            ->count(\is_int($count) ? $count : null)
             ->state($factoryState);
     }
 

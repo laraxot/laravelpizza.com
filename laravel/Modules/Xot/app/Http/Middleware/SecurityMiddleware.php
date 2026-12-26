@@ -97,7 +97,7 @@ class SecurityMiddleware
             abort(429, 'Too Many Requests');
         }
 
-        RateLimiter::hit($key, 60);
+        RateLimiter::increment($key, 60);
     }
 
     /**

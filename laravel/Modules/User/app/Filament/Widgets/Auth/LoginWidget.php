@@ -106,8 +106,8 @@ class LoginWidget extends BaseAuthWidget
             return;
         }
 
-        RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
-        RateLimiter::hit($ipThrottleKey, self::DECAY_SECONDS);
+        RateLimiter::increment($throttleKey, self::DECAY_SECONDS);
+        RateLimiter::increment($ipThrottleKey, self::DECAY_SECONDS);
         $this->addError('data.email', __('user::login.actions.login.error'));
     }
 

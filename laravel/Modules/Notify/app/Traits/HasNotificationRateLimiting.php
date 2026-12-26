@@ -42,7 +42,7 @@ trait HasNotificationRateLimiting
             return false;
         }
 
-        $limiter->hit($key, $decayMinutes * 60);
+        $limiter->increment($key, $decayMinutes * 60);
 
         return true;
     }

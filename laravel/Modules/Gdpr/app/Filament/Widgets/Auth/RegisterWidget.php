@@ -123,7 +123,7 @@ class RegisterWidget extends XotBaseWidget
 
             return;
         }
-        RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
+        RateLimiter::increment($throttleKey, self::DECAY_SECONDS);
 
         // Validate form data using Livewire attributes
         $this->validate();

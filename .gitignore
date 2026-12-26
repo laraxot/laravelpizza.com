@@ -148,6 +148,8 @@ ${CLAUDE_PROJECT_DIR:-.}/
 bashscripts/
 .cursor-scratch/
 *.phar
+# Strumenti di qualità standalone, fuori dalle dipendenze del progetto (docs/phpmd-standalone.md)
+laravel/tools/phpinsights/
 .claude/
 .kilocode
 bashscripts

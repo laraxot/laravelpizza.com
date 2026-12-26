@@ -39,7 +39,7 @@ final class ConsumeAuthSubmissionSlotAction
         }
 
         foreach (array_keys($limits) as $key) {
-            RateLimiter::hit($key, AuthThrottleScope::DECAY_SECONDS);
+            RateLimiter::increment($key, AuthThrottleScope::DECAY_SECONDS);
         }
 
         return 0;

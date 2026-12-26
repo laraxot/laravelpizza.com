@@ -1,6 +1,6 @@
 # PHPMD — Installazione Standalone
 
-**Versione**: v2.15.0+ (in `tools/phpmd.phar`)
+**Versione**: PHPMD 3.0 (in `laravel/tools/phpmd.phar`); PHPInsights 2.14 in `laravel/tools/phpinsights/` (fuori dal `composer.json` del progetto)
 **Stato**: ✅ Installato
 
 ---
@@ -25,6 +25,26 @@ bash tools/phpmd.sh Modules/Rating/app text phpmd.ruleset.xml
 ```
 
 ---
+
+## PHPInsights standalone
+
+PHPInsights non ha un `.phar`: si installa con le sue dipendenze in una cartella propria, esclusa da git, così le sue versioni di PHP_CodeSniffer e simili non entrano nel progetto.
+
+```bash
+cd laravel/tools && mkdir -p phpinsights && cd phpinsights && echo '{}' > composer.json
+composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+composer require nunomaduro/phpinsights
+# uso, da laravel/
+php tools/phpinsights/vendor/bin/phpinsights analyse app/Providers --no-interaction
+```
+
+Se PHPInsights avvia processi PHP figli con un binario diverso da quello di sistema (per esempio un PHP portatile), passare la configurazione con `PHPRC=/percorso/php.ini`, altrimenti mancano estensioni come SimpleXML.
+
+## Download di PHPMD
+
+```bash
+curl -fsSL -o laravel/tools/phpmd.phar https://github.com/phpmd/phpmd/releases/latest/download/phpmd.phar
+```
 
 ## Struttura
 
