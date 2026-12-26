@@ -47,10 +47,10 @@ Issue: laraxot/laravelpizza.com#608. Second brain: [`docs/audit/README.md`](../a
 
 ### Numeri della documentazione (prima → dopo)
 
-- `.md` in `docs/`: 7 260 → 694; file nella radice di `docs/`: 4 882 → 3.
+- `.md` in `docs/`: 7 260 → 691; file nella radice di `docs/`: 4 882 → 3.
 - Cartelle con più di 100 `.md`: 4 → 0 (la più piena ne ha 81).
 - Coppie che differiscono solo per le maiuscole: 57 → 0; `.md` vuoti: 458 → 0.
-- Link relativi rotti: `docs/` 11 939 → 0; modulo Meetup 109 → 0; tema Meetup 319 → 3 (verso `bashscripts/`); in tutte le aree 22 069 → ~9 500 (moduli fuori perimetro).
+- Link relativi rotti: `docs/` 11 939 → 0; modulo Meetup 109 → 0; tema Meetup 319 → 3 (verso `bashscripts/`); in tutte le aree 22 069 → 5 973 (moduli fuori perimetro).
 - `@see` verso `.md` rotti: Meetup/tema/`app` 3 → 0; Cms 7 → 2; User 100 → 28.
 
 ### Scelte e limiti
@@ -65,4 +65,4 @@ Issue: laraxot/laravelpizza.com#608. Second brain: [`docs/audit/README.md`](../a
 - `python3 .github/scripts/check-docs-conventions.py .`: nessuna violazione.
 - Link relativi dei `.md` toccati: 0 rotti (`audit-scripts/links.py`), salvo i 3 verso `bashscripts/` nel tema.
 - `see.sh` su Meetup, tema e `app`: 0 rotti su 29.
-- Suite `Project` (filtro `Theme`): vedi il commit di chiusura della story.
+- Suite `Project` con MySQL (`DB_DATABASE=laravelpizza_data_test`): filtro `Theme` 7/7 verdi, `Unit/Architecture` 9/9; suite intera 537 passati e 9 falliti, tutti `TestCase::livewire()` non definito in `EventLifecycleTest` e `OrganizerPanelTest`: falliscono uguali sul commit di partenza `043a2ba97` con lo stesso `vendor` (helper Livewire di Pest assente), non dipendono dalle docs.

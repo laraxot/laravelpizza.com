@@ -15,16 +15,16 @@ Ambito: `docs/`, `laravel/Modules/*/docs`, `laravel/Themes/Meetup/docs`, `_bmad-
 
 | Misura | Prima (`043a2ba97`) | Dopo |
 |---|---:|---:|
-| `.md` in `docs/` | 7 260 | 694 |
+| `.md` in `docs/` | 7 260 | 691 |
 | file direttamente nella radice di `docs/` | 4 882 | 3 (`README.md`, `contributing.md`, `claude-for-open-source-eligibility.md`) |
-| `.md` in tutte le cartelle docs | 8 794 | 2 396 |
+| `.md` in tutte le cartelle docs | 8 794 | 2 389 |
 | cartelle con più di 100 `.md` | 4 (`docs/` 4 702, `docs/_integration`, `docs/-integration`, `docs/filament`) | 0 (la più piena: `laravel/Modules/Meetup/docs`, 81) |
 | coppie che differiscono solo per le maiuscole | 57 | 0 |
 | copie esatte ridondanti di `.md` | ~1 100 | ~50, solo nei moduli fuori perimetro |
 | `.md` vuoti (≤2 byte) | 458 | 0 |
 | link relativi rotti in `docs/` | 11 939 su 17 270 | 0 |
 | link rotti in `laravel/Modules/Meetup/docs` / `laravel/Themes/Meetup/docs` | 109 / 319 | 0 / 3 (verso `bashscripts/`, risolvibili col clone affiancato) |
-| link rotti in tutte le aree | 22 069 | ~9 500 (moduli fuori perimetro: User, Cms, Notify, Lang…) |
+| link rotti in tutte le aree | 22 069 su 29 451 | 5 973 su 9 580 (moduli fuori perimetro: User, Cms, Notify, Lang…) |
 | `@see` rotti in Meetup, tema e `app/` | 3 su 29 | 0 su 29 |
 | `@see` rotti in Cms / User | 7 / 100 | 2 / 28 |
 
