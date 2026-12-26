@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Modules\Lang\Actions\ListLocaleOptionsAction;
 use Modules\Lang\Actions\GetDefaultTranslatableLocaleAction;
 use Modules\Lang\Actions\GetTranslatableLocalesAction;
+use Modules\Lang\Actions\ListLocaleOptionsAction;
 use Modules\Lang\Datas\LangConfigData;
 use Modules\Lang\Filament\Actions\LocaleSwitcherRefresh;
 use Modules\Lang\Filament\Pages\SettingPage;
