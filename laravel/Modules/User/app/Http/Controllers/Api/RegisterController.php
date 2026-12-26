@@ -21,16 +21,23 @@ namespace Modules\User\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Http\Controllers\XotBaseController;
 
+/**
+ * @see Modules/User/docs/auth-security.md
+ */
 class RegisterController extends XotBaseController
 {
     /**
-     * Register api.
+     * Register api. Solo nome, email e password (hashata) arrivano al modello: niente `$request->all()`, che con il
+     * `$fillable` di BaseUser permetterebbe di impostare `type`, `is_active` o `email_verified_at`.
+     *
+     * @see Modules/User/docs/auth-security.md
      */
     public function __invoke(Request $request): JsonResponse
     {
@@ -39,8 +46,8 @@ class RegisterController extends XotBaseController
         $validator = Validator::make(
             $request->all(),
             [
-                'name' => 'required',
-                'email' => 'required|email',
+                'name' => 'required|string|max:255',
+                'email' => 'required|string|email|max:255',
                 // 'password' => 'required',
                 'password' => ['required', PasswordRule::defaults()],
                 'c_password' => 'required|same:password',
@@ -51,11 +58,15 @@ class RegisterController extends XotBaseController
             return $this->sendError('Validation Error.', $validator->errors()->toArray());
         }
 
-        /** @var array<string, mixed> $input */
-        $input = $request->all();
+        /** @var array{name: string, email: string, password: string} $validated */
+        $validated = $validator->validated();
         $user_class = XotData::make()->getUserClass();
         /** @var UserContract */
-        $user = $user_class::create($input);
+        $user = $user_class::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+        ]);
         $success['token'] = $user->createToken('MyApp')->accessToken;
         $success['name'] = $user->name ?? '';
 

@@ -5,12 +5,16 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Password;
 use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
+use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
+use Modules\User\Enums\AuthThrottleScope;
 
 use function Laravel\Folio\{middleware, name};
 
 /*
  * "Password dimenticata": chiede l'email e manda il link per sceglierne una nuova.
  * Il messaggio è lo stesso che l'email esista o no (nessuna enumerazione degli account).
+ * Il throttle della pagina vale solo per il GET: l'invio passa da /livewire/update, quindi il freno per IP ed email
+ * (ConsumeAuthSubmissionSlotAction, lo stesso del widget Filament) sta nel metodo.
  */
 middleware(['guest', 'throttle:6,1']);
 name('password.request');
@@ -30,6 +34,13 @@ new class extends Component
      */
     public function sendResetPasswordLink(): void
     {
+        $secondsToWait = app(ConsumeAuthSubmissionSlotAction::class)->execute(AuthThrottleScope::ForgotPassword, $this->email, request()->ip());
+        if ($secondsToWait > 0) {
+            $this->addError('email', (string) __('user::throttle.auth_form.retry.message', ['seconds' => $secondsToWait]));
+
+            return;
+        }
+
         $this->validate();
 
         $response = Password::broker()->sendResetLink(['email' => $this->email]);

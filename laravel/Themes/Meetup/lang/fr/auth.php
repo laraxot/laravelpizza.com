@@ -21,7 +21,7 @@ return [
         ],
         'reset' => [
             'title' => 'Choisissez un nouveau mot de passe',
-            'subtitle' => 'Au moins 8 caractères. Une fois enregistré, vous êtes connecté.',
+            'subtitle' => 'Au moins :min caractères, avec majuscules, minuscules, un chiffre et un symbole. Une fois enregistré, vous êtes connecté.',
             'email' => 'E-mail',
             'password' => 'Nouveau mot de passe',
             'password_confirmation' => 'Répétez le nouveau mot de passe',

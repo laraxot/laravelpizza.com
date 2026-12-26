@@ -13,6 +13,8 @@ return [
         'title' => 'Nuovo token',
         'description' => 'Dai al token il nome dell\'assistente o del computer dove lo usi: così sai cosa revocare.',
         'submit' => 'Crea il token',
+        'unverified' => 'Per creare un token devi prima confermare la tua email.',
+        'verify_link' => 'Rimanda il link di conferma',
     ],
     'fields' => [
         'name' => 'Nome del token',

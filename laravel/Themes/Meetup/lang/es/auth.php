@@ -48,7 +48,7 @@ return [
         'reset' => [
             'title' => 'Elige una nueva contraseña',
             'label' => 'Restablecer contraseña',
-            'subtitle' => 'Al menos 8 caracteres. Al guardarla entrarás directamente.',
+            'subtitle' => 'Al menos :min caracteres, con mayúsculas, minúsculas, un número y un símbolo. Al guardarla entrarás directamente.',
             'email' => 'Email',
             'password' => 'Nueva contraseña',
             'password_confirmation' => 'Repite la nueva contraseña',

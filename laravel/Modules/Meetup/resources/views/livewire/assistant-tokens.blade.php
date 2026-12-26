@@ -50,6 +50,13 @@
         <h2 id="assistant-create-heading" class="text-xl font-bold text-white">{{ __('meetup::assistant_tokens.create.title') }}</h2>
         <p class="mt-1 text-sm text-slate-300">{{ __('meetup::assistant_tokens.create.description') }}</p>
 
+        @unless($isVerified)
+            <p class="mt-4 rounded-xl border border-amber-400/50 bg-amber-950/40 p-4 text-sm text-amber-100" role="status" data-unverified-notice>
+                {{ __('meetup::assistant_tokens.create.unverified') }}
+                <a href="{{ $verifyUrl }}" class="font-semibold underline underline-offset-4 hover:text-white">{{ __('meetup::assistant_tokens.create.verify_link') }}</a>
+            </p>
+        @endunless
+
         <form wire:submit="create" class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end" novalidate>
             <div class="flex-1">
                 <label for="assistant-token-name" class="{{ $label }}">{{ __('meetup::assistant_tokens.fields.name') }}</label>

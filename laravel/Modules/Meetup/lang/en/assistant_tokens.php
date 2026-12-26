@@ -13,6 +13,8 @@ return [
         'title' => 'New token',
         'description' => 'Name the token after the assistant or the computer where you use it: that way you know what to revoke.',
         'submit' => 'Create token',
+        'unverified' => 'Confirm your email address before creating a token.',
+        'verify_link' => 'Resend the confirmation link',
     ],
     'fields' => [
         'name' => 'Token name',

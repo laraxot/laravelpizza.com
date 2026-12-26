@@ -48,7 +48,7 @@ return [
         'reset' => [
             'title' => 'Scegli una nuova password',
             'label' => 'Reimposta la password',
-            'subtitle' => 'Almeno 8 caratteri. Dopo il salvataggio entri subito nel sito.',
+            'subtitle' => 'Almeno :min caratteri, con maiuscole, minuscole, un numero e un simbolo. Dopo il salvataggio entri subito nel sito.',
             'email' => 'Email',
             'password' => 'Nuova password',
             'password_confirmation' => 'Ripeti la nuova password',
