@@ -1,109 +1,45 @@
-# 🎨 UI Module - Componenti e Interfaccia Utente
-
-[![Laravel 12.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/)
-[![Filament 5.x](https://img.shields.io/badge/Filament-5.x-blue.svg)](https://filamentphp.com/)
-[![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)](https://phpstan.org/)
-
-> **Version**: 4.1.0
-> **Status**: ✅ UI Components Module
-
-## 📋 Panoramica
-
-Il modulo **UI** fornisce componenti, widget e funzionalità di interfaccia utente condivise per l'ecosistema Laraxot.
-
-## ⚡ Funzionalità Core
-
-### 🧩 Blade Components
-```php
-// Componente riutilizzabile
-<x-ui.card>
-    <x-slot:header>
-        <h2>Dashboard</h2>
-    </x-slot:header>
-    <x-ui.button variant="primary">Crea Nuovo</x-ui.button>
-</x-ui.card>
-```
-
-### 🎨 Filament Widgets
-```php
-class UserCalendarWidget extends XotBaseWidget
-{
-    protected static string $view = 'ui::filament.widgets.user-calendar';
-
-    public function getViewData(): array
-    {
-        return [
-            'events' => $this->getUserEvents(),
-            'layout' => TableLayoutEnum::GRID,
-        ];
-    }
-}
-```
-
-### 📱 TableLayoutEnum System
-Sistema di layout per tabelle Filament (lista/griglia) con traduzioni automatiche.
-
-## 📦 Installazione
-
-```bash
-php artisan module:enable UI
-php artisan vendor:publish --tag=ui-config
-npm run build
-```
-
-## 🎯 Regole Critiche
-
-### ❌ MAI usare ->label()
-```php
-// ERRORE
-TextColumn::make('name')->label('Nome')
-
-// ✅ CORRETTO
-TextColumn::make('name')
-```
-
-### ✅ SEMPRE usa transClass() negli Enum
-```php
-enum TableLayoutEnum: string implements HasColor, HasIcon, HasLabel
-{
-    use TransTrait;
-
-    case LIST = 'list';
-    case GRID = 'grid';
-
-    public function getLabel(): string
-    {
-        return $this->transClass(self::class, $this->value . '.label');
-    }
-}
-```
-
-## ✅ Stato Qualità
-
-- **PHPStan Level 10**: ✅ Compliant
-- **Translation Standards**: ✅ 100%
-- **Componenti**: 50+ Blade components
-- **Widget**: 20+ Filament widgets
-
-## 📚 Documentazione
-
-- [Components Guide](components.md)
-- [TableLayoutEnum Guide](table-layout-enum-complete-guide.md)
-- [Filament Components](filament-components.md)
-
-## 🔗 Moduli Collegati
-
-- [Xot Module](../xot/docs/readme.md) - Framework core
-- [User Module](../user/docs/readme.md) - Gestione utenti
-- [Lang Module](../lang/docs/readme.md) - Traduzioni
-
+---
+title: "Documentazione di progetto LaravelPizza"
+type: index
+document_type: index
 ---
 
-**🔄 
-**📦 Versione**: 4.1.0
+# Documentazione di progetto LaravelPizza
 
-## 🔁 CI & Semantic Versioning
-Workflow: `.github/workflows/semantic-versioning.yml`
+Questa cartella contiene solo ciò che riguarda **il progetto** LaravelPizza nel suo insieme. La documentazione di ogni modulo vive nel modulo (`laravel/Modules/<Modulo>/docs/`), quella del front office nel tema (`laravel/Themes/Meetup/docs/`). Le regole vincolanti per chi sviluppa (persone e agenti AI) sono in [`../CLAUDE.md`](../CLAUDE.md) e [`../AGENTS.md`](../AGENTS.md).
 
-## 📄 License
-MIT
+## Da dove partire
+
+| Se devi… | Leggi |
+|---|---|
+| capire lo stato del progetto, i rischi e cosa resta da fare | [`audit/README.md`](audit/README.md) (second brain: livelli di conoscenza e stato delle correzioni) |
+| lavorare su una story BMAD | [`stories/README.md`](stories/README.md) e [`stories/sprint-status.yaml`](stories/sprint-status.yaml) |
+| mettere in produzione | [`deploy/runbook.md`](deploy/runbook.md) |
+| usare il sito (manuale utente con screenshot, IT/EN, PDF) | [`../laravel/Themes/Meetup/docs/manuale-utente/README.md`](../laravel/Themes/Meetup/docs/manuale-utente/README.md) |
+| usare il pannello admin Meetup | [`../laravel/Modules/Meetup/docs/manuals/manuale-utente.md`](../laravel/Modules/Meetup/docs/manuals/manuale-utente.md) |
+| contribuire | [`contributing.md`](contributing.md) |
+| verificare l'idoneità a Claude for Open Source | [`claude-for-open-source-eligibility.md`](claude-for-open-source-eligibility.md) |
+
+## Cartelle
+
+| Cartella | Contenuto |
+|---|---|
+| [`audit/`](audit/README.md) | audit completo (issue #608), report per area, mappa dei file tolti da `docs/` |
+| [`stories/`](stories/README.md) | registro ufficiale delle story BMAD e `sprint-status.yaml` |
+| [`deploy/`](deploy/README.md) | runbook di produzione |
+| [`project/`](project/README.md) | scopo, PRD storico, piani, roadmap, task |
+| [`architecture/`](architecture/README.md) | Laraxot, moduli, provider, tenant, CMS JSON |
+| [`frontoffice/`](frontoffice/README.md) | storico del front office (pagine, tema, design, i18n, confronto visivo) |
+| [`seo-marketing/`](seo-marketing/README.md) | SEO, Schema.org, marketing |
+| [`quality/`](quality/README.md) | test, PHPStan, CI, playbook di recupero, strumenti standalone |
+| [`operations/`](operations/README.md) | avvio, build degli asset, MCP, Composer |
+| [`agents/`](agents/README.md) | memorie, regole storiche e resoconti di sessione degli agenti AI |
+| `wiki/` | link simbolici verso la wiki condivisa in `bashscripts/ai/wiki` (presente solo con il clone di `bashscripts` affiancato) |
+
+## Regole di questa cartella
+
+- Al massimo **100 file `.md` per cartella**; oltre si divide per argomento, ogni sottocartella con il suo `README.md`. Mai concatenare file in "digest".
+- Nomi minuscolo-con-trattini, senza date (le date vanno nel frontmatter); indice di cartella `README.md`, mai un `readme.md` accanto.
+- Le regole sono controllate dalla GitHub Action [`docs-conventions.yml`](../.github/workflows/docs-conventions.yml) (niente hook git).
+- Contenuti di altri progetti e copie esatte non entrano in `docs/`. I file tolti nella pulizia dell'issue #608 sono elencati in [`audit/docs-removal-map.csv`](audit/docs-removal-map.csv) e si recuperano dalla storia git (`git show 043a2ba97:<percorso>`).
+- Gran parte delle pagine di `project/`, `architecture/`, `frontoffice/`, `agents/` è **storica** (scritta prima di Laravel 13 / Filament 5): se contraddice il codice, vale il codice.

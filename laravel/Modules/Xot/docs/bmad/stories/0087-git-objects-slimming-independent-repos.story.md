@@ -160,7 +160,7 @@ Target: `< 10000` oggetti (`count + in-pack`). Tool: `bashscripts/git/slim-git-r
 
 **16/16 sotto soglia.** `fsck --connectivity-only` ok su tutti. Backup: `~/backups/git-slim-20261125-wave2/*.git.tar.zst`.
 
-Report tabellare completo: [git-slim-report.md](../../../../../../docs/git-slim-report.md).
+Report tabellare completo: [git-slim-report.md](../../../../../../docs/operations/git-slim-report.md).
 
 Lezione: con `HEAD` ahead di merge verso `laraxot/dev`, lo shallow file sul solo root locale **non** taglia la storia del secondo parent; serve depth-1 sul tip allineato o shallow roots su **tutti** i tip tenuti. Push da repo gia' shallow senza parent → `remote unpack failed`. I file dei commit ahead non pushati restano in WT come untracked (da ri-committare).
 

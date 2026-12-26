@@ -268,4 +268,4 @@ ecosistemico, non da meetup starter. Non è la leva primaria.
 - [Contributing (docs)](contributing.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Security](../SECURITY.md)
-- [MCP / Claude Code config](mcp-claude-code-configuration.md)
+- MCP / Claude Code config

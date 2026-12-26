@@ -5,7 +5,7 @@
 
 ## Fatto nel ciclo 1 (verificato con test)
 
-S-01, S-03, S-04, S-05, S-11, D-03 (in parte), D-04, D-05 (in parte), D-10, D-11, D-12, R-02, R-03, FR-1 (in parte), FR-5, FR-7, FR-9, FR-10, FR-11, FR-21, login del sito, fatal del `TestCase` del modulo User, 2 test con errori di sintassi, file spuri in `app/Helpers` che rompevano il boot. Elenco dei file in [readme.md](readme.md).
+S-01, S-03, S-04, S-05, S-11, D-03 (in parte), D-04, D-05 (in parte), D-10, D-11, D-12, R-02, R-03, FR-1 (in parte), FR-5, FR-7, FR-9, FR-10, FR-11, FR-21, login del sito, fatal del `TestCase` del modulo User, 2 test con errori di sintassi, file spuri in `app/Helpers` che rompevano il boot. Elenco dei file in [readme.md](../README.md).
 
 ## Backlog
 
