@@ -1,5 +1,5 @@
 // Dopo `npm run build`: toglie da public/assets i file che il manifest di Vite non usa più.
-// Vite scrive con emptyOutDir: false (public/ contiene anche favicon, sw.js, site.webmanifest), quindi ogni build
+// Vite scrive con emptyOutDir: false (public/ contiene anche favicon, immagini e site.webmanifest), quindi ogni build
 // lasciava il CSS/JS della build precedente: file morti nel repository e nella document root (symlink).
 import { readFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';

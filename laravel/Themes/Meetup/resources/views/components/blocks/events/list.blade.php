@@ -58,7 +58,8 @@
     // Ogni card con le stesse chiavi: i dati possono venire anche dal JSON del CMS, con chiavi mancanti
     $events = array_map(static fn (array $event): array => [
         'url' => (string) ($event['url'] ?? '#'),
-        'timing_status' => ($event['timing_status'] ?? 'past') === 'upcoming' ? 'upcoming' : 'past',
+        // upcoming | ongoing | past: Modules/Meetup/docs/event-timing-status.md
+        'timing_status' => in_array($event['timing_status'] ?? null, ['upcoming', 'ongoing'], true) ? $event['timing_status'] : 'past',
         'image' => is_string($event['image'] ?? null) && $event['image'] !== '' ? $event['image'] : null,
         'title' => (string) ($event['title'] ?? ''),
         'description' => (string) ($event['description'] ?? ''),
@@ -168,11 +169,8 @@
                                 <x-filament::icon icon="meetup-icon-calendar" class="w-16 h-16 text-slate-500 dark:text-gray-400" />
                             @endif
                         </div>
-                        @if($event['timing_status'] === 'upcoming')
-                            <span class="absolute top-4 right-4 bg-green-700 text-white px-3 py-1 rounded-full text-xs font-semibold">{{ __('pub_theme::event.status.upcoming.label') }}</span>
-                        @else
-                            <span class="absolute top-4 right-4 bg-slate-500 text-white px-3 py-1 rounded-full text-xs font-semibold">{{ __('pub_theme::event.status.past.label') }}</span>
-                        @endif
+                        @php($badgeClass = match ($event['timing_status']) { 'upcoming' => 'bg-green-700', 'ongoing' => 'bg-amber-700', default => 'bg-slate-600' })
+                        <span class="absolute top-4 right-4 {{ $badgeClass }} text-white px-3 py-1 rounded-full text-xs font-semibold">{{ __('pub_theme::event.status.'.$event['timing_status'].'.label') }}</span>
                     </div>
                     <div class="p-6">
                         <{{ $cardHeading }} class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">{{ $event['title'] }}</{{ $cardHeading }}>
@@ -209,6 +207,10 @@
             @if($hasActiveFilters)
                 <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::events.search.no_results') }}</{{ $cardHeading }}>
                 <a href="{{ $baseUrl }}" class="mt-2 inline-block text-sm font-medium text-red-600 hover:underline dark:text-red-400">{{ __('pub_theme::events.search.reset') }}</a>
+            @elseif($source === 'user_subscribed')
+                {{-- "I miei eventi" vuoto: messaggio specifico e via verso gli eventi --}}
+                <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::event.messages.no_registrations.label') }}</{{ $cardHeading }}>
+                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="mt-4 inline-flex rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">{{ __('pub_theme::event.actions.browse_events.label') }}</a>
             @else
                 <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::event.messages.no_events_found.label') }}</{{ $cardHeading }}>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('pub_theme::event.messages.check_back_later.label') }}</p>

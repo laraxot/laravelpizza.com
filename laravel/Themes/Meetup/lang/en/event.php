@@ -59,7 +59,7 @@ return [
             'color' => 'primary',
         ],
         'people_joined' => [
-            'label' => ':count people joined',
+            'label' => ':count person has joined|:count people have joined',
             'placeholder' => '',
             'tooltip' => 'Total number of people who confirmed attendance',
             'helper_text' => '',
@@ -177,6 +177,9 @@ return [
         ],
     ],
     'actions' => [
+        'browse_events' => [
+            'label' => 'Browse upcoming meetups',
+        ],
         'share_event' => [
             'label' => 'Share event',
             'placeholder' => 'Click to share',
@@ -263,6 +266,9 @@ return [
         'upcoming' => [
             'label' => 'Upcoming',
         ],
+        'ongoing' => [
+            'label' => 'Happening now',
+        ],
         'past' => [
             'label' => 'Past event',
         ],
@@ -274,6 +280,12 @@ return [
         'label' => 'Sorry, the event you are looking for does not exist or has been removed.',
     ],
     'messages' => [
+        'no_registrations' => [
+            'label' => 'You haven\'t signed up for any event yet',
+        ],
+        'date_tba' => [
+            'label' => 'Date TBA',
+        ],
         'spots_filling_fast' => [
             'label' => 'Spots filling fast!',
             'description' => 'Warning when event capacity is almost reached',

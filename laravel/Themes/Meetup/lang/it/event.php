@@ -59,7 +59,7 @@ return [
             'color' => 'primary',
         ],
         'people_joined' => [
-            'label' => ':count persone si sono iscritte',
+            'label' => ':count persona si è iscritta|:count persone si sono iscritte',
             'placeholder' => '',
             'tooltip' => 'Numero totale di persone che hanno confermato la partecipazione',
             'helper_text' => '',
@@ -177,6 +177,9 @@ return [
         ],
     ],
     'actions' => [
+        'browse_events' => [
+            'label' => 'Scopri i prossimi meetup',
+        ],
         'share_event' => [
             'label' => 'Condividi evento',
             'placeholder' => 'Clicca per condividere',
@@ -263,6 +266,9 @@ return [
         'upcoming' => [
             'label' => 'In arrivo',
         ],
+        'ongoing' => [
+            'label' => 'In corso',
+        ],
         'past' => [
             'label' => 'Evento concluso',
         ],
@@ -274,6 +280,12 @@ return [
         'label' => 'Siamo spiacenti, l\'evento che stai cercando non esiste o è stato rimosso.',
     ],
     'messages' => [
+        'no_registrations' => [
+            'label' => 'Non sei ancora iscritto a nessun evento',
+        ],
+        'date_tba' => [
+            'label' => 'Data da definire',
+        ],
         'spots_filling_fast' => [
             'label' => 'Posti in esaurimento!',
             'description' => 'Avviso quando la capacità dell\'evento è quasi esaurita',

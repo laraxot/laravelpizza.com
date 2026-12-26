@@ -90,9 +90,7 @@ name('register');
                         <!-- Benefit 1 (compact) -->
                         <article class="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg bg-slate-800/50 border border-slate-700/30 hover:border-red-500/30 transition-all duration-300 group">
                             <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-lg bg-red-500/20 flex items-center justify-center group-hover:bg-red-500/30 transition-colors" aria-hidden="true">
-                                <svg class="w-4 h-4 md:w-5 md:h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                                </svg>
+                                <x-heroicon-o-user-group class="w-4 h-4 md:w-5 md:h-5 text-red-400" />
                             </div>
                             <div class="flex-1 min-w-0">
                                 <h3 class="font-bold text-white text-xs md:text-sm">{{ __('pub_theme::auth.register.benefits.community.title') }}</h3>
@@ -103,9 +101,7 @@ name('register');
                         <!-- Benefit 2 (compact) -->
                         <article class="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg bg-slate-800/50 border border-slate-700/30 hover:border-orange-500/30 transition-all duration-300 group">
                             <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-lg bg-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/30 transition-colors" aria-hidden="true">
-                                <svg class="w-4 h-4 md:w-5 md:h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                                </svg>
+                                <x-heroicon-o-newspaper class="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
                             </div>
                             <div class="flex-1 min-w-0">
                                 <h3 class="font-bold text-white text-xs md:text-sm">{{ __('pub_theme::auth.register.benefits.tutorials.title') }}</h3>
@@ -116,9 +112,7 @@ name('register');
                         <!-- Benefit 3 (compact) -->
                         <article class="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg bg-slate-800/50 border border-slate-700/30 hover:border-green-500/30 transition-all duration-300 group">
                             <div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-500/20 flex items-center justify-center group-hover:bg-green-500/30 transition-colors" aria-hidden="true">
-                                <svg class="w-4 h-4 md:w-5 md:h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
+                                <x-heroicon-o-bolt class="w-4 h-4 md:w-5 md:h-5 text-green-400" />
                             </div>
                             <div class="flex-1 min-w-0">
                                 <h3 class="font-bold text-white text-xs md:text-sm">{{ __('pub_theme::auth.register.benefits.networking.title') }}</h3>

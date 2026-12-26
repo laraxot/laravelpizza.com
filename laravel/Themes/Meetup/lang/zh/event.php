@@ -59,7 +59,7 @@ return [
             'color' => 'primary',
         ],
         'people_joined' => [
-            'label' => ':count 人已加入',
+            'label' => ':count 人已报名',
             'placeholder' => '',
             'tooltip' => '确认参加的总人数',
             'helper_text' => '',
@@ -114,6 +114,9 @@ return [
         ],
     ],
     'actions' => [
+        'browse_events' => [
+            'label' => '查看即将举行的聚会',
+        ],
         'share_event' => [
             'label' => '分享活动',
             'placeholder' => '点击分享',
@@ -182,6 +185,9 @@ return [
         'upcoming' => [
             'label' => '即将开始',
         ],
+        'ongoing' => [
+            'label' => '进行中',
+        ],
         'past' => [
             'label' => '往期活动',
         ],
@@ -193,6 +199,12 @@ return [
         'label' => '抱歉，您查找的活动不存在或已被移除。',
     ],
     'messages' => [
+        'no_registrations' => [
+            'label' => '你还没有报名任何活动',
+        ],
+        'date_tba' => [
+            'label' => '日期待定',
+        ],
         'spots_filling_fast' => [
             'label' => '名额正在快速填满！',
             'description' => '当活动容量几乎达到上限时的警告',

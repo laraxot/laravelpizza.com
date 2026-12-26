@@ -396,16 +396,40 @@ class Event extends BaseModel
     }
 
     /**
+     * Stato temporale mostrato nel front office: `upcoming` (non ancora iniziato o senza data),
+     * `ongoing` (iniziato e non ancora finito) o `past` (finito). Senza `end_date` l'evento
+     * resta in corso fino alla fine del giorno di inizio, invece di risultare concluso un minuto dopo l'inizio.
+     *
+     * @return 'upcoming'|'ongoing'|'past'
+     *
+     * @see Modules/Meetup/docs/event-timing-status.md
+     */
+    public function timingStatus(?Carbon $now = null): string
+    {
+        $now ??= Carbon::now();
+        $start = $this->start_date;
+        if ($start === null || $start->greaterThan($now)) {
+            return 'upcoming';
+        }
+
+        $end = $this->end_date ?? $start->copy()->endOfDay();
+
+        return $end->greaterThanOrEqualTo($now) ? 'ongoing' : 'past';
+    }
+
+    /**
      * Transform the event model into an array compatible with CMS blocks.
      * Includes slug for SEO-friendly URL construction in templates.
      *
      * @return array<string, mixed>
+     *
+     * @see Modules/Meetup/docs/event-timing-status.md
      */
     public function toBlockArray(): array
     {
         $startDate = $this->start_date ?? Carbon::now();
         $endDate = $this->end_date ?? $startDate;
-        $timingStatus = $startDate->isFuture() ? 'upcoming' : 'past';
+        $timingStatus = $this->timingStatus();
         $localStart = $startDate->copy();
         $localStart->locale(app()->getLocale());
         $localEnd = $endDate->copy();

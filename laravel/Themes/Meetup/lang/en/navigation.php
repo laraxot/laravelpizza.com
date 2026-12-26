@@ -48,6 +48,24 @@ return [
         ],
     ],
     'footer' => [
+        'past_events' => [
+            'label' => 'Past events',
+        ],
+        'legal_links' => [
+            'label' => 'Legal information',
+        ],
+        'privacy' => [
+            'label' => 'Privacy',
+        ],
+        'terms' => [
+            'label' => 'Terms of service',
+        ],
+        'cookies' => [
+            'label' => 'Cookie policy',
+        ],
+        'github' => [
+            'label' => 'Source code on GitHub',
+        ],
         'community' => [
             'label' => 'Community',
             'description' => 'Community of Laravel developers passionate about code and pizza.',

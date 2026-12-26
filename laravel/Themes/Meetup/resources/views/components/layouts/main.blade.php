@@ -9,9 +9,12 @@
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-    <script>
-        (function(){var d=document.documentElement;try{var v=localStorage.getItem('theme_dark');if(v==='false')d.classList.remove('dark');else d.classList.add('dark');}catch(e){d.classList.add('dark');}})();
-    </script>
+    {{-- Tema chiaro/scuro prima del primo disegno: dentro <head> (uno script fuori da head rende l'HTML non valido) --}}
+    @prepend('head')
+        <script>
+            (function(){var d=document.documentElement;try{var v=localStorage.getItem('theme_dark');if(v==='false')d.classList.remove('dark');else d.classList.add('dark');}catch(e){d.classList.add('dark');}})();
+        </script>
+    @endprepend
     {{-- <head> del CMS (Modules/Cms/View/Components/Head): titolo, descrizione, canonical, hreflang delle sole lingue scritte,
          robots, Open Graph, dati strutturati (Organization/WebSite in home, pagina + briciole altrove). Le pagine aggiungono
          i loro tag con @push('head') (es. JSON-LD Event nel dettaglio evento). --}}

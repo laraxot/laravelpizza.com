@@ -25,7 +25,7 @@
 
             {{-- Description --}}
             @if(isset($description) && $description)
-                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-red-100">
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-white">
                     {{ $description }}
                 </p>
             @endif
@@ -45,11 +45,9 @@
                             href="{{ LaravelLocalization::localizeUrl($cta_primary['url'] ?? '/auth/register') }}"
                             class="{{ $primaryClasses }} px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 shadow-lg inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
                         >
-                            {{ $cta_primary['label'] ?? 'Create Your Account' }}
+                            {{ $cta_primary['label'] ?? __('pub_theme::navigation.auth.register.label') }}
                             @if(isset($cta_primary['style']) && $cta_primary['style'] === 'white')
-                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                                </svg>
+                                <x-heroicon-o-arrow-right class="w-5 h-5 ml-2" aria-hidden="true" />
                             @endif
                         </a>
                     @endif
@@ -59,9 +57,7 @@
                         class="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 shadow-lg inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
                     >
                         {{ __('pub_theme::common.actions.discover_events.label') }}
-                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                        </svg>
+                        <x-heroicon-o-arrow-right class="w-5 h-5 ml-2" aria-hidden="true" />
                     </a>
                 @endguest
 
@@ -77,7 +73,7 @@
                         href="{{ LaravelLocalization::localizeUrl($cta_secondary['url'] ?? '/events') }}"
                         class="{{ $secondaryClasses }} px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
                     >
-                        {{ $cta_secondary['label'] ?? 'Browse Events' }}
+                        {{ $cta_secondary['label'] ?? __('pub_theme::common.actions.view_events.label') }}
                     </a>
                 @endif
             </div>

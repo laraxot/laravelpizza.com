@@ -1,3 +1,4 @@
+{{-- Sfondo animato decorativo; rispetta prefers-reduced-motion. @see Themes/Meetup/docs/front-office-audit-fixes.md --}}
 <div 
     x-data="particles()" 
     x-init="init()"
@@ -21,6 +22,11 @@ function particles() {
         animationId: null,
         
         init() {
+            // WCAG 2.2.2 / 2.3.3: con "riduci movimento" attivo niente animazione (e niente consumo di batteria)
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
             this.canvas = this.$refs.canvas;
             this.ctx = this.canvas.getContext('2d');
             
