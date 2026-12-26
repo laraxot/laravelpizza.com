@@ -236,9 +236,9 @@ cd /var/www/html/ptvx/laravel
 
 ## Collegamenti
 
-- [Documentazione Root Translations](../../../../docs/translations-standards.md)
-- [Xot Translation Guidelines](../xot/docs/translations.md)
-- [Meetup Module](../meetup/readme.md)
+- Documentazione Root Translations
+- Xot Translation Guidelines
+- Meetup Module
 
 ## `messages.*` — messaggi UI (non campi, non azioni)
 

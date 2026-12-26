@@ -333,7 +333,7 @@ php -d memory_limit=-1 ./vendor/bin/phpstan analyse --level=max Modules/Lang
 - [Xot - Framework Base](../../Xot/docs/README.md) — Always dependency
 - [User - Authentication](../../User/docs/README.md) — For user-facing strings
 - [Cms - Content](../../Cms/docs/README.md) — For content translations
-- [Notify - Notifications](../../Notify/docs/README.md) — For email translations
+- Notify - Notifications — For email translations
 
 ## Documenti Correlati
 
@@ -351,9 +351,9 @@ php -d memory_limit=-1 ./vendor/bin/phpstan analyse --level=max Modules/Lang
 
 ## Standard Rules & Workflow
 
-- [[BMAD Method](../../../../docs/wiki/concepts/bmad-method.md)]
+- [BMAD Method]
 - [[Context Engineering](../../../../bashscripts/ai/wiki/concepts/context-token-optimization.md#context-engineering)]
-- [[LLM Wiki Governance](../../../../docs/wiki/concepts/llm-wiki-governance.md)]
+- [LLM Wiki Governance]
 
 ---
 
@@ -375,3 +375,25 @@ Documentation should be:
 - Example-driven
 - Updated with code changes
 - Use Markdown format (.md)
+
+## Contenuto integrato da `readme.md`
+
+| Classe | Scopo | Tipo |
+|--------|-------|------|
+| `ReadTranslationFileAction` | Leggi file traduzioni | Action |
+| `WriteTranslationFileAction` | Scrivi file traduzioni | Action |
+| `SyncTranslationsAction` | Sincronizza tra lingue | Action |
+| `PublishTranslationAction` | Publish traduzioni | Action |
+| `TranslatorAction` | Translation lookup | Action |
+| `TranslationService` | Logica traduzioni | Service |
+| `TranslatorAdapter` | Wrapper translator Laravel | Adapter |
+
+```php
+use Modules\Lang\Actions\TranslatorAction;
+
+$message = TranslatorAction::execute([
+    'key' => 'user.welcome',
+    'params' => ['name' => 'Mario'],
+    'language' => 'it',
+    'default' => 'Welcome :name', // fallback
+]);

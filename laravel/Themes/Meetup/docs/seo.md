@@ -1,6 +1,6 @@
 # SEO del tema Meetup
 
-Come il tema produce pagine che Google capisce e mostra bene. Report completo, numeri Lighthouse e strategia fuori dal codice: [`docs/seo/`](../../../../docs/seo/readme.md) nella radice del progetto. Issue: laraxot/laravelpizza.com#584.
+Come il tema produce pagine che Google capisce e mostra bene. Report completo, numeri Lighthouse e strategia fuori dal codice: [`docs/seo/`](../../../../docs/seo-marketing/seo-overview.md) nella radice del progetto. Issue: laraxot/laravelpizza.com#584.
 
 ## Regola di base: il contenuto sta nell'HTML del server
 
@@ -32,7 +32,7 @@ Il `<head>` è del modulo Cms (`<x-cms::head>`, `Modules/Cms/app/View/Components
 - Visitatori anonimi: `resources/css/site.css` (Tailwind + `custom.css`, senza Filament). Chi è autenticato o sta nelle pagine `auth` riceve `app.css` con Filament e `@filamentScripts`. La scelta è `$needsFilament` nel layout.
 - Bandiere del selettore lingua: `<img loading="lazy">` verso `public/images/flags/*.svg` (copie ottimizzate con svgo dal set del modulo UI). Inline, la sola bandiera spagnola pesava 50 KB per ogni copia del selettore (desktop e mobile) e portava `/it/events` a 180 KB di HTML; ora sono 80 KB. Lingua nuova: copiare la bandiera con `npx svgo -p 1 -i Modules/UI/resources/svg/flags/<codice>.svg -o Themes/Meetup/public/images/flags/<codice>.svg` (per `en` il file è `gb.svg`).
 - Immagini delle card con `width`/`height` (niente spostamenti del layout) e `loading="lazy"` dalla quarta in poi.
-- Compressione e cache degli asset: `public_html/.htaccess`, spiegati in [`docs/seo/performance.md`](../../../../docs/seo/performance.md).
+- Compressione e cache degli asset: `public_html/.htaccess`, spiegati in [`docs/seo/performance.md`](../../../../docs/seo-marketing/performance.md).
 
 ## Immagine social
 

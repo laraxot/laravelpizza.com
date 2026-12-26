@@ -1,0 +1,48 @@
+---
+title: "Audit di LaravelPizza: il second brain del progetto"
+type: index
+document_type: index
+issue: 608
+created: 2026-12-26
+updated: 2026-12-26
+---
+
+# Audit di LaravelPizza: il second brain del progetto
+
+Questa cartella è il punto di partenza per chi (persona o agente AI) deve capire **lo stato reale del progetto**: cosa funziona, cosa è rotto, cosa è già stato corretto e con quale sicurezza lo sappiamo. Nasce dall'audit completo dell'issue #608 (26/12/2026, story [7-9](../stories/7-9-audit-completo-e-correzioni.md)). Ogni affermazione dei report ha una prova ripetibile (file:riga, comando, commit).
+
+Come usarla: prima di lavorare su un'area leggi il suo report; quando correggi un punto, aggiorna la colonna "Stato" del report e la tabella qui sotto nello stesso commit.
+
+## Report per area
+
+| Area | Report | Conoscenza | Confidenza | Stato delle correzioni |
+|---|---|---:|---:|---|
+| Architettura e qualità del codice | [architettura.md](architettura.md) | 70% | 90% (verificato) / 65% (probabile) | 4 punti corretti su 20 (output tracciati, viste morte, provider morti, `@see` del perimetro); aperti codice morto Meetup, header/footer non CMS-driven, doppie implementazioni auth, contenuti di altri progetti nei moduli |
+| Database e modelli | [database.md](database.md) | ~75% | ~88% | 7 su 19 corretti (migrazione AI su SQLite, cancellazione account unica, promemoria, import, build-test-sqlite, indice composto, file sqlite); aperti connessione `user`, anonimizzazione completa, FK, migrazioni `create_*` duplicate |
+| Sicurezza | [sicurezza.md](sicurezza.md) | ~80% | ~85% | 1 su 14 corretto (in parte, segreti); **aperti i due "Alta"**: presa dell'account con token MCP prima della verifica email, dipendenze con advisory (Filament 5.12.0 e altre) |
+| Test, CI e operatività | [test-e-ci.md](test-e-ci.md) | 75% | 85% | 7 su 15 corretti (CI verde, test organizzatore e concorrenza, SeedEventsTest, health check e prune, workflow, manuale); aperti backup automatico, valori della dashboard, script del DB di test, story tutte in `review` |
+| Front office (UX, accessibilità, i18n) | [front-office.md](front-office.md) | 75% | 85% | tutti gli A e quasi tutti i B corretti (`defb11d26`); aperti badge "posti esauriti", privacy dell'assistente AI, `fallback_locale`, pulizie C |
+| Documentazione | [documentazione.md](documentazione.md) | 90% (numeri) / 40% (contenuto storico) | 85% | riorganizzazione fatta: `docs/` da 7 260 a 691 `.md`, 0 cartelle oltre 100, 0 coppie di maiuscole, 0 link rotti in `docs/`, manuale ripristinato, Action di controllo; aperti digest dei moduli fuori perimetro e prompt di `bashscripts` |
+
+**Conoscenza complessiva del progetto: ~75%. Confidenza complessiva: ~85%.** Le zone meno note sono le autorizzazioni dei 16 pannelli Filament, i moduli condivisi in profondità (User, Cms, Notify), il comportamento mobile reale (non provato in un browser) e la configurazione di produzione.
+
+## Priorità aperte (in ordine)
+
+1. **Sicurezza #1 e #2**: `verified` per token e MCP, revoca dei token al reset password; `composer update` di Filament, symfony/http-foundation, medialibrary, power-joins, guzzle e `composer audit` in CI.
+2. **Database P-01 e P-04**: connessione `user` coerente con `DB_CONNECTION`; anonimizzazione completa e idempotente con purge pianificato.
+3. **Sicurezza #3-#7**: niente SVG nelle copertine, policy degli organizzatori (decisione di prodotto), limiti sulle email Livewire, `AuthenticateSession`, `Password::defaults()` ovunque.
+4. **Operatività**: backup automatico fuori dal server e prova di ripristino.
+5. **Architettura**: codice morto di Meetup, header e footer guidati dal CMS, chiave post-login unica, icone SVG in file con test di guardia.
+6. **Docs**: digest dei moduli fuori perimetro, 85 story in `*/docs/bmad/stories/`, prompt condivisi di `bashscripts`.
+
+## Altri documenti in questa cartella
+
+| Documento | Contenuto |
+|---|---|
+| [docs-removal-map.csv](docs-removal-map.csv) | ogni file tolto da `docs/` nella pulizia del 26/12, con motivo e sostituto; recupero con `git show 043a2ba97:<percorso>` |
+| [risk-register.md](risk-register.md) | registro dei rischi trasversali (citato da `.github/workflows/ci.yml`) |
+| [test-coverage.md](test-coverage.md) | copertura dei moduli condivisi misurata in CI (citato da `.github/workflows/ci.yml`) |
+| [functional-coverage.md](functional-coverage.md) | copertura dei requisiti al ciclo 3 (5/11/2026) |
+| [completion-roadmap.md](completion-roadmap.md) | backlog unico del 5/11/2026 (gap, debito, miglioramenti) |
+| [architecture-overview.md](architecture-overview.md), [module-inventory.md](module-inventory.md), [project-overview.md](project-overview.md) | vista d'insieme, inventario dei moduli e panoramica del 5/11/2026 |
+| [git-repository-object-report.md](git-repository-object-report.md) | peso degli oggetti nel repository git |

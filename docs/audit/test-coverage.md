@@ -23,7 +23,7 @@ vendor/bin/pest Modules/Meetup/tests --no-coverage
 
 | Suite | Prima (HEAD `6fbf2141`) | Dopo questo ciclo | Note |
 |---|---|---|---|
-| Migrazioni da zero su MySQL | ❌ falliscono in 3 punti | ✅ tutte | Vedi [database-audit.md](database-audit.md) D-11 |
+| Migrazioni da zero su MySQL | ❌ falliscono in 3 punti | ✅ tutte | Vedi [database-audit.md](database.md) D-11 |
 | `Modules/Meetup/tests` | 270 ✅ / 57 ❌ | **311 ✅ / 33 ❌** | 0 regressioni (confronto JUnit test per test); 17 test nuovi, tutti verdi |
 | `Modules/Meetup` + `Modules/Cms` insieme | 292 ✅ / 612 ❌ | 313 ✅ / 608 ❌ | I 2 "peggioramenti" del confronto sono dovuti a dati residui (`test@example.com` lasciato nel DB da un test che non fa rollback) e passano su un DB pulito |
 | PHPStan max su `Modules/Meetup/app` + `LoginWidget` | non eseguibile in CI (fatal) | ✅ 0 errori | |

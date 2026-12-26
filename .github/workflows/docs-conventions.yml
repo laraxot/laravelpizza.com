@@ -1,0 +1,37 @@
+name: Docs conventions
+
+# Convenzioni delle cartelle di documentazione (issue #608): nomi .md minuscolo-con-trattini senza date,
+# al massimo 100 file .md per cartella, nessuna coppia README.md/readme.md. Niente hook git: il controllo
+# automatico vive solo qui. Lo script è versionato in .github/scripts/check-docs-conventions.py e si lancia
+# uguale in locale: python3 .github/scripts/check-docs-conventions.py
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'docs/**'
+      - '_bmad-output/**'
+      - 'laravel/Modules/*/docs/**'
+      - 'laravel/Themes/*/docs/**'
+      - '.github/scripts/check-docs-conventions.py'
+      - '.github/workflows/docs-conventions.yml'
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: docs-conventions-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs-conventions:
+    name: Nomi, tetto di 100 .md, indici
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Controlla le convenzioni delle docs
+        run: python3 .github/scripts/check-docs-conventions.py .

@@ -12,3 +12,7 @@ qmd: "README alias superseded"
 Canonico: [`../outputs/README.md`](../outputs/README.md).
 
 Questo path resta solo per link storici; non aggiungere contenuto qui.
+
+## Contenuto integrato da `readme.md`
+
+See canonical documentation: ../../../../Themes/docs/shared-components/README-Modules.md

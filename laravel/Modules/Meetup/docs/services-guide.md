@@ -459,5 +459,5 @@ class MenuController extends Controller
 ## 🔗 Collegamenti
 
 - [Business Logic](./business-logic.md)
-- [API Endpoints](./api_endpoints.md)
+- API Endpoints
 - [Architettura Modelli](./models-architecture.md)

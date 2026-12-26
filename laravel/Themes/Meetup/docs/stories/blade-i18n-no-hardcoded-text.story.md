@@ -15,7 +15,7 @@ Il sito risponde in italiano, inglese, tedesco e spagnolo: un testo scritto dent
 
 ## Regola operativa
 
-- Ogni testo visibile passa da `{{ __('pub_theme::contesto.collezione.chiave.tipo') }}`: cinque elementi, dove `contesto` e' il nome del file lingua e `tipo` il genere di testo (`label`, `title`, `description`, `placeholder`, `tooltip`, `helper_text`, `message`, `aria_label`, `alt`; [regola 008](../../../../../docs/wiki/rules/008-translation-5-level-protocol.md)). Mai la frase come chiave, e il traduttore ignora `['default' => ...]`.
+- Ogni testo visibile passa da `{{ __('pub_theme::contesto.collezione.chiave.tipo') }}`: cinque elementi, dove `contesto` e' il nome del file lingua e `tipo` il genere di testo (`label`, `title`, `description`, `placeholder`, `tooltip`, `helper_text`, `message`, `aria_label`, `alt`; regola 008). Mai la frase come chiave, e il traduttore ignora `['default' => ...]`.
 - Namespace: solo `pub_theme::`, mai `meetup::` ne' `two::`. Il CMS mappa `pub_theme` su `Themes/<tema attivo>/lang`: le chiavi si risolvono quando il tema attivo e' Meetup.
 - La stringa va in `Themes/Meetup/lang/{it,en,de,es}/<contesto>.php`, con le stesse chiavi e gli stessi `:parametri` nelle quattro lingue. `it` e' l'originale; `en`, `de`, `es` sono traduzioni vere. Se l'originale era inglese (gran parte delle viste Meetup e Breeze), `en` lo conserva e `it` e' la traduzione.
 - Vale anche per `aria-label`, `placeholder`, `title`, `alt` e per i default testuali di `@props`. Frasi con variabili: `:param` e `trans_choice`; il markup resta nella Blade.
@@ -49,11 +49,11 @@ Testi in PHP: non cercati in questa campagna sul tema, quindi non toccati.
 
 ## Riferimenti
 
-Metodo e regola completa: [story del tema Two](../../../Two/docs/stories/blade-i18n-no-hardcoded-text.story.md); protocollo a cinque elementi: [regola 008](../../../../../docs/wiki/rules/008-translation-5-level-protocol.md). Il dettaglio per file e' nel repo privato di audit.
+Metodo e regola completa: story del tema Two; protocollo a cinque elementi: regola 008. Il dettaglio per file e' nel repo privato di audit.
 
 ## Seguito: forma delle chiavi
 
-Le chiavi a 2-3 segmenti create da questa campagna sono state in parte portate a `ns::file.collezione.chiave.tipo`: **26 chiavi spostate** in questo proprietario (stesso testo, tutte le lingue, usi riscritti, nessun uso della vecchia chiave rimasto). Cinque chiavi non sono state spostate perche' usate anche da Sixteen. Tre Blade nuove (non in HEAD) non compilano per cause indipendenti dal rekey: componente `ui.language-switcher` mancante e `@if` non chiuso in `components/layouts/navigation.blade.php`. La frase sui «tre o quattro elementi» qui sopra descrive lo stato precedente: le chiavi rimaste a 3-4 elementi non sono state verificate una per una; la misura assoluta, lo strumento e i residui sono in [la story di Lang](../../../../Modules/Lang/docs/stories/translation-key-shape-rekey.story.md).
+Le chiavi a 2-3 segmenti create da questa campagna sono state in parte portate a `ns::file.collezione.chiave.tipo`: **26 chiavi spostate** in questo proprietario (stesso testo, tutte le lingue, usi riscritti, nessun uso della vecchia chiave rimasto). Cinque chiavi non sono state spostate perche' usate anche da Sixteen. Tre Blade nuove (non in HEAD) non compilano per cause indipendenti dal rekey: componente `ui.language-switcher` mancante e `@if` non chiuso in `components/layouts/navigation.blade.php`. La frase sui «tre o quattro elementi» qui sopra descrive lo stato precedente: le chiavi rimaste a 3-4 elementi non sono state verificate una per una; la misura assoluta, lo strumento e i residui sono in la story di Lang.
 
 ### Passata 2026-10-30 (sessione 97f16a39, i18n-two-meetup-zero-user: Meetup)
 

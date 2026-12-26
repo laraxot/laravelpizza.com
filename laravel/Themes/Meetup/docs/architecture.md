@@ -71,7 +71,7 @@ Punti che contano, verificati sul codice:
 - **Lingua**: la imposta `SetFolioLocale` (prefisso URL, poi lingua salvata dell'utente, poi default). Le pagine Folio non devono
   mai chiamare `setLocale()`: Folio esegue il loro blocco PHP iniziale anche solo per leggere `name()` e `middleware()`, per
   esempio quando si genera `route('login')` in una e-mail da coda. Guardia:
-  `Modules/Meetup/tests/Unit/Architecture/FolioPagesWithoutSideEffectsTest.php` ([localization](localization.md)).
+  `Modules/Meetup/tests/Unit/Architecture/FolioPagesWithoutSideEffectsTest.php` (localization).
 - **Protezione**: `PageSlugMiddleware` legge il campo `middleware` del JSON della pagina, lo valida (allowlist) e lo esegue.
   Se non riesce a stabilire la protezione risponde 503 (fail-closed), mai la pagina pubblica. Gli alias di URL
   (es. `/it/login` -> `/it/auth/login`) stanno in `config/local/laravelpizza/seo.php`.
@@ -98,7 +98,7 @@ Esempio reale, `home.json` (per lingua): `hero` -> `pub_theme::components.blocks
 | `[slug].blade.php` | `pages.view` | `/{lang}/{slug}` | CMS a un livello (about, contact, privacy, ...) |
 | `[container0]/index.blade.php` | `container0` | `/{lang}/{container}` | `<x-page>` col JSON del contenitore; 404 se non esiste |
 | `[container0]/[slug0]/index.blade.php` | `container0.view` | `/{lang}/{container}/{slug}` | evento, sotto-pagina CMS (`events.my`) o record risolto da `ResolvePageAction` |
-| `auth/login`, `auth/register` | `login`, `register` | `/{lang}/auth/...` | widget di User e Gdpr ([auth-pages](auth-pages.md)) |
+| `auth/login`, `auth/register` | `login`, `register` | `/{lang}/auth/...` | widget di User e Gdpr (auth-pages) |
 | `auth/logout`, `auth/verify` | `auth.logout`, `verification.notice` | idem | |
 | `auth/password/{reset,[token],confirm}` | `password.request`, `password.reset`, `password.confirm` | idem | componenti Volt del tema |
 | `profile/[id].blade.php` | `profile.view` | `/{lang}/profile/{id}` | profilo ([dashboard-and-profile](dashboard-and-profile.md)) |
@@ -170,4 +170,4 @@ prefisso) sono in [tenant-theme-resolution](tenant-theme-resolution.md).
 - [tenant-theme-resolution](tenant-theme-resolution.md) - come si sceglie il tema
 - [cms-json-pages](cms-json-pages.md) e [blocks-and-components](blocks-and-components.md) - pagine JSON e blocchi
 - [theme-rules](theme-rules.md) - regole da rispettare quando si tocca il tema
-- [filament-and-widgets](filament-and-widgets.md) - quando usare un widget invece di Volt
+- filament-and-widgets - quando usare un widget invece di Volt

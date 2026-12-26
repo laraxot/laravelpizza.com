@@ -21,7 +21,7 @@ Nessun file e' stato rinominato o cancellato per produrre questo indice. Dove es
 4. [contracts/README.md](contracts/README.md) — contratti comportamentali delle operazioni.
 5. [roadmap/README.md](roadmap/README.md) — roadmap del modulo.
 6. [manuals/manuale-utente.md](manuals/manuale-utente.md) — manuale utente del pannello Activity.
-7. [CHANGELOG.md](CHANGELOG.md) — rimando al changelog del modulo.
+7. [CHANGELOG.md](changelog.md) — rimando al changelog del modulo.
 
 ## Decisioni (ADR)
 

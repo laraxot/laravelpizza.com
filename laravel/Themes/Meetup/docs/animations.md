@@ -478,7 +478,7 @@ hover:bg-red-600 transition-colors duration-200
 ## Related Documentation
 - [Layout System](./layout-system.md)
 - [Color Palette](./color-palette.md)
-- [WCAG Accessibility](./wcag-accessibility.md)
+- WCAG Accessibility
 
 ## Credits
 - Animation Library: Tailwind CSS built-in

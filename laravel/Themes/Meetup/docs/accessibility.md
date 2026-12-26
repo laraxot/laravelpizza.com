@@ -58,5 +58,5 @@ Quindi: testo bianco su pulsante rosso solo con `red-600` o piu' scuro; `red-500
 ## Vedi anche
 
 - [register-page](register-page.md), [authentication-ui-ux](authentication-ui-ux.md) — form accessibili
-- [gdpr-compliance](gdpr-compliance.md), [seo-structured-data](seo-structured-data.md)
+- gdpr-compliance, [seo-structured-data](seo-structured-data.md)
 - [layouts](layouts.md), [language-switcher](language-switcher.md)

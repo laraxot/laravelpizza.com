@@ -429,7 +429,7 @@ font-display: swap;
 ## Related Documentation
 - [Layout System](./layout-system.md)
 - [Color Palette](./color-palette.md)
-- [WCAG Accessibility](./wcag-accessibility.md)
+- WCAG Accessibility
 
 ## Credits
 - Font: Inter (Variable Font)

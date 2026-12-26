@@ -42,8 +42,8 @@ La pagina del tema non contiene logica: e' una scelta dell'[ADR](adr/auth-forms-
 ## Decisioni e lezioni
 
 - **La pagina non e' una copia 1:1 di laravelpizza.com/register**: l'originale ha tre campi e nessun consenso; la nostra ha conferma password e consensi GDPR obbligatori per legge e per scelta di prodotto. Non "correggerla" verso l'originale togliendo i consensi. Lezione generale: prima di allineare una pagina all'originale, guardarla davvero (vedi [visual-parity](visual-parity.md)) e non aggiungere o togliere elementi a memoria.
-- Tono "clickbait" (titolo, sottotitolo, benefici, CTA orientata all'azione) ma sempre veritiero: niente numeri inventati (utenti, urgenza finta). I testi vivono in chiavi di traduzione; vedi [social-share-and-marketing](social-share-and-marketing.md).
-- Contrasto, focus visibile, bersagli 44x44 px, errori associati ai campi: criteri in [accessibility](accessibility.md); consensi e informative: [gdpr-compliance](gdpr-compliance.md).
+- Tono "clickbait" (titolo, sottotitolo, benefici, CTA orientata all'azione) ma sempre veritiero: niente numeri inventati (utenti, urgenza finta). I testi vivono in chiavi di traduzione; vedi social-share-and-marketing.
+- Contrasto, focus visibile, bersagli 44x44 px, errori associati ai campi: criteri in [accessibility](accessibility.md); consensi e informative: gdpr-compliance.
 - Idee valutate e **non implementate** (non assumerle presenti): registrazione con social login in primo piano (esiste `SocialLoginWidget` nel modulo User ma la pagina non lo usa), wizard multi-step con progress, indicatore di forza password dedicato, signup a zero campi, etichette flottanti. Sono candidate per [roadmap](roadmap.md), da fare dentro il widget (logica nel modulo), non nella Blade.
 
 ## Debiti noti sulla Blade
@@ -55,5 +55,5 @@ La pagina del tema non contiene logica: e' una scelta dell'[ADR](adr/auth-forms-
 ## Vedi anche
 
 - [authentication-ui-ux](authentication-ui-ux.md) — login, password, verifica, logout
-- [gdpr-compliance](gdpr-compliance.md), [accessibility](accessibility.md), [seo-structured-data](seo-structured-data.md)
+- gdpr-compliance, [accessibility](accessibility.md), [seo-structured-data](seo-structured-data.md)
 - [localization-standard](localization-standard.md)

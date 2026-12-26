@@ -17,7 +17,7 @@ output_folder = "_bmad-output"
 
 [modules.bmm]
 planning_artifacts = "{project-root}/_bmad-output/planning-artifacts"
-implementation_artifacts = "{project-root}/_bmad-output/implementation-artifacts"
+implementation_artifacts = "{project-root}/docs/stories"
 project_knowledge = "{project-root}/docs"
 
 [modules.tea]
@@ -46,7 +46,7 @@ visual_tools = "intermediate"
 [modules.gds]
 game_dev_experience = "intermediate"
 planning_artifacts = "{project-root}/_bmad-output/planning-artifacts"
-implementation_artifacts = "{project-root}/_bmad-output/implementation-artifacts"
+implementation_artifacts = "{project-root}/docs/stories"
 project_knowledge = "{project-root}/docs"
 primary_platform = ["unity", "unreal", "godot", "other"]
 

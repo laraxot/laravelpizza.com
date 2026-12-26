@@ -68,7 +68,7 @@ Folio matches routes in this order:
 3. Nested routes (users/profile.blade.php)
 4. Parameter routes ([slug].blade.php)
 
-**Critical:** When both `[container0]/[container1]/index.blade.php` and `[container0]/[slug].blade.php` match the same URL, Folio prefers `index.blade.php` because it's considered more specific. See [Folio Container Routing Priority](folio-container-routing-priority.md) for details and solutions.
+**Critical:** When both `[container0]/[container1]/index.blade.php` and `[container0]/[slug].blade.php` match the same URL, Folio prefers `index.blade.php` because it's considered more specific. See Folio Container Routing Priority for details and solutions.
 
 ## File Structure
 

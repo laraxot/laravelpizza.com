@@ -38,11 +38,11 @@ Il tema Meetup e' la faccia pubblica di LaravelPizza. Usa:
 
 | # | Task | File | Priorita' | % |
 |---|------|------|-----------|---|
-| 1 | Completare pagine principali | [task-pagine-principali.md](../../task-pagine-principali.md) | Critica | 40% |
-| 2 | Implementare block components mancanti | [task-block-components.md](../../task-block-components.md) | Alta | 30% |
-| 3 | Design system e animazioni | [task-design-system.md](../../task-design-system.md) | Alta | 20% |
-| 4 | Responsive e performance | [task-responsive-performance.md](../../task-responsive-performance.md) | Media | 30% |
-| 5 | Social sharing e viralita' | [task-social-sharing.md](../../task-social-sharing.md) | Media | 10% |
+| 1 | Completare pagine principali | task-pagine-principali.md | Critica | 40% |
+| 2 | Implementare block components mancanti | task-block-components.md | Alta | 30% |
+| 3 | Design system e animazioni | task-design-system.md | Alta | 20% |
+| 4 | Responsive e performance | task-responsive-performance.md | Media | 30% |
+| 5 | Social sharing e viralita' | task-social-sharing.md | Media | 10% |
 
 ## Meetup Theme - Frontend Roadmap
 
@@ -84,4 +84,4 @@ _Fonte: `roadmap/legacy-roadmap.md`_
 
 # Roadmap Meetup Theme
 
-Vedi [roadmap/00-index](roadmap/00-index.md).
+Vedi roadmap/00-index.

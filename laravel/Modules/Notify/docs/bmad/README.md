@@ -12,11 +12,11 @@ qmd: "documentation notify"
 
 ## Kit BMAD owner (canonico)
 
-- [BMAD Planning](bmad-planning.md)
-- [BMAD Brainstorming](../bmad-brainstorming.md)
-- [Filament blueprint](./filament-blueprint.md)
-- [Project context](./project-context.md)
-- [Decision log](./decision-log.md)
+- BMAD Planning
+- BMAD Brainstorming
+- Filament blueprint
+- Project context
+- Decision log
 
 This directory contains documentation for the Notify module.
 
@@ -67,11 +67,11 @@ Modules\Notify\Models\NotificationTemplateVersion
 
 ## Risorse
 
-- [PHPStan Config](./phpstan/) - Type checking configuration
-- [On-Demand Pattern](./on-demand-pattern.md): Pattern per caricamento efficiente
-- [QMD Setup](./qmd-setup.md): Configurazione ricerca locale
-- [Performance](./performance-optimization.md): Metriche e best practice
-- [Project Structure](./project-structure.md): Directory layout
+- PHPStan Config - Type checking configuration
+- On-Demand Pattern: Pattern per caricamento efficiente
+- QMD Setup: Configurazione ricerca locale
+- Performance: Metriche e best practice
+- Project Structure: Directory layout
 
 ---
 
@@ -137,24 +137,24 @@ Supporta template dinamici, allegati binari, multi-canale e integrazione complet
 ### Guide Complete
 
 #### Email System
-- **[Email Attachments Usage](../email-sending/attachments-usage.md)** ⭐  
+- **Email Attachments Usage** ⭐  
   Guida completa agli allegati email (path e binary data)
 
-- **[Spatie Mail Templates Deep Dive](../spatie-database-mail-templates-deep-dive.md)**  
+- **Spatie Mail Templates Deep Dive**  
   Sistema template email database
 
-- **[Email Layouts Best Practices](../mail-templates/email-layouts-best-practices-2.md)**  
+- **Email Layouts Best Practices**  
   Best practices layout email
 
 #### Notifications
-- **[Notifications Implementation Guide](../notifications/notifications-implementation-guide-2.md)**  
+- **Notifications Implementation Guide**  
   Come implementare notifiche custom
 
-- **[RecordNotification Usage](../notifications/record-notification.md)**  
+- **RecordNotification Usage**  
   Notifiche basate su record Eloquent
 
 #### SMS & WhatsApp
-- **[WhatsApp Provider Architecture](../whatsapp-provider-architecture-2.md)**  
+- **WhatsApp Provider Architecture**  
   Architettura provider WhatsApp
 
 ---
@@ -334,21 +334,21 @@ Notification::route('mail', 'to@example.com')->notify($notify);
 **Versione**: 1.1  
 **Stato**: PSR-4 compliant, test business logic completati (95% copertura)  
 **Prossimi passi**: Completamento test modelli base  
-**Changelog**: [changelog.md](../CHANGELOG.md)
+**Changelog**: [changelog.md](../changelog.md)
 
 ## 🔗 Collegamenti
 
 ### Moduli Correlati
 
 #### Ptv (Schede Valutazione)
-- **[Complete PDF Email Guide](../../Ptv/docs/pdf-email-attachments-complete-guide.md)**  
+- **Complete PDF Email Guide**  
   Caso d'uso completo: invio schede valutazione con PDF
 
-- **[SendMailByRecord Action](../../Ptv/app/Actions/Scheda/SendMailByRecord.php)**  
+- **SendMailByRecord Action**  
   Implementation reference
 
 #### Xot (Core Framework)
-- **[GetPdfContentByRecordAction](../../Xot/docs/actions/pdf-content-generation-technical.md)**  
+- **GetPdfContentByRecordAction**  
   Generazione PDF binario da record
 
 - **[PDF Actions](../../../Xot/app/Actions/Pdf)**  
@@ -357,13 +357,13 @@ Notification::route('mail', 'to@example.com')->notify($notify);
 ### Documentazione Interna
 
 #### Email System
-- [Email Layouts Best Practices](../mail-templates/email-layouts-best-practices.md)
-- [Spatie Mail Templates Structure](../mail-templates/spatie-mail-templates-structure.md)
-- [Email Troubleshooting](../email-sending/email-troubleshooting.md)
+- Email Layouts Best Practices
+- Spatie Mail Templates Structure
+- Email Troubleshooting
 
 #### Notifications
-- [Notifications Implementation Guide](../notifications/notifications-implementation-guide.md)
-- [Notification Management Business Logic](./notifications/notification-management-business-logic.md)
+- Notifications Implementation Guide
+- Notification Management Business Logic
 
 ---
 
@@ -508,3 +508,41 @@ Log::channel('email')->info('Email sent', [
 **Versione:** 2.1.0  
 **Stato:** ✅ Production Ready  
 **PHPStan Level:** 10
+
+## Contenuto integrato da `readme.md`
+
+#### Email System
+- **Email Attachments Usage** ⭐  
+  Guida completa agli allegati email (path e binary data)
+
+- **Spatie Mail Templates Deep Dive**  
+  Sistema template email database
+
+#### Notifications
+- **Notifications Implementation Guide**  
+  Come implementare notifiche custom
+
+- **RecordNotification Usage**  
+  Notifiche basate su record Eloquent
+
+#### SMS & WhatsApp
+- **WhatsApp Provider Architecture**  
+  Architettura provider WhatsApp
+
+**Ultimo aggiornamento**: Novembre 2025 (PSR-4 fixes)  
+**Versione**: 1.1  
+**Stato**: PSR-4 compliant, test business logic completati (95% copertura)  
+**Prossimi passi**: Completamento test modelli base  
+**Changelog**: CHANGELOG.md
+
+- **PDF Actions**  
+  Actions per gestione PDF
+
+#### Email System
+- Email Layouts Best Practices
+- Spatie Mail Templates Structure
+- Email Troubleshooting
+
+#### Notifications
+- Notifications Implementation Guide
+- Notification Management Business Logic

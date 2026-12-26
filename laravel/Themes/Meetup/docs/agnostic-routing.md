@@ -178,9 +178,9 @@ resources/views/components/blocks/products/detail.blade.php
 
 ## Collegamenti
 
-- [Documentazione CMS Routing](../../../../../modules/cms/docs/folio-routing-system-2.md)
-- [Pattern Container0/Slug0 - Memory di Sistema](../../../../../.cursor/memories/)
-- [Folio Volt Structure](../folio-volt-structure.md)
+- Documentazione CMS Routing
+- Pattern Container0/Slug0 - Memory di Sistema
+- Folio Volt Structure
 
 ---
 **Ultimo aggiornamento**: Feb 2026

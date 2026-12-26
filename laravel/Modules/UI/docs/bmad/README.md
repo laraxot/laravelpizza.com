@@ -52,8 +52,8 @@ bmad-code-review         # Review con focus su accessibilità
 
 ## Vedi Anche
 
-- [quick-reference](quick-reference.md)
-- [setup-guide](setup-guide.md)
+- quick-reference
+- setup-guide
 
 ---
 
@@ -72,11 +72,11 @@ qmd: "documentation ui"
 
 ## Kit BMAD owner (canonico)
 
-- [BMAD Planning](../bmad-planning.md)
-- [BMAD Brainstorming](../bmad-brainstorming.md)
-- [Filament blueprint](./filament-blueprint.md)
-- [Project context](./project-context.md)
-- [Decision log](./decision-log.md)
+- BMAD Planning
+- BMAD Brainstorming
+- Filament blueprint
+- Project context
+- Decision log
 
 This directory contains documentation for the module.
 
@@ -303,34 +303,34 @@ php artisan ui:test-components
 ## 📚 **Documentazione Completa**
 
 ### 🏗️ **Architettura**
-- [Components Guide](components.md) - Guida completa componenti
-- [Design System](design-system.md) - Sistema design modulare
-- [Architecture Rules](../archive/architecture-rules.md) - Regole architetturali
-- [Best Practices](best-practices.md) - Linee guida sviluppo
+- Components Guide - Guida completa componenti
+- Design System - Sistema design modulare
+- Architecture Rules - Regole architetturali
+- Best Practices - Linee guida sviluppo
 
 ### 🔗 **Collegamenti Moduli**
 - **[Xot Module](../../../Xot/docs/README.md)** - Framework core e convenzioni
 - **[User Module](../../../User/docs/README.md)** - Gestione utenti e autenticazione
-- **[Performance Module](../Performance/docs/README.md)** - Sistema valutazione
+- **Performance Module** - Sistema valutazione
 - **[Lang Module](../../../Lang/docs/README.md)** - Gestione traduzioni
-- **[Progressioni Module](../Progressioni/docs/README.md)** - Sistema progressioni
+- **Progressioni Module** - Sistema progressioni
 
 ### 🧩 **Componenti**
-- [Blade Components](blade-components.md) - Componenti Blade riutilizzabili
-- [Form Components](form-components.md) - Componenti form avanzati
-- [Table Components](table-components.md) - Componenti tabella
-- [Navigation Components](../archive/navigation-components.md) - Componenti navigazione
+- Blade Components - Componenti Blade riutilizzabili
+- Form Components - Componenti form avanzati
+- Table Components - Componenti tabella
+- Navigation Components - Componenti navigazione
 
 ### 🎨 **Filament Integration**
-- [Filament Components](filament-components.md) - Componenti Filament
-- [Widget System](../wiki/_integration/widgets.md) - Sistema widget personalizzati
-- [TableLayoutEnum](table-layout-enum-complete-guide.md) - Guida completa enum layout
-- [File Upload Components](filament-fileupload.md) - Componenti upload file
+- Filament Components - Componenti Filament
+- Widget System - Sistema widget personalizzati
+- TableLayoutEnum - Guida completa enum layout
+- File Upload Components - Componenti upload file
 
 ### 🔧 **Development**
-- [PHPStan Fixes](phpstan/README.md) - Log completo correzioni PHPStan
-- [Translation Fixes](theme-translation-sync.md) - Correzioni traduzioni
-- [Clean Code](clean-code/README.md) - Principi clean code
+- PHPStan Fixes - Log completo correzioni PHPStan
+- Translation Fixes - Correzioni traduzioni
+- Clean Code - Principi clean code
 
 ## 🎨 **Componenti Principali**
 
@@ -523,7 +523,7 @@ php artisan ui:list-components
 
 # Pubblicare componenti
 php artisan ui:publish-components
-**Soluzione**: Consulta [Components Guide](components.md)
+**Soluzione**: Consulta Components Guide
 
 #### 🌐 **Traduzioni mancanti**
 ```php
@@ -535,7 +535,7 @@ php artisan ui:publish-components
 ```php
 // Verificare TableLayoutEnum
 protected TableLayoutEnum $layout = TableLayoutEnum::GRID;
-**Soluzione**: Consulta [TableLayoutEnum Guide](table-layout-enum-complete-guide.md)
+**Soluzione**: Consulta TableLayoutEnum Guide
 
 ## 🤝 **Contributing**
 
@@ -608,14 +608,14 @@ protected TableLayoutEnum $layout = TableLayoutEnum::GRID;
 **🚀 Performance**: 97/100 score
 ## Collegamenti
 
-- [Documentazione Root](../../../docs/translation_standards_links.md)
-- [Regole Traduzioni](translation_rules.md)
-- [Best Practices Filament](filament_best_practices.md)
-- [Componenti UI](components.md)
-- [TableLayoutEnum Analysis](../archive/table_layout_enum_analysis.md)
-- [TableLayoutEnum Usage](table-layout-enum-usage.md)
-- **[REGOLA CRITICA: MAI usare ->label()](../archive/never_use_label_rule.md)**
-- **[REGOLA CRITICA: SEMPRE usa transClass()](../archive/transclass_rule.md)**
+- Documentazione Root
+- Regole Traduzioni
+- Best Practices Filament
+- Componenti UI
+- TableLayoutEnum Analysis
+- TableLayoutEnum Usage
+- **REGOLA CRITICA: MAI usare ->label()**
+- **REGOLA CRITICA: SEMPRE usa transClass()**
 
 *Ultimo aggiornamento: gennaio 2025*
 
@@ -848,9 +848,9 @@ php artisan ui:test-components
 ### 🔗 **Collegamenti Moduli**
 - **[Xot Module](../../../Xot/docs/README.md)** - Framework core e convenzioni
 - **[User Module](../../../User/docs/README.md)** - Gestione utenti e autenticazione
-- **[Performance Module](../Performance/docs/README.md)** - Sistema valutazione
+- **Performance Module** - Sistema valutazione
 - **[Lang Module](../../../Lang/docs/README.md)** - Gestione traduzioni
-- **[Progressioni Module](../Progressioni/docs/README.md)** - Sistema progressioni
+- **Progressioni Module** - Sistema progressioni
 
 ### 🧩 **Componenti**
 
@@ -1049,7 +1049,7 @@ php artisan ui:list-components
 
 # Pubblicare componenti
 php artisan ui:publish-components
-**Soluzione**: Consulta [Components Guide](components.md)
+**Soluzione**: Consulta Components Guide
 
 #### 🌐 **Traduzioni mancanti**
 ```php
@@ -1061,7 +1061,7 @@ php artisan ui:publish-components
 ```php
 // Verificare TableLayoutEnum
 protected TableLayoutEnum $layout = TableLayoutEnum::GRID;
-**Soluzione**: Consulta [TableLayoutEnum Guide](table-layout-enum-complete-guide.md)
+**Soluzione**: Consulta TableLayoutEnum Guide
 
 ## 🤝 **Contributing**
 
@@ -1122,8 +1122,8 @@ protected TableLayoutEnum $layout = TableLayoutEnum::GRID;
 **🚀 Performance**: 97/100 score 
 ## Collegamenti
 
-- **[REGOLA CRITICA: MAI usare ->label()](../archive/never_use_label_rule.md)**
-- **[REGOLA CRITICA: SEMPRE usa transClass()](../archive/transclass_rule.md)**
+- **REGOLA CRITICA: MAI usare ->label()**
+- **REGOLA CRITICA: SEMPRE usa transClass()**
 
 *Ultimo aggiornamento: gennaio 2025* 
 *Ultimo aggiornamento: gennaio 2025* 
@@ -1193,3 +1193,58 @@ L'ecosistema ha 40+ moduli che condividono l'interfaccia admin. Senza un design 
 
 
 *Documento generato secondo le convenzioni del progetto: modulo `UI`: data 2026-05-27*
+
+## Contenuto integrato da `readme.md`
+
+- Xot Base
+- User Module
+
+- Components Guide
+- TableLayoutEnum Guide
+- Filament Components
+
+- On-Demand Pattern — Pattern per caricamento efficiente
+- QMD Setup — Configurazione ricerca locale
+- Performance — Metriche e best practice
+- Project Structure — Directory layout
+
+### 🏗️ **Architettura**
+- Components Guide - Guida completa componenti
+- Design System - Sistema design modulare
+- Architecture Rules - Regole architetturali
+- Best Practices - Linee guida sviluppo
+
+### 🔗 **Collegamenti Moduli**
+- **Xot Module** - Framework core e convenzioni
+- **User Module** - Gestione utenti e autenticazione
+- **Performance Module** - Sistema valutazione
+- **Lang Module** - Gestione traduzioni
+- **Progressioni Module** - Sistema progressioni
+
+### 🎨 **Filament Integration**
+- Filament Components - Componenti Filament
+- Widget System - Sistema widget personalizzati
+- TableLayoutEnum - Guida completa enum layout
+- File Upload Components - Componenti upload file
+
+- Documentazione Root
+- Regole Traduzioni
+- Best Practices Filament
+- Componenti UI
+- TableLayoutEnum Analysis
+- TableLayoutEnum Usage
+- **REGOLA CRITICA: MAI usare ->label()**
+- **REGOLA CRITICA: SEMPRE usa transClass()**
+
+[![Laravel 12.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/)
+[![Laravel 13.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/)
+[![Filament 3.x](https://img.shields.io/badge/Filament-3.x-blue.svg)](https://filamentphp.com/)
+[![PHPStan level 10](https://img.shields.io/badge/PHPStan-Level%209-brightgreen.svg)](https://phpstan.org/)
+# 🎨 **UI Module** - Sistema Avanzato Componenti Interfaccia
+
+### 🔗 **Collegamenti Moduli**
+- **Xot Module** - Framework core e convenzioni
+- **User Module** - Gestione utenti e autenticazione
+- **Performance Module** - Sistema valutazione
+- **Lang Module** - Gestione traduzioni
+- **Progressioni Module** - Sistema progressioni

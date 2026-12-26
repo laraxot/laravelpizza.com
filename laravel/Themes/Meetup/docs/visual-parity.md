@@ -14,7 +14,7 @@ Il tema Meetup nasce come conversione di laravelpizza.com e ne e' la versione mi
 
 1. Avviare il sito locale (`composer dev` da `laravel/`, oppure l'host del tenant) e usare la stessa risoluzione dell'originale.
 2. Screenshot "above the fold" di locale e produzione: `npm run screenshots` (`scripts/capture-screenshots.mjs`, Playwright; la home locale usa `LOCAL_URL`, default `http://127.0.0.1:8002/it`) e `npm run screenshots:footer` (`scripts/capture-footer-screenshots.mjs`, solo footer). Alternativa interattiva: browser MCP (Playwright/Chrome DevTools) con `navigate` e `take_screenshot` a pagina intera o su un selettore.
-3. Verificare gli asset realmente caricati (CSS/JS dal `manifest.json`, `/themes/Meetup/assets/app-*.css|js`, font) prima di toccare il codice: spesso la differenza e' una build vecchia ([assets-and-build](assets-and-build.md)).
+3. Verificare gli asset realmente caricati (CSS/JS dal `manifest.json`, `/themes/Meetup/assets/app-*.css|js`, font) prima di toccare il codice: spesso la differenza e' una build vecchia (assets-and-build).
 4. Correggere nell'ordine: contenuto nel JSON della pagina (`config/local/laravelpizza/database/content/pages/*.json`), blocco Blade (`resources/views/components/blocks/*`), CSS/JS del tema solo se serve.
 5. **Dopo ogni modifica a Blade/view**: `php artisan view:clear` e `php artisan optimize:clear`, poi hard refresh del browser, altrimenti si guarda la versione in cache.
 6. Salvare gli screenshot in una cartella di `docs/` solo se servono davvero come riferimento; non accumulare frame datati.
@@ -53,6 +53,6 @@ Nota sul riferimento: l'HTML corrente di laravelpizza.com e' servito da un bundl
 
 ## Vedi anche
 
-- [design-system](design-system.md), [layouts](layouts.md), [assets-and-build](assets-and-build.md)
+- [design-system](design-system.md), [layouts](layouts.md), assets-and-build
 - [testing](testing.md) — audit del front office e screenshot
 - [roadmap](roadmap.md)

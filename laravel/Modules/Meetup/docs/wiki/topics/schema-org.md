@@ -337,18 +337,18 @@ This document consolidates all implementation tasks for Schema.org features in L
 
 | Task | Documentation | Status | Impact |
 |------|-------------|--------|---------|
-| 1. Event Scheduling System | [task-event-scheduling.md](./task-event-scheduling.md) | ✅ Complete | Core recurring events |
-| 2. Event Series Management | [task-event-series.md](./task-event-series.md) | ✅ Complete | Event grouping |
-| 3. RSVP Action System | [task-rsvp-actions.md](./task-rsvp-actions.md) | ✅ Complete | User engagement |
-| 4. Enhanced Event Model | [task-event-enhancement.md](./task-event-enhancement.md) | ✅ Complete | Schema.org compliance |
+| 1. Event Scheduling System | task-event-scheduling.md | ✅ Complete | Core recurring events |
+| 2. Event Series Management | task-event-series.md | ✅ Complete | Event grouping |
+| 3. RSVP Action System | task-rsvp-actions.md | ✅ Complete | User engagement |
+| 4. Enhanced Event Model | task-event-enhancement.md | ✅ Complete | Schema.org compliance |
 
 ### 🔶 MEDIUM Priority Tasks (Weeks 3-4)
 
 | Task | Documentation | Status | Impact |
 |------|-------------|--------|---------|
-| 5. Event Reservation System | [task-event-reservations.md](./task-event-reservations.md) | ✅ Complete | Ticketing |
-| 6. Food Establishment Integration | [task-food-establishments.md](./task-food-establishments.md) | ✅ Complete | Venue partners |
-| 7. Education Event Support | [task-education-events.md](./task-education-events.md) | ✅ Complete | Workshops |
+| 5. Event Reservation System | task-event-reservations.md | ✅ Complete | Ticketing |
+| 6. Food Establishment Integration | task-food-establishments.md | ✅ Complete | Venue partners |
+| 7. Education Event Support | task-education-events.md | ✅ Complete | Workshops |
 | 8. Location Management | [task-location-manag
 
 ## Meetup Schema.org Model Governance

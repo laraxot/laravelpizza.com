@@ -37,7 +37,7 @@ I modelli sono trasformati con `Event::toBlockArray()` (che costruisce anche l'U
 - Iscrizione: `@livewire(\Modules\Meetup\Http\Livewire\EventRegistration::class, ['event' => $eventModel])`; la CTA non deve promettere una registrazione inesistente (niente RSVP senza flusso reale).
 - Calendario: file `.ics` generato sul momento da `BuildEventIcsAction`, come link `data:text/calendar` (nessun servizio esterno); icona `meetup-icon-calendar`.
 - Dati strutturati: `<script type="application/ld+json">` da `Event::toSchemaOrg()` ([seo-structured-data](seo-structured-data.md)). L'email dell'organizzatore non va mostrata a tutti.
-- Condivisione social localizzata ([social-share-and-marketing](social-share-and-marketing.md)); breadcrumb "Torna agli eventi" verso `LaravelLocalization::localizeUrl('/events')`.
+- Condivisione social localizzata (social-share-and-marketing); breadcrumb "Torna agli eventi" verso `LaravelLocalization::localizeUrl('/events')`.
 
 ## Regola critica: i blocchi inclusi sono Blade semplice
 

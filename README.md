@@ -1,6 +1,6 @@
 # 🍕 LaravelPizza.com – Il side‑project Laravel che vorrai mostrare al prossimo meetup
 
-![Laravel 12.x](https://img.shields.io/badge/Laravel-12.x-red.svg)
+![Laravel 13.x](https://img.shields.io/badge/Laravel-13.x-red.svg)
 ![Filament 5.x](https://img.shields.io/badge/Filament-5.x-blue.svg)
 ![Livewire 4.x](https://img.shields.io/badge/Livewire-4.x-orange.svg)
 ![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)
@@ -35,11 +35,11 @@ Benvenuto nella base ufficiale di **LaravelPizza.com**: qui costruiamo un ecosis
 ## 🚀 Stack Tecnologico
 
 ### Backend
-- **PHP**: 8.3+
-- **Framework**: Laravel 12.x
+- **PHP**: 8.4
+- **Framework**: Laravel 13.x
 - **Admin Panel**: Filament 5.x
 - **Frontend Components**: Livewire 4.x
-- **Modularità**: nwidart/laravel-modules 12.x
+- **Modularità**: nwidart/laravel-modules 13.x
 - **Database**: MySQL / SQLite
 - **Queue**: Redis
 - **Testing**: Pest
@@ -149,7 +149,7 @@ Se ti riconosci in questa filosofia, ti troverai a casa.
 - **1. Leggi le regole critiche**
   - `laravel/Modules/Xot/docs/`
   - [Regole del modulo Meetup](laravel/Modules/Meetup/docs/rules-index.md)
-  - [Regole del tema Meetup](laravel/Themes/Meetup/docs/critical-rules-consolidated.md)
+  - [Regole del tema Meetup](laravel/Themes/Meetup/docs/theme-rules.md)
 - **2. Avvia l'ambiente**
   - setup Laravel classico (database, `.env`, ecc.)
   - dal tema Meetup:
@@ -206,4 +206,4 @@ Ci vediamo al prossimo meetup. 🍕
 Starter meetup Laravel Pizza: moduli Meetup/Cms composti su Laraxot, tema Meetup per il frontend.
 
 ## Documentazione
-Manuali per tipo di utente in [`docs/manuals/`](docs/manuals/).
+Manuale utente con screenshot (IT/EN, anche in PDF): [`laravel/Themes/Meetup/docs/manuale-utente/`](laravel/Themes/Meetup/docs/manuale-utente/README.md). Indice della documentazione di progetto: [`docs/README.md`](docs/README.md).

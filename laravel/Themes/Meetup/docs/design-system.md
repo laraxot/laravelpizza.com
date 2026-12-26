@@ -16,7 +16,7 @@ Il tema vuole essere piu' moderno e piu' coinvolgente di laravelpizza.com senza 
 
 - **Tailwind v4, CSS-first**: `@import 'tailwindcss'` in `resources/css/app.css` (con il CSS di Filament) e in `resources/css/site.css` (senza Filament); entrambi importano `custom.css`. I token stanno in `@theme { ... }` dentro `custom.css`.
 - `tailwind.config.js` e `tailwind.config.cjs` esistono ancora ma nessun CSS li carica (`@config` assente, Tailwind v4 non li legge da solo). Per aggiungere un colore o un font si modifica `@theme`. Errore tipico: `Cannot apply unknown utility class 'focus:ring-primary-500'` significa che la scala `--color-primary-*` non e' definita in `@theme`.
-- `postcss.config.js` esporta `{ plugins: {} }` di proposito: Tailwind gira gia' dentro `@tailwindcss/vite`. Non aggiungere `@tailwindcss/postcss` (non e' in `package.json`, la build fallisce) ne' i plugin PostCSS del tema Sixteen. Vedi [assets-and-build.md](assets-and-build.md).
+- `postcss.config.js` esporta `{ plugins: {} }` di proposito: Tailwind gira gia' dentro `@tailwindcss/vite`. Non aggiungere `@tailwindcss/postcss` (non e' in `package.json`, la build fallisce) ne' i plugin PostCSS del tema Sixteen. Vedi assets-and-build.md.
 - `@source '../../../../Modules/Meetup/resources/views'` in `custom.css` fa scansionare a Tailwind anche le viste del modulo Meetup usate nelle pagine pubbliche.
 
 ## Colori
@@ -41,7 +41,7 @@ Basata su classe: `@variant dark (&:where(.dark, .dark *))` in `custom.css`. Il 
 
 ## Tipografia
 
-- **Font**: Inter variabile, servito dal sito stesso con `@fontsource-variable/inter` (`@import '@fontsource-variable/inter/wght.css'`; i `.woff2` finiscono in `public/assets/`). `--font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif`. Niente Google Fonts: nessuna richiesta a terzi prima del consenso (regola R-10, vedi [gdpr-compliance.md](gdpr-compliance.md)).
+- **Font**: Inter variabile, servito dal sito stesso con `@fontsource-variable/inter` (`@import '@fontsource-variable/inter/wght.css'`; i `.woff2` finiscono in `public/assets/`). `--font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif`. Niente Google Fonts: nessuna richiesta a terzi prima del consenso (regola R-10, vedi gdpr-compliance.md).
 - **Scala**: base 16 px (`text-base`), `leading-normal` per il corpo, `leading-tight` per i titoli; titoli responsive con i breakpoint Tailwind. Utility pronte: `.text-display` (`text-4xl md:text-5xl lg:text-6xl font-bold`) e `.text-heading` (`text-2xl md:text-3xl lg:text-4xl font-bold`).
 - Linea guida per i titoli (non imposta dal codice): h1 `text-4xl font-bold`, h2 `text-3xl font-bold`, h3 `text-2xl font-bold`, h4 `text-xl font-semibold`, piccolo `text-sm`.
 
@@ -82,4 +82,4 @@ Per ogni modifica di movimento: stato del menu mobile con una sola fonte di veri
 - [header-footer-logo.md](header-footer-logo.md)
 - [blocks-and-components.md](blocks-and-components.md)
 - [accessibility.md](accessibility.md)
-- [assets-and-build.md](assets-and-build.md)
+- assets-and-build.md

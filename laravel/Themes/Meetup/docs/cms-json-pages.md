@@ -72,7 +72,7 @@ quando una pagina viene creata o modificata dal backoffice. Chiavi reali (vedi `
   query e fonde il risultato in `data`. Le scelte di dominio restano nelle Action, non nel JSON.
 - Dentro le stringhe sono ammesse solo due espressioni: `{{ trans('ns::file.chiave') }}` (o `__()`), con chiave letterale, e
   `route('nome', [...])` con argomenti letterali. Qualunque altro `{{ ... }}` resta testo e scrive un warning nel log. Con
-  `trans` il JSON non contiene testo hardcoded: `home.json` usa `pub_theme::home.*` ([localization](localization.md)).
+  `trans` il JSON non contiene testo hardcoded: `home.json` usa `pub_theme::home.*` (localization).
 - I percorsi interni nei JSON si scrivono senza lingua (`/events`, `/auth/register`): il blocco li localizza con
   `LaravelLocalization::localizeUrl()`.
 
@@ -159,6 +159,6 @@ Contratto: `Modules/Cms/docs/contracts/page-slug-middleware.md`.
 
 - [folio-routing](folio-routing.md): quale file Folio serve quale URL
 - [blocks-and-components](blocks-and-components.md): i blocchi che il JSON referenzia
-- [localization](localization.md): `trans` nei JSON e `localizeUrl`
+- localization: `trans` nei JSON e `localizeUrl`
 - [tenant-theme-resolution](tenant-theme-resolution.md): da `APP_URL` alla cartella `config/local/<tenant>`
 - [seo-structured-data](seo-structured-data.md): titolo e descrizione delle pagine

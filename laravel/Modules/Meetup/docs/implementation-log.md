@@ -67,5 +67,5 @@ All HTML files in `/Themes/Meetup/resources/html/` were updated to use the corre
 - All links function correctly
 
 ## Related Documentation
-- [Logo Implementation Error Analysis](./logo-implementation-error.md)
-- [LaravelPizza.com Design Analysis](./laravelpizza-com-design-analysis.md)
+- Logo Implementation Error Analysis
+- LaravelPizza.com Design Analysis

@@ -1,11 +1,11 @@
 # Completion roadmap e backlog
 
-> Audit del 2026-11-05. Il backlog sostituisce le liste di "missing features", "technical debt" e "improvement opportunities", per avere un solo elenco ordinato. ID: G = gap funzionale, T = debito tecnico, I = miglioramento; S/D/R rimandano a [security-audit.md](security-audit.md), [database-audit.md](database-audit.md), [risk-register.md](risk-register.md).
+> Audit del 2026-11-05. Il backlog sostituisce le liste di "missing features", "technical debt" e "improvement opportunities", per avere un solo elenco ordinato. ID: G = gap funzionale, T = debito tecnico, I = miglioramento; S/D/R rimandano a [security-audit.md](sicurezza.md), [database-audit.md](database.md), [risk-register.md](risk-register.md).
 > Sforzo: S ≤ ½ giornata · M ≤ 2 giorni · L > 2 giorni. Confidenza della diagnosi: A alta (riprodotta o verificata nel codice), M media.
 
 ## Fatto nel ciclo 1 (verificato con test)
 
-S-01, S-03, S-04, S-05, S-11, D-03 (in parte), D-04, D-05 (in parte), D-10, D-11, D-12, R-02, R-03, FR-1 (in parte), FR-5, FR-7, FR-9, FR-10, FR-11, FR-21, login del sito, fatal del `TestCase` del modulo User, 2 test con errori di sintassi, file spuri in `app/Helpers` che rompevano il boot. Elenco dei file in [readme.md](readme.md).
+S-01, S-03, S-04, S-05, S-11, D-03 (in parte), D-04, D-05 (in parte), D-10, D-11, D-12, R-02, R-03, FR-1 (in parte), FR-5, FR-7, FR-9, FR-10, FR-11, FR-21, login del sito, fatal del `TestCase` del modulo User, 2 test con errori di sintassi, file spuri in `app/Helpers` che rompevano il boot. Elenco dei file in [readme.md](../README.md).
 
 ## Backlog
 

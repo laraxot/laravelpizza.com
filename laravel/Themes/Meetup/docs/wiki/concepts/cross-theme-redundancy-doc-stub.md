@@ -28,7 +28,7 @@ File osservati (stesso testo sostanzialmente):
 ## Direzione tecnica canonica
 
 - Inventario tecnico **cross-modulo** (codice PHP + Filament): [`Modules/docs/redundancy-report`](../../../../../Modules/docs/redundancy-report.md) (cwd `laravel/`).
-- Indice navigazione **Xot** + overlap doc wizard: [`redundancy-catalog`](../../../../../Modules/Xot/docs/wiki/concepts/redundancy-catalog.md).
+- Indice navigazione **Xot** + overlap doc wizard: `redundancy-catalog`.
 
 ## Tracker
 

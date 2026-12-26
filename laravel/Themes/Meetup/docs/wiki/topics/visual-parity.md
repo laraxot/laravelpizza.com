@@ -100,7 +100,7 @@ Based on previous agent reports and architectural analysis:
 
 We are aiming for a premium, high-fidelity reproduction of the original community site.
 
-![Target State Mockup](./images/target_state_mockup.png)
+*(immagine non più disponibile: `target_state_mockup.png`)*
 
 ## Action Plan
 

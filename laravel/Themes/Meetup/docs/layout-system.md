@@ -361,7 +361,7 @@ style="display: flex; align-items: center; justify-content: center; gap: 16px;"
 - [Color Palette](./color-palette.md)
 - [Typography System](./typography.md)
 - [Animations](./animations.md)
-- [WCAG Accessibility](./wcag-accessibility.md)
+- WCAG Accessibility
 
 ## Credits
 - Layout System: Tailwind CSS 4.x

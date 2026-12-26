@@ -357,15 +357,15 @@ All share buttons follow WCAG 2.1 guidelines:
 
 ## References
 
-- [Seo Module Social Share](../modules/seo/docs/social-share-component.md)
-- [Volt Component Pattern](./volt-component-pattern.md)
+- Seo Module Social Share
+- Volt Component Pattern
 - [Translation Guidelines](./translations.md)
 
 ## Anti-Pattern: Composer Packages for Simple URL Generation
 
 ## Backlinks
 
-- [Meetup Theme README](./readme.md)
+- Meetup Theme README
 - [Roadmap](./roadmap.md)
 
 ---

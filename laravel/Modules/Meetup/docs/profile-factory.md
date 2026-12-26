@@ -106,4 +106,4 @@ Il profilo Meetup è il contesto esteso (fiscal_code, notes) per un utente nella
 - [factories.md](factories.md) - Indice factory Meetup
 - [Profile Model](../app/Models/Profile.php)
 - [EventPerformerFactory](factories.md#eventperformerfactory)
-- [task-person-profile-enhancement.md](task-person-profile-enhancement.md) - Schema.org Person (futuro)
+- task-person-profile-enhancement.md - Schema.org Person (futuro)

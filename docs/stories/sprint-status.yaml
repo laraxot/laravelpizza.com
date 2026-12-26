@@ -1,0 +1,121 @@
+# generated: 2026-07-07
+# last_updated: 2026-11-11
+# project: laravelpizza.com
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: docs/stories
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; sprint-status surfaces open ones
+
+generated: 2026-07-07
+last_updated: "2026-12-26 (story 7-9; prima: 2026-11-11, implementazione cicli 1-3 con storie in review, vedi docs/audit/functional-coverage.md)"
+project: laravelpizza.com
+project_key: NOKEY
+tracking_system: file-system
+story_location: docs/stories
+
+development_status:
+  epic-1: in-progress
+  1-1-creazione-e-gestione-evento: review
+  1-2-gestione-sedi-relatori-e-sponsor: review
+  1-3-dashboard-statistiche-eventi: review
+  1-4-gestione-iscrizioni-e-liste-iscritti: review
+  epic-1-retrospective: optional
+
+  epic-2: in-progress
+  2-1-lista-eventi-futuri: review
+  2-2-lista-eventi-passati: review
+  2-3-dettaglio-evento: review
+  2-4-ricerca-filtro-eventi-per-citta-o-data: review
+  epic-2-retrospective: optional
+
+  epic-3: in-progress
+  3-1-iscrizione-con-email-e-password: review
+  3-2-conferma-email-immediata: review
+  3-3-prevenzione-sovra-iscrizione: review
+  epic-3-retrospective: optional
+
+  epic-4: in-progress
+  4-1-rendering-pagina-pubblica-da-json: review
+  4-2-blocchi-di-contenuto-multi-tipo: review
+  4-3-aggiornamento-pagina-senza-deploy: review
+  epic-4-retrospective: optional
+
+  epic-5: in-progress
+  5-1-rendering-multilingua-via-prefisso-url: review
+  5-2-selettore-di-lingua: review
+  5-3-audit-e-completamento-traduzioni: review
+  epic-5-retrospective: optional
+
+  epic-6: in-progress
+  6-1-cookie-consent: review
+  6-2-accessibilita-wcag-2-1-aa-sulle-pagine-critiche: review
+  6-3-seo-metadata: review
+  6-4-dati-strutturati-evento-json-ld: review
+  epic-6-retrospective: optional
+
+  epic-7: in-progress
+  7-1-audit-front-office-ospite-e-loggato: review
+  7-2-modifica-profilo-e-sottopagine-cms: review
+  7-3-riparazione-sync-moduli-e-back-office: review
+  7-4-server-mcp-per-agenti-ai: review
+  7-5-assistente-ai-in-chat-e-webmcp: review
+  7-6-iscrizione-con-email-e-password-e-accettazione-prd: review
+  7-7-seo-primo-risultato-su-google: review
+  7-8-prontezza-al-rilascio-in-produzione: review
+  7-9-audit-completo-e-correzioni: in-progress
+  epic-7-retrospective: optional
+
+# Note 2026-11-11 (Claude, sessione di completamento):
+# - Tutte le storie FR-1..FR-21 sono implementate e coperte dalla suite Project (395 test); passano a `review`
+#   per la code review BMAD con un agente diverso, come da workflow.
+# - 3-1: l'iscrizione usa login/registrazione separati invece di email+password nello stesso form (decisione di prodotto
+#   da confermare).
+# - Evidenze per storia: docs/audit/functional-coverage.md (tabella "Stato al ciclo 3").
+
+
+# Note 2026-11-12 (Claude): audit completo del front office (story 7-1). Corretti tra l'altro: reset password in
+# errore 500 (connessione inesistente), email dell'organizzatore pubblica, Gravatar, logout mobile, pagine 404 e auth
+# non tradotte, <title> uguale su tutte le pagine. Dettagli: laravel/Themes/Meetup/docs/front-office-audit.md.
+
+
+# Note 2026-11-18 (Claude): story 7-3. Il sync dei moduli del 13/11 aveva lasciato 476 file con conflitti (CI ferma).
+# Risolti; poi corretti migrazione users su db vuoto, 500 e errori JS in admin (223 pagine pulite con npm run audit:bo),
+# collisione dei nomi Volt tema/modulo (password confirm 500), soft 404, workflow CI.
+
+
+# Note 2026-12-26 (Claude): story 7-9, audit completo (#608) e correzioni. Report e stato per area in
+# docs/audit/README.md; le story ora stanno in docs/stories/ (story_location aggiornato).

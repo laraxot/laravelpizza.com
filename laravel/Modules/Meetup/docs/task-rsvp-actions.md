@@ -311,4 +311,4 @@ class RsvpButton extends Component
 
 ---
 
-**Reference**: [schema-org-research-comprehensive.md](./schema-org-research-comprehensive.md)
+**Reference**: schema-org-research-comprehensive.md

@@ -1,7 +1,7 @@
 # Project overview — LaravelPizza.com
 
 > Audit del 2026-11-05 sul branch `dev` (HEAD `6fbf2141c`). Modalità sola lettura sul codice applicativo.
-> Indice dell'audit: [readme.md](readme.md).
+> Indice dell'audit: [readme.md](../README.md).
 
 ## Che cos'è realmente il progetto
 
@@ -9,10 +9,10 @@ Una piattaforma per i **meetup della community Laravel italiana**: scoperta pubb
 
 Fonti dell'intento di prodotto:
 
-- PRD: `_bmad-output/planning-artifacts/prds/prd-laravelpizza.com-2026-07-07/prd.md` (FR-1 … FR-21)
+- PRD: `_bmad-output/planning-artifacts/prds/prd-laravelpizza/prd.md` (FR-1 … FR-21)
 - Epic e story: `_bmad-output/planning-artifacts/epics.md`
-- Stato sprint: `_bmad-output/implementation-artifacts/sprint-status.yaml`
-- Architettura: `_bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md`
+- Stato sprint: `docs/stories/sprint-status.yaml`
+- Architettura: `_bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md`
 
 ## Cosa fa oggi, in sintesi
 
@@ -24,7 +24,7 @@ Il codice di dominio (modulo `Meetup`) è piccolo: 10 modelli, 1 Resource Filame
 - L'iscrizione a un evento non era raggiungibile dalla UI; bozze e pending erano pubblici; il JSON-LD era iniettabile.
 - La CI su `dev` era rossa (install Composer, PHPStan, Pint, build del tema) e il job dei test era verde solo per `|| true`.
 
-**Dopo il ciclo 1** (questo branch): migrazioni da zero ok, pagine pubbliche ok, login e logout funzionanti, journey di iscrizione con email completabile, visibilità degli eventi corretta, concorrenza sulla capienza gestita. Dettaglio in [readme.md](readme.md#ciclo-1--cosa-è-stato-fatto).
+**Dopo il ciclo 1** (questo branch): migrazioni da zero ok, pagine pubbliche ok, login e logout funzionanti, journey di iscrizione con email completabile, visibilità degli eventi corretta, concorrenza sulla capienza gestita. Dettaglio in [readme.md](../README.md#ciclo-1--cosa-è-stato-fatto).
 
 ## Stack effettivo (da `laravel/composer.lock`, non dalla documentazione)
 

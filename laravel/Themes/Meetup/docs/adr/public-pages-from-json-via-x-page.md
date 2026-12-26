@@ -16,10 +16,10 @@ related:
 ## Contesto
 
 - Il tema serve un sito di community/eventi: home, elenco ed evento, pagine statiche, profili.
-- Il dibattito interno e' gia' scritto in [architecture-debate-folio-json-only](../architecture-debate-folio-json-only.md):
+- Il dibattito interno e' gia' scritto in architecture-debate-folio-json-only:
   vinse la posizione «public pages are json only» contro le eccezioni con Blade dedicate.
 - Una versione del dettaglio usava `<x-blocks.content-resolver>`, un componente del tema che decideva quale blocco
-  rendere per tipo di contenuto ([container0-use-x-page-not-content-resolver](../container0-use-x-page-not-content-resolver.md)).
+  rendere per tipo di contenuto (container0-use-x-page-not-content-resolver).
 - Domanda: come si aggiunge o si cambia una pagina pubblica?
 
 ## Decisione

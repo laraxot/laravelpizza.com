@@ -693,12 +693,12 @@ Prima di ogni commit, verifica:
 
 ## Risorse
 
-- [Architecture](./architecture.md)
+- Architecture
 - [Business Logic](./business-logic.md)
-- [API Endpoints](./api_endpoints.md)
+- API Endpoints
 - [Installation](./installation.md)
-- [MCP Configuration](./mcp_configuration.md)
-- [UI/UX MCP Guide](../../../.cursor/ui_ux_mcp_guide.md)
+- MCP Configuration
+- UI/UX MCP Guide
 - [Todo List](./todo.md)
 
 ## Supporto
