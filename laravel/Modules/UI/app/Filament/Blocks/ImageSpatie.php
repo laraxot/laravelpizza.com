@@ -12,11 +12,15 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Spatie\MediaLibrary\HasMedia;
 use Webmozart\Assert\Assert;
 
 final class ImageSpatie
 {
+    /**
+     * @see Modules/UI/docs/media-upload.md
+     */
     public static function make(string $name = 'image_spatie', string $context = 'form'): Block
     {
         return Block::make($name)
@@ -25,16 +29,14 @@ final class ImageSpatie
                     ->default(Str::uuid()->toString(...))
                     ->formatStateUsing(static fn (?string $state): string => $state ?? Str::uuid()->toString()),
                 // ->live()
-                SpatieMediaLibraryFileUpload::make('image')
+                SafeImageUpload::apply(SpatieMediaLibraryFileUpload::make('image'))
                     ->live()
                     ->hiddenLabel()
                     ->imagePreviewHeight('666')
                     // ->panelLayout('integrated')
                     // ->imageResizeMode('cover')
                     // ->panelAspectRatio('2:1')
-                    ->maxSize(102400)
                     ->disk('local')
-                    ->image()
                     ->preserveFilenames()
                     ->openable()
                     ->downloadable()

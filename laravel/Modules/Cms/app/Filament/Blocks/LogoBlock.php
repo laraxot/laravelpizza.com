@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace Modules\Cms\Filament\Blocks;
 
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Blocks\XotBaseBlock;
 
 class LogoBlock extends XotBaseBlock
 {
+    /**
+     * @see Modules/UI/docs/media-upload.md
+     */
     public static function getBlockSchema(): array
     {
         return [
-            FileUpload::make('image')->image()->directory('logos'),
+            SafeImageUpload::make('image')->directory('logos'),
             TextInput::make('alt')->required(),
             TextInput::make('text'),
             Select::make('type')

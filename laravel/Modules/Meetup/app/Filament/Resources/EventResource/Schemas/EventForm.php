@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Meetup\Filament\Resources\EventResource\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -14,12 +13,15 @@ use Filament\Schemas\Components\Section;
 use Modules\Meetup\Filament\Resources\PerformerResource\Schemas\PerformerForm;
 use Modules\Meetup\Filament\Resources\SponsorResource\Schemas\SponsorForm;
 use Modules\Meetup\Filament\Resources\VenueResource\Schemas\VenueForm;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class EventForm extends XotBaseResourceForm
 {
     /**
      * @return array<int|string, Component>
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public function getFormSchema(): array
     {
@@ -50,7 +52,7 @@ class EventForm extends XotBaseResourceForm
                     'attendees_count' => TextInput::make('attendees_count')->numeric()->default(0)->disabled()->dehydrated(false),
                     // PRD FR-1: un evento non si salva senza una capienza valida.
                     'max_attendees' => TextInput::make('max_attendees')->numeric()->integer()->minValue(1)->required()->default(100),
-                    'cover_image' => FileUpload::make('cover_image')->image()->disk('public')->directory('events')->columnSpanFull(),
+                    'cover_image' => SafeImageUpload::make('cover_image')->disk('public')->directory('events')->columnSpanFull(),
                 ])
                 ->columns(2),
             // PRD FR-2: relatori e sponsor collegati all'evento.

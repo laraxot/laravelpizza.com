@@ -3,8 +3,8 @@ title: "Upload file: FileUpload e Spatie Media Library"
 type: reference
 module: UI
 status: active
-updated: 2026-11-25
-qmd: "ui upload FileUpload SpatieMediaLibraryFileUpload SpatieDocumentUpload media library blocks ImageSpatie VideoSpatie prefixIcon buttonLabel"
+updated: 2026-12-26
+qmd: "ui upload SafeImageUpload svg xss FileUpload SpatieMediaLibraryFileUpload SpatieDocumentUpload media library blocks ImageSpatie VideoSpatie prefixIcon buttonLabel"
 ---
 
 # Upload file
@@ -30,6 +30,26 @@ tipi `jpeg/png/heic/webp/pdf`, `imagePreviewHeight('150')`. Le factory `forIdent
 `thumbnail` e `preview`), `forIseeDocument()`, `forPregnancyDocument()`, `forCertifications()` e `custom()` sono
 specializzazioni per collection nominate: i nomi delle collection sono dati di dominio sanitario e vanno ripensati se
 l'helper viene riusato altrove (il modulo dovrebbe restare neutro).
+
+## SafeImageUpload: solo JPEG, PNG e WebP (niente SVG)
+
+`FileUpload::image()` di Filament imposta `acceptedFileTypes(['image/*'])`, cioè la regola `mimetypes:image/*`:
+passa anche `image/svg+xml`. Un SVG con `<script>` salvato su un disco servito dal web (`public` → `/storage/...`)
+esegue JavaScript nell'origine del sito quando qualcuno apre il file (XSS memorizzato; audit di sicurezza, voce #3).
+
+`Modules\UI\Filament\Components\SafeImageUpload` è l'unica definizione della regola per tutti i moduli:
+
+- `SafeImageUpload::make('campo')` → `FileUpload` con `image()`, `acceptedFileTypes(SafeImageUpload::MIME_TYPES)`
+  (`image/jpeg`, `image/png`, `image/webp`) e `maxSize(SafeImageUpload::MAX_SIZE_KB)` (5120 KB);
+- `SafeImageUpload::apply($upload)` applica la stessa regola a un upload già creato, anche `SpatieMediaLibraryFileUpload`
+  (restituisce lo stesso tipo, quindi la catena continua).
+
+Dopo `make()`/`apply()` non richiamare `->image()` (rimette `image/*`) né un `->maxSize()` più grande.
+Usato da: copertina evento (Meetup `EventForm`), blocchi Cms (`HeroBlock`, `LogoBlock`, `InfoBlock`), sfondi di
+`Footer`/`Headernav`, blocchi UI (`Hero`, `Image`, `Post`, `ImagesGallery`, `ImageSpatie`, `PersonForm`), pagine
+Appearance di User (logo, sfondi), foto profilo (`ProfileForm`, `BaseProfileForm`), logo dei temi Notify e icona dei menu
+Cms. L'avatar del front office (`ProfileEditForm`) usa già `image|mimes:jpg,jpeg,png,webp|max:2048`.
+Test: `Modules/Meetup/tests/Unit/Filament/SafeImageUploadTest.php`.
 
 ## Regole per chi migra un campo
 

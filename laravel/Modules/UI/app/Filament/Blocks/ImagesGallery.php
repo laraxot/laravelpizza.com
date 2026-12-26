@@ -9,18 +9,20 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
+use Modules\UI\Filament\Components\SafeImageUpload;
 
 final class ImagesGallery
 {
+    /**
+     * @see Modules/UI/docs/media-upload.md
+     */
     public static function make(string $name = 'images_gallery', string $context = 'form'): Block
     {
         return Block::make($name)
             ->schema([
                 Repeater::make('gallery')
                     ->schema([
-                        SpatieMediaLibraryFileUpload::make('image')
-                            // ->image()
-                            // ->maxSize(5000)
+                        SafeImageUpload::apply(SpatieMediaLibraryFileUpload::make('image'))
                             ->multiple()
                             ->reorderable()
                             ->openable()
