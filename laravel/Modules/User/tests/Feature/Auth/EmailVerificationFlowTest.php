@@ -105,6 +105,9 @@ test('the verified middleware sends an unverified user to the notice page', func
 
     $this->actingAs($user)->get('/_test/verified-only')->assertRedirect();
 
+    // Altro utente nella stessa sessione di test: actingAs() non passa da login(), quindi l'hash della password del primo
+    // utente resterebbe in sessione e AuthenticateSession (gruppo web) chiuderebbe la sessione. Docs: Modules/User/docs/auth-security.md
+    $this->flushSession();
     $verified = UserFactory::new()->createOne();
     $this->actingAs($verified)->get('/_test/verified-only')->assertOk();
 });
@@ -117,6 +120,9 @@ test('EnsureVerifiedIdentity sends an unverified user to the notice page and let
     $unverified = UserFactory::new()->unverified()->createOne();
     $this->actingAs($unverified)->get('/_test/verified-identity-only')->assertRedirect();
 
+    // Altro utente nella stessa sessione di test: actingAs() non passa da login(), quindi l'hash della password del primo
+    // utente resterebbe in sessione e AuthenticateSession (gruppo web) chiuderebbe la sessione. Docs: Modules/User/docs/auth-security.md
+    $this->flushSession();
     $verified = UserFactory::new()->createOne();
     $this->actingAs($verified)->get('/_test/verified-identity-only')->assertOk();
 });

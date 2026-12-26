@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Modules\User\Filament\Clusters\Appearance\Pages;
 
 use Filament\Actions\Action;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\User\Filament\Clusters\Appearance;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
@@ -38,6 +38,9 @@ class Logo extends XotBasePage
     //    ];
     // }
 
+    /**
+     * @see Modules/UI/docs/media-upload.md
+     */
     public function schema(Schema $schema): Schema
     {
         return $schema
@@ -45,8 +48,8 @@ class Logo extends XotBasePage
                 // Forms\Components\Section::make('Profile Information')
                 // ->description('Update your account\'s profile information and email address.')
                 // ->schema([
-                FileUpload::make('logo'),
-                FileUpload::make('logo_dark'),
+                SafeImageUpload::make('logo'),
+                SafeImageUpload::make('logo_dark'),
                 TextInput::make('logo_height')->numeric()->default(32),
                 // ])->columns(2),
             ])

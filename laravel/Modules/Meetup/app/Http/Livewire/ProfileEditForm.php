@@ -119,12 +119,17 @@ class ProfileEditForm extends Component
         $this->saved = 'photo';
     }
 
+    /**
+     * Stessa politica della registrazione (Password::defaults(), definita una volta in UserServiceProvider).
+     *
+     * @see Modules/Meetup/docs/account-security.md
+     */
     public function changePassword(ChangeOwnPasswordAction $changePassword): void
     {
         $this->saved = '';
         $this->validate([
             'current_password' => 'required|current_password:web',
-            'password' => ['required', 'confirmed', 'different:current_password', Password::min(8)],
+            'password' => ['required', 'confirmed', 'different:current_password', Password::defaults()],
         ]);
 
         $changePassword->execute($this->user(), $this->password);

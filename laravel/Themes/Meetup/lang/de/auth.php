@@ -48,7 +48,7 @@ return [
         'reset' => [
             'title' => 'Neues Passwort wählen',
             'label' => 'Passwort zurücksetzen',
-            'subtitle' => 'Mindestens 8 Zeichen. Nach dem Speichern bist du direkt angemeldet.',
+            'subtitle' => 'Mindestens :min Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen. Nach dem Speichern bist du direkt angemeldet.',
             'email' => 'E-Mail',
             'password' => 'Neues Passwort',
             'password_confirmation' => 'Neues Passwort wiederholen',

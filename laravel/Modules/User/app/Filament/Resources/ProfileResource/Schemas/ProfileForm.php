@@ -7,12 +7,15 @@ namespace Modules\User\Filament\Resources\ProfileResource\Schemas;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class ProfileForm extends XotBaseResourceForm
 {
     /**
      * @return array<int|string, SchemaComponent>
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public function getFormSchema(): array
     {
@@ -29,9 +32,7 @@ class ProfileForm extends XotBaseResourceForm
                 ->maxLength(255),
             'first_name' => TextInput::make('first_name'),
             'last_name' => TextInput::make('last_name'),
-            'photo_profile' => SpatieMediaLibraryFileUpload::make('photo_profile')
-                // ->image()
-                // ->maxSize(5000)
+            'photo_profile' => SafeImageUpload::apply(SpatieMediaLibraryFileUpload::make('photo_profile'))
                 // ->multiple()
                 // ->enableReordering()
                 ->openable()

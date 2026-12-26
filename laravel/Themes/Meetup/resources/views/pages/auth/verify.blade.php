@@ -4,16 +4,23 @@ declare(strict_types=1);
 
 use Livewire\Volt\Component;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Modules\User\Actions\Auth\ConsumeAuthSubmissionSlotAction;
+use Modules\User\Enums\AuthThrottleScope;
 
 use function Laravel\Folio\{middleware, name};
 
 /*
  * Avviso "verifica la tua email" con il pulsante per riceverne un'altra.
  * Rimandare il link NON segna l'email come verificata (prima partiva l'evento Verified a ogni invio).
+ * Il throttle della pagina vale solo per il GET: "rimanda" passa da /livewire/update, quindi il freno per utente e IP
+ * (ConsumeAuthSubmissionSlotAction, scope VerifyEmail) sta nel metodo.
  */
 middleware(['auth', 'throttle:6,1']);
 name('verification.notice');
 
+/**
+ * @see Themes/Meetup/docs/authentication-ui-ux.md
+ */
 new class extends Component
 {
     public bool $resent = false;
@@ -27,6 +34,9 @@ new class extends Component
         }
     }
 
+    /**
+     * @see Themes/Meetup/docs/authentication-ui-ux.md
+     */
     public function resend(): void
     {
         $user = auth()->user();
@@ -37,6 +47,15 @@ new class extends Component
         if ($user->hasVerifiedEmail()) {
             $path = config('xra.post_login_path', '/');
             $this->redirect(LaravelLocalization::localizeUrl(is_string($path) ? $path : '/'));
+
+            return;
+        }
+
+        $this->resent = false;
+        $email = $user->getAttribute('email');
+        $secondsToWait = app(ConsumeAuthSubmissionSlotAction::class)->execute(AuthThrottleScope::VerifyEmail, is_string($email) ? $email : '', request()->ip());
+        if ($secondsToWait > 0) {
+            $this->addError('resend', (string) __('user::throttle.auth_form.retry.message', ['seconds' => $secondsToWait]));
 
             return;
         }
@@ -58,6 +77,9 @@ new class extends Component
                         <p>{{ __('pub_theme::auth.verify.resent') }}</p>
                     </div>
                 @endif
+                @error('resend')
+                    <p class="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200" role="alert">{{ $message }}</p>
+                @enderror
                 <button type="button" wire:click="resend" wire:loading.attr="disabled" class="flex w-full items-center justify-center rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 disabled:opacity-60">
                     {{ __('pub_theme::auth.verify.resend') }}
                 </button>

@@ -6,7 +6,6 @@ namespace Modules\Cms\Filament\Clusters\Appearance\Pages;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -18,6 +17,7 @@ use Modules\Cms\Actions\SaveHeadernavConfigAction;
 use Modules\Cms\Datas\HeadernavData;
 use Modules\Cms\Filament\Clusters\Appearance;
 use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Actions\Filament\Block\GetViewBlocksOptionsByTypeAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Webmozart\Assert\Assert;
@@ -61,6 +61,8 @@ class Headernav extends XotBasePage implements HasForms
 
     /**
      * Define the form schema.
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public function schema(Schema $schema): Schema
     {
@@ -69,7 +71,7 @@ class Headernav extends XotBasePage implements HasForms
         return $schema
             ->components([
                 ColorPicker::make('background_color')->label(trans_string('Background Color')),
-                FileUpload::make('background')->label(trans_string('Background Image')),
+                SafeImageUpload::make('background')->label(trans_string('Background Image')),
                 ColorPicker::make('overlay_color')->label(trans_string('Overlay Color')),
                 TextInput::make('overlay_opacity')
                     ->numeric()

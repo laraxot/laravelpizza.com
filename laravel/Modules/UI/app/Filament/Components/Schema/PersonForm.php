@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\UI\Filament\Components\Schema;
 
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
@@ -12,6 +11,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Modules\UI\Contracts\SchemaComponentContract;
+use Modules\UI\Filament\Components\SafeImageUpload;
 
 /**
  * schema.org Person - reusable Filament form component
@@ -24,6 +24,9 @@ final class PersonForm implements SchemaComponentContract
         return 'Person';
     }
 
+    /**
+     * @see Modules/UI/docs/media-upload.md
+     */
     public static function make(?string $prefix = null): array
     {
         $p = $prefix ? $prefix.'.' : '';
@@ -66,9 +69,8 @@ final class PersonForm implements SchemaComponentContract
                         ->label('Knows About')
                         ->helperText('schema.org: knowsAbout (skills, topics)'),
                     Hidden::make('component_type')->default('Person'),
-                    FileUpload::make($p.'image')
+                    SafeImageUpload::make($p.'image')
                         ->label('Profile Image')
-                        ->image()
                         ->directory('schema/person')
                         ->helperText('schema.org: image'),
                     Textarea::make($p.'description')

@@ -4,6 +4,7 @@
 use App\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter;
 use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRoutes;
@@ -21,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Le pagine Folio sono registrate una volta per lingua con lo stesso nome: route('login') punterebbe
         // all'ultima lingua registrata (es. /ru/auth/login). Gli ospiti vanno al login nella lingua corrente.
         $middleware->redirectGuestsTo(static fn (): string => LaravelLocalization::localizeUrl('/auth/login'));
+
+        // La sessione ricorda l'hash della password: quando cambia (reset, "cambia password") le sessioni aperte altrove
+        // cadono alla richiesta successiva, con qualsiasi driver di sessione. Vale anche per /livewire/update (gruppo web).
+        // Docs: Modules/User/docs/auth-security.md
+        $middleware->web(append: [AuthenticateSession::class]);
 
         // Laravel Localization middleware aliases for Laravel 11+
         // These are used in FolioVoltServiceProvider for route localization

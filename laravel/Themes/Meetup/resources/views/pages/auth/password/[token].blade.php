@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Livewire\Attributes\Validate;
 use Livewire\Volt\Component;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
@@ -16,6 +17,8 @@ use function Laravel\Folio\{middleware, name};
 /*
  * Nuova password dal link ricevuto per email (token nell'URL, email nella query string).
  * Dopo il salvataggio l'utente entra subito e arriva alla sua area personale.
+ * La password segue la stessa regola della registrazione (Password::defaults()); l'evento PasswordReset
+ * revoca token Passport e "ricordami", e AuthenticateSession chiude le altre sessioni web.
  */
 middleware(['guest']);
 name('password.reset');
@@ -31,7 +34,6 @@ new class extends Component
     #[Validate('required|email')]
     public string $email = '';
 
-    #[Validate('required|min:8|same:passwordConfirmation')]
     public string $password = '';
 
     public string $passwordConfirmation = '';
@@ -43,6 +45,21 @@ new class extends Component
         $this->token = $token;
     }
 
+    /**
+     * Stessa politica della registrazione: un'unica definizione (Password::defaults(), UserServiceProvider).
+     *
+     * @see Themes/Meetup/docs/authentication-ui-ux.md
+     *
+     * @return array<string, list<mixed>>
+     */
+    protected function rules(): array
+    {
+        return ['password' => ['required', 'string', 'same:passwordConfirmation', PasswordRule::defaults()]];
+    }
+
+    /**
+     * @see Themes/Meetup/docs/authentication-ui-ux.md
+     */
     public function resetPassword(): void
     {
         $this->validate();
@@ -79,7 +96,7 @@ new class extends Component
 ?>
 
 <x-layouts.app :title="__('pub_theme::auth.password.reset.title')">
-    <x-ui.auth-card :title="__('pub_theme::auth.password.reset.title')" :subtitle="__('pub_theme::auth.password.reset.subtitle')">
+    <x-ui.auth-card :title="__('pub_theme::auth.password.reset.title')" :subtitle="__('pub_theme::auth.password.reset.subtitle', ['min' => \Modules\User\Datas\PasswordData::make()->min])">
         @volt('auth.password.token')
             <form wire:submit="resetPassword" class="space-y-6" novalidate>
                 <x-ui.auth-field :label="__('pub_theme::auth.password.reset.email')" id="email" type="email" autocomplete="email" wire:model="email" />

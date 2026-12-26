@@ -6,10 +6,10 @@ namespace Modules\User\Filament\Clusters\Appearance\Pages;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\User\Filament\Clusters\Appearance;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
@@ -36,6 +36,9 @@ class Favicon extends XotBasePage
     //    ];
     // }
 
+    /**
+     * @see Modules/UI/docs/media-upload.md
+     */
     public function schema(Schema $schema): Schema
     {
         return $schema
@@ -44,7 +47,7 @@ class Favicon extends XotBasePage
                 // ->description('Update your account\'s profile information and email address.')
                 // ->schema([
                 ColorPicker::make('background_color'),
-                FileUpload::make('background'),
+                SafeImageUpload::make('background'),
                 ColorPicker::make('overlay_color'),
                 TextInput::make('overlay_opacity')
                     ->numeric()

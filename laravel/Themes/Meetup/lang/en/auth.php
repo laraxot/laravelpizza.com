@@ -48,7 +48,7 @@ return [
         'reset' => [
             'title' => 'Choose a new password',
             'label' => 'Reset password',
-            'subtitle' => 'At least 8 characters. Once saved, you\'re signed in straight away.',
+            'subtitle' => 'At least :min characters, with upper and lower case letters, a number and a symbol. Once saved, you\'re signed in straight away.',
             'email' => 'Email',
             'password' => 'New password',
             'password_confirmation' => 'Repeat the new password',

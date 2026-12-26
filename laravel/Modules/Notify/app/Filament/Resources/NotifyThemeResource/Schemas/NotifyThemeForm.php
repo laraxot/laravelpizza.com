@@ -10,12 +10,15 @@ use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class NotifyThemeForm extends XotBaseResourceForm
 {
     /**
      * @return array<int|string, SchemaComponent>
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public function getFormSchema(): array
     {
@@ -27,7 +30,7 @@ class NotifyThemeForm extends XotBaseResourceForm
             'subject' => TextInput::make('subject'),
             'from' => TextInput::make('from'),
             'from_email' => TextInput::make('from_email'),
-            'logo' => SpatieMediaLibraryFileUpload::make('logo_src')
+            'logo' => SafeImageUpload::apply(SpatieMediaLibraryFileUpload::make('logo_src'))
                 ->openable()
                 ->downloadable()
                 ->columnSpanFull()

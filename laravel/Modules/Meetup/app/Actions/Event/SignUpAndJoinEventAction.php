@@ -20,10 +20,18 @@ use Spatie\QueueableAction\QueueableAction;
  * - Email nuova: crea l'account (consensi privacy e termini obbligatori, salvati come prova GDPR) e iscrive all'evento.
  * - Email già registrata con la password giusta: iscrive l'account esistente.
  * - Email già registrata con un'altra password: DomainException 'email_taken' (il form chiede di accedere).
+ * - Account cancellato dal titolare (`deleted_at`, SEC-05): 'email_taken' come per la password sbagliata, anche con la
+ *   password giusta. L'account non si riapre da qui, non si ricrea (email unica) e non riceve mail di conferma.
+ *
+ * Che un'email abbia già un account lo dice anche la registrazione (regola `unique`): un flusso che crea account non può
+ * nasconderlo. Qui non si aggiunge altro (stesso messaggio per password sbagliata e account cancellato) e i tentativi
+ * sono limitati per IP dal componente (EventRegistration::MAX_ATTEMPTS).
  *
  * Capienza e iscrizione doppia sono controllate PRIMA di creare l'account (FR-11: errore prima del salvataggio);
  * l'iscrizione vera resta in JoinEventAction, che ripete i controlli sotto lock e invia la conferma (FR-10).
  * Chi chiama fa il login e manda la mail di verifica: qui niente sessione, così l'Action si testa da sola.
+ *
+ * @see Modules/Meetup/docs/account-security.md
  */
 class SignUpAndJoinEventAction
 {
@@ -34,6 +42,8 @@ class SignUpAndJoinEventAction
     ) {}
 
     /**
+     * @see Modules/Meetup/docs/account-security.md
+     *
      * @return array{user: User, created: bool}
      */
     public function execute(
@@ -50,7 +60,8 @@ class SignUpAndJoinEventAction
         $existing = User::query()->where('email', $email)->first();
         if ($existing instanceof User) {
             $hash = $existing->getAttribute('password');
-            if (! is_string($hash) || $hash === '' || ! Hash::check($password, $hash)) {
+            $passwordMatches = is_string($hash) && $hash !== '' && Hash::check($password, $hash);
+            if (! $passwordMatches || $existing->getAttribute('deleted_at') !== null) {
                 throw new \DomainException('email_taken');
             }
             if ($event->isUserRegistered($existing->id)) {

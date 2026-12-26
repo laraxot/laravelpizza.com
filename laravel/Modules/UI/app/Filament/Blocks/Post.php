@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Modules\UI\Filament\Blocks;
 
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Blocks\XotBaseBlock;
 
 final class Post extends XotBaseBlock
 {
     /**
      * @return array<int, Component>
+     *
+     * @see Modules/UI/docs/media-upload.md
      */
     public static function getFormSchema(): array
     {
@@ -26,8 +28,7 @@ final class Post extends XotBaseBlock
                 ->required()
                 ->label(__('ui::blocks.post.fields.content.label'))
                 ->helperText(__('ui::blocks.post.fields.content.helper_text')),
-            FileUpload::make('image')
-                ->image()
+            SafeImageUpload::make('image')
                 ->label(__('ui::blocks.post.fields.image.label'))
                 ->helperText(__('ui::blocks.post.fields.image.helper_text')),
         ];
