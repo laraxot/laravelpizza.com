@@ -207,7 +207,7 @@ Basandomi sulla documentazione e sulle raccomandazioni:
 
 - [Raccomandazioni Analisi](../../project/recommendations-analysis.md)
 - Stato Implementazione
-- [Pixel Parity Homepage](../../frontoffice/visual-parity/pixel-parity-home.md)
+- [Pixel Parity Homepage](../../../laravel/Themes/Meetup/docs/pixel-parity-home.md)
 - [Visual Parity Progress](../../frontoffice/visual-parity/visual-parity-progress.md)
 - [Error Analysis and Solution](../../quality/error-analysis-and-solution.md)
 - [Completion Plan Corrections](../../project/completion-plan-corrections.md)

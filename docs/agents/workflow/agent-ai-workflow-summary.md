@@ -162,7 +162,7 @@ npm run build
 - [Agent Workflow Best Practices](agent-workflow-best-practices.md)
 - [Agent Recommendations Consolidated](agent-recommendations-consolidated.md)
 - [Error Analysis and Solution](../../quality/error-analysis-and-solution.md)
-- [Pixel Parity Homepage](../../frontoffice/visual-parity/pixel-parity-home.md)
+- [Pixel Parity Homepage](../../../laravel/Themes/Meetup/docs/pixel-parity-home.md)
 - [Visual Parity Progress](../../frontoffice/visual-parity/visual-parity-progress.md)
 
 ---

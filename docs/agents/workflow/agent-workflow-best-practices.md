@@ -215,7 +215,7 @@ Dopo implementazione:
 ## 🔗 Riferimenti
 
 - [Error Analysis and Solution](../../quality/error-analysis-and-solution.md) - Processo 5 fasi
-- [Pixel Parity Homepage](../../frontoffice/visual-parity/pixel-parity-home.md) - Cache clear workflow
+- [Pixel Parity Homepage](../../../laravel/Themes/Meetup/docs/pixel-parity-home.md) - Cache clear workflow
 - [Visual Parity Progress](../../frontoffice/visual-parity/visual-parity-progress.md) - Checklist allineamento
 - [Completion Plan Corrections](../../project/completion-plan-corrections.md) - Pattern architetturali
 - [Agent Recommendations Consolidated](agent-recommendations-consolidated.md) - Raccomandazioni

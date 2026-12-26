@@ -39,7 +39,6 @@ Analisi delle differenze grafiche fra il sito originale e il tema, report di par
 | [Analisi Design LaravelPizza.com](laravelpizza-com-design-analysis.md) | Analizzare il design di laravelpizza.com (sito community meetup) per adattarlo al nostro sistema di ordinazione pizze. |
 | [Implementazione Completata: Sito Uguale a laravelpizza.com](laravelpizza-com-implementation-complete.md) | Implementazione completa del sistema per rendere http://127.0.0.1:8002/it uguale a https://laravelpizza.com/ |
 | [Pixel Parity Analysis - Events Pages](pixel-parity-events.md) | Il database ha già 10 eventi. Verificare che abbiano: |
-| [Pixel parity homepage (/it) vs laravelpizza.com](pixel-parity-home.md) | Rendere la homepage locale http://127.0.0.1:8002/it visivamente equivalente a https://laravelpizza.com/. |
 | [Pixel parity report – 2026-02-02](pixel-parity-report.md) | Confronto visivo basato su screenshot (viewport 1440x900) tra: |
 | [Grafica Confronto Laravel Pizza vs Laravelpizza.com](readme-legacy.md) | 1. Theme Toggle: Versione chiara/scura |
 | [🗺️ Roadmap Miglioramenti Laravel Pizza Meetups](roadmap-miglioramenti.md) | Con questo roadmap dettagliato, possiamo migliorare il nostro sito Laravel Pizza Meetups dal 60% al 95% del livello di laravelpizza.com in 16… |

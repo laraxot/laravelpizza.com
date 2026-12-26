@@ -25,6 +25,5 @@ Selettore lingua, traduzioni, `mcamara/laravel-localization`. Riferimento vivo: 
 | [📋 Guida agli Sviluppatori - Implementazione Traduzioni LaravelPizza](translation-implementation-guide.md) | Fornire una guida completa per implementare il sistema di traduzioni in LaravelPizza, seguendo le migliori pratiche internazionali per sistemi… |
 | [📋 Translation Management Completion Report - 16 Febbraio 2026](translation-management-completion-report.md) | L'attività di studio e miglioramento delle traduzioni nel progetto LaravelPizza è stata completata con successo. Sono state identificate e risolte… |
 | [📋 Regole di Traduzione - LaravelPizza 2026-02-16](translation-rules-summary.md) | // Posizione: Modules/{Module}/lang/{locale}/{resource}.php |
-| [Regole per le Traduzioni — Meetup Theme (pub_theme)](translation-rules.md) | Le traduzioni del tema pubblico usano il namespace pub_theme:: che mappa a Themes/Meetup/lang/{locale}/. |
 | [Traduzioni nel Tema Meetup](translations.md) | Le traduzioni nel tema Meetup seguono la filosofia Laraxot: |
 | [UI/UX Standards: Language Switcher](ui-ux-language-switcher-standard.md) | Questo documento definisce gli standard UI/UX per il selettore di lingua nel progetto Laravel Pizza, basandosi sulle best practice del 2025. |

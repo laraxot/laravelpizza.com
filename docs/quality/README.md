@@ -68,7 +68,6 @@ Strategia di test, PHPStan, copertura, GitHub Actions, playbook di recupero ed e
 | [Pub Theme Namespace Resolution](pub-theme-namespace-fix.md) | The pub_theme namespace was not resolving correctly, causing InvalidArgumentException when trying to load components like… |
 | [Errore Design Pagina Register - Analisi e Correzione](register-page-design-error.md) | 1. Mancanza di analisi diretta: Non ho analizzato laravelpizza.com/register prima di implementare |
 | [RegisterWidget Fix - 13 Febbraio 2026](register-widget-fix.md) | La pagina di registrazione /it/auth/register non funzionava correttamente: |
-| [Root Cause Analysis - Homepage Layout Issue](root-cause-found.md) | The homepage at /it is rendering with the WRONG LAYOUT. |
 | [Security and Error Handling Implementation](security-error-handling-implementation.md) |  |
 | [Server Startup Fix Plan: "Target class [env] does not exist" Error](server-startup-fix-plan.md) | To successfully start the Laravel development server using php artisan serve and resolve the critical "Target class [env] does not exist" error… |
 | [🚨 CRITICAL: SVG HARDCODED IN HEADER COMPONENT](svg-hardcoded-header-critical-issue.md) | Ho identificato il problema che hai segnato! Il file header/v1.blade.php contiene MOLTI SVG hardcoded violando tutte le regole del progetto: |

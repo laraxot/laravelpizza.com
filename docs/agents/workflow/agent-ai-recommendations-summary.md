@@ -185,7 +185,7 @@ Dopo **qualsiasi** modifica a Blade/Views.
 - [Homepage Alignment Process](../../frontoffice/visual-parity/homepage-alignment-process.md)
 - [Screenshots Workflow](../../frontoffice/visual-parity/screenshots-workflow.md)
 - [Visual Parity Progress](../../frontoffice/visual-parity/visual-parity-progress.md)
-- [Pixel Parity Homepage](../../frontoffice/visual-parity/pixel-parity-home.md)
+- [Pixel Parity Homepage](../../../laravel/Themes/Meetup/docs/pixel-parity-home.md)
 - [Error Analysis and Solution](../../quality/error-analysis-and-solution.md)
 
 ---

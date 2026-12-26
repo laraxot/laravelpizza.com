@@ -62,5 +62,5 @@ curl http://127.0.0.1:8000/en/auth/register | grep "Pizza"
 - `Themes/Meetup/resources/views/pages/auth/login.blade.php`
 
 ## Related Docs
-- [Translation Standards](translation-rules.md)
+- [Translation Standards](../../../laravel/Themes/Meetup/docs/translation-rules.md)
 - Localization Best Practices

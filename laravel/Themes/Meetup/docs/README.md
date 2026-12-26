@@ -68,7 +68,7 @@ Il tema Meetup è il front office pubblico di LaravelPizza (Folio + Volt + blocc
 | [MCP Server Configuration - Meetup Theme](mcp-configuration.md) | The Meetup theme's MCP configuration enables AI assistants to interact with: |
 | [Parse Error Fix - Blade Comment with @foreach](parse-error-fix.md) | ParseError - syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" |
 | [Particle System - Zero Gravity Background Animation](particle-system.md) | The LaravelPizza Meetup theme includes an interactive particle system that creates a zero-gravity background effect with mouse interaction,… |
-| [PHPStan Configuration](phpstan.md) | This module adheres to PHPStan Level 10. |
+| [PHPStan Configuration](../../../Modules/Meetup/docs/phpstan.md) | This module adheres to PHPStan Level 10. |
 | [Pixel parity homepage (/it) vs laravelpizza.com](pixel-parity-home.md) | Rendere la homepage locale http://127.0.0.1:8002/it visivamente equivalente a https://laravelpizza.com/. |
 | [Meetup Theme - Product Requirements Document (PRD)](prd.md) | Il tema Meetup è il tema frontend per LaravelPizza — conversione e miglioramento di laravelpizza.com. Design moderno, UX coinvolgente,… |
 | [Documentazione Corretta - Tema Meetup](project-purpose.md) | Il progetto è una piattaforma di community/meetup per sviluppatori che: |
