@@ -16,7 +16,7 @@ Indice organizzato per argomento di tutti i file `.md` sotto `Modules/Gdpr/docs/
 ## Panoramica del modulo
 
 - [README.md](README.md) — panoramica, business logic dei consensi, link a documenti correlati
-- [CHANGELOG.md](CHANGELOG.md) — storico versioni
+- [CHANGELOG.md](changelog.md) — storico versioni
 - [architecture/structure.md](architecture/structure.md) — struttura architetturale del modulo
 
 ## Conformità GDPR e consensi

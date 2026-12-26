@@ -170,4 +170,4 @@ il trait, la relazione o il fixture owner; non si usa `property_exists()` né un
 ## Collegamenti (puntatori, non SSoT)
 
 - Nota storica Notify (esempi locali): [mixed-type-ultima-spiaggia](../../../Notify/docs/mixed-type-ultima-spiaggia.md)
-- Indice ADR: [INDEX.md](INDEX.md)
+- Indice ADR: [INDEX.md](README.md)

@@ -375,3 +375,25 @@ Documentation should be:
 - Example-driven
 - Updated with code changes
 - Use Markdown format (.md)
+
+## Contenuto integrato da `readme.md`
+
+| Classe | Scopo | Tipo |
+|--------|-------|------|
+| `ReadTranslationFileAction` | Leggi file traduzioni | Action |
+| `WriteTranslationFileAction` | Scrivi file traduzioni | Action |
+| `SyncTranslationsAction` | Sincronizza tra lingue | Action |
+| `PublishTranslationAction` | Publish traduzioni | Action |
+| `TranslatorAction` | Translation lookup | Action |
+| `TranslationService` | Logica traduzioni | Service |
+| `TranslatorAdapter` | Wrapper translator Laravel | Adapter |
+
+```php
+use Modules\Lang\Actions\TranslatorAction;
+
+$message = TranslatorAction::execute([
+    'key' => 'user.welcome',
+    'params' => ['name' => 'Mario'],
+    'language' => 'it',
+    'default' => 'Welcome :name', // fallback
+]);

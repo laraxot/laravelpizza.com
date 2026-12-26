@@ -334,7 +334,7 @@ Notification::route('mail', 'to@example.com')->notify($notify);
 **Versione**: 1.1  
 **Stato**: PSR-4 compliant, test business logic completati (95% copertura)  
 **Prossimi passi**: Completamento test modelli base  
-**Changelog**: [changelog.md](../CHANGELOG.md)
+**Changelog**: [changelog.md](../changelog.md)
 
 ## 🔗 Collegamenti
 
@@ -508,3 +508,41 @@ Log::channel('email')->info('Email sent', [
 **Versione:** 2.1.0  
 **Stato:** ✅ Production Ready  
 **PHPStan Level:** 10
+
+## Contenuto integrato da `readme.md`
+
+#### Email System
+- **[Email Attachments Usage](./email-sending/attachments_usage.md)** ⭐  
+  Guida completa agli allegati email (path e binary data)
+
+- **[Spatie Mail Templates Deep Dive](./spatie-database-mail-templates-deep-dive.md)**  
+  Sistema template email database
+
+#### Notifications
+- **[Notifications Implementation Guide](./notifications/notifications-implementation-guide-2.md)**  
+  Come implementare notifiche custom
+
+- **[RecordNotification Usage](./notifications/record-notification.md)**  
+  Notifiche basate su record Eloquent
+
+#### SMS & WhatsApp
+- **[WhatsApp Provider Architecture](./whatsapp_provider_architecture.md)**  
+  Architettura provider WhatsApp
+
+**Ultimo aggiornamento**: Novembre 2025 (PSR-4 fixes)  
+**Versione**: 1.1  
+**Stato**: PSR-4 compliant, test business logic completati (95% copertura)  
+**Prossimi passi**: Completamento test modelli base  
+**Changelog**: [CHANGELOG.md](./CHANGELOG.md)
+
+- **[PDF Actions](../../Xot/app/Actions/Pdf/)**  
+  Actions per gestione PDF
+
+#### Email System
+- [Email Layouts Best Practices](./mail-templates/EMAIL_LAYOUTS_BEST_PRACTICES.md)
+- [Spatie Mail Templates Structure](./mail-templates/SPATIE_MAIL_TEMPLATES_STRUCTURE.md)
+- [Email Troubleshooting](./email-sending/EMAIL_TROUBLESHOOTING.md)
+
+#### Notifications
+- [Notifications Implementation Guide](./notifications/notifications_implementation_guide.md)
+- [Notification Management Business Logic](./notifications/notification-management-business-logic.md)

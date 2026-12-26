@@ -665,7 +665,7 @@ qmd: "index"
 - [readme-en.md](./readme-en.md)
 - [readme-fullcalendar-scheduler.md](./readme-fullcalendar-scheduler.md)
 - [readme-new.md](./readme-new.md)
-- [readme.md](./readme.md)
+- [readme.md](README.md)
 - [redundancy-audit-1.md](./redundancy-audit-1.md)
 - [redundancy-audit-21.md](./redundancy-audit-21.md)
 - [redundancy-audit-user.md](./redundancy-audit-user.md)
@@ -1157,7 +1157,7 @@ qmd: "index"
 - [architecture.md](./architecture/architecture.md)
 - [auth-blade-structure.md](./architecture/auth-blade-structure.md)
 - [component-registration.md](./architecture/component-registration.md)
-- [readme.md](./architecture/readme.md)
+- [readme.md](architecture/README.md)
 - [structure.md](./architecture/structure.md)
 - [testing-structure.md](./architecture/testing-structure.md)
 - [user-gdpr-decoupling.md](./architecture/user-gdpr-decoupling.md)
@@ -1521,7 +1521,7 @@ qmd: "index"
 - [readme-en.md](./bmad/readme-en.md)
 - [readme-fullcalendar-scheduler.md](./bmad/readme-fullcalendar-scheduler.md)
 - [readme-new.md](./bmad/readme-new.md)
-- [readme.md](./bmad/readme.md)
+- [readme.md](bmad/README.md)
 - [register-mobile-form-width.md](./bmad/register-mobile-form-width.md)
 - [setup-guide.md](./bmad/setup-guide.md)
 - [socialite-provider-boundary-architecture.md](./bmad/socialite-provider-boundary-architecture.md)
@@ -1666,7 +1666,7 @@ qmd: "index"
 - [change-password-command.md](./console-commands/change-password-command.md)
 - [console-commands-philosophy.md](./console-commands/console-commands-philosophy.md)
 - [console-commands.md](./console-commands/console-commands.md)
-- [readme.md](./console-commands/readme.md)
+- [readme.md](console-commands/README.md)
 
 ## console_commands
 
@@ -1676,7 +1676,7 @@ qmd: "index"
 - [console-commands-philosophy-1-1.md](./console_commands/console-commands-philosophy-1-1.md)
 - [console-commands-philosophy-2.md](./console_commands/console-commands-philosophy-2.md)
 - [console-commands-philosophy.md](./console_commands/console-commands-philosophy.md)
-- [readme.md](./console_commands/readme.md)
+- [readme.md](console_commands/README.md)
 
 ## console_commands/archive
 
@@ -1897,7 +1897,7 @@ qmd: "index"
 - [README.md](./models/README.md)
 - [base-classes-hierarchy.md](./models/base-classes-hierarchy.md)
 - [baseuser.md](./models/baseuser.md)
-- [readme.md](./models/readme.md)
+- [readme.md](models/README.md)
 - [team.md](./models/team.md)
 - [teampermission.md](./models/teampermission.md)
 - [xotbaivot-migration.md](./models/xotbaivot-migration.md)

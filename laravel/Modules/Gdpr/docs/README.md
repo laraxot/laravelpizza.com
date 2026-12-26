@@ -38,3 +38,53 @@ Non c'e' ancora: export dei dati dell'interessato, registro delle richieste, job
 - Mappa di tutti i documenti: [00-index.md](00-index.md).
 - Perche' il codice e' fatto cosi': [adr/README.md](adr/README.md). Cosa promettono le Action: [contracts/README.md](contracts/README.md).
 - Regole per chi tocca il modulo: [conventions.md](conventions.md). Debito noto: [code-quality.md](code-quality.md).
+
+## Contenuto integrato da `readme.md`
+
+## Overview
+
+Il modulo **Gdpr** fa parte dell'ecosistema Laraxot PTVX.
+
+## Scopo
+
+Gestisce le funzionalità specifiche del dominio Gdpr.
+
+## Struttura
+
+```
+Gdpr/
+├── app/
+│   ├── Models/
+│   ├── Filament/
+│   └── ...
+├── docs/
+├── lang/
+└── resources/
+```
+
+- [Xot Base](../Xot/docs/)
+- [User Module](../User/docs/)
+
+## Collegamenti
+
+- [Documentazione Root](../../../docs/GDPR_MODULE.md)
+
+## Backlinks
+
+- [Moduli correlati](../README.md)
+
+## AI Workflows
+- [AI Methodologies](./ai-methodologies.md)
+
+## Documentation
+
+- [Getting Started](./getting-started.md) — Installazione e configurazione
+- [Architecture](./architecture.md) — Struttura e decisioni di design
+- [Contributing](./contributing.md) — Workflow di sviluppo e checklist
+- [Testing](./testing.md) — Linee guida e comandi di test
+- Link di ricerca (ex root): [cloudflare](./cloudflare.md), [consents](./consents.md), [cookie-consent](./cookie-consent.md), [filament](./filament.md), [google-analytics](./google-analytics.md), [links](./links.md), [repo](./repo.md)
+- [On-Demand Pattern](./on-demand-pattern.md) — Pattern per caricamento efficiente
+- [QMD Setup](./qmd-setup.md) — Configurazione ricerca locale
+- [Performance](./performance-optimization.md) — Metriche e best practice
+- [Project Structure](./project-structure.md) — Directory layout
+- [Project Structure](./project-structure.md) — Directory layout

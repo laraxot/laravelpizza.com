@@ -2348,3 +2348,15 @@ See [roadmap.md](./roadmap.md) for details.
 **PHPStan**: Level 10 ✅
 **Test Coverage**: 88%+ ✅
 **Security**: OWASP Compliant ✅
+
+## Contenuto integrato da `readme.md`
+
+#### Via Code
+```php
+use Modules\User\Models\User;
+
+See [roadmap](./product/roadmap/README.md) for details.
+
+### Project Documentation
+- [CLAUDE.md](../../../../CLAUDE.md) - Project architecture
+- [Security Guidelines](../../../../docs/security.md)

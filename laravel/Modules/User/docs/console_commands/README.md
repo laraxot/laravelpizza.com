@@ -1,8 +1,21 @@
 ---
 title: "Comandi Console - Modulo User"
-type: note
-qmd: "comandi console user"
+type: concept
+tags: [readme]
+created: 2026-07-14
+updated: 2026-07-14
+qmd: "readme comandi console - modulo user"
+issues: ["https://github.com/provtv/base_ptv_fila5/issues/124"]
+discussions: ["https://github.com/provtv/base_ptv_fila5/discussions/1"]
+related:
+  - "./assign-module-command.md"
+  - "./change-password-command.md"
+  - "./console-commands-philosophy-1-1.md"
+  - "./console-commands-philosophy.md"
+  - "./console-commands-philosophy.md"
+  - "./console-commands-philosophy.md"
 ---
+
 # Comandi Console - Modulo User
 
 ## Panoramica
@@ -211,9 +224,12 @@ Modules/User/
 
 ## Collegamenti
 - [Console Commands Philosophy](console-commands-philosophy.md)
-- [User Models](../models/readme.md)
+- [User Models](../models/README.md)
 - [Role Management](../models/role-management.md)
-- [README.md](../readme.md)
+- [README.md](../README.md)
+- [User Models](../models/README.md)
+- [Role Management](../models/role-management.md)
+- [README.md](../README.md)
 
 ## Aggiornamenti Recenti
 
@@ -246,5 +262,7 @@ Modules/User/
 - [ ] Validazione input avanzata
 - [ ] Logging strutturato
 - [ ] Metriche di utilizzo
+
+## Contenuto integrato da `README.md`
 
 *Ultimo aggiornamento: 2025-01-27*

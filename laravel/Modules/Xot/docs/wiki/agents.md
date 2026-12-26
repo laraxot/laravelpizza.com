@@ -147,5 +147,5 @@ Related:
 ## Related Documentation
 
 - [Project Wiki Integration](readme.md)
-- [Project Wiki Agent Instructions](../../docs/wiki/AGENTS.md)
+- [Project Wiki Agent Instructions](agents.md)
 - [Module Documentation](../README.md)

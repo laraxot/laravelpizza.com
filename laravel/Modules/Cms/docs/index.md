@@ -410,7 +410,7 @@ Questo file e' l'indice di navigazione di `docs/`: organizza per argomento i fil
 ### Documenti generali del modulo (10)
 
 - [00-index.md](./00-index.md)
-- [CHANGELOG.md](./CHANGELOG.md)
+- [CHANGELOG.md](changelog.md)
 - [license-3.md](license-3.md)
 - [README.md](./README.md)
 - [aggiornamenti.md](./aggiornamenti.md)
@@ -502,7 +502,7 @@ Questi file non sono stati toccati (nessuna cancellazione o rinomina), ma sono r
 - **[best-practices-3.md](./best-practices.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [best-practices-3.md](./best-practices.md)
 - **[business-logic-report.md](./business-logic-report.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [business-logic-report-2.md](./business-logic-report-2.md)
 - **[case-sensitivity-percorsi-moduli.md](./case-sensitivity-percorsi-moduli.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [case-sensitivity-percorsi-moduli-2.md](./case-sensitivity-percorsi-moduli-2.md)
-- **[CHANGELOG.md](./CHANGELOG.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [CHANGELOG.md](./CHANGELOG.md)
+- **[CHANGELOG.md](changelog.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [CHANGELOG.md](changelog.md)
 - **[chat-ai-components.md](./chat-ai-components.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [chat-ai-components-1.md](./chat-ai-components-componenti.md), [chat-ai-components-1-2.md](./chat-ai-components-componenti.md), [chat-ai-components-2.md](./chat-ai-components-2.md)
 - **[cleanup-log.md](./cleanup-log.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [cleanup-log-2.md](./cleanup-log-2.md)
 - **[code-quality-analysis.md](./code-quality-analysis.md)** — varianti dello stesso contenuto per case/underscore-trattino/suffisso numerico (-1, _1, -old, -renamed) o data di redazione. Varianti storiche: [code-quality-analysis-2.md](./code-quality-analysis-2.md), [code-quality-analysis-3.md](./code-quality-analysis-november-cms.md), [code-quality-analysis-november.md](./code-quality-analysis-november.md), [code-quality-analysis-renamed.md](./code-quality-analysis-renamed.md)

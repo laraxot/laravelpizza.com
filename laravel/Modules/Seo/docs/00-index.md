@@ -39,7 +39,7 @@ Una riga per file. Il modulo presenta se stesso in [README.md](./README.md).
 
 - [stories/audit-qualita.story.md](./stories/audit-qualita.story.md): audit di qualita' del modulo e lavoro in corso.
 - [stories/phpstan-cleanup-seo.story.md](./stories/phpstan-cleanup-seo.story.md): pulizia PHPStan, sintesi.
-- [stories/phpstan-cleanup-seo.dev.md](./stories/phpstan-cleanup-seo.dev.md): note di sviluppo della pulizia PHPStan.
+- [stories/phpstan-cleanup-seo.dev.md](stories/phpstan-cleanup-seo-dev.md): note di sviluppo della pulizia PHPStan.
 - [stories/phpstan-seo-fix.md](./stories/phpstan-seo-fix.md): correzioni PHPStan applicate al modulo.
 - [stories/services-to-actions-seo.story.md](./stories/services-to-actions-seo.story.md): conversione di `MetatagService` in Adapter e Action.
 - [stories/fo-audit-seo-path-aliases-fixcity.story.md](./stories/fo-audit-seo-path-aliases-fixcity.story.md): audit del front office e alias di pagina.

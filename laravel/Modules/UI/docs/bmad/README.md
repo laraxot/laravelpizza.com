@@ -1193,3 +1193,58 @@ L'ecosistema ha 40+ moduli che condividono l'interfaccia admin. Senza un design 
 
 
 *Documento generato secondo le convenzioni del progetto: modulo `UI`: data 2026-05-27*
+
+## Contenuto integrato da `readme.md`
+
+- [Xot Base](../Xot/docs/)
+- [User Module](../User/docs/)
+
+- [Components Guide](components.md)
+- [TableLayoutEnum Guide](table-layout-enum-complete-guide.md)
+- [Filament Components](filament-components-2.md)
+
+- [On-Demand Pattern](../on-demand-pattern.md) — Pattern per caricamento efficiente
+- [QMD Setup](../qmd-setup.md) — Configurazione ricerca locale
+- [Performance](../performance-optimization.md) — Metriche e best practice
+- [Project Structure](../project-structure.md) — Directory layout
+
+### 🏗️ **Architettura**
+- [Components Guide](components.md) - Guida completa componenti
+- [Design System](design-system.md) - Sistema design modulare
+- [Architecture Rules](../archive/architecture-rules-2.md) - Regole architetturali
+- [Best Practices](best-practices-3.md) - Linee guida sviluppo
+
+### 🔗 **Collegamenti Moduli**
+- **[Xot Module](../Xot/docs/README.md)** - Framework core e convenzioni
+- **[User Module](../User/docs/README.md)** - Gestione utenti e autenticazione
+- **[Performance Module](../Performance/docs/README.md)** - Sistema valutazione
+- **[Lang Module](../Lang/docs/README.md)** - Gestione traduzioni
+- **[Progressioni Module](../Progressioni/docs/README.md)** - Sistema progressioni
+
+### 🎨 **Filament Integration**
+- [Filament Components](filament-components-2.md) - Componenti Filament
+- [Widget System](widgets.md) - Sistema widget personalizzati
+- [TableLayoutEnum](table-layout-enum-complete-guide.md) - Guida completa enum layout
+- [File Upload Components](filament-fileupload.md) - Componenti upload file
+
+- [Documentazione Root](../../../docs/translation-standards-links-2.md)
+- [Regole Traduzioni](translation_rules.md)
+- [Best Practices Filament](filament-best-practices-2.md)
+- [Componenti UI](components.md)
+- [TableLayoutEnum Analysis](../archive/table_layout_enum_analysis.md)
+- [TableLayoutEnum Usage](table-layout-enum-usage.md)
+- **[REGOLA CRITICA: MAI usare ->label()](../archive/never_use_label_rule.md)**
+- **[REGOLA CRITICA: SEMPRE usa transClass()](../archive/transclass_rule.md)**
+
+[![Laravel 12.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/)
+[![Laravel 13.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/)
+[![Filament 3.x](https://img.shields.io/badge/Filament-3.x-blue.svg)](https://filamentphp.com/)
+[![PHPStan level 10](https://img.shields.io/badge/PHPStan-Level%209-brightgreen.svg)](https://phpstan.org/)
+# 🎨 **UI Module** - Sistema Avanzato Componenti Interfaccia
+
+### 🔗 **Collegamenti Moduli**
+- **[Xot Module](../Xot/docs/README.md)** - Framework core e convenzioni
+- **[User Module](../User/docs/README.md)** - Gestione utenti e autenticazione
+- **[Performance Module](../Performance/docs/README.md)** - Sistema valutazione
+- **[Lang Module](../Lang/docs/README.md)** - Gestione traduzioni
+- **[Progressioni Module](../Progressioni/docs/README.md)** - Sistema progressioni

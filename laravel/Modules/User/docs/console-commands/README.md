@@ -484,9 +484,9 @@ Modules/User/
 - [Role Management](../models/role-management.md)
 - [README.md](../README.md)
 
-- [User Models](../models/readme.md)
+- [User Models](../models/README.md)
 - [Role Management](../models/role-management.md)
-- [README.md](../readme.md)
+- [README.md](../README.md)
 
 ## Aggiornamenti Recenti
 
