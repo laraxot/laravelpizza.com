@@ -200,11 +200,11 @@ return [
      * | test: la suite tocca migliaia di etichette e riscrive l'albero di lavoro,
      * | lasciando in `git status` file che nessuno ha modificato a mano.
      * |
-     * | Solo default: niente env() nei config di modulo (Larastan lo vieta fuori
-     * | dal config/ di root). Lo spegnimento reale sotto test non passa da qui:
-     * | SaveTransAction legge Config::get('lang.save_missing_translations',
-     * | ! app()->runningUnitTests()), e la config di modulo non e' comunque
-     * | caricata nell'app dei test.
+     * | Questa chiave e' caricata come `lang.lang.save_missing_translations` e non
+     * | decide niente: la regola sta in ShouldWriteMissingTranslationsAction (Xot),
+     * | mai in produzione ne' sotto test, poi `xot.auto_label.write` (config del
+     * | tenant), poi `lang.save_missing_translations`, altrimenti solo in locale.
+     * | Vedi Modules/Xot/docs/auto-label-write.md
      * |
      */
 

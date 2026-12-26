@@ -61,7 +61,9 @@ File: `Modules/<Modulo>/lang/<locale>/<classe_snake>.php`; formato completo dell
 ## Chiave mancante e testi ausiliari
 
 - Se la traduzione di `label` non esiste, `AutoLabelAction` chiede a `SaveTransAction::execute()` di scrivere la chiave con il nome del campo come valore;
-  la scrittura avviene solo in ambiente `local` (o con `lang.save_missing_translations = true`): [ADR 0007](adr/0007-missing-translations-written-only-in-local.md).
+  la scrittura avviene solo se `ShouldWriteMissingTranslationsAction` (Xot) lo permette: mai in produzione né sotto test, poi `xot.auto_label.write`,
+  poi `lang.save_missing_translations`, altrimenti solo in `local` ([ADR 0007](adr/0007-missing-translations-written-only-in-local.md),
+  [Xot: auto-label-write](../../Xot/docs/auto-label-write.md)).
 - **Mai** si scrivono automaticamente `placeholder`, `helper_text`, `description`, `tooltip`: il «valore di comodo» era il nome del campo e finiva a schermo.
   Un testo ausiliare vuoto, o uguale al nome del campo, non viene applicato.
 - I segnaposto gia' finiti nei file si tolgono con `php artisan lang:clean-placeholders [Modulo...] [--dry-run]` (`CleanPlaceholderTranslationsAction`).

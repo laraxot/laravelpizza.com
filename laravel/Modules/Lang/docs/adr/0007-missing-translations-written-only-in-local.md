@@ -30,6 +30,10 @@ Domanda: quando un'etichetta mancante può diventare una scrittura su file?
 
 ## Decisione
 
+> Aggiornamento 2026-12-26: la decisione è passata a `Modules\Xot\Actions\Trans\ShouldWriteMissingTranslationsAction`.
+> Mai in produzione e mai sotto test, anche con la chiave a `true`; poi `xot.auto_label.write`, poi `lang.save_missing_translations`,
+> altrimenti solo in `local`. Dettagli: [auto-label-write](../../../Xot/docs/auto-label-write.md).
+
 - `SaveTransAction::execute()` scrive solo se `Config::get('lang.save_missing_translations', app()->isLocal())` è `true`:
   di default solo con `APP_ENV=local`; la chiave, se impostata a `true` o `false`, vince sempre.
 - `SaveTransAction::persist()` scrive senza interruttore ed è il solo ingresso usato dal pannello

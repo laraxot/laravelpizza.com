@@ -14,7 +14,6 @@ return [
     // funzioni di debug o deprecate (dd, dump, print_r, var_export, debug_backtrace…)
     'php' => [
         'Modules\Xot\Actions\Arr\SavePhpArrayAction',
-        'Modules\Xot\Actions\Filament\AutoLabelAction',
         'Modules\Xot\Actions\GetTransKeyAction',
         'Modules\Xot\Actions\GetViewAction',
         'Modules\Xot\Actions\Query\StartQueryLogAction',
@@ -26,7 +25,6 @@ return [
         'Modules\Xot\Actions\Filament\GetModulesNavigationItems',
         'Modules\Xot\Actions\Filament\GetNavigationItemByModulename',
         'Modules\Xot\Actions\File\DownloadZipByPathsDiskAction',
-        'Modules\Xot\Filament\Traits\NavigationLabelTrait',
     ],
     // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle
     //
