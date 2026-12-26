@@ -7,9 +7,11 @@ namespace Modules\Meetup\Actions\Profile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Modules\Gdpr\Actions\Account\DeleteAccountAction;
+use Modules\Gdpr\Contracts\DeletesOwnAccountContract;
 use Modules\Meetup\Actions\Event\UnregisterAttendeeFromEventAction;
 use Modules\Meetup\Models\Event;
 use Modules\Meetup\Models\EventUser;
+use Modules\User\Models\BaseUser;
 use Modules\User\Models\User;
 use Spatie\QueueableAction\QueueableAction;
 
@@ -21,8 +23,13 @@ use Spatie\QueueableAction\QueueableAction;
  * 3. Cancella i dati personali, come promette l'informativa ("dopo la cancellazione vengono eliminati"):
  *    nome, email, foto, biografia, indirizzo. Resta un utente anonimo, così le iscrizioni passate (storico degli
  *    eventi) e il registro dei consensi restano coerenti senza contenere più chi era.
+ *
+ * È l'unico percorso di cancellazione del progetto: implementa il contratto Gdpr, così anche la rotta
+ * `/{lingua}/account/delete` del modulo Gdpr libera i posti e anonimizza invece di fare il solo soft delete.
+ *
+ * @see Modules/Meetup/docs/account-deletion.md
  */
-final class DeleteOwnAccountAction
+final class DeleteOwnAccountAction implements DeletesOwnAccountContract
 {
     use QueueableAction;
 
@@ -32,9 +39,12 @@ final class DeleteOwnAccountAction
         private readonly ResolveOwnProfileAction $resolveProfile,
     ) {}
 
-    public function execute(User $user, string $reason = ''): void
+    /**
+     * @see Modules/Meetup/docs/account-deletion.md
+     */
+    public function execute(BaseUser $user, string $reason = ''): void
     {
-        $userId = $user->id;
+        $userId = (string) $user->id;
 
         $upcomingEventIds = EventUser::query()
             ->where('user_id', $userId)
@@ -46,12 +56,12 @@ final class DeleteOwnAccountAction
             ->get()
             ->each(fn (Event $event): bool => $this->unregister->execute($event, $userId));
 
-        $profile = $this->resolveProfile->execute($user);
+        $profile = $user instanceof User ? $this->resolveProfile->execute($user) : null;
 
         $this->deleteAccount->execute($user, $reason);
 
-        $profile->clearMediaCollection(UpdateOwnAvatarAction::COLLECTION);
-        $profile->forceFill([
+        $profile?->clearMediaCollection(UpdateOwnAvatarAction::COLLECTION);
+        $profile?->forceFill([
             'first_name' => null,
             'last_name' => null,
             'email' => null,

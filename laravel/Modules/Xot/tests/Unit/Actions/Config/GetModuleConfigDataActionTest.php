@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\Xot\Actions\Config\GetYearOptionsAction;
 use Modules\Xot\Actions\Config\GetModuleConfigDataAction;
+use Modules\Xot\Actions\Config\GetYearOptionsAction;
 use Modules\Xot\Datas\XotConfigData;
 use Modules\Xot\Tests\TestCase;
 

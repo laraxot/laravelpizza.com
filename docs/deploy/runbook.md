@@ -49,6 +49,8 @@ Valori da considerare in produzione:
 
 ```dotenv
 LOG_LEVEL=warning             # debug riempie il disco
+LOG_STACK=daily               # un file al giorno, ruotato (già il default di .env.example)
+LOG_DAILY_DAYS=14             # giorni di log conservati
 TRUSTED_PROXIES=              # solo se HTTPS termina su un proxy (Cloudflare, bilanciatore): i suoi IP, separati da virgola,
                               # oppure * se l'app è raggiungibile solo dal proxy. Serve per l'IP reale dei visitatori
                               # (limite ai tentativi di accesso). Vuoto = nessun proxy.
@@ -129,12 +131,22 @@ Le email arrivano con al massimo un minuto di ritardo. Senza worker né cron il 
 | `meetup:send-reminders` | ogni ora | promemoria agli iscritti degli eventi nelle 24 ore successive (una sola volta per iscrizione) |
 | `health:check` | ogni minuto | controlli di salute, mail a `HEALTH_NOTIFY_EMAIL` se qualcosa fallisce (max una ogni ora) |
 | `health:schedule-check-heartbeat` | ogni minuto | segnala che lo scheduler gira |
+| `health:queue-check-heartbeat` | ogni minuto | mette in coda un job di prova: se il worker è fermo da più di 5 minuti `health:check` fallisce (coda ferma) |
+| `queue:prune-failed --hours=168` | ogni giorno | toglie i job falliti più vecchi di una settimana (`failed_jobs`) |
+| `queue:prune-batches --hours=168` | ogni giorno | toglie i batch conclusi più vecchi di una settimana (`job_batches`) |
+| `passport:purge` | ogni giorno | toglie token e codici Passport revocati o scaduti da più di una settimana |
+| `activitylog:clean --force` | ogni giorno | toglie il registro attività più vecchio di `delete_records_older_than_days` (365 giorni) |
+| `model:prune --model=…AuthenticationLog` | ogni giorno | toglie i log di accesso più vecchi di `user.retention.authentication_log_days` (365 giorni) |
+
+Le sessioni (`SESSION_DRIVER=database`) le pulisce già Laravel (lotteria del session handler). I risultati dei controlli di
+salute stanno in cache, non in una tabella: niente da pulire. `auth:clear-resets` non è pianificato perché la tabella
+`password_reset_tokens` che legge non esiste in questo progetto (il modulo User usa `password_resets`).
 
 ## 6. Monitoraggio
 
 - `GET /up` → 200 se l'applicazione si avvia: per il load balancer o un monitor esterno (UptimeRobot, Better Stack…).
-- `php artisan health:list` → ultimo esito di database, cache, spazio disco (avviso all'80%, errore al 90%), scheduler, `APP_DEBUG` spento e ambiente `production`.
-- Errori applicativi: `storage/logs/laravel.log`. Consigliato collegare un servizio di error tracking (Sentry, Flare) tramite `LOG_STACK`.
+- `php artisan health:list` → ultimo esito di database principale e database utenti (`UserDatabase`), cache, spazio disco (avviso all'80%, errore al 90%), scheduler, coda (`Queue`: job di prova eseguito entro 5 minuti), `APP_DEBUG` spento e ambiente `production`.
+- Errori applicativi: `storage/logs/laravel-AAAA-MM-GG.log`, un file al giorno (`LOG_STACK=daily`), conservati `LOG_DAILY_DAYS` giorni (default 14): il disco non si riempie di log. Consigliato collegare un servizio di error tracking (Sentry, Flare) tramite `LOG_STACK` (es. `daily,flare`).
 
 ## 7. Backup e ripristino
 
@@ -171,7 +183,7 @@ php artisan optimize:clear && php artisan optimize && php artisan up
 - [ ] `/it/contact`: il messaggio arriva a `CONTACT_EMAIL`
 - [ ] `/it/auth/password/reset` con l'email dell'account di prova: arriva il link, la nuova password funziona
 - [ ] `/meetup/admin`: elenco eventi, modifica di un evento, scheda Iscritti con "Scarica CSV"
-- [ ] `php artisan health:list` tutto OK; `php artisan schedule:list` mostra i tre comandi
+- [ ] `php artisan health:list` tutto OK; `php artisan schedule:list` mostra i comandi della tabella del §5
 - [ ] DevTools → Rete: nessuna richiesta a domini terzi al primo caricamento (niente Google Fonts)
 - [ ] Accessibilità: `cd laravel/Themes/Meetup && BASE_URL=https://laravelpizza.com npm run a11y` → 0 violazioni WCAG 2.1 AA
 - [ ] Audit del front office (ospite e loggato, desktop e mobile): `BASE_URL=https://laravelpizza.com USER_EMAIL=... USER_PASSWORD=... npm run audit:fo` → "Nessun problema trovato" (`laravel/Themes/Meetup/docs/front-office-audit.md`)

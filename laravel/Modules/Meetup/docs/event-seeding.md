@@ -45,3 +45,24 @@ public function toSchemaOrg(): array {
 
 > [!IMPORTANT]
 > **SEO Rule**: Tutte le date devono includere il fuso orario (ISO 8601) per evitare errori nel Google Search Console. Laraxot gestisce questo automaticamente tramite i cast di Carbon.
+
+---
+
+## Import dal pannello (`ImportEventsFromJsonAction`) su eventi già presenti
+
+Il pulsante «Importa eventi» (`Filament/Actions/ImportEventsAction`, visibile solo in `local`) usa
+`ImportEventsFromJsonAction`. Match su `title` + `start_date` + `location`:
+
+| Campo | Evento nuovo | Evento già esistente |
+|---|---|---|
+| descrizione, date, durata, capienza, offerte, `event_status`, `meta_data` | dal JSON | aggiornati dal JSON |
+| `slug` | dal titolo, reso unico da `Event::uniqueSlug()` (hook `creating`) | **invariato** (URL e link condivisi restano validi) |
+| `status` (pubblicazione) | `published`, oppure `draft`/`pending` se il JSON lo dice | **invariato** (lo decide l'organizzatore) |
+| `attendees_count` | dal JSON (dati demo) | **invariato** (lo tengono allineato le iscrizioni reali) |
+
+Perché: prima l'import usava `updateOrCreate` su tutti i campi. Sovrascriveva il contatore iscritti (e `isFull()` sbagliava),
+cambiava lo slug a ogni import (`-1`, `-2`…) e scriveva `status = upcoming`, che non è uno stato di pubblicazione valido
+(`draft`/`pending`/`published`): l'evento spariva dalla lista pubblica. Lo stato del JSON (`upcoming`, `completed`…) descrive
+l'evento e finisce in `event_status`.
+
+Test: `Modules/Meetup/tests/Unit/Actions/Event/ImportEventsFromJsonActionTest.php`.

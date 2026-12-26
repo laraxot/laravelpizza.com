@@ -6,9 +6,9 @@ namespace Modules\Lang\Filament\Actions;
 
 use Filament\Forms\Components\Select;
 use Illuminate\Support\Facades\App;
-use Modules\Lang\Actions\ListLocaleOptionsAction;
 use Modules\Lang\Actions\GetDefaultTranslatableLocaleAction;
 use Modules\Lang\Actions\GetTranslatableLocalesAction;
+use Modules\Lang\Actions\ListLocaleOptionsAction;
 use Modules\Xot\Filament\Actions\XotBaseAction;
 
 class LocaleSwitcherRefresh extends XotBaseAction

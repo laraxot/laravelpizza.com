@@ -15,6 +15,9 @@ use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\preg_split;
 
+/**
+ * @see Modules/Meetup/docs/event-seeding.md
+ */
 class ImportEventsFromJsonAction
 {
     use QueueableAction;
@@ -129,7 +132,15 @@ class ImportEventsFromJsonAction
     /**
      * Process a single event from array data.
      *
+     * Crea l'evento se manca (match su titolo + inizio + luogo); se c'è già aggiorna solo i campi descrittivi.
+     * Su un evento esistente non tocca mai `attendees_count` (lo tengono allineato le iscrizioni reali), `slug` (URL già
+     * condivisi) né `status` (la pubblicazione la decide l'organizzatore). Lo stato del JSON (`upcoming`, `completed`…)
+     * descrive l'evento (`event_status`), non la pubblicazione: un evento nuovo diventa `published`, o `draft`/`pending` se
+     * il JSON lo dice esplicitamente.
+     *
      * @param  array<string, mixed>  $item
+     *
+     * @see Modules/Meetup/docs/event-seeding.md
      */
     protected function processSingleEvent(array $item, string $locale): Event
     {
@@ -146,42 +157,41 @@ class ImportEventsFromJsonAction
             default => EventStatus::SCHEDULED,
         };
 
-        // Handle Schema.org format (start_date as ISO 8601)
-        $startDateVal = $item['start_date'] ?? null;
-        if (! empty($startDateVal) && is_string($startDateVal)) {
-            $start = $this->parseIsoDate($startDateVal);
-        }
-        $endDateVal = $item['end_date'] ?? null;
-        if (! empty($endDateVal) && is_string($endDateVal)) {
-            $end = $this->parseIsoDate($endDateVal);
+        $event = Event::query()->firstOrNew([
+            'title' => $item['title'] ?? null,
+            'start_date' => $start,
+            'location' => $item['location'] ?? null,
+        ]);
+
+        $event->fill([
+            'description' => $item['description'] ?? null,
+            'in_language' => $item['in_language'] ?? $locale,
+            'end_date' => $end,
+            'duration' => $this->duration($start, $end),
+            'event_status' => $eventStatus,
+            'event_attendance_mode' => $this->parseAttendanceMode(is_string($item['event_attendance_mode'] ?? null) ? $item['event_attendance_mode'] : null),
+            'max_attendees' => $this->integerValue($item['max_attendees'] ?? $item['attendees_max'] ?? 0) ?: 30,
+            'url' => $item['url'] ?? null,
+            'cover_image' => $item['image'] ?? null,
+            'offers' => $this->parseOffers($this->normalizeOffers($item['offers'] ?? null)),
+            'meta_data' => [
+                'organizer' => $item['organizer'] ?? null,
+                'schema_original' => $item,
+            ],
+        ]);
+
+        if (! $event->exists) {
+            $event->fill([
+                // Il booted() del modello rende lo slug unico (Event::uniqueSlug).
+                'slug' => Str::slug($this->stringValue($item['title'] ?? null, 'event')),
+                'status' => in_array($status, ['draft', 'pending'], true) ? $status : 'published',
+                'attendees_count' => $this->integerValue($item['attendees_count'] ?? $item['attendees_current'] ?? 0),
+            ]);
         }
 
-        return Event::updateOrCreate(
-            [
-                'title' => $item['title'] ?? null,
-                'start_date' => $start,
-                'location' => $item['location'] ?? null,
-            ],
-            [
-                'description' => $item['description'] ?? null,
-                'in_language' => $item['in_language'] ?? $locale,
-                'end_date' => $end,
-                'duration' => $this->duration($start, $end),
-                'status' => $status,
-                'event_status' => $eventStatus,
-                'event_attendance_mode' => $this->parseAttendanceMode(is_string($item['event_attendance_mode'] ?? null) ? $item['event_attendance_mode'] : null),
-                'attendees_count' => $this->integerValue($item['attendees_count'] ?? $item['attendees_current'] ?? 0),
-                'max_attendees' => $this->integerValue($item['max_attendees'] ?? $item['attendees_max'] ?? 0) ?: 30,
-                'url' => $item['url'] ?? null,
-                'cover_image' => $item['image'] ?? null,
-                'slug' => $this->generateSlug($this->stringValue($item['title'] ?? null, 'event')),
-                'offers' => $this->parseOffers($this->normalizeOffers($item['offers'] ?? null)),
-                'meta_data' => [
-                    'organizer' => $item['organizer'] ?? null,
-                    'schema_original' => $item,
-                ],
-            ]
-        );
+        $event->save();
+
+        return $event;
     }
 
     /**
@@ -315,23 +325,5 @@ class ImportEventsFromJsonAction
             'priceCurrency' => $offers['priceCurrency'] ?? 'EUR',
             'availability' => $offers['availability'] ?? null,
         ];
-    }
-
-    /**
-     * Generate a unique slug from title.
-     */
-    private function generateSlug(string $title): string
-    {
-        $slug = Str::slug($title);
-        $originalSlug = $slug;
-        $counter = 1;
-
-        // Ensure unique slug
-        while (Event::where('slug', $slug)->exists()) {
-            $slug = $originalSlug.'-'.$counter;
-            $counter++;
-        }
-
-        return $slug;
     }
 }

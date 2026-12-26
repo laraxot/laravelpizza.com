@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Modules\Activity\Models\Activity;
 use Modules\Gdpr\Actions\Consent\RevokeGdprConsentsAction;
+use Modules\Gdpr\Contracts\DeletesOwnAccountContract;
 use Modules\Gdpr\Models\Consent;
 use Modules\Gdpr\Models\Treatment;
 use Modules\User\Actions\Auth\RevokeUserAccessAction;
@@ -28,11 +29,18 @@ use Spatie\QueueableAction\QueueableAction;
  * registrati come tali; i log di activity vengono soft-deleted insieme all'utente.
  *
  * @contract docs/contracts/delete-account-action.md
+ *
+ * @see Modules/Gdpr/docs/contracts/delete-account-action.md
  */
 class DeleteAccountAction
 {
     use QueueableAction;
 
+    /**
+     * La rotta delega al `DeletesOwnAccountContract` del progetto, se legato: stessa cancellazione completa della pagina profilo.
+     *
+     * @see Modules/Gdpr/docs/contracts/delete-account-action.md
+     */
     public function __invoke(Request $request): RedirectResponse
     {
         $user = Auth::user();
@@ -54,7 +62,11 @@ class DeleteAccountAction
         ]);
         $reason = (string) ($validated['reason'] ?? '');
 
-        $this->execute($user, $reason);
+        if (app()->bound(DeletesOwnAccountContract::class)) {
+            app(DeletesOwnAccountContract::class)->execute($user, $reason);
+        } else {
+            $this->execute($user, $reason);
+        }
 
         return redirect('/'.app()->getLocale())
             ->with('status', 'gdpr::account.flash.account_deleted');

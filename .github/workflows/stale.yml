@@ -1,5 +1,7 @@
 name: Mark stale issues and pull requests
 
+# Le issue di backlog pianificate nelle milestone restano aperte anche senza attività: il bot le marca al massimo come
+# "stale", non le chiude mai (days-before-issue-close: -1) e salta del tutto quelle con milestone. Le PR inattive si chiudono.
 on:
   schedule:
   - cron: "30 1 * * *"
@@ -15,10 +17,12 @@ jobs:
     - uses: actions/stale@v11
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
-        stale-issue-message: 'This issue is stale because it has been open 30 days with no activity. Remove stale label or comment or this will be closed in 5 days.'
+        stale-issue-message: 'This issue has had no activity for 30 days. It stays open: comment or remove the label to clear it.'
         stale-pr-message: 'This PR is stale because it has been open 45 days with no activity. Remove stale label or comment or this will be closed in 10 days.'
         stale-issue-label: 'no-issue-activity'
         stale-pr-label: 'no-pr-activity'
         days-before-stale: 30
-        days-before-close: 5
+        days-before-pr-stale: 45
+        days-before-issue-close: -1
         days-before-pr-close: 10
+        exempt-all-milestones: true

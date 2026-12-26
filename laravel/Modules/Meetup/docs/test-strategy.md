@@ -292,3 +292,24 @@ Format:
 - Document complex test scenarios
 - Keep tests focused and readable
 
+
+## Test aggiunti dall'audit test/CI (26/12/2026)
+
+| File | Cosa prova |
+|---|---|
+| `tests/Feature/Admin/EventLifecycleTest.php` | capienza obbligatoria (vuota o 0) per salvare; conferma di eliminazione con il numero esatto di iscritti (regressione del conteggio a 0) e cancellazione delle iscrizioni; CSV iscritti (download, intestazione tradotta, `;`, neutralizzazione formule, data `Y-m-d H:i`); bozza → pubblicato dal pannello visibile in `/it/events`; **due iscrizioni contemporanee sull'ultimo posto** (gruppo `concurrency`) |
+| `tests/Feature/App/OperationsTest.php` | health check (due database, coda), scheduler (promemoria, battiti, pulizia giornaliera), log giornalieri |
+| `tests/Feature/ProfileEditPageTest.php` | anche la rotta Gdpr `/{lingua}/account/delete` libera i posti, anonimizza e blocca i promemoria |
+| `tests/Unit/Actions/Event/ImportEventsFromJsonActionTest.php` | il re-import non tocca contatore, slug e stato di pubblicazione |
+| `tests/Unit/SeedEventsTest.php` | riscritto in Pest dentro `DatabaseTransactions`: non lascia più 6 eventi nel database di test, valori letti dal JSON |
+
+Nota sul limite della chiave di rotta: `Event::getRouteKeyName()` è `slug`, anche per le pagine del pannello: nei test
+`livewire(EditEvent::class, ['record' => $event->slug])`, non l'id.
+
+### Concorrenza sull'ultimo posto
+
+Il test lancia due processi `php artisan tinker --env=testing` che aspettano lo stesso istante (`time_sleep_until`) e
+chiamano `RegisterAttendeeToEventAction` sullo stesso evento con `max_attendees = 1`. L'evento è creato su una connessione
+fuori da `DatabaseTransactions` (i figli devono vederlo) e cancellato nel `finally`. Atteso: un `OK`, un `Event is full`,
+una sola riga in `event_user`, `attendees_count = 1`. Verificato che senza `lockForUpdate()` il test fallisce. Solo con
+MySQL/MariaDB (su SQLite `lockForUpdate` non fa nulla, ma il lock del file serializza comunque le scritture).
