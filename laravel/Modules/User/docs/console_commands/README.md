@@ -88,17 +88,17 @@ Module assignment updated for admin@example.com
 ### AssignRoleCommand
 **Comando**: `user:assign-role`
 **Descrizione**: Assegnazione ruoli specifici
-**Documentazione**: [Dettagli](assign-role-command.md)
+**Documentazione**: Dettagli
 
 ### RemoveRoleCommand
 **Comando**: `user:remove-role`
 **Descrizione**: Rimozione ruoli specifici
-**Documentazione**: [Dettagli](remove-role-command.md)
+**Documentazione**: Dettagli
 
 ### SuperAdminCommand
 **Comando**: `user:super-admin`
 **Descrizione**: Gestione super admin
-**Documentazione**: [Dettagli](super-admin-command.md)
+**Documentazione**: Dettagli
 
 ## Architettura
 
@@ -223,12 +223,12 @@ Modules/User/
 ```
 
 ## Collegamenti
-- [Console Commands Philosophy](console-commands-philosophy.md)
+- Console Commands Philosophy
 - [User Models](../models/README.md)
-- [Role Management](../models/role-management.md)
+- Role Management
 - [README.md](../README.md)
 - [User Models](../models/README.md)
-- [Role Management](../models/role-management.md)
+- Role Management
 - [README.md](../README.md)
 
 ## Aggiornamenti Recenti

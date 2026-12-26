@@ -16,7 +16,7 @@ discussions: []
 
 ## Quick Start
 
-- [README.md](./README.md) - Panoramica modulo
+- README.md - Panoramica modulo
 
 ## Core Features
 
@@ -29,12 +29,12 @@ discussions: []
 
 ## Standards
 
-Vedi anche: [bashscripts/ai/.agents/docs/architecture-rules.md#critical-rules](../../../.agents/docs/critical-rules.md)
+Vedi anche: bashscripts/ai/.agents/docs/architecture-rules.md#critical-rules
 
 ## Collegamenti Correlati
-- [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
-- [Collegamenti Documentazione](../../../../../docs/collegamenti-documentazione.md)
-- [Standard di Documentazione](../../../../../docs/documentation_standards.md)
+- Documentazione Generale <nome progetto>
+- Collegamenti Documentazione
+- Standard di Documentazione
 - [Modulo Xot](../../Xot/docs/README.md)
 - [Modulo Lang](../../Lang/docs/README.md)
 - [Modulo UI](../../UI/docs/README.md)
@@ -42,49 +42,49 @@ Vedi anche: [bashscripts/ai/.agents/docs/architecture-rules.md#critical-rules](.
 ## Categorie Principali
 
 ### Architettura e Struttura
-- [README](./README.md) - Panoramica generale del modulo
-- [Architettura](./architecture/README.md) - Architettura generale del modulo
-- [Struttura](./structure.md) - Struttura delle directory e dei componenti
-- [Modelli](./data-models.md) - Documentazione dei modelli Eloquent
-- [Eventi](./events.md) - Eventi e listeners
+- README - Panoramica generale del modulo
+- Architettura - Architettura generale del modulo
+- Struttura - Struttura delle directory e dei componenti
+- Modelli - Documentazione dei modelli Eloquent
+- Eventi - Eventi e listeners
 
 ### Gestione Media
-- [Funzionalità Core](./core-functionality.md) - Funzionalità principali del modulo
-- [Upload File](./file-upload.md) - Sistema di upload file
-- [Ottimizzazione](./optimization.md) - Tecniche di ottimizzazione media
-- [Conversione Video](./video-conversion.md) - Sistema di conversione video
-- [Streaming Video](./video-streaming.md) - Funzionalità di streaming
-- [Gestione Sottotitoli](./subtitle-management.md) - Elaborazione sottotitoli
+- Funzionalità Core - Funzionalità principali del modulo
+- Upload File - Sistema di upload file
+- Ottimizzazione - Tecniche di ottimizzazione media
+- Conversione Video - Sistema di conversione video
+- Streaming Video - Funzionalità di streaming
+- Gestione Sottotitoli - Elaborazione sottotitoli
 
 ### Filament UI
-- [Risorse Filament](./filament-resources.md) - Componenti Filament Resources
-- [Pagine Filament](./filament-pages.md) - Componenti Filament Pages
-- [Azioni Filament](./filament-actions.md) - Azioni personalizzate
-- [Convenzioni Filament](./filament_extension_pattern.md) - Pattern di estensione per Filament
+- Risorse Filament - Componenti Filament Resources
+- Pagine Filament - Componenti Filament Pages
+- Azioni Filament - Azioni personalizzate
+- Convenzioni Filament - Pattern di estensione per Filament
 
 ### API e Integrazione
-- [API RESTful](./api.md) - API per la gestione media
-- [Integrazione CDN](./cdn-integration.md) - Integrazione con Content Delivery Network
-- [Servizi Esterni](./external-services.md) - Integrazione con servizi esterni
+- API RESTful - API per la gestione media
+- Integrazione CDN - Integrazione con Content Delivery Network
+- Servizi Esterni - Integrazione con servizi esterni
 
 ### Configurazione
-- [Struttura Config](./config_structure.md) - Struttura dei file di configurazione
-- [Configurazione Upload](./upload-config.md) - Configurazione sistema upload
-- [Principi di Configurazione](./configurations_usage_principles.md) - Principi per l'utilizzo delle configurazioni
+- Struttura Config - Struttura dei file di configurazione
+- Configurazione Upload - Configurazione sistema upload
+- Principi di Configurazione - Principi per l'utilizzo delle configurazioni
 
 ### Pattern e Architettura
-- [Pattern Factory](./factory_pattern_analysis.md) - Analisi del pattern Factory
-- [Risoluzione Dinamica delle Classi](./dynamic_class_resolution.md) - Pattern di risoluzione dinamica delle classi
-- [Queueable Actions](./queueable-action.md) - Utilizzo di Spatie Queueable Actions
+- Pattern Factory - Analisi del pattern Factory
+- Risoluzione Dinamica delle Classi - Pattern di risoluzione dinamica delle classi
+- Queueable Actions - Utilizzo di Spatie Queueable Actions
 
 ### Standard e Traduzioni
-- [Convenzioni di Naming](./naming_conventions.md) - Standard per i nomi di file e classi
-- [Traduzioni](./translations.md) - Sistema di traduzioni
-- [Standard Traduzioni](./translation_standards.md) - Standard per le chiavi di traduzione
+- Convenzioni di Naming - Standard per i nomi di file e classi
+- Traduzioni - Sistema di traduzioni
+- Standard Traduzioni - Standard per le chiavi di traduzione
 
 ### Testing e Qualità
-- [PHPStan Level 10](./phpstan_level10_fixes.md) - Correzioni per PHPStan Level 10
-- [Testing](./testing.md) - Strategie e approcci per il testing
+- PHPStan Level 10 - Correzioni per PHPStan Level 10
+- Testing - Strategie e approcci per il testing
 
 ## Linee Guida per l'Implementazione
 
@@ -130,32 +130,32 @@ Implementare una gestione robusta degli errori per gestire i fallimenti nell'upl
 ## Sottocartelle
 
 ### Actions
-- [Index](./actions/index.md) - Indice della documentazione sulle azioni
+- Index - Indice della documentazione sulle azioni
 
 ### Architettura
-- [Index](./architecture/index.md) - Indice della documentazione sull'architettura
+- Index - Indice della documentazione sull'architettura
 
 ### Conversions
-- [Index](./conversions/index.md) - Indice della documentazione sulle conversioni
+- Index - Indice della documentazione sulle conversioni
 
 ### Filament
-- [Index](./filament/index.md) - Indice della documentazione sui componenti Filament
+- Index - Indice della documentazione sui componenti Filament
 
 ### Performance
-- [Index](./performance/index.md) - Indice della documentazione sulle ottimizzazioni
+- Index - Indice della documentazione sulle ottimizzazioni
 
 ### PHPStan
-- [Index](./phpstan/index.md) - Indice della documentazione PHPStan
+- Index - Indice della documentazione PHPStan
 
 ### Support
-- [Index](./support/index.md) - Indice della documentazione sui componenti di supporto
+- Index - Indice della documentazione sui componenti di supporto
 
 ## Collegamenti alla Documentazione Correlata
-- [Panoramica Architettura](./architecture.md)
-- [Funzionalità Core](./core-functionality.md)
-- [Gestione File](./file-management.md)
-- [Ottimizzazione](./optimization-analysis.md)
-- [Troubleshooting](./troubleshooting.md)
+- Panoramica Architettura
+- Funzionalità Core
+- Gestione File
+- Ottimizzazione
+- Troubleshooting
 
 ## Note sulla Manutenzione
 Questa documentazione viene aggiornata regolarmente. Prima di apportare modifiche al codice, consultare la documentazione pertinente e aggiornare i documenti correlati.
@@ -164,7 +164,7 @@ Questa documentazione viene aggiornata regolarmente. Prima di apportare modifich
 - **Gennaio 2025**: Risoluzione sistematica di tutti i conflitti Git nei file di documentazione
 - Il file `lang/it/media_theme.php` è stato risolto manualmente mantenendo PSR-12, strict_types, array short syntax e solo chiavi effettive, come richiesto dagli standard PHPStan livello 10
 - **Filosofia di risoluzione**: Approccio olistico con analisi manuale approfondita, mantenimento integrità architetturale, documentazione bidirezionale aggiornata
-- Vedi anche: [../../../../../docs/README.md](../../../../../docs/README.md)
+- Vedi anche: ../../../../../docs/README.md
 - Per dettagli sulle scelte architetturali e funzionali, consultare la doc globale e la sezione "Standard e Traduzioni".
 
 ---
@@ -197,9 +197,9 @@ Questo documento serve come indice centrale per il modulo Media, fornendo una gu
 - **Watermark Automatico**: Applicazione automatica di watermark sui media
 
 ## Collegamenti Correlati
-- [Documentazione Generale <nome progetto>](../../../../../docs/README.md)
-- [Collegamenti Documentazione](../../../../../docs/collegamenti-documentazione.md)
-- [Standard di Documentazione](../../../../../docs/documentation_standards.md)
+- Documentazione Generale <nome progetto>
+- Collegamenti Documentazione
+- Standard di Documentazione
 - [Modulo Xot](../../Xot/docs/README.md)
 - [Modulo Lang](../../Lang/docs/README.md)
 - [Modulo UI](../../UI/docs/README.md)
@@ -207,49 +207,49 @@ Questo documento serve come indice centrale per il modulo Media, fornendo una gu
 ## Categorie Principali
 
 ### Architettura e Struttura
-- [README](README.md) - Panoramica generale del modulo
-- [Architettura](./architecture/README.md) - Architettura generale del modulo
-- [Struttura](./structure.md) - Struttura delle directory e dei componenti
-- [Modelli](./data-models.md) - Documentazione dei modelli Eloquent
-- [Eventi](./events.md) - Eventi e listeners
+- README - Panoramica generale del modulo
+- Architettura - Architettura generale del modulo
+- Struttura - Struttura delle directory e dei componenti
+- Modelli - Documentazione dei modelli Eloquent
+- Eventi - Eventi e listeners
 
 ### Gestione Media
-- [Funzionalità Core](./core-functionality.md) - Funzionalità principali del modulo
-- [Upload File](./file-upload.md) - Sistema di upload file
-- [Ottimizzazione](./optimization.md) - Tecniche di ottimizzazione media
-- [Conversione Video](./video-conversion.md) - Sistema di conversione video
-- [Streaming Video](./video-streaming.md) - Funzionalità di streaming
-- [Gestione Sottotitoli](./subtitle-management.md) - Elaborazione sottotitoli
+- Funzionalità Core - Funzionalità principali del modulo
+- Upload File - Sistema di upload file
+- Ottimizzazione - Tecniche di ottimizzazione media
+- Conversione Video - Sistema di conversione video
+- Streaming Video - Funzionalità di streaming
+- Gestione Sottotitoli - Elaborazione sottotitoli
 
 ### Filament UI
-- [Risorse Filament](./filament-resources.md) - Componenti Filament Resources
-- [Pagine Filament](./filament-pages.md) - Componenti Filament Pages
-- [Azioni Filament](./filament-actions.md) - Azioni personalizzate
-- [Convenzioni Filament](./filament_extension_pattern.md) - Pattern di estensione per Filament
+- Risorse Filament - Componenti Filament Resources
+- Pagine Filament - Componenti Filament Pages
+- Azioni Filament - Azioni personalizzate
+- Convenzioni Filament - Pattern di estensione per Filament
 
 ### API e Integrazione
-- [API RESTful](./api.md) - API per la gestione media
-- [Integrazione CDN](./cdn-integration.md) - Integrazione con Content Delivery Network
-- [Servizi Esterni](./external-services.md) - Integrazione con servizi esterni
+- API RESTful - API per la gestione media
+- Integrazione CDN - Integrazione con Content Delivery Network
+- Servizi Esterni - Integrazione con servizi esterni
 
 ### Configurazione
-- [Struttura Config](./config_structure.md) - Struttura dei file di configurazione
-- [Configurazione Upload](./upload-config.md) - Configurazione sistema upload
-- [Principi di Configurazione](./configurations_usage_principles.md) - Principi per l'utilizzo delle configurazioni
+- Struttura Config - Struttura dei file di configurazione
+- Configurazione Upload - Configurazione sistema upload
+- Principi di Configurazione - Principi per l'utilizzo delle configurazioni
 
 ### Pattern e Architettura
-- [Pattern Factory](./factory_pattern_analysis.md) - Analisi del pattern Factory
-- [Risoluzione Dinamica delle Classi](./dynamic_class_resolution.md) - Pattern di risoluzione dinamica delle classi
-- [Queueable Actions](./queueable-action.md) - Utilizzo di Spatie Queueable Actions
+- Pattern Factory - Analisi del pattern Factory
+- Risoluzione Dinamica delle Classi - Pattern di risoluzione dinamica delle classi
+- Queueable Actions - Utilizzo di Spatie Queueable Actions
 
 ### Standard e Traduzioni
-- [Convenzioni di Naming](./naming_conventions.md) - Standard per i nomi di file e classi
-- [Traduzioni](./translations.md) - Sistema di traduzioni
-- [Standard Traduzioni](./translation_standards.md) - Standard per le chiavi di traduzione
+- Convenzioni di Naming - Standard per i nomi di file e classi
+- Traduzioni - Sistema di traduzioni
+- Standard Traduzioni - Standard per le chiavi di traduzione
 
 ### Testing e Qualità
-- [PHPStan Level 10](./phpstan_level10_fixes.md) - Correzioni per PHPStan Level 10
-- [Testing](./testing.md) - Strategie e approcci per il testing
+- PHPStan Level 10 - Correzioni per PHPStan Level 10
+- Testing - Strategie e approcci per il testing
 
 ## Linee Guida per l'Implementazione
 
@@ -267,21 +267,21 @@ Modulo: Media
 <!-- auto-generato: elencare i file .md presenti -->
 ---
 Doc verificati e presenti in `docs/` utili per approfondimenti puntuali (non un indice esaustivo):
-- [structure.md](./structure.md)
-- [data-models.md](./data-models.md)
-- [core-functionality.md](./core-functionality.md)
-- [file-management-architecture.md](./file-management-architecture.md)
-- [phpstan_level10_fixes.md](./phpstan_level10_fixes.md) / [phpstan-report.md](./phpstan-report.md)
-- [testing.md](./testing.md)
-- [troubleshooting.md](./troubleshooting.md)
+- structure.md
+- data-models.md
+- core-functionality.md
+- file-management-architecture.md
+- phpstan_level10_fixes.md / phpstan-report.md
+- testing.md
+- troubleshooting.md
 - [wiki/index.md](./wiki/index.md)
 
 ## Contenuto fuso da `index.md`
 
 # Indice — Media
 
-- [Purpose](./purpose.md)
-- [BMAD](./bmad/00-index.md)
+- Purpose
+- BMAD
 - [ECC](./ecc/00-index.md)
-- [Audit](./bmad/audit.md)
-- [Piano di miglioramento](./bmad/piano-miglioramento.md)
+- Audit
+- Piano di miglioramento

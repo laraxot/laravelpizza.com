@@ -19,8 +19,8 @@ Questo README e' l'**unico indice** della cartella `docs/` del modulo (i vecchi 
 | Story BMAD del modulo | [stories/](./stories/) · [bmad/stories/](./bmad/stories/) |
 | Audit qualita' corrente | [stories/audit-qualita.story.md](stories/0084-audit-qualita.story.md) |
 | Wiki (concetti, decisioni, troubleshooting) | [wiki/](./wiki/) |
-| Roadmap | [roadmap.md](./roadmap.md) |
-| Storico / documenti superati | [legacy/](./legacy/) |
+| Roadmap | roadmap.md |
+| Storico / documenti superati | legacy/ |
 
 Regole sui nomi: kebab-case, **nessuna data nel nome** di file o cartelle (la data va nel frontmatter `created:`/`updated:`).
 
@@ -63,9 +63,9 @@ Modules\User\Models\Tenant
 
 ## Collegamenti
 
-- [Documentazione Root](../../../docs/USER_MODULE.md)
-- [Regole Trait](./traits.md)
-- [Filament Resources](./filament/)
+- Documentazione Root
+- Regole Trait
+- Filament Resources
 
 ## Backlinks
 
@@ -76,7 +76,7 @@ Modules\User\Models\Tenant
 ## Architectural Rules — Violations Fixed
 
 ### Module Directory Structure Standard
-In compliance with the [Global Rule](../../../../docs/wiki/rules/module-root-php-folders-forbidden.md), all root-level capitalized directories (`Actions/`, `Application/`, `Database/`, `Events/`, `Listeners/`) have been moved into `app/` or renamed to lowercase `database/`.
+In compliance with the Global Rule, all root-level capitalized directories (`Actions/`, `Application/`, `Database/`, `Events/`, `Listeners/`) have been moved into `app/` or renamed to lowercase `database/`.
 - **app/**: Home for all PHP functional code (mapped via PSR-4).
 - **database/**: Strictly lowercase for migrations/factories/seeders.
 
@@ -86,7 +86,7 @@ In compliance with the [Global Rule](../../../../docs/wiki/rules/module-root-php
 |-------|------|
 | Procedura / saturazione host | [11-phpstan.md](../../../../bashscripts/docs/prompts/11-phpstan.md) |
 | Story zero errori User | [stories/phpstan-zero-errors-user.story.md](stories/0130-phpstan-zero-errors-user.story.md) |
-| Snapshot compliance | [phpstan-compliance.md](./phpstan-compliance.md) |
+| Snapshot compliance | phpstan-compliance.md |
 | Decine di `phpstan-*.md` in docs/ | **storici** — non SSoT; non aggiungere file con date nel nome |
 
 Memoria: `php -d memory_limit=-1 ./vendor/bin/phpstan analyse [target] --memory-limit=-1` (da `laravel/`). Non lanciare `analyse Modules` se host saturo.
@@ -98,8 +98,8 @@ Per evitare crash dei parallel workers su analisi massive, usare sempre:
 
 **Owner schema = WorkOrder** (`main_module`), non User:
 
-- [profile-schema-ownership.md](../WorkOrder/docs/profile-schema-ownership.md)
-- [wiki/concepts/profile-migration-uuid-contract.md](./wiki/concepts/profile-migration-uuid-contract.md)
+- profile-schema-ownership.md
+- wiki/concepts/profile-migration-uuid-contract.md
 - Migrazione canonica: `WorkOrder/database/migrations/2026_07_27_111500_create_profiles_table.php`
 - Duplicati User archiviati in `database/migrations/_bak/*.merged`
 
@@ -107,13 +107,13 @@ Per evitare crash dei parallel workers su analisi massive, usare sempre:
 
 - `laravel/config/permission.php` → nomi pivot **singolari** (`model_has_role`, …)
 - Vietato modificare `table_names` o hardcodare nomi tabella in migrazioni/modelli
-- [wiki/concepts/spatie-permission-table-names.md](./wiki/concepts/spatie-permission-table-names.md)
-- [wiki/concepts/spatie-permission-migration-no-table-name.md](./wiki/concepts/spatie-permission-migration-no-table-name.md)
+- wiki/concepts/spatie-permission-table-names.md
+- wiki/concepts/spatie-permission-migration-no-table-name.md
 
 ### No Log calls in production code
 `Log::info()`, `Log::debug()`, `Log::error()` are forbidden in Actions, Models, Services, and Widgets.
 Found and removed from `RegisterWidget`. Laravel logs unhandled exceptions automatically.
-See: [no-log-in-production.md](./no-log-in-production.md)
+See: no-log-in-production.md
 
 ### Git merge conflicts in migrations
 46 migration files in `database/migrations/` had unresolved conflict markers .
@@ -130,16 +130,16 @@ Rule: never commit files with conflict markers. Fix immediately when found.
 
 ## Standard Rules & Workflow
 
-- [[BMAD Method](../../../../docs/wiki/concepts/bmad-method.md)]
+- [BMAD Method]
 - [[Context Engineering](../../../../bashscripts/ai/wiki/concepts/context-token-optimization.md#context-engineering)]
-- [[LLM Wiki Governance](../../../../docs/wiki/concepts/llm-wiki-governance.md)]
+- [LLM Wiki Governance]
 
 ## Documentation
 
-- [On-Demand Pattern](./on-demand-pattern.md) — Pattern per caricamento efficiente
-- [QMD Setup](./qmd-setup.md) — Configurazione ricerca locale
-- [Performance](./performance-optimization.md) — Metriche e best practice
-- [Project Structure](./project-structure.md) — Directory layout
+- On-Demand Pattern — Pattern per caricamento efficiente
+- QMD Setup — Configurazione ricerca locale
+- Performance — Metriche e best practice
+- Project Structure — Directory layout
 
 ---
 
@@ -253,8 +253,8 @@ public function getMobileDeviceTokens(): Collection
 4. **PHPDoc Precision**: Usare `non-empty-string` quando appropriato, non solo `string`
 
 ### Documentazione Correlata
-- [PHPStan Level 10 Success](../../../docs/phpstan-level-10-success.md) - Achievement generale progetto
-- [Xot PHPStan Patterns](../../Xot/docs/phpstan-patterns-dec-2025.md) - Pattern comuni
+- PHPStan Level 10 Success - Achievement generale progetto
+- Xot PHPStan Patterns - Pattern comuni
 
 ---
 
@@ -1157,36 +1157,36 @@ test('user can switch teams', function () {
 ## 📚 Documentation Index
 
 ### Architecture
-- [User Model Architecture](./architecture/user-model.md) - User model design
-- [Permission System](./architecture/permission-system.md) - RBAC architecture
-- [Multi-Tenancy](./architecture/multi-tenancy.md) - Tenant isolation
-- [Team System](./architecture/teams.md) - Team collaboration
+- User Model Architecture - User model design
+- Permission System - RBAC architecture
+- Multi-Tenancy - Tenant isolation
+- Team System - Team collaboration
 
 ### Authentication
-- [Authentication Flow](./auth/authentication-flow.md) - Login/logout process
-- [OAuth Integration](./auth/oauth.md) - Social login setup
-- [SSO Integration](./auth/sso.md) - Single Sign-On
-- [Two-Factor Auth](./auth/2fa.md) - 2FA implementation
+- Authentication Flow - Login/logout process
+- OAuth Integration - Social login setup
+- SSO Integration - Single Sign-On
+- Two-Factor Auth - 2FA implementation
 
 ### Authorization
-- [Roles & Permissions](./authorization/roles-permissions.md) - RBAC guide
-- [Policies](./authorization/policies.md) - Policy-based authorization
-- [Permission Checking](./authorization/checking.md) - How to check permissions
+- Roles & Permissions - RBAC guide
+- Policies - Policy-based authorization
+- Permission Checking - How to check permissions
 
 ### Development
-- [Creating User Types](./development/user-types.md) - STI implementation
-- [Custom Authentication](./development/custom-auth.md) - Custom auth methods
-- [API Integration](./development/api.md) - API usage guide
+- Creating User Types - STI implementation
+- Custom Authentication - Custom auth methods
+- API Integration - API usage guide
 
 ### Security
-- [Security Best Practices](./security/best-practices.md) - Security guidelines
-- [Password Policies](./security/passwords.md) - Password requirements
-- [Audit Logging](./security/audit-log.md) - Security audit trail
+- Security Best Practices - Security guidelines
+- Password Policies - Password requirements
+- Audit Logging - Security audit trail
 
 ### Troubleshooting
-- [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
-- [FAQ](./troubleshooting/faq.md) - Frequently asked questions
+- Common Issues - Frequently encountered problems
+- Login Component Troubleshooting - Login widget issues
+- FAQ - Frequently asked questions
 
 ---
 
@@ -1204,7 +1204,7 @@ test('user can switch teams', function () {
 - **Fixed**: File locking pattern implementation
 - **Improved**: Security alert widgets
 
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
+See CHANGELOG.md for full history.
 
 ---
 
@@ -1222,7 +1222,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for full history.
 - Social login enhancements
 - Advanced audit reporting
 
-See [roadmap.md](./roadmap.md) for details.
+See roadmap.md for details.
 
 ---
 
@@ -1235,8 +1235,8 @@ See [roadmap.md](./roadmap.md) for details.
 - [Tenant Module](../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation
-- [CLAUDE.md](../../../claude.md) - Project architecture
-- [Security Guidelines](../../../../docs/SECURITY.md)
+- CLAUDE.md - Project architecture
+- Security Guidelines
 
 ### External Resources
 - [Laravel Authentication](https://laravel.com/docs/12.x/authentication)
@@ -1348,8 +1348,8 @@ public function getMobileDeviceTokens(): Collection
 4. **PHPDoc Precision**: Usare `non-empty-string` quando appropriato, non solo `string`
 
 ### Documentazione Correlata
-- [PHPStan Level 10 Success](../../../docs/phpstan-level-10-success.md) - Achievement generale progetto
-- [Xot PHPStan Patterns](../../Xot/docs/phpstan-patterns-dec-2025.md) - Pattern comuni
+- PHPStan Level 10 Success - Achievement generale progetto
+- Xot PHPStan Patterns - Pattern comuni
 
 ---
 
@@ -2252,36 +2252,36 @@ test('user can switch teams', function () {
 ## 📚 Documentation Index
 
 ### Architecture
-- [User Model Architecture](./architecture/user-model.md) - User model design
-- [Permission System](./architecture/permission-system.md) - RBAC architecture
-- [Multi-Tenancy](./architecture/multi-tenancy.md) - Tenant isolation
-- [Team System](./architecture/teams.md) - Team collaboration
+- User Model Architecture - User model design
+- Permission System - RBAC architecture
+- Multi-Tenancy - Tenant isolation
+- Team System - Team collaboration
 
 ### Authentication
-- [Authentication Flow](./auth/authentication-flow.md) - Login/logout process
-- [OAuth Integration](./auth/oauth.md) - Social login setup
-- [SSO Integration](./auth/sso.md) - Single Sign-On
-- [Two-Factor Auth](./auth/2fa.md) - 2FA implementation
+- Authentication Flow - Login/logout process
+- OAuth Integration - Social login setup
+- SSO Integration - Single Sign-On
+- Two-Factor Auth - 2FA implementation
 
 ### Authorization
-- [Roles & Permissions](./authorization/roles-permissions.md) - RBAC guide
-- [Policies](./authorization/policies.md) - Policy-based authorization
-- [Permission Checking](./authorization/checking.md) - How to check permissions
+- Roles & Permissions - RBAC guide
+- Policies - Policy-based authorization
+- Permission Checking - How to check permissions
 
 ### Development
-- [Creating User Types](./development/user-types.md) - STI implementation
-- [Custom Authentication](./development/custom-auth.md) - Custom auth methods
-- [API Integration](./development/api.md) - API usage guide
+- Creating User Types - STI implementation
+- Custom Authentication - Custom auth methods
+- API Integration - API usage guide
 
 ### Security
-- [Security Best Practices](./security/best-practices.md) - Security guidelines
-- [Password Policies](./security/passwords.md) - Password requirements
-- [Audit Logging](./security/audit-log.md) - Security audit trail
+- Security Best Practices - Security guidelines
+- Password Policies - Password requirements
+- Audit Logging - Security audit trail
 
 ### Troubleshooting
-- [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
-- [FAQ](./troubleshooting/faq.md) - Frequently asked questions
+- Common Issues - Frequently encountered problems
+- Login Component Troubleshooting - Login widget issues
+- FAQ - Frequently asked questions
 
 ---
 
@@ -2299,7 +2299,7 @@ test('user can switch teams', function () {
 - **Fixed**: File locking pattern implementation
 - **Improved**: Security alert widgets
 
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
+See CHANGELOG.md for full history.
 
 ---
 
@@ -2317,7 +2317,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for full history.
 - Social login enhancements
 - Advanced audit reporting
 
-See [roadmap.md](./roadmap.md) for details.
+See roadmap.md for details.
 
 ---
 
@@ -2330,8 +2330,8 @@ See [roadmap.md](./roadmap.md) for details.
 - [Tenant Module](../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation
-- [CLAUDE.md](../../../claude.md) - Project architecture
-- [Security Guidelines](../../../../docs/SECURITY.md)
+- CLAUDE.md - Project architecture
+- Security Guidelines
 
 ### External Resources
 - [Laravel Authentication](https://laravel.com/docs/12.x/authentication)
@@ -2359,4 +2359,4 @@ See [roadmap](./product/roadmap/README.md) for details.
 
 ### Project Documentation
 - [CLAUDE.md](../../../../CLAUDE.md) - Project architecture
-- [Security Guidelines](../../../../docs/security.md)
+- Security Guidelines

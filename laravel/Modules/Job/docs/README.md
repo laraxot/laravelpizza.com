@@ -19,7 +19,7 @@ related:
 
 Cartella `docs/` del modulo Job: documentazione a livello modulo. Per la panoramica
 del modulo vedi il [README del modulo](../README.md); per la navigazione vedi
-l'[indice](00-index.md).
+l'indice.
 
 ## Panoramica
 
@@ -58,16 +58,16 @@ questo file, non esistono nel modulo.
 
 ## Collegamenti
 
-- [Architettura](./architecture.md)
-- [Inventario Livewire e widget Filament](./bmad/livewire-inventory.md)
+- Architettura
+- Inventario Livewire e widget Filament
 - [Xot base](../../Xot/docs/README.md)
-- [Notify](../../Notify/docs/readme.md) per le notifiche di fallimento job
+- Notify per le notifiche di fallimento job
 - [Activity](../../Activity/docs/README.md) per il log di esecuzione
 
 ## Stories
 
-- [02 Job - risoluzione marker di merge (2026-10)](stories/0002-job-merge-conflict-resolution.story.md)
-- [2026-10-06 PHPStan cleanup - Job](./stories/2026-10-06-phpstan-cleanup-job.story.md) | [dev](./stories/2026-10-06-phpstan-cleanup-job.dev.md)
+- 02 Job - risoluzione marker di merge (2026-10)
+- 2026-10-06 PHPStan cleanup - Job | dev
 
 ## Stato dell'organizzazione della cartella
 
@@ -105,7 +105,7 @@ Core module for the FixCity Platform.
 | Lingua | Link |
 |--------|------|
 | 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
+| 🇬🇧 Business card | docs/readme-en.md |
+| 📚 Wiki tecnica | ./docs/wiki/ |
 
 **Modulo** `Job` · **Laraxot** · **FixCity Platform** · PHPStan 10 · Filament 5

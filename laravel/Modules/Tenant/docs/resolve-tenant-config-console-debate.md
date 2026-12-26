@@ -263,10 +263,10 @@ php -l Modules/Tenant/app/Actions/Config/ResolveTenantConfigValueAction.php
 
 ## 🔗 References
 
-- [Multi-Tenant Architecture](./modular-monolith-architecture.md)
-- [DRY + KISS Analysis](./dry-kiss-analysis.md)
+- Multi-Tenant Architecture
+- DRY + KISS Analysis
 - [Laravel Queue Documentation](https://laravel.com/docs/queues)
-- [Tenant Core Functionality](./core-functionality.md)
+- Tenant Core Functionality
 
 ---
 

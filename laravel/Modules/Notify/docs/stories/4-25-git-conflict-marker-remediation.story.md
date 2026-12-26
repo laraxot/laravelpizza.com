@@ -150,7 +150,7 @@ Classi, nell'ordine in cui si sono chiuse:
 | blocchi annidati identici, uno vuoto o contenuto nell'altro | la maggior parte dei file con 3+ blocchi | si risolve il blocco piu' interno e si ripete |
 | solo data diversa | righe `updated:` nel corpo | data piu' recente |
 | solo maiuscole diverse nei link (`AGENTS.md` / `agents.md`) | indici e guide | vale il lato i cui file esistono; a parita' il remoto |
-| elenco di link `- [testo](percorso)` | sezioni "Riferimenti" | unione per testo del link; a parita' di testo vale il percorso che esiste |
+| elenco di link `- testo` | sezioni "Riferimenti" | unione per testo del link; a parita' di testo vale il percorso che esiste |
 | paragrafo `npm run copy` | guide del tema | vale `public_html/themes/<Tema>` symlink a `laravel/Themes/<Tema>/public` (come in `CLAUDE.md`); le righe `(npm run copy obsoleto)` sono residui di una sostituzione sbagliata |
 
 Restano a mano 38 file (versioni diverse dello stesso documento: contratti `contracts/*-action.md`, indici generati `ai-agents/project-docs-index.md`,

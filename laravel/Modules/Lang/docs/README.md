@@ -333,7 +333,7 @@ php -d memory_limit=-1 ./vendor/bin/phpstan analyse --level=max Modules/Lang
 - [Xot - Framework Base](../../Xot/docs/README.md) — Always dependency
 - [User - Authentication](../../User/docs/README.md) — For user-facing strings
 - [Cms - Content](../../Cms/docs/README.md) — For content translations
-- [Notify - Notifications](../../Notify/docs/README.md) — For email translations
+- Notify - Notifications — For email translations
 
 ## Documenti Correlati
 
@@ -351,9 +351,9 @@ php -d memory_limit=-1 ./vendor/bin/phpstan analyse --level=max Modules/Lang
 
 ## Standard Rules & Workflow
 
-- [[BMAD Method](../../../../docs/wiki/concepts/bmad-method.md)]
+- [BMAD Method]
 - [[Context Engineering](../../../../bashscripts/ai/wiki/concepts/context-token-optimization.md#context-engineering)]
-- [[LLM Wiki Governance](../../../../docs/wiki/concepts/llm-wiki-governance.md)]
+- [LLM Wiki Governance]
 
 ---
 

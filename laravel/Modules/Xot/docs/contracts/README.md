@@ -21,7 +21,7 @@ Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
 
 ## Classi base
 
-- [Contratto delle classi XotBase](xotbase-classes.md) — cosa garantiscono a chi le estende, cosa pretendono in
+- Contratto delle classi XotBase — cosa garantiscono a chi le estende, cosa pretendono in
   cambio, le due trappole note (`registerConfig()` non ricorsiva, `tableUpdate()` che crea la tabella) e come si
   verifica una modifica che le tocca.
 
@@ -47,13 +47,13 @@ Chi cambia il comportamento aggiorna il contratto nello stesso commit.
 Ogni invariante ha un ID stabile nel formato `<OWNER>-<OPERAZIONE>-INV-<N>` e
 indica il group Pest omonimo. Il test dell'invariante usa
 `->group('<OWNER>-<OPERAZIONE>-INV-<N>')`, così la conferma mirata è
-`vendor/bin/pest --group=<ID>`. Il [template operativo](behavioral-contract-template.md)
+`vendor/bin/pest --group=<ID>`. Il template operativo
 contiene la tabella minima di mapping fra regola, group e test.
 
 ## Contratti
 
-- [Standard di authoring dei contratti](contract-authoring-standard.md)
-- [Template per Behavioral Contract](behavioral-contract-template.md) — IDs, gruppi Pest e comando di conferma
+- Standard di authoring dei contratti
+- Template per Behavioral Contract — IDs, gruppi Pest e comando di conferma
 - [ADR degli entrypoint di route vuoti](../adr/0036-route-entrypoints-canonical-empty.md) — gli entrypoint senza route
   restano presenti e delegano al percorso canonico senza registrare route.
 
@@ -61,7 +61,7 @@ contiene la tabella minima di mapping fra regola, group e test.
 
 # Indice contract — Xot
 
-Inventario dei contratti comportamentali del pacchetto **Xot**. Un contratto descrive un'operazione o un confine pubblico esistente; ogni invariante ha un ID stabile e, se esiste un test, un gruppo Pest con lo stesso ID. L'assenza di copertura è dichiarata, non sottintesa. Formato: [contract-authoring-standard](contract-authoring-standard.md), [README](README.md), decisione [ADR 0012](../adr/0012-behavioral-contract-governance.md).
+Inventario dei contratti comportamentali del pacchetto **Xot**. Un contratto descrive un'operazione o un confine pubblico esistente; ogni invariante ha un ID stabile e, se esiste un test, un gruppo Pest con lo stesso ID. L'assenza di copertura è dichiarata, non sottintesa. Formato: contract-authoring-standard, [README](README.md), decisione [ADR 0012](../adr/0012-behavioral-contract-governance.md).
 
 Verifica di un invariante: `rg -n "group\('<ID>'\)" laravel/Modules/Xot/tests`; esecuzione: `vendor/bin/pest --group=<ID>` da `laravel/`.
 
@@ -69,17 +69,17 @@ Verifica di un invariante: `rg -n "group\('<ID>'\)" laravel/Modules/Xot/tests`; 
 
 | Contract | Owner / classe | Invarianti | Stato copertura |
 |---|---|---|---|
-| [bootstrap-provider-registry](bootstrap-provider-registry.md) | `bootstrap/providers.php` (registro provider Laravel) | `BOOTSTRAP-PROVIDERS-001`, `BOOTSTRAP-PROVIDERS-002`, `BOOTSTRAP-PROVIDERS-003` | non coperto (nessun `group('...')` con questi ID in `Modules/Xot/tests`) |
-| [xotbase-classes](xotbase-classes.md) | famiglia `XotBase*` (`XotBaseResource`, `XotBaseModel`, `XotBasePolicy`, `XotBaseServiceProvider`, `XotBaseMigration`, `XotBaseTestCase`) | nessun ID dichiarato nel file | non coperto: contratto narrativo senza invarianti con ID |
+| bootstrap-provider-registry | `bootstrap/providers.php` (registro provider Laravel) | `BOOTSTRAP-PROVIDERS-001`, `BOOTSTRAP-PROVIDERS-002`, `BOOTSTRAP-PROVIDERS-003` | non coperto (nessun `group('...')` con questi ID in `Modules/Xot/tests`) |
+| xotbase-classes | famiglia `XotBase*` (`XotBaseResource`, `XotBaseModel`, `XotBasePolicy`, `XotBaseServiceProvider`, `XotBaseMigration`, `XotBaseTestCase`) | nessun ID dichiarato nel file | non coperto: contratto narrativo senza invarianti con ID |
 
 ## Documenti di metodo (non sono contract)
 
 Non contengono invarianti propri e non vanno contati come contract.
 
-- [contract-authoring-standard](contract-authoring-standard.md) — standard di authoring (tipo `standard`).
-- [behavioral-contract-template](behavioral-contract-template.md), [0000-template](0000-template.md), [_template](_template.md) — modelli; gli ID `MODULE-INV-1` e `<SCOPE>-INV-1` sono segnaposto, **non coperto** e da non citare.
+- contract-authoring-standard — standard di authoring (tipo `standard`).
+- behavioral-contract-template, [0000-template](0000-template.md), _template — modelli; gli ID `MODULE-INV-1` e `<SCOPE>-INV-1` sono segnaposto, **non coperto** e da non citare.
 - [README](README.md) — convenzioni storiche del pacchetto.
-- [Regola Action Behavioral Contract](../rules/action-behavioral-contract.md) — quando il contract è obbligatorio.
+- Regola Action Behavioral Contract — quando il contract è obbligatorio.
 
 ## Stato di copertura
 
@@ -100,5 +100,5 @@ Nessun contract nuovo in questo giro. Xot ha **238 file** in `app/Actions`, ness
 
 - Action che scrivono su filesystem o config: `SavePhpArrayAction` (`app/Actions/Arr`), azioni in `Actions/File`, `Actions/Config`, `Actions/Composer`, `Actions/Artisan`.
 - Action sul confine con i tenant: `GetTenantConfigArrayAction`.
-- Invarianti di `XotBaseMigration` (`tableCreate()` / `tableUpdate()`, forward-only) già descritte in [xotbase-classes](xotbase-classes.md): da estrarre con ID e gruppo Pest.
+- Invarianti di `XotBaseMigration` (`tableCreate()` / `tableUpdate()`, forward-only) già descritte in xotbase-classes: da estrarre con ID e gruppo Pest.
 - Le restanti Action di lettura/trasformazione non hanno effetti collaterali e restano fuori scopo ([ADR 0011](../adr/0011-contract-docblock-reference.md)).

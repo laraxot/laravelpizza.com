@@ -36,51 +36,51 @@ This directory contains project-wide configuration and setup documentation for t
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`configuration.md`](configuration.md) | General project configuration | Setup |
-| [`kilo-configuration.md`](kilo-configuration.md) | KILO tool configuration | Tools |
-| [`kilo-configuration.md`](kilo-configuration.md) | KILO configuration complete | Tools |
+| `configuration.md` | General project configuration | Setup |
+| `kilo-configuration.md` | KILO tool configuration | Tools |
+| `kilo-configuration.md` | KILO configuration complete | Tools |
 
 ### Development
 
 | File | Description | Category |
 |------|-------------|----------|
 | [`agents.md`](../agents.md) | AI agents configuration | AI |
-| [`ai-agent-lessons-learned-2.md`](ai-agent-lessons-learned-2.md) | AI agent learnings | AI |
-| [`ai-skills-and-plugins-complete-2.md`](ai-skills-and-plugins-complete-2.md) | AI skills setup | AI |
-| [`commit-message-2.md`](commit-message-2.md) | Commit message guidelines | Git |
-| [`vite-fix-and-execution-plan-2.md`](vite-fix-and-execution-plan-2.md) | Vite build fixes | Build |
+| `ai-agent-lessons-learned-2.md` | AI agent learnings | AI |
+| `ai-skills-and-plugins-complete-2.md` | AI skills setup | AI |
+| `commit-message-2.md` | Commit message guidelines | Git |
+| `vite-fix-and-execution-plan-2.md` | Vite build fixes | Build |
 
 ### Infrastructure
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`vhost-configuration.md`](vhost-configuration.md) | **Apache vhost for laraxot.local** | 🌐 **VHost** |
+| `vhost-configuration.md` | **Apache vhost for laraxot.local** | 🌐 **VHost** |
 
 ### Planning
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`2-1-1-plan.md`](2-1-1-plan.md) | Sprint planning | Planning |
-| [`2-1-context.md`](2-1-context.md) | Project context | Planning |
-| [`project-2.md`](project.md) | Project overview | Planning |
-| [`requirements-2.md`](requirements.md) | Requirements | Planning |
-| [`roadmap.md`](roadmap.md) | Project roadmap | Planning |
-| [`state-2.md`](state.md) | Current state | Planning |
+| `2-1-1-plan.md` | Sprint planning | Planning |
+| `2-1-context.md` | Project context | Planning |
+| `project-2.md` | Project overview | Planning |
+| `requirements-2.md` | Requirements | Planning |
+| `roadmap.md` | Project roadmap | Planning |
+| `state-2.md` | Current state | Planning |
 
 ### Philosophy
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`philosophy.md`](philosophy.md) | Project philosophy | Guidelines |
-| [`NOTIFY_IMPROVEMENT_PLAN.md`](notify_improvement_plan.md) | Improvement plan | Planning |
-| [`NOTIFY_IMPROVEMENT_START_HERE.md`](notify_improvement_start_here.md) | Where to start | Planning |
+| `philosophy.md` | Project philosophy | Guidelines |
+| `NOTIFY_IMPROVEMENT_PLAN.md` | Improvement plan | Planning |
+| `NOTIFY_IMPROVEMENT_START_HERE.md` | Where to start | Planning |
 
 ### Integrations
 
 | File | Description | Category |
 |------|-------------|----------|
-| [`notebooklm-setup-complete-2.md`](notebooklm-setup-complete-2.md) | NotebookLM setup | AI |
-| [`notebooklm-integration.md`](notebooklm-integration.md) | NotebookLM integration | AI |
+| `notebooklm-setup-complete-2.md` | NotebookLM setup | AI |
+| `notebooklm-integration.md` | NotebookLM integration | AI |
 
 ---
 
@@ -90,7 +90,7 @@ This directory contains project-wide configuration and setup documentation for t
 
 **Domain**: `laraxot.local`  
 **Document Root**: `public_html/`  
-**Configuration File**: [`../../laravel/config/vhost/laraxot.local.conf`](../../laravel/config/vhost/laraxot.local.conf)
+**Configuration File**: `../../laravel/config/vhost/laraxot.local.conf`
 
 ### Setup Steps
 
@@ -110,9 +110,9 @@ echo "127.0.0.1 laraxot.local" | sudo tee -a /etc/hosts
 
 ### Full Documentation
 
-- [Complete VHost Guide](vhost-configuration.md) - Detailed setup and troubleshooting
-- [Modules VHost Docs](../../Modules/docs/vhost-configuration.md) - Module-specific
-- [Themes VHost Docs](../../Themes/docs/vhost-configuration.md) - Theme-specific
+- Complete VHost Guide - Detailed setup and troubleshooting
+- Modules VHost Docs - Module-specific
+- Themes VHost Docs - Theme-specific
 
 ---
 
@@ -121,8 +121,8 @@ echo "127.0.0.1 laraxot.local" | sudo tee -a /etc/hosts
 ### Internal
 
 - [Main Index](../index.md) - Master documentation index
-- [Modules Docs](../../Modules/docs/) - Module documentation
-- [Themes Docs](../../Themes/docs/) - Theme documentation
+- Modules Docs - Module documentation
+- Themes Docs - Theme documentation
 - [Bash Scripts](../../../../bashscripts/docs/) - Script documentation
 
 ### External
@@ -137,35 +137,35 @@ echo "127.0.0.1 laraxot.local" | sudo tee -a /etc/hosts
 ### By Topic
 
 **Infrastructure:**
-- [`vhost-configuration.md`](vhost-configuration.md) - Apache vhost setup
+- `vhost-configuration.md` - Apache vhost setup
 
 **AI & Agents:**
 - [`agents.md`](../agents.md)
-- [`ai-agent-lessons-learned-2.md`](ai-agent-lessons-learned-2.md)
-- [`ai-skills-and-plugins-complete-2.md`](ai-skills-and-plugins-complete-2.md)
-- [`notebooklm-setup-complete-2.md`](notebooklm-setup-complete-2.md)
-- [`notebooklm-integration.md`](notebooklm-integration.md)
+- `ai-agent-lessons-learned-2.md`
+- `ai-skills-and-plugins-complete-2.md`
+- `notebooklm-setup-complete-2.md`
+- `notebooklm-integration.md`
 
 **Configuration:**
-- [`configuration.md`](configuration.md)
-- [`kilo-configuration.md`](kilo-configuration.md)
+- `configuration.md`
+- `kilo-configuration.md`
 
 **Planning:**
-- [`project-2.md`](project.md)
-- [`requirements-2.md`](requirements.md)
-- [`roadmap.md`](roadmap.md)
-- [`state-2.md`](state.md)
-- [`2-1-1-plan.md`](2-1-1-plan.md)
-- [`2-1-context.md`](2-1-context.md)
+- `project-2.md`
+- `requirements-2.md`
+- `roadmap.md`
+- `state-2.md`
+- `2-1-1-plan.md`
+- `2-1-context.md`
 
 **Development:**
-- [`commit-message-2.md`](commit-message-2.md)
-- [`vite-fix-and-execution-plan-2.md`](vite-fix-and-execution-plan-2.md)
+- `commit-message-2.md`
+- `vite-fix-and-execution-plan-2.md`
 
 **Philosophy:**
-- [`philosophy.md`](philosophy.md)
-- [`NOTIFY_IMPROVEMENT_PLAN.md`](notify_improvement_plan.md)
-- [`NOTIFY_IMPROVEMENT_START_HERE.md`](notify_improvement_start_here.md)
+- `philosophy.md`
+- `NOTIFY_IMPROVEMENT_PLAN.md`
+- `NOTIFY_IMPROVEMENT_START_HERE.md`
 
 ---
 

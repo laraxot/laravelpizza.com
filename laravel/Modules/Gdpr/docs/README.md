@@ -18,14 +18,14 @@ legali, i recapiti del titolare o le scelte di conservazione, che sono del proge
 
 | Funzione | Dove | Pagina |
 |---|---|---|
-| Prova dei consensi: una riga `consents` per scelta, revoca con `revoked_at` | `Actions/SaveGdprConsentsAction`, `Actions/Consent/*`, trait `HasGdpr` | [consents.md](consents.md) |
-| Registrazione con tre consensi (privacy, termini, marketing) | `Filament/Widgets/Auth/RegisterWidget` | [registration.md](registration.md), [register-widget-copy-ownership.md](register-widget-copy-ownership.md) |
-| Cancellazione dell'account (soft delete + revoca) | `Actions/Account/DeleteAccountAction`, rotta `account.delete` | [account-deletion.md](account-deletion.md) |
-| Banner cookie e inventario dei cookie | `GdprServiceProvider`, `Http/Middleware/InjectCookieBanner`, `Actions/Cookie/GetCookieInventoryAction` | [cookie-banner.md](cookie-banner.md) |
-| Back office di trattamenti, consensi, eventi, profili | `Filament/Resources/*`, `Filament/Pages/SettingPage` | [admin-panel.md](admin-panel.md) |
+| Prova dei consensi: una riga `consents` per scelta, revoca con `revoked_at` | `Actions/SaveGdprConsentsAction`, `Actions/Consent/*`, trait `HasGdpr` | consents.md |
+| Registrazione con tre consensi (privacy, termini, marketing) | `Filament/Widgets/Auth/RegisterWidget` | registration.md, [register-widget-copy-ownership.md](register-widget-copy-ownership.md) |
+| Cancellazione dell'account (soft delete + revoca) | `Actions/Account/DeleteAccountAction`, rotta `account.delete` | account-deletion.md |
+| Banner cookie e inventario dei cookie | `GdprServiceProvider`, `Http/Middleware/InjectCookieBanner`, `Actions/Cookie/GetCookieInventoryAction` | cookie-banner.md |
+| Back office di trattamenti, consensi, eventi, profili | `Filament/Resources/*`, `Filament/Pages/SettingPage` | admin-panel.md |
 
 Non c'e' ancora: export dei dati dell'interessato, registro delle richieste, job di purga, DPIA, procedura di violazione
-(vedi [data-subject-rights.md](data-subject-rights.md) e [roadmap.md](roadmap.md)).
+(vedi data-subject-rights.md e roadmap.md).
 
 ## Dipendenze
 
@@ -35,9 +35,9 @@ Non c'e' ancora: export dei dati dell'interessato, registro delle richieste, job
 
 ## Dove leggere
 
-- Mappa di tutti i documenti: [00-index.md](00-index.md).
+- Mappa di tutti i documenti: 00-index.md.
 - Perche' il codice e' fatto cosi': [adr/README.md](adr/README.md). Cosa promettono le Action: [contracts/README.md](contracts/README.md).
-- Regole per chi tocca il modulo: [conventions.md](conventions.md). Debito noto: [code-quality.md](code-quality.md).
+- Regole per chi tocca il modulo: conventions.md. Debito noto: code-quality.md.
 
 ## Contenuto integrato da `readme.md`
 
@@ -62,29 +62,29 @@ Gdpr/
 └── resources/
 ```
 
-- [Xot Base](../Xot/docs/)
-- [User Module](../User/docs/)
+- Xot Base
+- User Module
 
 ## Collegamenti
 
-- [Documentazione Root](../../../docs/GDPR_MODULE.md)
+- Documentazione Root
 
 ## Backlinks
 
 - [Moduli correlati](../README.md)
 
 ## AI Workflows
-- [AI Methodologies](./ai-methodologies.md)
+- AI Methodologies
 
 ## Documentation
 
-- [Getting Started](./getting-started.md) — Installazione e configurazione
-- [Architecture](./architecture.md) — Struttura e decisioni di design
-- [Contributing](./contributing.md) — Workflow di sviluppo e checklist
-- [Testing](./testing.md) — Linee guida e comandi di test
-- Link di ricerca (ex root): [cloudflare](./cloudflare.md), [consents](./consents.md), [cookie-consent](./cookie-consent.md), [filament](./filament.md), [google-analytics](./google-analytics.md), [links](./links.md), [repo](./repo.md)
-- [On-Demand Pattern](./on-demand-pattern.md) — Pattern per caricamento efficiente
-- [QMD Setup](./qmd-setup.md) — Configurazione ricerca locale
-- [Performance](./performance-optimization.md) — Metriche e best practice
-- [Project Structure](./project-structure.md) — Directory layout
-- [Project Structure](./project-structure.md) — Directory layout
+- Getting Started — Installazione e configurazione
+- Architecture — Struttura e decisioni di design
+- Contributing — Workflow di sviluppo e checklist
+- Testing — Linee guida e comandi di test
+- Link di ricerca (ex root): cloudflare, consents, cookie-consent, filament, google-analytics, [links](./links.md), [repo](./repo.md)
+- On-Demand Pattern — Pattern per caricamento efficiente
+- QMD Setup — Configurazione ricerca locale
+- Performance — Metriche e best practice
+- Project Structure — Directory layout
+- Project Structure — Directory layout

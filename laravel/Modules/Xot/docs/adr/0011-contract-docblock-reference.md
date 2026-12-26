@@ -34,7 +34,7 @@ Se l'Action non scrive dati né chiama servizi esterni, non è necessaria la ref
 
 - il contratto deve essere trovabile dal codice senza duplicare la specifica nel docblock;
 - un controllo statico deve poter verificare esistenza e collegamento del file;
-- `@see` serve agli IDE, `@contract` è il marker per harness e agenti (vedi [standard di authoring](../contracts/contract-authoring-standard.md)).
+- `@see` serve agli IDE, `@contract` è il marker per harness e agenti (vedi standard di authoring).
 
 ## Alternative scartate
 

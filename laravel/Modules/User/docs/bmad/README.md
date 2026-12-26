@@ -13,8 +13,8 @@ qmd: "user bmad method integration"
 
 ## Contratto corrente del flusso cittadino
 
-- [Flusso auth cittadino 2026-10-07](citizen-auth-flow-contract-2026-10-07.md)
-- [Audit end-to-end FixCity](../../../Fixcity/docs/bmad/citizen-journey-audit-2026-10-07.md)
+- Flusso auth cittadino 2026-10-07
+- Audit end-to-end FixCity
 
 User possiede registrazione, verifica e login. Gdpr possiede il consenso, Sixteen
 presenta le pagine e Fixcity possiede la segnalazione.
@@ -105,8 +105,8 @@ public function getMobileDeviceTokens(): Collection
 4. **PHPDoc Precision**: Usare `non-empty-string` quando appropriato, non solo `string`
 
 ### Documentazione Correlata
-- [PHPStan Level 10 Success](../../../docs/phpstan-level-10-success.md) - Achievement generale progetto
-- [Xot PHPStan Patterns](../../Xot/docs/phpstan-patterns-dec-2025.md) - Pattern comuni
+- PHPStan Level 10 Success - Achievement generale progetto
+- Xot PHPStan Patterns - Pattern comuni
 
 ## 🎯 Business Overview
 
@@ -991,36 +991,36 @@ test('user can switch teams', function () {
 ## 📚 Documentation Index
 
 ### Architecture
-- [User Model Architecture](./architecture/user-model.md) - User model design
-- [Permission System](./architecture/permission-system.md) - RBAC architecture
-- [Multi-Tenancy](./architecture/multi-tenancy.md) - Tenant isolation
-- [Team System](./architecture/teams.md) - Team collaboration
+- User Model Architecture - User model design
+- Permission System - RBAC architecture
+- Multi-Tenancy - Tenant isolation
+- Team System - Team collaboration
 
 ### Authentication
-- [Authentication Flow](./auth/authentication-flow.md) - Login/logout process
-- [OAuth Integration](./auth/oauth.md) - Social login setup
-- [SSO Integration](./auth/sso.md) - Single Sign-On
-- [Two-Factor Auth](./auth/2fa.md) - 2FA implementation
+- Authentication Flow - Login/logout process
+- OAuth Integration - Social login setup
+- SSO Integration - Single Sign-On
+- Two-Factor Auth - 2FA implementation
 
 ### Authorization
-- [Roles & Permissions](./authorization/roles-permissions.md) - RBAC guide
-- [Policies](./authorization/policies.md) - Policy-based authorization
-- [Permission Checking](./authorization/checking.md) - How to check permissions
+- Roles & Permissions - RBAC guide
+- Policies - Policy-based authorization
+- Permission Checking - How to check permissions
 
 ### Development
-- [Creating User Types](./development/user-types.md) - STI implementation
-- [Custom Authentication](./development/custom-auth.md) - Custom auth methods
-- [API Integration](../api-2.md) - API usage guide
+- Creating User Types - STI implementation
+- Custom Authentication - Custom auth methods
+- API Integration - API usage guide
 
 ### Security
-- [Security Best Practices](../../../Activity/docs/best-practices-3.md) - Security guidelines
-- [Password Policies](./security/passwords.md) - Password requirements
-- [Audit Logging](./security/audit-log.md) - Security audit trail
+- Security Best Practices - Security guidelines
+- Password Policies - Password requirements
+- Audit Logging - Security audit trail
 
 ### Troubleshooting
-- [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Login Component Troubleshooting](./troubleshooting-login-component.md) - Login widget issues
-- [FAQ](./troubleshooting/faq.md) - Frequently asked questions
+- Common Issues - Frequently encountered problems
+- Login Component Troubleshooting - Login widget issues
+- FAQ - Frequently asked questions
 
 ## 🔄 Recent Updates
 
@@ -1036,7 +1036,7 @@ test('user can switch teams', function () {
 - **Fixed**: File locking pattern implementation
 - **Improved**: Security alert widgets
 
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
+See CHANGELOG.md for full history.
 
 ## 🗺️ Roadmap
 
@@ -1052,7 +1052,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for full history.
 - Social login enhancements
 - Advanced audit reporting
 
-See [ROADMAP.md](./roadmap.md) for details.
+See ROADMAP.md for details.
 
 ## 📖 Related Documentation
 
@@ -1063,8 +1063,8 @@ See [ROADMAP.md](./roadmap.md) for details.
 - [Tenant Module](../../../Tenant/docs/README.md) - Enhanced tenancy
 
 ### Project Documentation
-- [CLAUDE.md](../../../../CLAUDE.md) - Project architecture
-- [Security Guidelines](../../../../../docs/security.md)
+- CLAUDE.md - Project architecture
+- Security Guidelines
 
 ### External Resources
 - [Laravel Authentication](https://laravel.com/docs/12.x/authentication)

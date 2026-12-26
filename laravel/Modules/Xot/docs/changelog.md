@@ -13,7 +13,7 @@ Tutte le modifiche significative al modulo Xot saranno documentate in questo fil
 
 ### Fixed
 - **HasXotTable.php**: Risolti if duplicati (3x) e array malformati da merge conflict
-  - Dettagli: [bugfix-hasxottable-duplicate-if.md](./bugfix-hasxottable-duplicate-if.md)
+  - Dettagli: bugfix-hasxottable-duplicate-if.md
 
 - **XotBaseChartWidget.php**: Rimossi metodi duplicati e chiusure classe multiple
   - Causa: Conflitto Git risolto automaticamente con residui
@@ -25,7 +25,7 @@ Tutte le modifiche significative al modulo Xot saranno documentate in questo fil
   - Versione: 6.0 → 6.1
 
 ### Added
-- Documentazione [syntax-errors-mass-fix.md](./syntax-errors-mass-fix.md)
+- Documentazione syntax-errors-mass-fix.md
 - Pattern identificato: "Triplice Mostro del Merge"
 - Analisi critica script bash con dialettica interna
 

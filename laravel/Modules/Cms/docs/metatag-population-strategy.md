@@ -141,8 +141,8 @@ I metatag vengono utilizzati nel componente `Modules\Cms\app\View\Components\Met
 ## Collegamenti
 - [Componente Metatags](../app/View/Components/Metatags.php)
 - [Template Metatags](../resources/views/components/metatags.blade.php)
-- [Traduzioni Tema IT](../../../Themes/One/lang/it/)
-- [Traduzioni Tema EN](../../../Themes/One/lang/en/)
-- [Traduzioni Tema DE](../../../Themes/One/lang/de/)
+- Traduzioni Tema IT
+- Traduzioni Tema EN
+- Traduzioni Tema DE
 
 *Implementazione completata: gennaio 2025*
