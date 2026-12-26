@@ -13,7 +13,7 @@ related:
 
 Le Rules progettuali vivono qui, nel wiki del Theme **Meetup**, e vengono caricate **on-demand**.
 
-> Vedi anche → [Trigger Map](../rules/00-TRIGGER_MAP.md)
+> Vedi anche → Trigger Map
 
 ## Regola
 
@@ -34,7 +34,7 @@ Le Rules progettuali vivono qui, nel wiki del Theme **Meetup**, e vengono carica
 
 - La sorgente di verita' per le Rules e' sempre il wiki locale
 - Non embeddare Rules nei prompt di avvio
-- Per Rules globali, consulta il [wiki root](../../docs/wiki/rules/index.md)
+- Per Rules globali, consulta il wiki root
 
 ## Aggiungere una Nuova RULES
 

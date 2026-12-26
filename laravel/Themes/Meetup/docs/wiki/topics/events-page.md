@@ -254,7 +254,7 @@ _Fonte: `events-page.md`_
 # Events Page Analysis
 
 > [!NOTE]
-> For current technical implementation details, see [Events Page Implementation](events-page-implementation.md).
+> For current technical implementation details, see Events Page Implementation.
 
 ## = Obiettivo
 Trasformare `/it/events` in un vero hub di eventi, replicando il design e le funzionalità di laravelpizza.com/events.

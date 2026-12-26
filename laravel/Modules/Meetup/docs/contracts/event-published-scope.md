@@ -20,5 +20,5 @@ The scope filters the internal workflow `status`; the Schema.org
 
 ## Related
 
-- [Xot standing PHPStan story](../../../Xot/docs/bmad/stories/phpstan-modules-zero-swarm-standing.story.md)
+- Xot standing PHPStan story
 - [Notify NotificationTemplate](../../../Notify/app/Models/NotificationTemplate.php)

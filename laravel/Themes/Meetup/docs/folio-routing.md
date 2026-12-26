@@ -36,7 +36,7 @@ La decisione di fondo e' in `adr/public-pages-from-json-via-x-page.md`.
   catch-all di Folio: pannelli, Livewire e API non vengono toccati.
 
 I link verso pagine localizzate si costruiscono con `LaravelLocalization::localizeUrl('/percorso')`, mai con `url()`.
-Dettaglio in [localization](localization.md).
+Dettaglio in localization.
 
 ## Mappa dei file
 
@@ -52,7 +52,7 @@ Dettaglio in [localization](localization.md).
 | `auth/verify` | `/auth/verify` | `verification.notice` | `auth`, `throttle:6,1` | Volt |
 | `auth/password/reset`, `[token]`, `confirm` | `/auth/password/...` | `password.request`, `password.reset`, `password.confirm` | `guest`/`auth` | Volt |
 
-Le pagine di accesso sono in [auth-pages](auth-pages.md). Gli alias "a orecchio" (`/it/login` verso `/it/auth/login`,
+Le pagine di accesso sono in auth-pages. Gli alias "a orecchio" (`/it/login` verso `/it/auth/login`,
 `/it/chi-siamo` verso `about`, `events-my` verso `events/my`) non sono file Folio: stanno in
 `config/local/laravelpizza/seo.php` (`path_aliases`).
 
@@ -160,5 +160,5 @@ binding Folio solo quando serve davvero e la visibilita' e' semplice.
 - [cms-json-pages](cms-json-pages.md): come lo slug diventa un JSON e quando risponde 404
 - [volt-components](volt-components.md): come i parametri arrivano al componente Volt della pagina
 - [blocks-and-components](blocks-and-components.md): come `x-page` rende i blocchi
-- [localization](localization.md): prefisso lingua e `localizeUrl`
+- localization: prefisso lingua e `localizeUrl`
 - [architecture](architecture.md): quadro generale del tema

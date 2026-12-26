@@ -58,5 +58,5 @@ Il modulo Meetup contiene la logica business richiesta per replicare laravelpizz
 - [`database-schema.md`](./database-schema.md)
 - [`models-architecture.md`](./models-architecture.md)
 - [`services-guide.md`](./services-guide.md)
-- [`tailwind-best-practices.md`](./tailwind-best-practices.md)
-- [`resources/html/README.md`](../../../themes/meetup/resources/html/readme.md)
+- `tailwind-best-practices.md`
+- `resources/html/README.md`

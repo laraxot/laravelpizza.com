@@ -34,4 +34,4 @@ This directory contains the visual comparison and technical analysis of the foot
 - **Component to Use**: `<x-ui.logo>` (must be updated to match production's SVG path).
 
 ---
-*For more technical details, see [differenze-grafica-approfondimento](../../differenze-grafica-approfondimento.md)*
+*For more technical details, see differenze-grafica-approfondimento*

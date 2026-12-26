@@ -16,5 +16,5 @@
 
 ## Collegamenti
 
-- [00-index tema](../00-index.md)
-- [chaos-monkey-debug-skills](../chaos-monkey-debug-skills.md)
+- [00-index tema](../README.md)
+- chaos-monkey-debug-skills

@@ -13,7 +13,7 @@ related:
 
 Le Skills progettuali vivono qui, nel wiki del Theme **Meetup**, e vengono caricate **on-demand**.
 
-> Vedi anche → [Trigger Map](../rules/00-TRIGGER_MAP.md)
+> Vedi anche → Trigger Map
 
 ## Regola
 
@@ -34,7 +34,7 @@ Le Skills progettuali vivono qui, nel wiki del Theme **Meetup**, e vengono caric
 
 - La sorgente di verita' per le Skills e' sempre il wiki locale
 - Non embeddare Skills nei prompt di avvio
-- Per Skills globali, consulta il [wiki root](../../docs/wiki/skills/index.md)
+- Per Skills globali, consulta il wiki root
 
 ## Aggiungere una Nuova SKILLS
 

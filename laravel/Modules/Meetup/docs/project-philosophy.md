@@ -23,7 +23,7 @@ Questo progetto non è un "esempio giocattolo", ma la base per **meetup veri, pa
 - **Evoluzione Organica**: La migrazione "cresce" nel tempo
 - **Anti-Frammentazione**: Evita esplosione di micro-migrazioni
 
-Vedi: [Laraxot Migration Philosophy](../../user/docs/laraxot-migration-philosophy.md)
+Vedi: Laraxot Migration Philosophy
 
 ### Frontoffice = Folio + Volt
 
@@ -52,7 +52,7 @@ Vedi: [Architettura Frontoffice](./architecture-reference.md)
 - **`x-layouts.app`** → layout completo con header nav + footer (pagina pubblica frontoffice)
 - **`x-layouts.guest`** → layout per login/registrazione/password (auth frontoffice)
 
-Vedi: [Layout System Analysis](../../../themes/meetup/docs/layout-system-analysis.md)
+Vedi: Layout System Analysis
 
 ### Qualità Maniacale
 
@@ -133,10 +133,10 @@ Questo repo è il passo successivo:
 
 ## Riferimenti
 
-- [README Principale](../../../../readme.md)
-- [Regole Critiche Consolidate](./critical-rules-consolidated.md)
+- README Principale
+- Regole Critiche Consolidate
 - [Architettura Frontoffice](./architecture-reference.md)
-- [Layout System](../../../themes/meetup/docs/layout-system-analysis.md)
+- Layout System
 
 ---
 

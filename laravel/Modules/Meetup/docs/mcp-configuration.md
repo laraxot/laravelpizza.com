@@ -213,7 +213,7 @@ Map Meetup module roadmap tasks to Asana:
 - [Asana MCP Configuration](../../../../docs/operations/mcp-asana-configuration.md)
 - [ClickUp MCP Configuration](../../../../docs/operations/mcp-clickup-configuration.md)
 - [Redmine MCP Configuration](../../../../docs/operations/mcp-redmine-configuration.md)
-- [Meetup Module Roadmap](./roadmap-[date].md)
+- Meetup Module Roadmap
 
 ---
 

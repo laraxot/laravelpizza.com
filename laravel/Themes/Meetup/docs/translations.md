@@ -228,8 +228,8 @@ date' => [
 
 ## Collegamenti
 
-- [Volt Component Pattern](./volt-component-pattern.md)
-- [Helper Class Pattern](./helper-class-pattern.md)
+- Volt Component Pattern
+- Helper Class Pattern
 - [Agnostic Routing](./agnostic-routing.md)
 
 ---

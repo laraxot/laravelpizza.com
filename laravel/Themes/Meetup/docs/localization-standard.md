@@ -87,4 +87,4 @@ La chiave si calcola dal file e dai livelli: `Modules/Gdpr/lang/it/register.php`
 - [header-footer-logo.md](header-footer-logo.md)
 - [folio-routing.md](folio-routing.md)
 - [seo-structured-data.md](seo-structured-data.md)
-- [troubleshooting.md](troubleshooting.md)
+- troubleshooting.md

@@ -21,7 +21,7 @@
 
 ## Logo: non sovrascrivere logo.svg
 
-Il logo ufficiale del modulo Meetup è il **contenuto attuale** di `Modules/Meetup/resources/svg/logo.svg`. **Non sostituire** questo file con altre interpretazioni (pizza slice, icone diverse, ecc.) a meno che non sia **esplicitamente richiesto** dal committente. Vedi [logo-branding-guidelines.md](logo-branding-guidelines.md).
+Il logo ufficiale del modulo Meetup è il **contenuto attuale** di `Modules/Meetup/resources/svg/logo.svg`. **Non sostituire** questo file con altre interpretazioni (pizza slice, icone diverse, ecc.) a meno che non sia **esplicitamente richiesto** dal committente. Vedi logo-branding-guidelines.md.
 
 ## Uso nelle Blade (tema Meetup)
 
@@ -47,7 +47,7 @@ Se aggiungi una nuova sezione/componente con icone, crea il file in `Modules/Mee
 
 ## Riferimenti
 
-- Regola: [.cursor/rules/svg-no-hardcoded-blade-icons-meetup.mdc](../../../../.cursor/rules/svg-no-hardcoded-blade-icons-meetup.mdc)
-- Memoria: [.cursor/memories/svg-icons-meetup-blade.md](../../../../.cursor/memories/svg-icons-meetup-blade.md)
-- Tema: [Themes/Meetup/docs/svg-icons-no-hardcoded-blade.md](../../../themes/meetup/docs/svg-icons-no-hardcoded-blade.md)
-- Logo: [logo-branding-guidelines.md](logo-branding-guidelines.md)
+- Regola: .cursor/rules/svg-no-hardcoded-blade-icons-meetup.mdc
+- Memoria: .cursor/memories/svg-icons-meetup-blade.md
+- Tema: Themes/Meetup/docs/svg-icons-no-hardcoded-blade.md
+- Logo: logo-branding-guidelines.md

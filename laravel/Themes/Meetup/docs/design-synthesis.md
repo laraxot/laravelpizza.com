@@ -249,13 +249,13 @@ class HomeController extends Controller
 
 ## 📚 Documenti Correlati
 
-1. [Analisi Completa Design](./complete-design-analysis.md)
-2. [Piano Implementazione](./design-implementation-plan.md)
-3. [Analisi Design Originale](./laravelpizza-com-design-analysis.md)
+1. Analisi Completa Design
+2. Piano Implementazione
+3. Analisi Design Originale
 4. [Design System](./design-system.md)
-5. [Business Logic](../../modules/meetup/docs/business-logic.md)
-6. [Architettura Modelli](../../modules/meetup/docs/models-architecture.md)
-7. [Guida Servizi](../../modules/meetup/docs/services-guide.md)
+5. Business Logic
+6. Architettura Modelli
+7. Guida Servizi
 
 ## 🎯 Prossimi Step
 

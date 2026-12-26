@@ -13,7 +13,7 @@ related:
 
 Le Memories progettuali vivono qui, nel wiki del Theme **Meetup**, e vengono caricate **on-demand**.
 
-> Vedi anche → [Trigger Map](../rules/00-TRIGGER_MAP.md)
+> Vedi anche → Trigger Map
 
 ## Regola
 
@@ -34,7 +34,7 @@ Le Memories progettuali vivono qui, nel wiki del Theme **Meetup**, e vengono car
 
 - La sorgente di verita' per le Memories e' sempre il wiki locale
 - Non embeddare Memories nei prompt di avvio
-- Per Memories globali, consulta il [wiki root](../../docs/wiki/memories/index.md)
+- Per Memories globali, consulta il wiki root
 
 ## Aggiungere una Nuova MEMORIES
 

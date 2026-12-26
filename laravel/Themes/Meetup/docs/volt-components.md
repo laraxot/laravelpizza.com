@@ -134,5 +134,5 @@ classi helper dentro un file Blade incluso: una classe dichiarata li' va in erro
 - [folio-routing](folio-routing.md): mappa delle pagine e precedenza delle rotte
 - [blocks-and-components](blocks-and-components.md): contratto dei blocchi inclusi da `x-page`
 - [cms-json-pages](cms-json-pages.md): da dove arrivano slug e blocchi
-- [auth-pages](auth-pages.md): pagine di accesso e widget dei moduli
-- [filament-and-widgets](filament-and-widgets.md): quando usare un widget Filament
+- auth-pages: pagine di accesso e widget dei moduli
+- filament-and-widgets: quando usare un widget Filament

@@ -38,13 +38,13 @@ Solo Pest, mai PHPUnit diretto. Su un ambiente di produzione Pest non si esegue:
 - **Mai** duplicare nei test la configurazione delle connessioni di modulo (`config(['database.connections.notify' => ...])`, `DB::purge(...)`): le connessioni modulari le crea `TenantServiceProvider` come copia della default; `CreatesApplication` le mappa gia'. Non si inventano variabili `.env` per modulo (`GDPR_DB_DATABASE`, ...).
 - `.env.testing` e' una copia di `.env` con database di test (suffisso `_test`) e `APP_ENV=testing`; tutto il resto resta identico. Tutti i moduli condividono lo stesso database di test.
 - I TestCase dei moduli derivano dal bootstrap comune di Xot (`CreatesApplication`); i test in `Themes/*` non introducono un bootstrap alternativo.
-- Per i test con la lingua: usare `refreshApplicationWithLocale($locale)` e richieste con prefisso (`$this->get('/en/')`), vedi [localization](localization.md).
+- Per i test con la lingua: usare `refreshApplicationWithLocale($locale)` e richieste con prefisso (`$this->get('/en/')`), vedi localization.
 - Test UI non affidabili nell'ambiente: si sistemano se riproducibili, altrimenti si rinominano `.old` per non inquinare il gate; niente skip a runtime.
 - Prerequisito DB: se `php artisan migrate --env=testing` fallisce (es. `Duplicate column name 'user_id'` su `create_event_user_table` del modulo Meetup), i test del tema dipendenti dal DB non sono affidabili: il guasto e' di schema, non di UI/Blade.
 
 ## Controlli prima di un rilascio che tocca il tema
 
-1. `cd laravel/Themes/Meetup && npm run build` (vedi [assets-and-build](assets-and-build.md)).
+1. `cd laravel/Themes/Meetup && npm run build` (vedi assets-and-build).
 2. Pest: suite `Project` (e `--filter Cms` se si toccano pagine Folio/Volt/blocchi).
 3. `npm run a11y` — axe-core (WCAG 2.1 A/AA) su `/it, /en, /it/events, /it/events/past, /it/about, /it/contact, /it/auth/login, /it/auth/register, /it/privacy, /it/cookie-policy` (`BASE_URL` per cambiare host, esce con 1 se trova violazioni; vedi [accessibility](accessibility.md)).
 4. `npm run audit:fo` — audit del front office (`scripts/front-office-audit.cjs`, Playwright): ospite e utente loggato, desktop e telefono. Segnala stato HTTP (le pagine inesistenti devono dare 404), errori JS/console, richieste a siti terzi (la cookie policy promette zero: niente Google Fonts, Gravatar, CDN), chiavi di traduzione non risolte, immagini rotte, `h1` diversi da uno, `title`/meta description mancanti, scroll orizzontale su telefono, violazioni axe. Variabili: `BASE_URL`, `USER_ID`, `ORGANIZER_ID`, `MAP_HOST`. Screenshot e `report.json` in `audit-shots/` (ignorata da git); exit 1 se qualcosa non va.
@@ -60,7 +60,7 @@ Regressione visiva con screenshot (Playwright `toHaveScreenshot`) e' una scelta 
 | Stesso `<title>` e stessa descrizione su ogni pagina | titolo e descrizione per pagina (vedi [seo-structured-data](seo-structured-data.md)) |
 | Email dell'organizzatore o del profilo visibili a tutti, anche nel JSON-LD | email e indirizzo solo al titolare; id inesistente = 404 |
 | Avatar da Gravatar (richiesta a terzi) | `xra.gravatar = false`, iniziali in locale |
-| Pagine password / verifica email in inglese fisso, senza `h1`, SVG inline | `<x-ui.auth-card>` e `<x-ui.auth-field>`, tradotte nelle lingue del tema (vedi [auth-pages](auth-pages.md)) |
+| Pagine password / verifica email in inglese fisso, senza `h1`, SVG inline | `<x-ui.auth-card>` e `<x-ui.auth-field>`, tradotte nelle lingue del tema (vedi auth-pages) |
 | 404/403/419/429 con pagina Laravel di default | pagine errori nel layout del tema (`resources/views/errors/page.blade.php`), 500/503 autonome |
 | Logout dal menu mobile con POST alla home | POST a `route('logout')` |
 | `/it/login` e `/it/register` davano 404 | alias verso `/it/auth/login` e `/it/auth/register` (`config/local/laravelpizza/seo.php`) |
@@ -69,6 +69,6 @@ Regressione visiva con screenshot (Playwright `toHaveScreenshot`) e' una scelta 
 
 ## Vedi anche
 
-- [quality-and-dependencies](quality-and-dependencies.md) — PHPStan e qualita' del codice
-- [chaos-monkey-playbook](chaos-monkey-playbook.md) — diagnosi quando qualcosa si rompe a caso
-- [troubleshooting](troubleshooting.md)
+- quality-and-dependencies — PHPStan e qualita' del codice
+- chaos-monkey-playbook — diagnosi quando qualcosa si rompe a caso
+- troubleshooting

@@ -18,6 +18,10 @@ The project follows extreme architectural discipline with:
 - **PHPStan level 10** strict type safety
 - **XotBase pattern** for all Filament extensions
 
+Stack (from `laravel/composer.lock`): **Laravel 13**, **PHP 8.4**, Filament 5, Livewire 4, Tailwind 4, Pest.
+
+> `.cursor/`, `.agents/` and `.claude/` are **local and git-ignored**: the `.cursor/rules/*` and `.cursor/memories/*` paths below exist only on machines that have them. The versioned source of each rule is the module/theme doc cited next to it. `bashscripts/` is a separate repository (`laraxot/bashscripts_fila5`) cloned next to `laravel/`.
+
 ## Repository Structure
 
 ```
@@ -38,8 +42,10 @@ The project follows extreme architectural discipline with:
 │   ├── Themes/                      # Frontend themes
 │   │   └── Meetup/                  # LaravelPizza.com theme
 │   └── composer.json
-├── .cursor/rules/                   # 400+ AI coding rules
-└── bashscripts/                     # Utility scripts
+├── docs/                            # Project-level docs (index: docs/README.md), BMAD stories in docs/stories/
+├── _bmad-output/                    # BMAD planning artifacts (PRD, architecture, UX)
+├── .cursor/rules/                   # local AI rules (git-ignored, not in a clone)
+└── bashscripts/                     # separate repo laraxot/bashscripts_fila5 (not tracked here)
 ```
 
 Each module follows the structure:
@@ -88,9 +94,9 @@ Regola: `.cursor/rules/theme-resolution-critical.md`. Memoria: `.cursor/memories
 
 Regola: `.cursor/rules/belongstomanyx-critical.md`. Memoria: `.cursor/memories/belongstomanyx-laraxot.md`. Doc: `laravel/Modules/Xot/docs/traits/relation-x.md`.
 
-### 0c. Database config Laravel 12 (CRITICAL)
+### 0c. Database config Laravel 13 (CRITICAL)
 
-**`config/database.php`** (base) e **`config/local/{tenant}/database.php`** devono seguire lo standard Laravel 12. **Nessuna** connessione per-modulo hardcoded (no `notify`, `geo`, `media`, `job`, `xot`, `activity`, `cms`, `gdpr`, `lang`, `meetup`, `seo`, `tenant`). Le connessioni modulari sono aggiunte da `TenantServiceProvider::registerDB()` come copia della default (stesso database). Nel file tenant sono ammesse solo connessioni driver (sqlite, mysql, mariadb, pgsql, sqlsrv) e `user_sqlite`, `user_mysql`, `user_mariadb`.
+**`config/database.php`** (base) e **`config/local/{tenant}/database.php`** devono seguire lo standard Laravel (13). **Nessuna** connessione per-modulo hardcoded (no `notify`, `geo`, `media`, `job`, `xot`, `activity`, `cms`, `gdpr`, `lang`, `meetup`, `seo`, `tenant`). Le connessioni modulari sono aggiunte da `TenantServiceProvider::registerDB()` come copia della default (stesso database). Nel file tenant sono ammesse solo connessioni driver (sqlite, mysql, mariadb, pgsql, sqlsrv) e `user_sqlite`, `user_mysql`, `user_mariadb`.
 
 Regola: `.cursor/rules/database-config-standard.mdc`. Memoria: `.cursor/memories/database-config-laravel-12-tenant.md`. Doc: `laravel/Modules/Tenant/docs/database-config-standard.md`.
 
@@ -110,7 +116,7 @@ Regola: `.cursor/rules/laravel-localization-mcamara.mdc`. Memoria: `.cursor/memo
 
 **Ogni classe o metodo PHP che crei o modifichi** (in `Modules/` o `Themes/`) porta nel suo docblock un `@see` con il link alla pagina `docs/` che spiega cosa fa e perché, così il prossimo agente AI capisce cosa è stato fatto. Formato: `@see Modules/<Modulo>/docs/<file-kebab>.md` (tema: `Themes/<Tema>/docs/<file-kebab>.md`); link di classe nel docblock della classe, link di metodo nel docblock del metodo. Il file linkato **deve esistere** e si scrive/aggiorna nella stessa modifica (nome minuscolo-con-trattini, senza date); riusa la pagina che copre già l'argomento (DRY), non una pagina per metodo. Vale per ciò che tocchi, non è un backfill dei file intatti.
 
-Prompt (con controllo eseguibile sui file toccati): `bashscripts/docs/prompts/18-struttura-file-php.md`, regola 5.
+Prompt (con controllo eseguibile sui file toccati): `bashscripts/docs/prompts/php-architecture.md`, sezione "Audit struttura PHP", punto 5. Regola: `bashscripts/ai/wiki/rules/documentation.md`.
 
 ### 1. Front Office: Folio + Volt + CMS-Driven Pages ONLY
 
@@ -150,7 +156,7 @@ Prompt (con controllo eseguibile sui file toccati): `bashscripts/docs/prompts/18
 
 **Folio routing:** Files in `Themes/Meetup/resources/views/pages/` automatically become routes.
 
-See: `laravel/CLAUDE.md` (existing file with detailed rules)
+See: `laravel/Modules/Cms/docs/folio-routing-locale.md`, `laravel/Modules/Cms/docs/cms-subpages-folders.md`, `laravel/Modules/Cms/docs/content-blocks-system.md`
 
 ### 2. XotBase Extension Pattern
 
@@ -236,8 +242,9 @@ npm run dev
 # Fix specific paths
 ./vendor/bin/pint laravel/Modules/YourModule/
 
-# PHP Insights
-./vendor/bin/phpinsights analyze laravel/Modules/YourModule/
+# PHPMD and PHPInsights are standalone in laravel/tools/ (not in composer.json): see docs/quality/phpmd-standalone.md
+php tools/phpmd.phar Modules/YourModule/app text codesize,unusedcode,naming
+php tools/phpinsights/vendor/bin/phpinsights analyse Modules/YourModule/app --no-interaction
 ```
 
 ### Testing
@@ -409,7 +416,6 @@ class MeetupServiceProvider extends XotBaseServiceProvider
 - ✅ ALWAYS use `#[Override]` attribute when overriding
 
 See: `laravel/Modules/Xot/docs/serviceprovider-minimal-structure.md`
-See: `laravel/Modules/Meetup/docs/provider-errors-lessons-learned.md`
 
 ## Theme Development (Meetup Theme)
 
@@ -440,7 +446,7 @@ npm run build
 - `resources/js/app.js` - Alpine.js components
 - `resources/views/pages/` - Folio routes
 - `resources/views/components/blocks/` - Reusable block components
-- `resources/views/layouts/` - Page layouts
+- `resources/views/components/layouts/` - Page layouts (`app`, `auth`, `guest`, `main`)
 
 **Layout hierarchy:**
 - `x-layouts.main` - Base HTML shell (no header/footer)
@@ -460,7 +466,8 @@ Each module and theme has a `docs/` directory containing:
 - `Modules/Xot/docs/code-quality-2.md` - Quality standards
 - `Modules/Meetup/docs/architecture-reference.md` - Front office architecture
 - `Modules/Cms/docs/content-blocks-system.md` - CMS block system
-- `.cursor/rules/` - 400+ specific coding rules
+- `docs/README.md` - project-level index (audit, stories, deploy runbook)
+- `docs/audit/README.md` - second brain: state of the project per area, knowledge/confidence levels, open fixes
 
 ## Core Principles (DRY + KISS + SOLID + Robust + Laraxot)
 
@@ -480,7 +487,7 @@ Each module and theme has a `docs/` directory containing:
    - Dependency Inversion
 
 4. **Robust**
-   - Strict type safety (PHP 8.2+)
+   - Strict type safety (PHP 8.4)
    - PHPStan level 10
    - Error handling
    - Input validation
@@ -494,19 +501,14 @@ Each module and theme has a `docs/` directory containing:
 
 ## Git Workflow
 
+Work **only on `dev`**: no feature branches, no pull requests, forward-only history (no rebase/force push). Every commit references its GitHub issue; progress is reported in the issue as a percentage. No git hooks: automatic checks are GitHub Actions only (e.g. `.github/workflows/docs-conventions.yml`).
+
 ```bash
-# Current branch
-git status
-
-# Create feature branch
-git checkout -b feature/your-feature
-
-# Commit with conventional commits
-git add .
-git commit -m "feat: add event registration feature"
-
-# Push to remote
-git push origin feature/your-feature
+git switch dev && git pull --ff-only
+# ... work, run the quality gates ...
+git add <files>
+git commit -m "feat: iscrizione agli eventi" -m "Refs #123"
+git push origin dev
 ```
 
 **Commit prefixes:**
@@ -524,7 +526,7 @@ git push origin feature/your-feature
    ✅ Use Folio + Volt + JSON pages
 
 2. ❌ Adding per-module connections (notify, geo, media, job, xot, activity, cms, gdpr, lang, meetup, seo, tenant) in config/database.php or config/local/{tenant}/database.php
-   ✅ Follow Laravel 12: only driver connections + user_sqlite/user_mysql/user_mariadb; registerDB() adds module connections dynamically
+   ✅ Follow the Laravel 13 standard: only driver connections + user_sqlite/user_mysql/user_mariadb; registerDB() adds module connections dynamically
 
 3. ❌ Putting SVG inline in Blade files
    ✅ Create .svg in Modules/Meetup/resources/svg/ and use <x-filament::icon icon="meetup-{name}" class="..." />
@@ -563,7 +565,7 @@ git push origin feature/your-feature
     ✅ `public_html/themes/Meetup` is a symlink to `laravel/Themes/Meetup/public`: `npm run build` is enough
 
 15. ❌ Creating or changing a class/method without a docblock `@see` to the doc that explains what was done and why
-    ✅ `@see Modules/<Module>/docs/<kebab-file>.md` (theme: `Themes/Meetup/docs/...`); the file must exist, write or update it in the same change. Rule: `bashscripts/ai/wiki/rules/see-link-docs-on-code-change.md`
+    ✅ `@see Modules/<Module>/docs/<kebab-file>.md` (theme: `Themes/Meetup/docs/...`); the file must exist, write or update it in the same change. Rule: `bashscripts/ai/wiki/rules/documentation.md`
 
 ## PHPStan Configuration
 
@@ -606,15 +608,15 @@ The project uses PHPStan level 10 (maximum strictness):
 2. ✅ Run `./vendor/bin/pint`
 3. ✅ Check docs are lowercase-with-hyphens.md
 4. ✅ Verify no duplicate migrations
-5. ✅ Test changed functionality
+5. ✅ Test changed functionality (`vendor/bin/pest --testsuite=Project`)
 6. ✅ Every class/method created or changed has its `@see Modules/<Module>/docs/<file>.md` docblock and the doc exists
 
 ---
 
 ## Claude Code setup (repo-level)
 
-- `.claude/settings.json` — shared permissions (allow/deny/ask) for artisan, composer, pint, phpstan, npm, git read ops. `settings.local.json` stays local-only.
-- `.claude/skills` — symlink to `bashscripts/ai/.agents/skills` (canonical agent skills bridge; wiki in `docs/wiki/` is the source of truth, load on-demand).
+- `.claude/` is **not versioned** (git-ignored): locally it is a link to `bashscripts/ai/.agents` (skills, settings). A fresh clone has no `.claude/`; clone `bashscripts` next to `laravel/` to get it.
+- `docs/wiki/` — versioned symlinks to `bashscripts/ai/wiki/*` (they resolve only with the `bashscripts` clone alongside).
 - `.mcp.json` — valid MCP config (currently empty `mcpServers`; add stdio servers here when needed, never commit secrets).
 - `.github/agents/` + `.github/skills/` — BMAD/GDS/WDS agent definitions usable by Copilot-style tools.
 - AI attribution convention: see "AI agent contributions" in `.github/CONTRIBUTING.md` (Co-Authored-By trailers, no history rewriting, bot identities only for real bot accounts).

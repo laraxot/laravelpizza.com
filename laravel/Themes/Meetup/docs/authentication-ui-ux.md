@@ -52,7 +52,7 @@ Le Blade di auth non eseguono codice con effetti nel blocco PHP iniziale: la lin
 - Etichette sopra i campi, errori sotto il campo, messaggi specifici e tradotti; toggle di visibilita' della password; ordine di tabulazione logico. Animazioni solo decorative e disattivabili con `prefers-reduced-motion` (niente lampeggi). Dettaglio: [accessibility](accessibility.md).
 - Terminologia: "Registrati / Crea il tuo account" e "Accedi", mai "Sign Up" in un'interfaccia italiana; tutti i testi in chiavi di traduzione `pub_theme::auth.*` (mai stringhe fisse: [localization-standard](localization-standard.md)); link e action localizzati con `LaravelLocalization::localizeUrl('/auth/...')`.
 - SEO: ogni pagina auth ha `title` e description propri (prop `:title`/`:description` di `<x-layouts.app>`, brand incluso, titolo <= 60 caratteri, descrizione <= 160); vedi [seo-structured-data](seo-structured-data.md).
-- Privacy: nessuna richiesta a terzi (niente Gravatar: `xra.gravatar = false`, iniziali in locale; niente CDN o Google Fonts), consensi GDPR nella registrazione: [gdpr-compliance](gdpr-compliance.md).
+- Privacy: nessuna richiesta a terzi (niente Gravatar: `xra.gravatar = false`, iniziali in locale; niente CDN o Google Fonts), consensi GDPR nella registrazione: gdpr-compliance.
 - Gestione errori JS globale: `resources/js/app.js` registra `error` e `unhandledrejection` e mostra una notifica; i messaggi sono oggi stringhe italiane fisse (debito rispetto alla regola "niente testi fissi", vedi [roadmap](roadmap.md)).
 
 ## Errori tipici
@@ -75,6 +75,6 @@ Le Blade di auth non eseguono codice con effetti nel blocco PHP iniziale: la lin
 
 ## Vedi anche
 
-- [register-page](register-page.md), [gdpr-compliance](gdpr-compliance.md)
+- [register-page](register-page.md), gdpr-compliance
 - [localization-standard](localization-standard.md), [language-switcher](language-switcher.md)
 - [adr/auth-forms-are-module-widgets](adr/auth-forms-are-module-widgets.md)

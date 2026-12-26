@@ -13,7 +13,7 @@ related:
 
 ## Contesto
 
-- La regola [filament-widgets-not-livewire-critical-rule](../filament-widgets-not-livewire-critical-rule.md) vieta
+- La regola filament-widgets-not-livewire-critical-rule vieta
   componenti Livewire puri e Volt per form complessi: validazione, sicurezza e traduzioni dei form vivono gia' nei widget
   dei moduli.
 - La registrazione deve raccogliere i consensi privacy: il widget che lo fa e' del modulo Gdpr.

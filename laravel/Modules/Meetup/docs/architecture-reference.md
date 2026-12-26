@@ -38,7 +38,7 @@
 
 ## 📚 Repository Analizzati
 
-Sono stati analizzati **20 repository GitHub** che utilizzano Folio + Volt per estrarre pattern comuni e best practices. Vedi [Analisi Completa Repository](./folio-volt-repositories-analysis.md) per dettagli.
+Sono stati analizzati **20 repository GitHub** che utilizzano Folio + Volt per estrarre pattern comuni e best practices. Vedi Analisi Completa Repository per dettagli.
 
 ### Pattern Comuni Identificati
 

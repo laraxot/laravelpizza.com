@@ -22,9 +22,9 @@ related:
 
 | Risorsa | Link |
 |---------|------|
-| **Canon** | [Xot second-brain-local-discipline.md](../../../../Xot/docs/wiki/concepts/second-brain-local-discipline.md) |
-| **Harness temi** | [ai-harness-theme-discipline.md](../../../docs/wiki/concepts/ai-harness-theme-discipline.md) |
-| **Tips 001–022** | [hackernoon map](../../../../../../docs/wiki/concepts/hackernoon-ai-coding-tips-fixcity-map.md) |
+| **Canon** | Xot second-brain-local-discipline.md |
+| **Harness temi** | ai-harness-theme-discipline.md |
+| **Tips 001–022** | hackernoon map |
 | **Prompt router** | [llm-wiki.txt](../../../../../../bashscripts/tools/prompts/llm-wiki.txt) |
 
 Solo decisioni **Meetup** in `docs/wiki/`; FO attivo su Sixteen.

@@ -12,7 +12,7 @@ Meetup e' un tema pubblico per siti di community ed eventi. Le sue decisioni ten
 pagine (JSON del CMS) e la logica dei form (widget dei moduli).
 
 **Quando leggerli:** prima di creare una Blade per una pagina, un controller, un resolver di contenuti o un form Livewire
-nel tema. Formato: [regola del canon](../../../../Modules/Xot/docs/rules/action-behavioral-contract.md).
+nel tema. Formato: regola del canon.
 
 ## Decisioni
 

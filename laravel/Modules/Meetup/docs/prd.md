@@ -70,7 +70,7 @@ Senza Meetup:
 
 ## 9. References
 
-- [PRD Progetto](../../../../docs/prd.md)
+- PRD Progetto
 - [Architecture Reference](./architecture-reference.md)
 - [Tema Meetup PRD](../../../Themes/Meetup/docs/prd.md)
 

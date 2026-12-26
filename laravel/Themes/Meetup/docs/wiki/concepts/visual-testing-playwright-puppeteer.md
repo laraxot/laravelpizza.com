@@ -19,7 +19,7 @@ related:
 
 Il testing visivo permette di rilevare regressioni UI nel tema Meetup confrontando screenshot di riferimento con screenshot attuali.
 
-Per la policy di collocazione: vedi [Playwright Testing Policy](../../../../docs/wiki/concepts/playwright-testing-policy.md).
+Per la policy di collocazione: vedi Playwright Testing Policy.
 
 ## Collocazione Test
 
@@ -62,5 +62,5 @@ test('Meetup theme renders correctly', async ({ page }) => {
 ## Risorse
 
 - [Playwright Docs](https://playwright.dev/)
-- [Visual Control Mastery](../../../../docs/wiki/concepts/visual-control-mastery.md)
-- [Playwright Testing Policy](../../../../docs/wiki/concepts/playwright-testing-policy.md)
+- Visual Control Mastery
+- Playwright Testing Policy

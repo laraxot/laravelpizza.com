@@ -207,11 +207,11 @@ return [
 
 ## 📚 Riferimenti
 
-- [Module Configuration Best Practices](../../xot/docs/module-configuration-best-practices.md)
-- [User Module Config](../User/config/config.php)
-- [Xot Module Config](../Xot/config/config.php)
-- [Tenant Module Config](../Tenant/config/config.php)
-- [Activity Module Config](../Activity/config/config.php)
+- Module Configuration Best Practices
+- User Module Config
+- Xot Module Config
+- Tenant Module Config
+- Activity Module Config
 
 ---
 

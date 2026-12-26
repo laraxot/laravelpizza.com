@@ -73,7 +73,7 @@ Senza tema dedicato:
 
 ## 9. References
 
-- [PRD Progetto](../../../../docs/prd.md)
-- [Modulo Meetup PRD](../../Modules/Meetup/docs/prd.md)
-- [Theme Resolution](../../../../.cursor/rules/theme-resolution-critical.md)
+- PRD Progetto
+- Modulo Meetup PRD
+- Theme Resolution
 - [SVG Icons](./svg-icons-no-hardcoded-blade.md)

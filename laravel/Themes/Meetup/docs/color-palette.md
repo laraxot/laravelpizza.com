@@ -441,7 +441,7 @@ bg-red-500 text-white focus:ring-2 focus:ring-red-500 focus:ring-offset-2
 ## Related Documentation
 - [Layout System](./layout-system.md)
 - [Typography System](./typography.md)
-- [WCAG Accessibility](./wcag-accessibility.md)
+- WCAG Accessibility
 - [Animations](./animations.md)
 
 ## Credits

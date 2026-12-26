@@ -26,7 +26,7 @@ che le fanno rispettare. Quando una regola e' in conflitto con un vecchio docume
    Se il mirror manca si crea in Xot, non come scorciatoia nel tema. Il tema non contiene risorse Filament:
    vivono nei moduli (`Modules/Xot/docs/xotbase-extension-rules.md`).
 4. **Form con logica = widget Filament dei moduli**, non Volt e non Livewire scritto nel tema:
-   [filament-and-widgets](filament-and-widgets.md), [ADR](adr/auth-forms-are-module-widgets.md).
+   filament-and-widgets, [ADR](adr/auth-forms-are-module-widgets.md).
 5. **Il tema non ha logica di business.** Niente query complesse, scritture o validazione nelle Blade: Action nei moduli
    (Spatie Queueable Action, metodo `execute()`), DTO con Spatie Data. L'unico effetto collaterale del tema e' un debito
    dichiarato in [contracts/README.md](contracts/README.md).
@@ -74,7 +74,7 @@ che le fanno rispettare. Quando una regola e' in conflitto con un vecchio docume
   `<x-filament::icon icon="meetup-<nome>" class="..."/>` (`logo.svg` -> `meetup-logo`). Oggi 26 file Blade del tema contengono ancora
   `<svg` inline (es. `blocks/hero/main`): la regola vale per ogni file che si tocca, che va convertito nella stessa modifica.
 - **Testi**: ogni testo visibile passa da `{{ __('pub_theme::contesto.collezione.chiave.tipo') }}` con le stesse chiavi in tutte
-  le lingue; mai `meetup::`, mai la frase come chiave ([localization](localization.md),
+  le lingue; mai `meetup::`, mai la frase come chiave (localization,
   [story](stories/blade-i18n-no-hardcoded-text.story.md)).
 - **URL**: link e `action` dei form con `LaravelLocalization::localizeUrl('/percorso')` (un POST non localizzato diventa GET dopo il
   redirect); lingua corrente con `LaravelLocalization::getCurrentLocale()`; selettore lingua con `getLocalizedURL($code, null, [], true)`.
@@ -86,7 +86,7 @@ che le fanno rispettare. Quando una regola e' in conflitto con un vecchio docume
 
 - Comandi `npm` sempre dalla cartella del tema (ha il suo `package.json`): `cd laravel/Themes/Meetup && npm install && npm run build`.
 - **Niente `npm run copy` e niente copie in `public_html`**: `public_html/themes/Meetup` e' un symlink a `Themes/Meetup/public`; lo script
-  `copy` e' un no-op. Dopo `npm run build` il sito vede gia' la build ([assets-and-build](assets-and-build.md)).
+  `copy` e' un no-op. Dopo `npm run build` il sito vede gia' la build (assets-and-build).
 - Lo script `build` e' `vite build` (nessun `tsc &&`, il tema non ha TypeScript da compilare). `postbuild` ripulisce gli asset vecchi.
 - Tailwind v4: `@import 'tailwindcss';` (non `@tailwind base`); `tailwind.config.js` resta per `darkMode: 'class'` e i colori di
   marca. Il CSS di Filament e' importato in `app.css` dopo Tailwind; le personalizzazioni `.fi-*` vanno dopo, per vincere.
@@ -98,7 +98,7 @@ che le fanno rispettare. Quando una regola e' in conflitto con un vecchio docume
 
 Il tema dichiara in `composer.json` solo i pacchetti modulari `filament/{actions,forms,infolists,notifications,schemas,support,tables,widgets}`
 (`^5`); il pannello completo (`filament/filament ^5`) e' dell'applicazione. Il front office puo' usare un singolo componente Filament
-dove c'e' gia', ma il pannello e le risorse restano nei moduli. Dettagli: [filament-and-widgets](filament-and-widgets.md).
+dove c'e' gia', ma il pannello e le risorse restano nei moduli. Dettagli: filament-and-widgets.
 
 ## Tipo di pagina schema.org
 
@@ -109,12 +109,12 @@ pagina e' un anti-pattern ([seo-structured-data](seo-structured-data.md)).
 ## Documentazione e codice
 
 - Tutta la documentazione del tema sta in `Themes/Meetup/docs/`, con nomi minuscoli-con-trattini (eccezioni: `README.md`, `changelog.md`),
-  senza date nel nome. Pagina per argomento, non per episodio ([ai-agents-and-docs-workflow](ai-agents-and-docs-workflow.md)).
+  senza date nel nome. Pagina per argomento, non per episodio (ai-agents-and-docs-workflow).
 - Ogni classe o metodo PHP creato o modificato ha nel docblock `@see Themes/Meetup/docs/<file>.md` (modulo: `Modules/<Modulo>/docs/...`),
   e quel file esiste e si aggiorna nella stessa modifica.
 - Ogni file PHP ha `declare(strict_types=1);`; provider minimi che estendono `XotBaseServiceProvider` quando sono di modulo.
 - Prima di un commit: PHPStan livello 10, Pint, test della suite del tema (`vendor/bin/pest Themes/Meetup/tests`) e guardie del modulo
-  Meetup ([quality-and-dependencies](quality-and-dependencies.md), [testing](testing.md)).
+  Meetup (quality-and-dependencies, [testing](testing.md)).
 
 ## Guardie automatiche
 
@@ -143,5 +143,5 @@ pagina e' un anti-pattern ([seo-structured-data](seo-structured-data.md)).
 
 - [architecture](architecture.md) - flusso e responsabilita'
 - [tenant-theme-resolution](tenant-theme-resolution.md) - tenant e namespace
-- [filament-and-widgets](filament-and-widgets.md) - widget, Filament 5 nel tema
-- [quality-and-dependencies](quality-and-dependencies.md) - PHPStan, Pint, dipendenze
+- filament-and-widgets - widget, Filament 5 nel tema
+- quality-and-dependencies - PHPStan, Pint, dipendenze

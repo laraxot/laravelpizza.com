@@ -11,10 +11,10 @@
 ## Legacy / existing roadmap docs
 
 - [complete-roadmap.md](complete-roadmap.md)
-- [event-management-roadmap.md](event-management-roadmap.md)
-- [implementation-roadmap-final.md](implementation-roadmap-final.md)
-- [implementation-roadmap.md](implementation-roadmap.md)
-- [phpstan-errors-roadmap.md](phpstan-errors-roadmap.md)
+- event-management-roadmap.md
+- implementation-roadmap-final.md
+- implementation-roadmap.md
+- phpstan-errors-roadmap.md
 - roadmap/00-index.md
 - roadmap/00-overview.md
 - roadmap/01-current-state.md
@@ -46,11 +46,11 @@ Questo piano copre il module **Meetup** e le sue integrazioni principali.
 
 ## Files
 
-- [Current State](01-current-state.md)
-- [Goals](02-goals.md)
-- [Workstreams](03-workstreams.md)
-- [Milestones](04-milestones.md)
-- [Risks](05-risks.md)
+- Current State
+- Goals
+- Workstreams
+- Milestones
+- Risks
 
 ## Note operative
 
