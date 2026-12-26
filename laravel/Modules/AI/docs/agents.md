@@ -26,6 +26,11 @@ Il pattern viene dalla demo [datomatic/laravelday-2026](https://github.com/datom
 riprende i run dopo un'approvazione: servono le colonne che si aspetta, con le sue regole
 (`ai_agent_runs` senza cast, chiave `partition`+`key` univoca, cancellazioni fisiche).
 
+`partition` e `key` arrivano a 510 caratteri: su MySQL/MariaDB sono `ascii`/`ascii_bin` perché l'indice unico stia nei
+limiti di lunghezza della chiave (4 byte per carattere in utf8mb4 lo supererebbero). La migrazione applica charset e
+collation solo a quella famiglia di driver (`isMysqlFamilyDriver()`): SQLite non conosce `ascii_bin` e prima la migrazione
+falliva (`no such collation sequence`), fermando `migrate` e lasciando `xot:build-test-sqlite` con la tabella mancante.
+
 ## Come si usa in un progetto
 
 ```php
