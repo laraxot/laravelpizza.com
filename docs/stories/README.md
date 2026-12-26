@@ -24,3 +24,4 @@ document_type: index
 | [Story 7.6: Iscrizione con email e password dalla pagina evento e test di accettazione del PRD](7-6-iscrizione-con-email-e-password-e-accettazione-prd.md) | review |
 | [Story 7.7: SEO tecnico per arrivare primi su Google](7-7-seo-primo-risultato-su-google.md) | review |
 | [Story 7.8: Prontezza al rilascio in produzione](7-8-prontezza-al-rilascio-in-produzione.md) | review |
+| [Story 7.9: Audit completo del progetto e correzioni](7-9-audit-completo-e-correzioni.md) | in-progress |

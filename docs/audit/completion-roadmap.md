@@ -1,6 +1,6 @@
 # Completion roadmap e backlog
 
-> Audit del 2026-11-05. Il backlog sostituisce le liste di "missing features", "technical debt" e "improvement opportunities", per avere un solo elenco ordinato. ID: G = gap funzionale, T = debito tecnico, I = miglioramento; S/D/R rimandano a [security-audit.md](security-audit.md), [database-audit.md](database-audit.md), [risk-register.md](risk-register.md).
+> Audit del 2026-11-05. Il backlog sostituisce le liste di "missing features", "technical debt" e "improvement opportunities", per avere un solo elenco ordinato. ID: G = gap funzionale, T = debito tecnico, I = miglioramento; S/D/R rimandano a [security-audit.md](sicurezza.md), [database-audit.md](database.md), [risk-register.md](risk-register.md).
 > Sforzo: S ≤ ½ giornata · M ≤ 2 giorni · L > 2 giorni. Confidenza della diagnosi: A alta (riprodotta o verificata nel codice), M media.
 
 ## Fatto nel ciclo 1 (verificato con test)

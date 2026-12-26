@@ -1,8 +1,67 @@
-# Database audit
+---
+title: "Audit database e modelli"
+type: audit
+area: database
+issue: 608
+created: 2026-12-26
+updated: 2026-12-26
+---
+
+# Audit database e modelli
+
+Ambito: moduli Meetup, User, Gdpr, Activity, Notify, Cms, Seo, Xot, Tenant, AI. Metodo: lettura di migrazioni, modelli, Actions e risorse Filament; mappa migrazione → tabella reale ricavata a runtime (`getTable()` su 222 file); **migrazione completa da vuoto** su MySQL 8 (DB principale e DB utenti separati) e su SQLite, in database usa e getta.
+
+## Problemi e stato
+
+| ID | Gravità | Problema | Stato |
+|---|---|---|---|
+| P-01 | Alta | `config/database.php` definisce la connessione `user` fissa su MySQL con default `laravelpizza_user`: con il setup documentato (`DB_CONNECTION=sqlite`) tutto va su SQLite tranne gli utenti, che falliscono su MySQL | aperto |
+| P-02 | Alta (SQLite) | `create_ai_agent_runs_table` usa `charset('ascii')->collation('ascii_bin')`: su SQLite `migrate` si ferma (221/222) | corretto in `ce6aafa44` |
+| P-03 | Alta (GDPR) | Due percorsi di cancellazione account: la rotta Gdpr `/{lingua}/account/delete` faceva solo soft delete (PII, iscrizioni e promemoria restavano) | corretto in `ba11dd957` (contratto `DeletesOwnAccountContract` legato a `DeleteOwnAccountAction`) |
+| P-04 | Alta (GDPR) | Anonimizzazione parziale: restano `fiscal_code`, social, `two_factor_secret`, `socialite_users` (token OAuth), IP in `authentication_logs`; non atomica, nessun purge differito | aperto |
+| P-05 | Media | Promemoria agli account cancellati e N+1 su `users` | corretto in `ba11dd957` (`with('user')`, salta i cancellati) |
+| P-06 | Media | L'import JSON sovrascriveva `attendees_count`, slug e stato degli eventi esistenti | corretto in `3ea837db9` |
+| P-07 | Media | `profiles.user_id` senza indice unico: profili doppi in concorrenza | aperto |
+| P-08 | Media | Più migrazioni `create_*` per la stessa tabella (Meetup: `profiles`, `events`, pivot; fuori: `users` ×7, `teams` ×7, `mail_templates` ×6…): schema finale dipendente dall'ordine | aperto |
+| P-09 | Media | `xot:build-test-sqlite` usciva con successo anche con migrazioni fallite; connessioni copiate da altri progetti | corretto in `ce6aafa44` |
+| P-10 | Media | Nessuna FK su `event_user`, `event_performer`, `event_sponsor`, `feedback`, `events.location_id`; `DeleteEventAction` non cancella `feedback` | aperto |
+| P-11 | Bassa | `attendees_count` denormalizzato senza riallineamento | aperto (proposta: conteggio reale sotto lock o `meetup:recount-attendees`) |
+| P-12 | Bassa | Tabelle fantasma su due DB (`profiles`, `notifications` in `lp` e `lp_user`) | aperto |
+| P-13 | Bassa | `->with('venue')` inutile nelle liste pubbliche | aperto |
+| P-14 | Bassa | Manca l'indice composto `events (status, start_date)` | corretto in `fa3d72dd5` |
+| P-15 | Bassa | Cast mancanti (`door_time`, `previous_start_date`, `registration_opens_at`, `schedule_end_date`, `is_accessible_for_free`): JSON-LD non ISO 8601 | aperto |
+| P-16 | Bassa | `event_user.registered_at` mai valorizzata | aperto |
+| P-17 | Bassa | `EventBookingController` del tema: endpoint non autenticato, oggi non registrato | aperto (da eliminare) |
+| P-18 | Bassa | `.env.latest`, `.env.sqlite`, `database/*.sqlite` tracciati | corretto in `289523503` (resta `.env.testing`) |
+| P-19 | Bassa | `socialite_users (provider, provider_id)` non unico | aperto |
+
+## Verificato e a posto
+
+- `migrate` da vuoto su MySQL 8 con DB utenti separato: 222/222 (80 tabelle in `lp`, 31 in `lp_user`).
+- Iscrizione doppia impossibile (unico `event_user (event_id, user_id)` + controllo sotto lock).
+- Posti massimi in concorrenza: `RegisterAttendeeToEventAction` usa transazione + `SELECT … FOR UPDATE`; tutte le vie di iscrizione passano da lì. Dal 26/12 c'è anche il test con due processi sull'ultimo posto (`ad9be8985`).
+- Connessioni modulari alias della default (transazioni multi-modulo atomiche); file del tenant conforme alla regola 0c.
+- Nessun `belongsToMany(` diretto; indici richiesti presenti; liste pubbliche e Filament senza N+1; cancellazione evento in transazione con pulizia dei pivot; notifiche d'iscrizione in coda dopo il commit.
+
+## Conoscenza e confidenza
+
+| Area | Conoscenza | Confidenza |
+|---|---:|---:|
+| Migrazioni (esecuzione da vuoto, duplicati, mappa tabelle) | 90% | 95% |
+| Connessioni e config DB | 85% | 95% |
+| Integrità iscrizioni e concorrenza | 85% | 90% |
+| Cancellazione account (GDPR) | 80% | 90% |
+| Modelli Meetup | 85% | 90% |
+| Moduli User/Cms/Seo/Notify/Activity in profondità | 45% | 70% |
+| **Complessivo** | **~75%** | **~88%** |
+
+Non coperto: profilazione delle query con dati reali, PostgreSQL, il caso `DB_DATABASE_USER == DB_DATABASE`.
+
+## Audit precedente (5/11/2026)
 
 > Audit del 2026-11-05. Fonti: migrazioni dei moduli e modelli. Schema verificato eseguendo le migrazioni su MySQL 8.0 locale (vedi [test-coverage.md](test-coverage.md)).
 
-## Rilievi
+### Rilievi
 
 | ID | Gravità | Problema | Evidenza | Stato |
 |---|---|---|---|---|
@@ -20,6 +79,6 @@
 | D-13 | Media | 55 file PHP vuoti (0 byte), tra cui `Notify/app/Console/Commands/CleanupNotificationLogsCommand.php`, `Notify/app/Http/Controllers/NotificationTrackingController.php`, factory e seeder in `Cms/database/Factories` e `Seeders` | `find -size 0` | ⏳ verificare caso per caso con la storia Git (probabile troncamento nello stesso sync di D-11) |
 | D-09 | Info | Database SQLite committati (`laravel/database/*.sqlite`): contengono solo dati di test (440 utenti `@example.test`) | ispezione in sola lettura | ⏳ igiene del repo |
 
-## Backup, restore, migrazioni reversibili
+### Backup, restore, migrazioni reversibili
 
 Nel repository non ci sono procedure di backup o restore né runbook. Le migrazioni Xot usano `tableCreate`/`tableUpdate` idempotenti (`hasTable`/`hasColumn`): ripetibili, ma i `down()` non sono stati verificati.
