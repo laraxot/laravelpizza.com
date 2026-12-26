@@ -6,7 +6,9 @@ namespace Modules\Meetup\Tests\Unit\Actions\Event;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Modules\Meetup\Actions\Event\ImportEventsFromJsonAction;
+use Modules\Meetup\Models\Event;
 use Modules\Meetup\Tests\TestCase;
 use Psr\Log\LoggerInterface;
 
@@ -94,4 +96,49 @@ test('it correctly parses duration', function () {
 
     $duration = $method->invoke($action, $start, $end);
     expect($duration)->toBe('PT90M');
+});
+
+test('a new imported event is published with a unique slug, never the invalid status upcoming', function () {
+    $tempFile = tempnam(sys_get_temp_dir(), 'import_new').'.json';
+    $title = 'Import Nuovo '.uniqid();
+    File::put($tempFile, json_encode(['events' => [
+        ['title' => $title, 'start_date' => now()->addDays(10)->toIso8601String(), 'location' => 'Torino', 'status' => 'upcoming'],
+        ['title' => $title.' bozza', 'start_date' => now()->addDays(11)->toIso8601String(), 'location' => 'Torino', 'status' => 'draft'],
+    ]]));
+
+    app(ImportEventsFromJsonAction::class)->execute($tempFile);
+    unlink($tempFile);
+
+    $event = Event::query()->where('title', $title)->firstOrFail();
+    expect($event->status)->toBe('published')
+        ->and($event->slug)->toBe(Str::slug($title))
+        ->and(Event::query()->where('title', $title.' bozza')->value('status'))->toBe('draft');
+});
+
+test('re-importing an existing event keeps attendee count, slug and publication status', function () {
+    $start = now()->addDays(20)->startOfMinute();
+    $title = 'Import Esistente '.uniqid();
+    $event = Event::query()->create([
+        'title' => $title, 'location' => 'Bologna', 'status' => 'published',
+        'start_date' => $start, 'end_date' => $start->copy()->addHours(2), 'max_attendees' => 50,
+    ]);
+    $event->forceFill(['attendees_count' => 7])->save();
+    $slug = $event->slug;
+
+    $tempFile = tempnam(sys_get_temp_dir(), 'import_existing').'.json';
+    File::put($tempFile, json_encode(['events' => [[
+        'title' => $title, 'start_date' => $start->toIso8601String(), 'location' => 'Bologna',
+        'status' => 'upcoming', 'attendees_count' => 0, 'description' => 'Descrizione aggiornata',
+    ]]]));
+
+    app(ImportEventsFromJsonAction::class)->execute($tempFile);
+    app(ImportEventsFromJsonAction::class)->execute($tempFile);
+    unlink($tempFile);
+
+    $event->refresh();
+    expect(Event::query()->where('title', $title)->count())->toBe(1)
+        ->and($event->attendees_count)->toBe(7)
+        ->and($event->slug)->toBe($slug)
+        ->and($event->status)->toBe('published')
+        ->and($event->description)->toBe('Descrizione aggiornata');
 });
