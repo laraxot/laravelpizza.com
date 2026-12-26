@@ -22,6 +22,10 @@ test('events are seeded correctly from the module json and expose schema.org dat
     $first = $entries[0];
     expect($first['title'] ?? null)->toBeString();
 
+    // Il seeder e' idempotente (updateOrCreate per titolo): eventi con gli stessi titoli rimasti da run precedenti
+    // falserebbero il conteggio. Si tolgono dentro la transazione del test, che li rimette a fine test.
+    Event::query()->whereIn('title', array_column($entries, 'title'))->forceDelete();
+
     $before = Event::query()->count();
     app(SeedEventsFromJsonAction::class)->execute();
 
