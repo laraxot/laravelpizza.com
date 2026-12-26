@@ -1,6 +1,6 @@
 # Story 7.9: Audit completo del progetto e correzioni
 
-Status: in-progress
+Status: review
 
 ## Story
 
@@ -36,9 +36,11 @@ Issue: laraxot/laravelpizza.com#608. Second brain: [`docs/audit/README.md`](../a
 - [x] Digest di Cms, User e Xot ridotti a pagine per argomento (`effe6e6fd`)
 - [x] GitHub Action `docs-conventions.yml` con script in `.github/scripts/` (`b3c9a616c`)
 - [x] Report di audit in `docs/audit/` e questa story
-- [ ] Sicurezza #1 e #2 (token MCP prima della verifica email, dipendenze con advisory)
+- [x] Sicurezza #1 e #2: token MCP solo con email verificata, revoca token e sessioni al reset/cambio password (98b26eaef); dipendenze da 27 pacchetti con advisory a 1 (0b94f486c, ec0b9dfa1; resta tecnickcom/tcpdf, serve la 7.x)
 - [ ] Database P-01 (connessione `user`) e P-04 (anonimizzazione completa)
-- [ ] Sicurezza #3-#7, backup automatico, codice morto di Meetup, header/footer guidati dal CMS
+- [x] Sicurezza #3-#7: upload solo JPEG/PNG/WebP (SafeImageUpload), limiti su verifica e password dimenticata, politica password unica, AuthenticateSession, iscrizione rapida senza account cancellati
+- [ ] Policy per organizzatori (solo i propri eventi?) e password grant di Passport: decisione del proprietario
+- [ ] Backup automatico, codice morto di Meetup, header/footer guidati dal CMS
 - [ ] Digest dei moduli fuori perimetro (AI, Activity, Gdpr, Geo, Job, Lang, Media, Notify, Rating, Tenant, UI) e 85 story in `*/docs/bmad/stories/`
 - [ ] Schermate italiane mancanti del manuale (`v01-home`, `p10-menu-utente`, `p14-password-dimenticata`)
 - [ ] Code review BMAD delle story 1-x…7-x in `review`
@@ -66,3 +68,9 @@ Issue: laraxot/laravelpizza.com#608. Second brain: [`docs/audit/README.md`](../a
 - Link relativi dei `.md` toccati: 0 rotti (`audit-scripts/links.py`), salvo i 3 verso `bashscripts/` nel tema.
 - `see.sh` su Meetup, tema e `app`: 0 rotti su 29.
 - Suite `Project` con MySQL (`DB_DATABASE=laravelpizza_data_test`): filtro `Theme` 7/7 verdi, `Unit/Architecture` 9/9; suite intera 537 passati e 9 falliti, tutti `TestCase::livewire()` non definito in `EventLifecycleTest` e `OrganizerPanelTest`: falliscono uguali sul commit di partenza `043a2ba97` con lo stesso `vendor` (helper Livewire di Pest assente), non dipendono dalle docs.
+
+### Chiusura (2026-12-26)
+
+Unito su `dev`: 076fd63c7 (dati, operatività, CI), b5e7dfb34 (front office), 98b26eaef (sicurezza), 0b94f486c + ec0b9dfa1 (dipendenze), 64ccc5364 (documentazione).
+Verifica sull'insieme: suite Project 557 passati (erano 482), PHPStan Modules 0 errori (erano 28), `pint --test` pulito (la CI era rossa da un mese), Action delle convenzioni docs verde (3.738 file in 446 cartelle, la più piena 82), PHPMD e PHPInsights sui file nuovi.
+Moduli condivisi e tema: modifiche portate nei loro repository (`laraxot/module_*_fila5`, `theme_meetup_fila5`) con merge analizzato dei file divergenti.
