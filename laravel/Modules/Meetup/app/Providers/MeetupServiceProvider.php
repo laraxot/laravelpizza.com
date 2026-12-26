@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Meetup\Providers;
 
+use Modules\Gdpr\Contracts\DeletesOwnAccountContract;
+use Modules\Meetup\Actions\Profile\DeleteOwnAccountAction;
 use Modules\Meetup\Actions\Seo\ListEventSitemapPathsAction;
 use Modules\Seo\Contracts\SitemapPathsContract;
 use Modules\Xot\Providers\XotBaseServiceProvider;
@@ -27,6 +29,9 @@ class MeetupServiceProvider extends XotBaseServiceProvider
 
     protected string $module_ns = __NAMESPACE__;
 
+    /**
+     * @see Modules/Meetup/docs/account-deletion.md
+     */
     #[Override]
     public function register(): void
     {
@@ -34,5 +39,8 @@ class MeetupServiceProvider extends XotBaseServiceProvider
 
         // Pagine degli eventi nella sitemap del modulo Seo (che non conosce i modelli degli altri moduli).
         $this->app->tag([ListEventSitemapPathsAction::class], SitemapPathsContract::TAG);
+
+        // Un solo percorso di cancellazione dell'account: anche la rotta Gdpr `account.delete` libera i posti e anonimizza.
+        $this->app->bind(DeletesOwnAccountContract::class, DeleteOwnAccountAction::class);
     }
 }

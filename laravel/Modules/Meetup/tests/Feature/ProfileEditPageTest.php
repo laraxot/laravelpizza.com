@@ -6,11 +6,14 @@ namespace Modules\Meetup\Tests\Feature;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Modules\Meetup\Actions\Event\RegisterAttendeeToEventAction;
+use Modules\Meetup\Actions\Event\SendEventRemindersAction;
 use Modules\Meetup\Http\Livewire\ProfileEditForm;
 use Modules\Meetup\Models\Event;
+use Modules\Meetup\Models\EventUser;
 use Modules\Meetup\Models\Profile;
 use Modules\Meetup\Tests\TestCase;
 use Modules\User\Models\User;
@@ -215,4 +218,49 @@ test('a participant can delete the account: future seats freed, personal data er
         ->and(auth()->check())->toBeFalse();
 
     $this->get('/it/profile/'.$userId)->assertNotFound();
+});
+
+test('the Gdpr /{lang}/account/delete route takes the same full path: seat freed, data erased, no reminder', function (): void {
+    Notification::fake();
+    $user = profile_owner();
+    $email = $user->email;
+    $userId = (string) $user->getKey();
+
+    // Inizia tra 5 ore: senza la cancellazione completa riceverebbe il promemoria delle 24 ore.
+    $soon = Event::query()->create([
+        'title' => 'Serata imminente '.uniqid(), 'location' => 'Milano', 'status' => 'published',
+        'start_date' => now()->addHours(5), 'end_date' => now()->addHours(7), 'max_attendees' => 10,
+    ]);
+    app(RegisterAttendeeToEventAction::class)->execute($soon, $userId);
+    expect($soon->refresh()->attendees_count)->toBe(1);
+
+    $this->actingAs($user)
+        ->post('/it/account/delete', ['confirm' => 'cancella', 'reason' => 'Prova'])
+        ->assertRedirect('/it');
+
+    $deleted = User::query()->find($userId);
+    expect($deleted?->deleted_at)->not->toBeNull()
+        ->and($deleted?->email)->toBe('deleted-'.$userId.'@invalid.invalid')
+        ->and($deleted?->first_name)->toBeNull()
+        ->and(User::query()->where('email', $email)->exists())->toBeFalse()
+        ->and($soon->refresh()->attendees_count)->toBe(0)
+        ->and(EventUser::query()->where('event_id', $soon->id)->where('user_id', $userId)->exists())->toBeFalse()
+        ->and(app(SendEventRemindersAction::class)->execute())->toBe(0);
+
+    Notification::assertNothingSent();
+});
+
+test('reminders skip a deleted account even if a registration is left behind', function (): void {
+    Notification::fake();
+    $user = profile_owner();
+    $soon = Event::query()->create([
+        'title' => 'Serata residua '.uniqid(), 'location' => 'Milano', 'status' => 'published',
+        'start_date' => now()->addHours(3), 'end_date' => now()->addHours(5), 'max_attendees' => 10,
+    ]);
+    app(RegisterAttendeeToEventAction::class)->execute($soon, (string) $user->getKey());
+    $user->forceFill(['deleted_at' => now()])->save();
+
+    expect(app(SendEventRemindersAction::class)->execute())->toBe(0)
+        ->and(EventUser::query()->where('event_id', $soon->id)->value('reminder_sent_at'))->not->toBeNull();
+    Notification::assertNothingSent();
 });
