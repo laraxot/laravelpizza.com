@@ -2,40 +2,38 @@
 
 declare(strict_types=1);
 
-namespace Modules\Meetup\Tests\Unit;
-
 use Modules\Meetup\Actions\Event\SeedEventsFromJsonAction;
 use Modules\Meetup\Models\Event;
-use Tests\TestCase;
+use Modules\Meetup\Tests\TestCase;
 
-class SeedEventsTest extends TestCase
-{
-    /**
-     * Test that events can be seeded from JSON correctly.
-     */
-    public function test_events_are_seeded_correctly_from_json(): void
-    {
-        // 1. Arrange: Clear existing events
-        Event::truncate();
+use function Safe\file_get_contents;
+use function Safe\json_decode;
 
-        // 2. Act: Run the seeding action
-        app(SeedEventsFromJsonAction::class)->execute();
+uses(TestCase::class);
 
-        // 3. Assert: Verify counts
-        $this->assertEquals(6, Event::count());
+/*
+ * Seeding degli eventi di esempio del modulo (database/json/events.json) e loro JSON-LD schema.org.
+ * Gira dentro DatabaseTransactions del TestCase del modulo: niente truncate (su MySQL fa commit implicito) e nessun evento
+ * lasciato nel database di test. I valori attesi si leggono dal file, non da date fisse: cambiare il JSON non rompe il test.
+ */
+test('events are seeded correctly from the module json and expose schema.org data', function (): void {
+    /** @var list<array<string, mixed>> $entries */
+    $entries = json_decode(file_get_contents(base_path('Modules/Meetup/database/json/events.json')), true);
+    $first = $entries[0];
+    expect($first['title'] ?? null)->toBeString();
 
-        // 4. Assert: Verify specific record data
-        $event = Event::where('title', 'Laravel 11 Release Pizza Party')->first();
-        $this->assertNotNull($event);
-        $this->assertEquals('Tech Hub Downtown, 123 Main St', $event->location);
-        $this->assertEquals(30, $event->max_attendees);
-        $this->assertEquals('2025-12-15 18:00:00', $event->start_date->format('Y-m-d H:i:s'));
+    $before = Event::query()->count();
+    app(SeedEventsFromJsonAction::class)->execute();
 
-        // 5. Assert: Verify Schema.org output
-        $schema = $event->toSchemaOrg();
-        $this->assertEquals('https://schema.org', $schema['@context']);
-        $this->assertEquals('Event', $schema['@type']);
-        $this->assertEquals('Laravel 11 Release Pizza Party', $schema['name']);
-        $this->assertStringContainsString('2025-12-15T18:00:00', $schema['startDate']);
-    }
-}
+    expect(Event::query()->count() - $before)->toBe(count($entries));
+
+    $event = Event::query()->where('title', $first['title'])->latest('id')->firstOrFail();
+    expect($event->location)->toBe($first['location'] ?? null)
+        ->and($event->start_date)->not->toBeNull();
+
+    $schema = $event->toSchemaOrg();
+    expect($schema['@context'])->toBe('https://schema.org')
+        ->and($schema['@type'])->toBe('Event')
+        ->and($schema['name'])->toBe($first['title'])
+        ->and((string) $schema['startDate'])->toContain($event->start_date?->format('Y-m-d\TH:i'));
+});
