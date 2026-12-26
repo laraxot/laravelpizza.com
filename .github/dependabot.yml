@@ -1,9 +1,20 @@
 version: 2
 updates:
+  # composer.json e composer.lock stanno in laravel/, non nella radice del repository.
   - package-ecosystem: "composer"
-    directory: "/"
+    directory: "/laravel"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    labels:
+      - "dependencies"
+
+  # Tema pubblico: package.json e package-lock.json del tema Meetup.
+  - package-ecosystem: "npm"
+    directory: "/laravel/Themes/Meetup"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
 
   - package-ecosystem: "github-actions"
     directory: "/"
