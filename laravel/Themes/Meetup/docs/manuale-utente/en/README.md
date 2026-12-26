@@ -4,7 +4,7 @@ Welcome! This guide explains, step by step and without assuming anything, how to
 
 You don't need to be a computer expert. Every chapter has **pictures taken from the real site**: the yellow boxes with a number show exactly where to click, and the steps in the text use the same numbers.
 
-*Italian edition: [Manuale d'uso](../readme.md).*
+*Italian edition: [Manuale d'uso](../README.md).*
 
 ## PDF version to print or send
 

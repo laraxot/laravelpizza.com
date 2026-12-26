@@ -145,4 +145,4 @@ Manifest: [screenshots.json](screenshots.json). Il tool fallisce su HTTP ≥ 400
 
 ## Vedi anche
 
-- [Guida per ruolo del tema](../manuale-utente/readme.md)
+- [Guida per ruolo del tema](../manuale-utente/README.md)

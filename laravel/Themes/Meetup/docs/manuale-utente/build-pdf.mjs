@@ -35,7 +35,7 @@ const I18N = {
         updated: 'Aggiornato al',
         locale: 'it-IT',
         file: 'manuale-completo.pdf',
-        back: /^\[← Torna all'indice\]\(readme\.md\)\s*$/m,
+        back: /^\[← Torna all'indice\]\(README\.md\)\s*$/m,
         next: /^\[Continua con [^\]]*\]\([^)]*\.md\)\s*$/m,
         notes: /\n## Note per chi mantiene il manuale[\s\S]*$/,
     },
@@ -51,7 +51,7 @@ const I18N = {
         updated: 'Updated on',
         locale: 'en-GB',
         file: 'user-guide.pdf',
-        back: /^\[← Back to the contents\]\(readme\.md\)\s*$/m,
+        back: /^\[← Back to the contents\]\(README\.md\)\s*$/m,
         next: /^\[Continue with [^\]]*\]\([^)]*\.md\)\s*$/m,
         notes: /\n## Notes for maintainers[\s\S]*$/,
     },
@@ -123,12 +123,12 @@ async function render(html, out, footerLabel) {
     console.log(`pdf/${out}`);
 }
 
-// 1. Manuale completo: copertina, indice (readme), capitoli. Link tra file → ancore interne.
+// 1. Manuale completo: copertina, indice (README), capitoli. Link tra file → ancore interne.
 const toAnchor = (md) => md.replace(/\]\((0\d-[a-z]+)\.md(#[^)]+)?\)/g, (_, f, hash) => `](${hash ?? '#' + f})`);
 let body = `<section class="cover"><h1>${title}</h1>
 <div class="sub">${I18N.sub}</div>
 <div class="date">${I18N.updated} ${today}</div></section>`;
-body += `<section class="toc">${toHtml(toAnchor(stripMaintainerNotes(read('readme.md'))))}</section>`;
+body += `<section class="toc">${toHtml(toAnchor(stripMaintainerNotes(read('README.md'))))}</section>`;
 for (const c of chapters) {
     body += `<section class="chapter" id="${stem(c.file)}">${toHtml(toAnchor(stripNav(read(c.file))))}</section>`;
 }
@@ -136,7 +136,7 @@ await render(page(body), I18N.file, title);
 
 // 2. Un PDF per capitolo, da dare a chi interessa solo il proprio ruolo. Link → altri PDF.
 const toPdfLink = (md) => md
-    .replace(/\]\(readme\.md\)/g, `](${I18N.file})`)
+    .replace(/\]\(README\.md\)/g, `](${I18N.file})`)
     .replace(/\]\((0\d-[a-z]+)\.md(#[^)]+)?\)/g, (_, f, hash) => `](${f}.pdf${hash ?? ''})`);
 for (const c of chapters) {
     await render(page(toHtml(toPdfLink(stripNav(read(c.file))))), `${stem(c.file)}.pdf`, `${title} — ${c.label}`);

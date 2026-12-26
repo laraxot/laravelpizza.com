@@ -4,7 +4,7 @@ Benvenuto! Questo manuale spiega, passo per passo e senza dare nulla per scontat
 
 Non serve essere esperti di computer. Ogni capitolo ha delle **immagini prese dal sito vero**: i riquadri gialli con il numero indicano esattamente dove cliccare, e i passi del testo usano gli stessi numeri.
 
-*English edition: [User guide](en/readme.md).*
+*English edition: [User guide](en/README.md).*
 
 ## Versione PDF da stampare o inviare
 
@@ -61,6 +61,7 @@ Se non sai quale sei: se non hai mai creato un account sei un **Visitatore**. Se
   1. da `laravel/`: `sh Themes/Meetup/docs/manuale-utente/tools/reset-demo.sh` (si rifiuta di girare se il database non ha "demo" nel nome);
   2. da `laravel/`: `php Themes/Meetup/docs/manuale-utente/tools/render-mail.php $PWD /tmp/mail.html` (l'email di conferma, p08);
   3. da `laravel/Themes/Meetup`: `PHP_BIN=php node docs/manuale-utente/tools/capture.cjs docs/manuale-utente/img /tmp/mail.html`. Alla fine stampa "Tutti i riquadri trovati"; altrimenti l'interfaccia è cambiata e il riquadro va corretto nello script. Le schermate dell'assistente (p20-p23) non chiamano nessun modello AI: le risposte le compone lo script con i dati veri del database demo (`tools/assistant-events.php`).
-- Edizione inglese in [`en/`](en/): stesse sezioni e stessi nomi delle immagini, catturate con `MANUAL_LANG=en` (istruzioni in `en/readme.md`); i capitoli 3 e 4 usano le immagini italiane perché il pannello di amministrazione è in italiano. Quando cambia un capitolo italiano, aggiorna anche quello inglese.
+- Edizione inglese in [`en/`](en/): stesse sezioni e stessi nomi delle immagini, catturate con `MANUAL_LANG=en` (istruzioni in `en/README.md`); i capitoli 3 e 4 usano le immagini italiane perché il pannello di amministrazione è in italiano. Quando cambia un capitolo italiano, aggiorna anche quello inglese.
 - I PDF in [`pdf/`](pdf/) si generano dai `.md` con `node build-pdf.mjs` (inglese: `node build-pdf.mjs en`, in `en/pdf/`; richiede pandoc e Playwright). Dopo ogni modifica al testo o agli screenshot rigenera i PDF e committa `.md` e `.pdf` insieme. Restano **intenzionalmente tracciati** in git (manuali pubblicati stampabili): non vanno in `.gitignore` anche se pesano sul pack — a differenza di `repo.bundle` (artefatto locale, ignorato).
 - Nomi file: `v` = visitatore, `p` = partecipante, `o` = organizzatore, `a` = amministratore, seguiti dal numero d'ordine.
+- Schermate da catturare per l'edizione italiana: `v01-home.jpg` (pagina iniziale), `p10-menu-utente.jpg` (menu personale) e `p14-password-dimenticata.jpg` (password dimenticata) esistono solo in `en/img/`; finché mancano, i capitoli 1 e 2 descrivono quei punti a parole. Dopo la cattura rimetti l'immagine nel capitolo e rigenera i PDF.
