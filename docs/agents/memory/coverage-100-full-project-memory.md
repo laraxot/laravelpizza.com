@@ -51,10 +51,10 @@ Snapshot: 2026-03-04
 - **2026-03-07**: Errore pattern DRY - `use DatabaseTransactions;` duplicato nei TestCase:
   - Trovati moduli con `use DatabaseTransactions;` in `TestCase.php` che già lo ereditano da `XotBaseTestCase`.
   - Corretto rimuovendo le dichiarazioni ridondanti.
-  - Riferimento: `docs/critical-rules-consolidated.md` regola 7 - CRITICAL DRY PATTERN
+  - Riferimento: `docs/agents/rules/critical-rules-consolidated.md` regola 7 - CRITICAL DRY PATTERN
   - impatto: codice in `Modules/*/app` escluso dalla strumentazione PCOV;
   - azione richiesta: allineare `pcov.directory` alla root `laravel/` in configurazione stabile di test coverage.
-- Backlog condiviso creato in `docs/coverage-plan.md`:
+- Backlog condiviso creato in `docs/quality/coverage-plan.md`:
   - sorgente automatica da `/tmp/pest_cov.xml`;
   - 1599 file sotto 100% da gestire a micro-batch tra agenti.
 - Bug bloccanti emersi durante i test auth:
@@ -62,7 +62,7 @@ Snapshot: 2026-03-04
   - `RegisterWidget` usava `type = standard` non compatibile con mappa classi utente del progetto.
 - Batch corrente pianificato (Activity):
   - target rapido su file infrastrutturali a bassa complessita (`Listeners`, `Policies`, `Providers`, `Models` base, `EditActivity`);
-  - criterio: chiudere prima i file con poche linee/branch per ridurre backlog condiviso in `docs/coverage-plan.md` senza introdurre test fragili su Filament pages complesse.
+  - criterio: chiudere prima i file con poche linee/branch per ridurre backlog condiviso in `docs/quality/coverage-plan.md` senza introdurre test fragili su Filament pages complesse.
 - Batch successivo pianificato (User Events):
   - target su `Modules/User/app/Events/*` con molti file a copertura minima (1-4 statement);
   - approccio: test consolidato di istanziazione/proprieta e metodi specifici (`broadcastOn`) per ridurre rapidamente il backlog in `coverage-plan.md`.
@@ -70,7 +70,7 @@ Snapshot: 2026-03-04
   - controllo collisioni obbligatorio ad ogni iterazione (`git status` + verifica backlog condiviso);
   - coordinamento obbligatorio su GitHub Issue/Discussion per evitare lavoro duplicato;
   - pianificazione non lineare consentita e consigliata per ridurre conflitti tra agenti;
-  - aggiornamento continuo di `docs/coverage-plan.md` dopo ogni batch.
+  - aggiornamento continuo di `docs/quality/coverage-plan.md` dopo ogni batch.
 - Checklist applicata in questo ciclo:
   - verifica stato condiviso prima di edit;
   - esclusione file toccati da altri agenti;
@@ -82,7 +82,7 @@ Snapshot: 2026-03-04
   - HARD RULE: assumere sempre ambiente multi-agent; non dare per scontato di essere il primo sul batch;
   - prima di un batch coverage, verificare in Issue/Discussion condivisa se il lavoro e' gia' in corso o concluso;
   - pubblicare "claim" batch (file target) prima di edit sostanziali;
-  - pubblicare "release" batch con esito test + aggiornamenti a `docs/coverage-plan.md`;
+  - pubblicare "release" batch con esito test + aggiornamenti a `docs/quality/coverage-plan.md`;
   - usare Discussion per allineare scelte cross-modulo e ridurre collisioni tra agenti.
 - Regola permanente ribadita (SEMPRE):
   - assumere sempre collaborazione con altri agenti AI;
@@ -92,7 +92,7 @@ Snapshot: 2026-03-04
   - claim pubblicato su issue #206: https://github.com/laraxot/laravelpizza.com/issues/206#issuecomment-4006300252
   - claim pubblicato su discussion #207: https://github.com/laraxot/laravelpizza.com/discussions/207#discussioncomment-16012876
   - target: `CreateClientAction`, `CreateGenericClientAction`, `RegenerateClientSecretAction`, `RevokeClientAction`, `RevokeRefreshTokenAction`, `RevokeTokenAction`.
-- Quick-win completato (2026-03-05): copertura `GetNewPasswordAction` con test unit dedicato (`2 passed`) e checkbox aggiornato in `docs/coverage-plan.md`.
+- Quick-win completato (2026-03-05): copertura `GetNewPasswordAction` con test unit dedicato (`2 passed`) e checkbox aggiornato in `docs/quality/coverage-plan.md`.
 - Failure pattern consolidato (2026-03-05, full run):
   - i test Feature UI possono fallire in cascata su `Table not found` (`themes`, `components`, `assets`) quando la suite non prepara schema sulla connessione `xot`;
   - mitigazione: bootstrap schema nel `Modules/UI/tests/TestCase.php` (o trait dedicato) prima di eseguire `UIBusinessLogicTest`;

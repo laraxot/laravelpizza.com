@@ -22,7 +22,7 @@ Issue: laraxot/laravelpizza.com#606. Runbook: `docs/deploy/runbook.md` (§12 pro
 
 - [x] Prova di rilascio da zero (Apache 443 con certificato autofirmato davanti al PHP del clone, SMTP di prova)
 - [x] `config/com/laravelpizza` symlink; `config/data.php` cache su file; `HttpsServiceProvider` + `asset_url` + `TRUSTED_PROXIES`; cookie Secure
-- [x] `.htaccess` redirect e intestazioni; equivalente nginx in `docs/seo/performance.md`
+- [x] `.htaccess` redirect e intestazioni; equivalente nginx in `docs/seo-marketing/performance.md`
 - [x] Testi della registrazione nel tema; selettore lingua https; home senza colonna laterale vuota
 - [x] Runbook: primo amministratore, Passport, worker da cron, verifica MCP, SPF/DKIM, §12
 - [x] `ProductionReadinessTest`, test della home; tema e modulo Meetup aggiornati nei loro repository

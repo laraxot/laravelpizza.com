@@ -10,7 +10,7 @@ Punti fissati:
 
 Nuove fonti canoniche salvate:
 
-- `docs/rules/laravel-folio-governance-rule.md`
+- `docs/agents/rules/laravel-folio-governance-rule.md`
 - `docs/memory/laravel-folio-runtime-memory.md`
 - `docs/skills/laravel-folio-debug-skill.md`
 - `laravel/Modules/Cms/docs/folio-runtime-governance.md`

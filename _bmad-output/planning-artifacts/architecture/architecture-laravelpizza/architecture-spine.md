@@ -10,8 +10,8 @@ created: '2026-07-07'
 updated: '2026-07-07'
 binds: []
 sources:
-  - _bmad-output/planning-artifacts/prds/prd-laravelpizza.com-2026-07-07/prd.md
-  - _bmad-output/planning-artifacts/ux-designs/ux-laravelpizza.com-2026-07-07/EXPERIENCE.md
+  - _bmad-output/planning-artifacts/prds/prd-laravelpizza/prd.md
+  - _bmad-output/planning-artifacts/ux-designs/ux-laravelpizza/experience.md
   - CLAUDE.md
 companions: []
 ---

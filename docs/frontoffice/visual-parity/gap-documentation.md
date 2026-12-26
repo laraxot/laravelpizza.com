@@ -37,4 +37,4 @@
 3.  **Filament Integration**: Ensure that Filament 5 action buttons use the same primary red-600 color defined in our theme.
 
 ---
-**Walkthrough Reference**: `docs/visual-analysis/difference-analysis.md` for technical breakdown.
+**Walkthrough Reference**: `docs/frontoffice/visual-parity/difference-analysis.md` for technical breakdown.

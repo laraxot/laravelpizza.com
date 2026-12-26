@@ -1,12 +1,12 @@
 ---
 name: 'Adversarial Review — LaravelPizza Architecture Spine'
 type: review
-target: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md
+target: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md
 method: adversarial-two-builders
 created: '2026-07-07'
 ---
 
-# Adversarial Review — ARCHITECTURE-SPINE.md
+# Adversarial Review — architecture-spine.md
 
 ## Method
 

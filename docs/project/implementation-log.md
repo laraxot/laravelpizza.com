@@ -140,8 +140,8 @@ File: `resources/html/css/app.css`
 ## Implementation Steps
 
 1. **Documented Problems**:
-   - ✅ Created `docs/troubleshooting/tailwind-v4-primary-colors-error.md`
-   - ✅ Created `docs/troubleshooting/index-html-revert-problem.md`
+   - ✅ Created `docs/quality/tailwind-v4-primary-colors-error.md`
+   - ✅ Created `docs/quality/index-html-revert-problem.md`
 
 2. **Logo**:
    - ✅ Created pizza slice SVG logo

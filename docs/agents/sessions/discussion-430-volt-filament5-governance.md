@@ -6,8 +6,8 @@ Progress update su stack `Volt + Livewire 4 + Filament 5`:
 
 Nuove fonti canoniche salvate:
 
-- `docs/rules/livewire-volt-filament5-rule.md`
-- `docs/memory/livewire-volt-filament5-memory.md`
+- `docs/agents/rules/livewire-volt-filament5-rule.md`
+- `docs/agents/memory/livewire-volt-filament5-memory.md`
 - `docs/skills/livewire-volt-filament5-governance-skill.md`
 - `laravel/Themes/Meetup/docs/livewire-volt-filament5-governance.md`
 - `laravel/Modules/Cms/docs/volt-livewire-component-boundaries.md`

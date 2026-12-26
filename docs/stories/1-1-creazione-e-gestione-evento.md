@@ -54,10 +54,10 @@ so that posso pubblicare rapidamente un nuovo meetup senza intervento tecnico.
 
 ### References
 
-- [Source: _bmad-output/planning-artifacts/prds/prd-laravelpizza.com-2026-07-07/prd.md#FR-1] — requisito e Consequences testabili.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md#AD-2] — XotBase obbligatorio.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md#AD-3] — Action pattern, single-owner invariant, divieto update() diretto.
-- [Source: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md#AD-8] — una tabella, una migrazione.
+- [Source: _bmad-output/planning-artifacts/prds/prd-laravelpizza/prd.md#FR-1] — requisito e Consequences testabili.
+- [Source: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md#AD-2] — XotBase obbligatorio.
+- [Source: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md#AD-3] — Action pattern, single-owner invariant, divieto update() diretto.
+- [Source: _bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md#AD-8] — una tabella, una migrazione.
 - [Source: laravel/Modules/Meetup/app/Models/Event.php] — modello esistente, incluso il bug bloccante `scopeVisibleTo` duplicato.
 - [Source: laravel/Modules/Meetup/app/Filament/Resources/EventResource.php] — Resource esistente da estendere, non ricreare.
 - [Source: laravel/Modules/Meetup/app/Actions/Event/RegisterAttendeeToEventAction.php] — pattern Action di riferimento.

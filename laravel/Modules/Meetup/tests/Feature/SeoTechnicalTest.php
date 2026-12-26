@@ -11,7 +11,7 @@ uses(TestCase::class);
 
 /*
  * SEO tecnico (issue #584): dati strutturati degli eventi secondo Google Search Central, sitemap con le pagine evento,
- * robots.txt dinamico, home con Organization/WebSite e immagine social. Doc: docs/seo/.
+ * robots.txt dinamico, home con Organization/WebSite e immagine social. Doc: docs/seo-marketing/.
  */
 
 function seoEvent(array $overrides = []): Event

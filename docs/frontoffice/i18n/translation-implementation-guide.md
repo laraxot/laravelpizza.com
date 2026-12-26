@@ -192,7 +192,7 @@ php artisan trans:stats --only=missing
 ## 📋 Documentazione Creata
 
 ### ✅ File Creati
-1. **Translation Implementation Guide** - `docs/translation-implementation-guide.md`
+1. **Translation Implementation Guide** - `docs/frontoffice/i18n/translation-implementation-guide.md`
 2. **Multi-lingua Setup Guide** - `docs/multi-language-setup.md`
 3. **Translation Quality Standards** - `docs/translation-quality-standards.md`
 

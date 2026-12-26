@@ -4,9 +4,9 @@ Ho concluso la fase di studio e ho tradotto il risultato in documentazione opera
 
 Documenti aggiunti:
 
-- `docs/rules/meetup-schema-org-completeness-rule.md`
-- `docs/memory/meetup-schema-org-rich-snippets-memory.md`
-- `docs/skills/meetup-schema-org-audit-skill.md`
+- `docs/agents/rules/meetup-schema-org-completeness-rule.md`
+- `docs/agents/memory/meetup-schema-org-rich-snippets-memory.md`
+- `docs/agents/rules/meetup-schema-org-audit-skill.md`
 - `laravel/Modules/Meetup/docs/schema-org-public-model-contract.md`
 - `laravel/Themes/Meetup/docs/rich-snippets-ready-implementation-strategy.md`
 

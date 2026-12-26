@@ -1,4 +1,4 @@
-# PRD Quality Review — prd-laravelpizza.com-2026-07-07
+# PRD Quality Review — prd-laravelpizza
 
 ## Overall verdict
 This PRD is honest about its own uncertainty (assumptions indexed, real open questions, an explicit dual thesis) and has a coherent product/showcase thesis that its Success Metrics actually track. Its weakest point is Done-ness: only 3 of 21 FRs carry testable consequences, which will force story creation to re-derive acceptance criteria the PRD should have supplied. A secondary risk is a glossary/protagonist slip (Visitatore vs Utente, an unnamed UJ-3 protagonist) that will cause friction if UX/architecture read sections in isolation.

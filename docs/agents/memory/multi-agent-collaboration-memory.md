@@ -10,7 +10,7 @@ La regola di coordinamento via GitHub Issues e Discussions e' stata formalizzata
 ## Artefatti creati
 
 - `../../laravel/Modules/Notify/docs/multi-agent-collaboration-2.md` - Regola Windsurf
-- `docs/rules/multi-agent-collaboration-rule.md` - Documentazione regola
+- `docs/agents/rules/multi-agent-collaboration-rule.md` - Documentazione regola
 - `AGENTS.md` - Sezione "Comunicazione Multi-Agente" aggiunta
 
 ## Workflow sintetico
@@ -34,6 +34,6 @@ La regola di coordinamento via GitHub Issues e Discussions e' stata formalizzata
 
 ## Backlink
 
-- [docs/rules/multi-agent-collaboration-rule.md](../rules/multi-agent-collaboration-rule.md)
+- [docs/agents/rules/multi-agent-collaboration-rule.md](../rules/multi-agent-collaboration-rule.md)
 - ../../laravel/Modules/Notify/docs/multi-agent-collaboration-2.md
 - [AGENTS.md](../../../AGENTS.md)

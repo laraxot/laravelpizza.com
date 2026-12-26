@@ -10,7 +10,7 @@ Perche' il problema vero non e' la singola lingua, ma il fatto che il tema resti
 
 Aggiornamenti fatti:
 
-- nuova rule: `docs/rules/no-hardcoded-theme-strings-rule.md`
+- nuova rule: `docs/agents/rules/no-hardcoded-theme-strings-rule.md`
 - nuova memory: `docs/memory/no-hardcoded-theme-strings-memory.md`
 - nuova skill: `docs/skills/no-hardcoded-theme-strings-skill.md`
 - update docs tema: `Themes/Meetup/docs/translations.md`

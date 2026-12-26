@@ -338,7 +338,7 @@ Interface "PHPUnit\Framework\Test" not found
 
 1. ✅ **Modules/Meetup/docs/test-strategy.md** - Meetup-specific test patterns
 2. ✅ **.cursor/rules/pest-testing-patterns.md** - Unified testing patterns
-3. ✅ **docs/memories/test-coverage-learnings.md** - This file
+3. ✅ **docs/agents/memory/test-coverage-learnings.md** - This file
 
 ---
 

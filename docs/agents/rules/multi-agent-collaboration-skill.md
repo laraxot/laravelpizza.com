@@ -61,5 +61,5 @@ git status
 
 ## Backlink
 
-- [docs/rules/multi-agent-collaboration-rule.md](multi-agent-collaboration-rule.md)
-- [docs/memory/multi-agent-collaboration-memory.md](../memory/multi-agent-collaboration-memory.md)
+- [docs/agents/rules/multi-agent-collaboration-rule.md](multi-agent-collaboration-rule.md)
+- [docs/agents/memory/multi-agent-collaboration-memory.md](../memory/multi-agent-collaboration-memory.md)

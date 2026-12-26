@@ -142,7 +142,7 @@
    - `Modules/Geo/tests/*` (infra/event-sourcing sensitivity),
    - `Modules/Notify/tests/*` (mock conflicts),
    - `Modules/User/tests/*` (model config edge-cases).
-3. Update `docs/coverage-plan.md` immediately after triage with:
+3. Update `docs/quality/coverage-plan.md` immediately after triage with:
    - new totals (`passed/failed/skipped/risky/deprecated`),
    - failing file list delta,
    - closed-vs-open blocker matrix.
@@ -2625,10 +2625,10 @@ php artisan test --coverage
   - `laravel/Modules/Cms/tests/TestCase.php` ✅ (già corretto) 
   - `laravel/Modules/User/tests/TestCase.php` ✅ (già corretto)
   - Altri moduli: Nessun errore trovato
-- **Regola Implementata**: `docs/critical-rules-consolidated.md` regola 7 - CRITICAL DRY PATTERN
+- **Regola Implementata**: `docs/agents/rules/critical-rules-consolidated.md` regola 7 - CRITICAL DRY PATTERN
 - **Descrizione**: Rimozione `use DatabaseTransactions;` duplicati nei TestCase che già ereditano da XotBaseTestCase
 - **Riferimenti**: 
   - `laravel/Modules/Xot/tests/XotBaseTestCase.php` - contiene il trait DatabaseTransactions
-  - `docs/critical-rules-consolidated.md` - regola obbligatoria per tutti i moduli
+  - `docs/agents/rules/critical-rules-consolidated.md` - regola obbligatoria per tutti i moduli
 - **Stato**: ✅ COMPLETATO - pattern DRY corretto in tutti i moduli test
 - **Impatto**: Migliorato compliance con principi DRY e KISS del progetto Laraxot

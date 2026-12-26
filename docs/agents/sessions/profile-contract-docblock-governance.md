@@ -18,8 +18,8 @@ Governance/docs updated locally:
 - `AGENTS.md`
 - `/home/zorin/.codex/memories/base_quaeris_global_rules.md`
 - `bashscripts/ai/.codex/skills/php-quality-gates/SKILL.md`
-- `docs/rules/profile-contract-docblock-rule.md`
-- `docs/memory/profile-contract-docblock-memory.md`
+- `docs/agents/rules/profile-contract-docblock-rule.md`
+- `docs/agents/memory/profile-contract-docblock-memory.md`
 - `docs/skills/profile-contract-docblock-skill.md`
 - `laravel/Modules/Meetup/docs/profile-contract-docblocks.md`
 - `laravel/Themes/Meetup/docs/ide-helper-models-wave-impact.md`

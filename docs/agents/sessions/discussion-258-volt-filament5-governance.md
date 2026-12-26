@@ -7,8 +7,8 @@ Aggiornamento governance stack frontend/admin dopo studio fonti primarie:
 
 Ho fissato le regole locali in:
 
-- `docs/rules/livewire-volt-filament5-rule.md`
-- `docs/memory/livewire-volt-filament5-memory.md`
+- `docs/agents/rules/livewire-volt-filament5-rule.md`
+- `docs/agents/memory/livewire-volt-filament5-memory.md`
 - `docs/skills/livewire-volt-filament5-governance-skill.md`
 - `laravel/Themes/Meetup/docs/livewire-volt-filament5-governance.md`
 - `laravel/Modules/Cms/docs/volt-livewire-component-boundaries.md`

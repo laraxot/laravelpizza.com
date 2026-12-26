@@ -1,6 +1,6 @@
-# Rubric Review — ARCHITECTURE-SPINE.md (LaravelPizza)
+# Rubric Review — architecture-spine.md (LaravelPizza)
 
-Reviewed: `_bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md`
+Reviewed: `_bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md`
 Method: good-spine checklist from `.claude/skills/bmad-architecture/references/reviewer-gate.md`, cross-checked against the live codebase at `/var/www/html/_bases/laravelpizza.com`.
 
 ## Verdict

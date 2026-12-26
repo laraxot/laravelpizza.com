@@ -4,20 +4,20 @@ status: final
 created: 2026-07-07
 updated: 2026-07-07
 sources:
-  - ../../prds/prd-laravelpizza.com-2026-07-07/prd.md
-  - ../../briefs/brief-laravelpizza.com-2026-07-07/brief.md
-design_reference: ./DESIGN.md
+  - ../../prds/prd-laravelpizza/prd.md
+  - ../../briefs/brief-laravelpizza/brief.md
+design_reference: ./design.md
 ---
 
 # EXPERIENCE: LaravelPizza
 
-*Le decisioni visive vivono in [DESIGN.md](./DESIGN.md), referenziato per nome (`{path.to.token}`). In caso di conflitto tra questo documento e un mock/wireframe/import, vincono i due spine (DESIGN.md + questo documento).*
+*Le decisioni visive vivono in [design.md](./design.md), referenziato per nome (`{path.to.token}`). In caso di conflitto tra questo documento e un mock/wireframe/import, vincono i due spine (design.md + questo documento).*
 
 ## Foundation
 
 **Form-factor:** Web responsive, mobile-first per la scoperta pubblica eventi; nessuna app nativa (PRD §2.2). L'amministrazione (Filament) è desktop-oriented per natura del pannello, non ridisegnata qui: eredita l'UX standard di Filament, non è oggetto di questo documento.
 
-**UI system:** Nessun design system esterno (shadcn/MUI) — Tailwind CSS puro sopra ai token di DESIGN.md, coerente con lo stack esistente del tema Meetup.
+**UI system:** Nessun design system esterno (shadcn/MUI) — Tailwind CSS puro sopra ai token di design.md, coerente con lo stack esistente del tema Meetup.
 
 **Light/Dark mode:** Requisito di prima classe, non secondario — il tema ha già `darkMode: 'class'` configurato. Ogni Key Flow e Component Pattern di questo documento vale per entrambe le modalità; dove non specificato diversamente, il comportamento è identico salvo l'inversione dei toni di sfondo/testo.
 
@@ -34,7 +34,7 @@ design_reference: ./DESIGN.md
 
 ## Voice and Tone
 
-Diretto e concreto, mai gonfio di superlativi da marketing aggressivo — coerente con la scelta di bilanciare "energico" e "credibile per developer" (vedi DESIGN.md Brand & Style). Esempi:
+Diretto e concreto, mai gonfio di superlativi da marketing aggressivo — coerente con la scelta di bilanciare "energico" e "credibile per developer" (vedi design.md Brand & Style). Esempi:
 
 - CTA: "Iscriviti all'evento" (non "Non perdere questa occasione imperdibile!!!").
 - Stato capienza: "12 posti rimasti" invece di toni allarmistici tipo "Ultimi posti disponibili, affrettati!".
@@ -44,8 +44,8 @@ Diretto e concreto, mai gonfio di superlativi da marketing aggressivo — coeren
 
 ## Component Patterns
 
-- **`event-card`** (`{components.event-card}` in DESIGN.md) — usata nella lista Eventi. Mostra: titolo, data, Sede (città), badge stato (Prossimo/Passato/Posti limitati), CTA "Vedi dettagli". Comportamento: click su tutta la card naviga al Dettaglio, non solo sul titolo (target di click ampio per mobile).
-- **`button-primary` / `button-secondary`** — un solo `button-primary` per schermata (vedi DESIGN.md Do's and Don'ts); "Iscriviti" è sempre `button-primary` nel Dettaglio Evento.
+- **`event-card`** (`{components.event-card}` in design.md) — usata nella lista Eventi. Mostra: titolo, data, Sede (città), badge stato (Prossimo/Passato/Posti limitati), CTA "Vedi dettagli". Comportamento: click su tutta la card naviga al Dettaglio, non solo sul titolo (target di click ampio per mobile).
+- **`button-primary` / `button-secondary`** — un solo `button-primary` per schermata (vedi design.md Do's and Don'ts); "Iscriviti" è sempre `button-primary` nel Dettaglio Evento.
 - **`form-section`** — usata per il form di Iscrizione: raggruppa email+password con validazione inline, non a step multipli (coerente con "minimo attrito", PRD §2.1).
 - **Badge Capienza** — tre stati visivi: disponibile (verde, `{colors.accent-500}`), pochi posti (ambra, `{colors.secondary-500}`, soglia [ASSUMPTION: es. <10% della Capienza, da definire in fase tecnica]), esaurito (rosso, `{colors.primary-600}`, CTA Iscrizione disabilitata).
 
@@ -60,11 +60,11 @@ Diretto e concreto, mai gonfio di superlativi da marketing aggressivo — coeren
 
 - Navigazione da tastiera completa su tutti i flussi pubblici (focus-visible blu, `{colors.focus-ring}`, già implementato in `app.css`).
 - Nessuna interazione critica dipende solo da hover (mobile-first, touch-friendly).
-- Transizioni di stato (hover, loading) entro 400ms, coerente con DESIGN.md Do's and Don'ts.
+- Transizioni di stato (hover, loading) entro 400ms, coerente con design.md Do's and Don'ts.
 
 ## Accessibility Floor
 
-Vincolo comportamentale minimo, ereditato da PRD FR-19 (WCAG 2.1 AA): ogni Key Flow di questo documento (Home, Eventi, Dettaglio, Iscrizione) deve restare navigabile e comprensibile con screen reader e da tastiera. Il contrasto colore specifico è responsabilità di DESIGN.md (le scale primary/secondary/accent sono già tarate su Tailwind default, che rispetta AA per i toni ≥600 su sfondo bianco — [ASSUMPTION: da verificare puntualmente in fase tecnica con l'audit automatico previsto in PRD FR-19]).
+Vincolo comportamentale minimo, ereditato da PRD FR-19 (WCAG 2.1 AA): ogni Key Flow di questo documento (Home, Eventi, Dettaglio, Iscrizione) deve restare navigabile e comprensibile con screen reader e da tastiera. Il contrasto colore specifico è responsabilità di design.md (le scale primary/secondary/accent sono già tarate su Tailwind default, che rispetta AA per i toni ≥600 su sfondo bianco — [ASSUMPTION: da verificare puntualmente in fase tecnica con l'audit automatico previsto in PRD FR-19]).
 
 ## Key Flows
 

@@ -53,7 +53,7 @@ CREATE TABLE test_failures (
 Inserted 16 failure records for tracking.
 
 ### 2. Documentation Files
-- `docs/coverage-plan.md`: Updated with "Aggiornamento Operativo - Multi-Agent Coordination" section
+- `docs/quality/coverage-plan.md`: Updated with "Aggiornamento Operativo - Multi-Agent Coordination" section
 - `session-state/plan.md`: Full implementation plan with decision points
 - `session-state/files/FAILURE_ANALYSIS_SUMMARY.md`: Detailed analysis
 

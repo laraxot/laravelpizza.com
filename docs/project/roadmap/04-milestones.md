@@ -2,7 +2,7 @@
 
 ## M1 Documentation Baseline
 
-- `roadmap.md` allineato e `docs/roadmap/` completo.
+- `roadmap.md` allineato e `docs/project/roadmap/` completo.
 - Link relativi verificati.
 
 ## M2 Operational Readiness

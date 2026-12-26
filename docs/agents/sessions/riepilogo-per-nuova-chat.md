@@ -21,8 +21,8 @@ Portare LaravelPizza (repo `laraxot/laravelpizza.com`, branch `dev`) al livello 
 
 ## 3. Decisioni e risultati
 
-- **SEO (#584, story 7-7)**: head del CMS con titoli/hreflang/JSON-LD, `Event` completo per Google, eventi in sitemap, robots dinamico, immagine social, `site.css` senza Filament per i visitatori, brotli/gzip e cache in `.htaccess`, **lista eventi generata dal server** (prima nessun link agli eventi nell'HTML), bandiere lazy (`/it/events` da 180 a 80 KB). Lighthouse mobile: prestazioni 56-61 → 94-98, SEO e accessibilità 100. Report: `docs/seo/readme.md`; server: `docs/seo/performance.md`; tema: `laravel/Themes/Meetup/docs/seo.md`.
-- **Blocco principale fuori dal codice**: laravelpizza.com in produzione è una pagina Hostinger Horizons in JavaScript, quasi vuota per Google. Serve il deploy di questo progetto, poi Search Console e gli elenchi della community (laravel.com/community, dev.events dove l'Italia non ha meetup Laravel, meetup.com, Luma). Bozza discussion: `docs/github-discussions/seo-primo-risultato-su-google.md`.
+- **SEO (#584, story 7-7)**: head del CMS con titoli/hreflang/JSON-LD, `Event` completo per Google, eventi in sitemap, robots dinamico, immagine social, `site.css` senza Filament per i visitatori, brotli/gzip e cache in `.htaccess`, **lista eventi generata dal server** (prima nessun link agli eventi nell'HTML), bandiere lazy (`/it/events` da 180 a 80 KB). Lighthouse mobile: prestazioni 56-61 → 94-98, SEO e accessibilità 100. Report: `docs/seo-marketing/seo-overview.md`; server: `docs/seo-marketing/performance.md`; tema: `laravel/Themes/Meetup/docs/seo.md`.
+- **Blocco principale fuori dal codice**: laravelpizza.com in produzione è una pagina Hostinger Horizons in JavaScript, quasi vuota per Google. Serve il deploy di questo progetto, poi Search Console e gli elenchi della community (laravel.com/community, dev.events dove l'Italia non ha meetup Laravel, meetup.com, Luma). Bozza discussion: `docs/agents/github-discussions/seo-primo-risultato-su-google.md`.
 - **Pannelli nella lingua dell'utente (#583)**, manuale utente in inglese (`laravel/Themes/Meetup/docs/manuale-utente/en/`, md + pdf), assistente AI in chat e server MCP (story 7-4, 7-5).
 - **Milestone** riorganizzate: v1.0.0 Lancio pubblico, v1.1.0 Esperienza e community, v2.0.0 Ecosistema, Qualità continua; 206 issue duplicate o generate da bot chiuse con rimando all'issue canonica.
 - **Flotta (bashscripts #54)**: Actions `commit-issue-check` e `conflict-markers-fix` con i loro script distribuite ai 16 repo di moduli e tema con `bashscripts/templates/sync-github-workflows.sh`; corretto lo script perché in 7 repo `.github/scripts` era in `.gitignore`. Hook git deprecati nei prompt (`docs/prompts/agent-workflow.md`, vincolo "Niente hook git").
@@ -39,7 +39,7 @@ Portare LaravelPizza (repo `laraxot/laravelpizza.com`, branch `dev`) al livello 
 | Eventi in sitemap | `Modules/Meetup/app/Actions/Seo/ListEventSitemapPathsAction.php` (tag `SitemapPathsContract::TAG` in `MeetupServiceProvider`) |
 | Lista eventi | `Themes/Meetup/resources/views/components/blocks/events/list.blade.php` |
 | Test SEO | `Modules/Meetup/tests/Feature/SeoTechnicalTest.php` |
-| Story e sprint | `_bmad-output/implementation-artifacts/sprint-status.yaml` (epic 7, story 7-1…7-7 in `review`) |
+| Story e sprint | `docs/stories/sprint-status.yaml` (epic 7, story 7-1…7-7 in `review`) |
 | Sync Actions | `bashscripts_fila5/templates/sync-github-workflows.sh --commit owner/repo#N` (con `FLEET_DIRS` e `COMMIT_TRAILERS`) |
 
 Comandi:

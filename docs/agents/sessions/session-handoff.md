@@ -79,7 +79,7 @@ Mantenere e alzare continuamente la qualità di `base_laravelpizza_fila5`:
 
 ### Git slim / docs ceiling (stato precedente serata)
 
-- 16/16 path &lt;10k oggetti (report `docs/git-slim-report.md`)
+- 16/16 path &lt;10k oggetti (report `docs/operations/git-slim-report.md`)
 - Docs ceiling: regressione storica su Notify/Cms/User/Xot/Activity — da riprendere con `docs-ceiling-100.py`
 
 ## 4. Dati o codice chiave (non rompere)

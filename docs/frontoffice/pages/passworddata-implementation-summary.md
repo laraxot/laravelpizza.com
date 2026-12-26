@@ -86,7 +86,7 @@ This document provides a comprehensive overview of the PasswordData integration 
 1. **User Module:** `Modules/{ModuleName}/docs/passworddata-integration.md`
 2. **GDPR Module:** `Modules/{ModuleName}/docs/passworddata-integration.md`
 3. **Meetup Theme:** `Themes/{ThemeName}/docs/passworddata-integration.md`
-4. **Project Summary:** `docs/passworddata-implementation-summary.md` (this file)
+4. **Project Summary:** `docs/frontoffice/pages/passworddata-implementation-summary.md` (this file)
 
 ### Documentation Updated
 

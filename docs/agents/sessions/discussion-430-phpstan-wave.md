@@ -6,7 +6,7 @@ First fix in this wave already merged locally: `Modules/Meetup/app/Models/Event.
 
 Docs/rules/memory/skill updated for repeatable workflow:
 - `docs/rules/phpstan-modules-wave-rule.md`
-- `docs/memory/phpstan-modules-wave-2026-03-10-memory.md`
+- `docs/agents/memory/phpstan-modules-wave-memory.md`
 - `docs/skills/phpstan-modules-wave-skill.md`
 
 Next wave target: Cms errors (Livewire `Page/Show` + `PostFactory` + `ThemeComposer`).

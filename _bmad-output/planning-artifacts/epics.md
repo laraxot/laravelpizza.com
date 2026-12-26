@@ -1,17 +1,17 @@
 ---
 stepsCompleted: [1, 2, 3, 4]
 inputDocuments:
-  - _bmad-output/planning-artifacts/prds/prd-laravelpizza.com-2026-07-07/prd.md
-  - _bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md
-  - _bmad-output/planning-artifacts/ux-designs/ux-laravelpizza.com-2026-07-07/DESIGN.md
-  - _bmad-output/planning-artifacts/ux-designs/ux-laravelpizza.com-2026-07-07/EXPERIENCE.md
+  - _bmad-output/planning-artifacts/prds/prd-laravelpizza/prd.md
+  - _bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md
+  - _bmad-output/planning-artifacts/ux-designs/ux-laravelpizza/design.md
+  - _bmad-output/planning-artifacts/ux-designs/ux-laravelpizza/experience.md
 ---
 
 # LaravelPizza.com - Epic Breakdown
 
 ## Overview
 
-This document provides the complete epic and story breakdown for LaravelPizza.com, decomposing the requirements from the PRD, UX Design (DESIGN.md + EXPERIENCE.md), and Architecture Spine into implementable stories.
+This document provides the complete epic and story breakdown for LaravelPizza.com, decomposing the requirements from the PRD, UX Design (design.md + experience.md), and Architecture Spine into implementable stories.
 
 ## Requirements Inventory
 
@@ -44,8 +44,8 @@ FR-21: Ogni pagina di dettaglio Evento include dati strutturati JSON-LD (schema.
 Il PRD non ha una sezione NFR separata: i requisiti di qualità/conformità sono già formalizzati come FR-18–21 (cookie consent, accessibilità, SEO, dati strutturati). I seguenti vincoli trasversali emergono dal PRD e dallo Spine architetturale come requisiti non funzionali impliciti:
 
 NFR1: Ogni invariante di business (es. capienza massima) ha un solo punto autorevole di verifica nel codice (Architecture AD-3) — requisito di manutenibilità/coerenza.
-NFR2: Nessuna interazione critica dipende solo da hover; navigazione da tastiera completa su tutti i flussi pubblici (EXPERIENCE.md, Accessibility Floor) — requisito di accessibilità trasversale a FR-19.
-NFR3: Light e dark mode sono a pari livello su ogni superficie pubblica (DESIGN.md/EXPERIENCE.md, Foundation) — requisito di UX trasversale.
+NFR2: Nessuna interazione critica dipende solo da hover; navigazione da tastiera completa su tutti i flussi pubblici (experience.md, Accessibility Floor) — requisito di accessibilità trasversale a FR-19.
+NFR3: Light e dark mode sono a pari livello su ogni superficie pubblica (design.md/experience.md, Foundation) — requisito di UX trasversale.
 NFR4: PHPStan livello 10 zero errori mantenuto (da CLAUDE.md / SM-4 del PRD) — gate di qualità continuo, non solo al rilascio.
 
 ### Additional Requirements
@@ -65,7 +65,7 @@ Dallo Spine architetturale (brownfield, nessun starter template — il progetto 
 
 ### UX Design Requirements
 
-UX-DR1: Sistema di token colore a 3 scale semantiche (primary/rosso, secondary/ambra, accent/verde) da usare coerentemente su CTA, badge e stati — nessuna quarta famiglia di colore saturo senza revisione di DESIGN.md.
+UX-DR1: Sistema di token colore a 3 scale semantiche (primary/rosso, secondary/ambra, accent/verde) da usare coerentemente su CTA, badge e stati — nessuna quarta famiglia di colore saturo senza revisione di design.md.
 UX-DR2: Componente `event-card` riusabile (titolo, data, Sede, badge stato, CTA "Vedi dettagli", intera card cliccabile).
 UX-DR3: Componenti `button-primary`/`button-secondary` standardizzati; un solo `button-primary` per schermata.
 UX-DR4: Componente `form-section` per il form di Iscrizione (email+password, validazione inline, non a step).

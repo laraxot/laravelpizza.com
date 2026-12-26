@@ -116,7 +116,7 @@ base_laravelpizza/
 
 4. **Panoramica Progetto**
    ```
-   docs/project-overview.md
+   docs/project/project-overview.md
    ```
    - Overview completo di tutti i moduli
    - Architettura e dipendenze

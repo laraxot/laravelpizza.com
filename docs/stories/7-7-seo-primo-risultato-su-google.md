@@ -8,7 +8,7 @@ As a Organizzatore di LaravelPizza,
 I want che il sito compaia per primo cercando "laravel pizza" e tra i primi per "meetup laravel" in Italia,
 so that nuove persone trovano i meetup senza passare da altri siti.
 
-Issue: laraxot/laravelpizza.com#584. Report: `docs/seo/readme.md`.
+Issue: laraxot/laravelpizza.com#584. Report: `docs/seo-marketing/seo-overview.md`.
 
 ## Acceptance Criteria
 
@@ -28,8 +28,8 @@ Issue: laraxot/laravelpizza.com#584. Report: `docs/seo/readme.md`.
 - [x] Lista eventi generata dal server (prima `<template x-for>`: zero link agli eventi nell'HTML)
 - [x] Bandiere del selettore lingua come immagini lazy: `/it/events` da 180 a 80 KB di HTML
 - [x] Ordine dei titoli (footer, card) e lista vera nelle feature: accessibilità 100
-- [x] Test `SeoTechnicalTest` (9), docs `docs/seo/` e `Themes/Meetup/docs/seo.md`
-- [ ] Fuori dal codice, per chi gestisce dominio e community: deploy al posto della pagina Hostinger, Search Console, laravel.com/community, dev.events, meetup.com, Luma (`docs/seo/readme.md` §4)
+- [x] Test `SeoTechnicalTest` (9), docs `docs/seo-marketing/` e `Themes/Meetup/docs/seo.md`
+- [ ] Fuori dal codice, per chi gestisce dominio e community: deploy al posto della pagina Hostinger, Search Console, laravel.com/community, dev.events, meetup.com, Luma (`docs/seo-marketing/seo-overview.md` §4)
 
 ## Dev Agent Record
 

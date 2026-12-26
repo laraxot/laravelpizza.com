@@ -7,7 +7,7 @@ Aggiornamento da studio sorgente `laravel/folio`:
 
 Ho allineato la governance locale con nuovi documenti:
 
-- `docs/rules/laravel-folio-governance-rule.md`
+- `docs/agents/rules/laravel-folio-governance-rule.md`
 - `docs/memory/laravel-folio-runtime-memory.md`
 - `docs/skills/laravel-folio-debug-skill.md`
 - `laravel/Modules/Cms/docs/folio-runtime-governance.md`

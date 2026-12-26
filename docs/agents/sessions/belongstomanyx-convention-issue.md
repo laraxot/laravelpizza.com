@@ -23,10 +23,10 @@ Rendere esplicito e canonico che:
 
 [Changes]
 
-- corretta la regola `docs/rules/laravel-relationships-critical.md`;
-- aggiunta memoria dedicata `docs/memory/belongstomanyx-relationship-memory.md`;
-- aggiunta skill operativa `docs/skills/belongstomanyx-relationship-skill.md`;
-- aggiornata la memoria globale `docs/memory/fundamental-rules-updated.md`.
+- corretta la regola `docs/agents/rules/laravel-relationships-critical.md`;
+- aggiunta memoria dedicata `docs/agents/memory/belongstomanyx-relationship-memory.md`;
+- aggiunta skill operativa `docs/agents/rules/belongstomanyx-relationship-skill.md`;
+- aggiornata la memoria globale `docs/agents/memory/fundamental-rules-updated.md`.
 
 [Outcome]
 

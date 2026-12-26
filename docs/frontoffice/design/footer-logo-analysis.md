@@ -20,7 +20,7 @@
         <div class="grid md:grid-cols-4 gap-8">
             <div>
                 <div class="flex items-center space-x-2 mb-4">
-                    {{-- Logo pizza slice (stesso dell'header) per parity con laravelpizza.com – vedi docs/footer-logo-confronto.md --}}
+                    {{-- Logo pizza slice (stesso dell'header) per parity con laravelpizza.com – vedi docs/frontoffice/visual-parity/footer-logo-confronto.md --}}
                     <x-ui.logo class="h-8 w-8 [&_svg]:h-8 [&_svg]:w-8 text-red-500 shrink-0" />
                     <span class="text-xl font-bold text-white">Laravel Pizza Meetups</span>
                 </div>

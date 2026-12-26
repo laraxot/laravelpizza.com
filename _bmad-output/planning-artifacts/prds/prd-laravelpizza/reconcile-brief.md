@@ -5,8 +5,8 @@ created: 2026-07-07
 
 # Reconciliation: PRD vs Brief
 
-Input brief: `_bmad-output/planning-artifacts/briefs/brief-laravelpizza.com-2026-07-07/brief.md`
-Output PRD: `_bmad-output/planning-artifacts/prds/prd-laravelpizza.com-2026-07-07/prd.md`
+Input brief: `_bmad-output/planning-artifacts/briefs/brief-laravelpizza/brief.md`
+Output PRD: `_bmad-output/planning-artifacts/prds/prd-laravelpizza/prd.md`
 
 ## What carries forward faithfully
 

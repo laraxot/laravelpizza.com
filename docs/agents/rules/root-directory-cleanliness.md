@@ -26,7 +26,7 @@ La root deve contenere SOLO:
 | GitHub discussion drafts/updates | `docs/discussions/` |
 | GitHub issue summaries / reports | `docs/github/` |
 | Report di verifica GitHub | `docs/github/` |
-| PRD principale | `docs/PRD.md` |
+| PRD principale | `docs/project/prd.md` |
 | PRD secondari / loop | `docs/{nome}-prd.md` |
 | Changelog / project updates | `docs/` |
 | Report implementazione modulo | `laravel/Modules/{Module}/docs/` |

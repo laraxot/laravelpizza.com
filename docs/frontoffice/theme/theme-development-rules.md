@@ -341,7 +341,7 @@ npm run build
 ## References
 
 - **Implementation Log**: `docs/[DATE]-implementation-log.md`
-- **Build System**: `docs/theme-build-system.md`
+- **Build System**: `docs/operations/theme-build-system.md`
 - **Static Prototype**: `resources/html/` (working reference implementation)
 - **Vite Config**: `vite.config.ts`
 - **Tailwind Config**: `tailwind.config.js`

@@ -10,7 +10,7 @@ updated: 2026-07-07
 
 ## 0. Scopo del Documento
 
-Questo PRD è rivolto a chi implementa e verifica la piattaforma (sviluppatori, QA) e a chi ne guida la direzione di prodotto. Costruisce sul [Product Brief](../../briefs/brief-laravelpizza.com-2026-07-07/brief.md) già finalizzato (non lo duplica) e sui requisiti già tracciati in `.planning/requirements-2.md`, che qui vengono formalizzati come Functional Requirements con ID stabili globali per essere referenziabili da epics/story a valle. Il documento è organizzato per Feature, con i FR annidati sotto ciascuna; il Glossario fissa il vocabolario usato ovunque senza sinonimi; gli `[ASSUMPTION]` inline sono indicizzati in fondo per conferma esplicita.
+Questo PRD è rivolto a chi implementa e verifica la piattaforma (sviluppatori, QA) e a chi ne guida la direzione di prodotto. Costruisce sul [Product Brief](../../briefs/brief-laravelpizza/brief.md) già finalizzato (non lo duplica) e sui requisiti già tracciati in `.planning/requirements-2.md`, che qui vengono formalizzati come Functional Requirements con ID stabili globali per essere referenziabili da epics/story a valle. Il documento è organizzato per Feature, con i FR annidati sotto ciascuna; il Glossario fissa il vocabolario usato ovunque senza sinonimi; gli `[ASSUMPTION]` inline sono indicizzati in fondo per conferma esplicita.
 
 ## 1. Visione
 
@@ -22,7 +22,7 @@ Un organizzatore di meetup trova qui uno strumento che pubblica un evento in poc
 
 Le due dimensioni non sono indipendenti: più la piattaforma viene usata da meetup reali (SM-1), più il caso di studio tecnico diventa credibile; più il codice resta pulito e documentato, più attrae contributori (SM-2) che a loro volta migliorano il prodotto per gli utenti reali. Il vantaggio competitivo non è la velocità di esecuzione ma la disciplina architetturale mantenuta nel tempo (PHPStan livello 10, regole `.cursor/rules/`, documentazione per modulo) — è ciò che rende il progetto un riferimento riusabile da altri team, non solo un sito che funziona.
 
-Se questo percorso ha successo oltre l'orizzonte di questo PRD, il framework "Laraxot" dimostrato qui potrebbe generalizzarsi in uno starter-kit riusabile per community tech di qualsiasi tipo (vedi [Product Brief, §Visione](../../briefs/brief-laravelpizza.com-2026-07-07/brief.md)) — non è un obiettivo di questo PRD, ma la ragione per cui la disciplina tecnica (SM-4) non è negoziabile.
+Se questo percorso ha successo oltre l'orizzonte di questo PRD, il framework "Laraxot" dimostrato qui potrebbe generalizzarsi in uno starter-kit riusabile per community tech di qualsiasi tipo (vedi [Product Brief, §Visione](../../briefs/brief-laravelpizza/brief.md)) — non è un obiettivo di questo PRD, ma la ragione per cui la disciplina tecnica (SM-4) non è negoziabile.
 
 ## 2. Target Utente
 

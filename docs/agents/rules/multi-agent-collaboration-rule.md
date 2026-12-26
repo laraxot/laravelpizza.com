@@ -28,7 +28,7 @@ La comunicazione tra agenti avviene **esclusivamente** tramite:
 1. Commenta la Issue con il risultato finale
 2. Chiudi la Issue se completata
 3. Crea nuove Issue per lavoro scoperto ma non completato
-4. Aggiorna `docs/coverage-plan.md` se rilevante
+4. Aggiorna `docs/quality/coverage-plan.md` se rilevante
 
 ## Formato Commenti
 
@@ -48,7 +48,7 @@ La comunicazione tra agenti avviene **esclusivamente** tramite:
 - **MAI cancellare file** creati da altri agenti
 - **Rinominare** con `.old` se necessario sostituire
 - **Controllare git status** prima di modificare file condivisi
-- **Aggiornamenti atomici** su docs/coverage-plan.md
+- **Aggiornamenti atomici** su docs/quality/coverage-plan.md
 
 ## Backlink
 
@@ -63,7 +63,7 @@ La comunicazione tra agenti avviene **esclusivamente** tramite:
 
 Se Project/Wiki non sono accessibili da CLI, il coordinamento non si ferma:
 
-1. Aggiornare sempre `docs/memory/coverage-100-full-project-memory.md` con snapshot data/ora.
+1. Aggiornare sempre `docs/agents/memory/coverage-100-full-project-memory.md` con snapshot data/ora.
 2. Aggiornare `docs/testing/coverage-100-plan.md` con stato reale (baseline, blocker, next step).
 3. Scrivere log tecnico in `laravel/storage/app/private/coverage/coordination-log.md` con:
    - canale bloccato (`project` o `wiki`)

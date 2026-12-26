@@ -94,7 +94,7 @@ Angoli morbidi ma non arrotondati come un'app consumer: `{rounded.md}` per botto
 
 - **`button-primary`** — sfondo `{colors.primary-600}`, hover `{colors.primary-700}`, testo bianco, `{rounded.md}`. Usato per l'azione principale di ogni schermata (es. "Iscriviti all'evento").
 - **`button-secondary`** — bordo `{colors.primary-600}`, sfondo trasparente, testo `{colors.primary-700}`. Usato per azioni secondarie (es. "Vedi tutti gli eventi").
-- **`event-card`** — `{rounded.lg}`, padding `{spacing.card-padding}`. Anatomia comportamentale in EXPERIENCE.md §Component Patterns.
+- **`event-card`** — `{rounded.lg}`, padding `{spacing.card-padding}`. Anatomia comportamentale in experience.md §Component Patterns.
 - **`form-section`** — `{rounded.xl}`, padding `{spacing.card-padding}`, coerente con lo stile già presente in `app.css` per le sezioni form (registrazione).
 
 ## Do's and Don'ts

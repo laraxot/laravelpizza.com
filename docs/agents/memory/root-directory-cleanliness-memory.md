@@ -13,7 +13,7 @@ destinazioni corrette. Questo è stato scoperto e corretto (issue #563).
 | Script `.sh`, `.py` | `bashscripts/` |
 | GitHub discussion drafts/updates | `docs/discussions/` |
 | GitHub issue reports / summaries | `docs/github/` |
-| PRD principale | `docs/PRD.md` |
+| PRD principale | `docs/project/prd.md` |
 | PRD varianti (Ralph Loop, etc.) | `docs/{nome}-prd.md` |
 | Changelog / project updates | `docs/` |
 | Report implementazione modulo | `laravel/Modules/{Module}/docs/` |
@@ -28,5 +28,5 @@ destinazioni corrette. Questo è stato scoperto e corretto (issue #563).
 
 ## Regola correlata
 
-`docs/rules/root-directory-cleanliness.md`
+`docs/agents/rules/root-directory-cleanliness.md`
 `.cursor/rules/root-directory-cleanliness.mdc`

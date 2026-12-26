@@ -9,10 +9,10 @@ Una piattaforma per i **meetup della community Laravel italiana**: scoperta pubb
 
 Fonti dell'intento di prodotto:
 
-- PRD: `_bmad-output/planning-artifacts/prds/prd-laravelpizza.com-2026-07-07/prd.md` (FR-1 … FR-21)
+- PRD: `_bmad-output/planning-artifacts/prds/prd-laravelpizza/prd.md` (FR-1 … FR-21)
 - Epic e story: `_bmad-output/planning-artifacts/epics.md`
-- Stato sprint: `_bmad-output/implementation-artifacts/sprint-status.yaml`
-- Architettura: `_bmad-output/planning-artifacts/architecture/architecture-laravelpizza.com-2026-07-07/ARCHITECTURE-SPINE.md`
+- Stato sprint: `docs/stories/sprint-status.yaml`
+- Architettura: `_bmad-output/planning-artifacts/architecture/architecture-laravelpizza/architecture-spine.md`
 
 ## Cosa fa oggi, in sintesi
 

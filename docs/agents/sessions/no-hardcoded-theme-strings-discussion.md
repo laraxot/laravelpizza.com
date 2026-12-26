@@ -14,7 +14,7 @@ Perche' la sto formalizzando:
 Aggiornamenti locali fatti:
 
 - `laravel/Themes/Meetup/docs/no-hardcoded-theme-strings-rule.md`
-- `docs/rules/no-hardcoded-theme-strings-rule.md`
+- `docs/agents/rules/no-hardcoded-theme-strings-rule.md`
 - `docs/memory/no-hardcoded-theme-strings-memory.md`
 - `docs/skills/no-hardcoded-theme-strings-skill.md`
 

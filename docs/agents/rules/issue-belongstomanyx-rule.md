@@ -7,10 +7,10 @@ Project rule update: in LaravelPizza application models, many-to-many relations 
 - enforce one relationship style across modules
 
 ## Documentation updates completed
-- docs/rules/laravel-relationships-fundamental.md
-- docs/rules/laravel-relationships-critical.md
-- docs/rules/critical-relationships-memory.md
-- docs/memory/belongstomanyx-mandatory-memory.md
+- docs/agents/rules/laravel-relationships-fundamental.md
+- docs/agents/rules/laravel-relationships-critical.md
+- docs/agents/rules/critical-relationships-memory.md
+- docs/agents/memory/belongstomanyx-mandatory-memory.md
 - docs/skills/belongs-to-manyx-relationship-skill.md
 
 ## Next steps

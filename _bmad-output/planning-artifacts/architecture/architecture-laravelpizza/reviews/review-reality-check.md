@@ -1,4 +1,4 @@
-# Reality Check — Stack table & Invariants (ARCHITECTURE-SPINE.md)
+# Reality Check — Stack table & Invariants (architecture-spine.md)
 
 Date of check: 2026-07-07 (searches run same day)
 
