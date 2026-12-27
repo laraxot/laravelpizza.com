@@ -39,7 +39,8 @@ Issue: laraxot/laravelpizza.com#608. Second brain: [`docs/audit/README.md`](../a
 - [x] Sicurezza #1 e #2: token MCP solo con email verificata, revoca token e sessioni al reset/cambio password (98b26eaef); dipendenze da 27 pacchetti con advisory a 1 (0b94f486c, ec0b9dfa1; resta tecnickcom/tcpdf, serve la 7.x)
 - [ ] Database P-01 (connessione `user`) e P-04 (anonimizzazione completa)
 - [x] Sicurezza #3-#7: upload solo JPEG/PNG/WebP (SafeImageUpload), limiti su verifica e password dimenticata, politica password unica, AuthenticateSession, iscrizione rapida senza account cancellati
-- [ ] Policy per organizzatori (solo i propri eventi?) e password grant di Passport: decisione del proprietario
+- [ ] Policy per organizzatori (solo i propri eventi?): decisione del proprietario
+- [x] Password grant di Passport: non usato, spento per tenant (story 7-13, #619)
 - [ ] Backup automatico, codice morto di Meetup, header/footer guidati dal CMS
 - [ ] Digest dei moduli fuori perimetro (AI, Activity, Gdpr, Geo, Job, Lang, Media, Notify, Rating, Tenant, UI) e 85 story in `*/docs/bmad/stories/`
 - [ ] Schermate italiane mancanti del manuale (`v01-home`, `p10-menu-utente`, `p14-password-dimenticata`)

@@ -99,6 +99,7 @@ development_status:
   7-9-audit-completo-e-correzioni: review
   7-10-ui-ux-front-office: review
   7-11-filament-back-office: review
+  7-13-registrazione-e-account: review
   epic-7-retrospective: optional
 
 # Note 2026-11-11 (Claude, sessione di completamento):
@@ -128,3 +129,5 @@ development_status:
 # Note 2026-12-27 (Claude): story 7-11, back office Filament (#617). Niente scritture di lingua navigando, hub /admin,
 # pannelli e pagine nascosti per tenant, menu Utenti in gruppi, area organizzatori con tab, modulo a due colonne,
 # dashboard con trend, notifiche all'organizzatore, marchio. Audit e prima/dopo: docs/audit/ui-ux-back-office.md.
+# Note 2026-12-27 (Claude): story 7-13 (#619). Registrazione corta (email, password, una casella privacy+termini,
+# marketing facoltativo; nome nel profilo), alias /my-events e /profile, password grant di Passport spento.

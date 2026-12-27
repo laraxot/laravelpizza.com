@@ -38,7 +38,8 @@ Issue: laraxot/laravelpizza.com#617. Audit e prima/dopo: [`docs/audit/ui-ux-fron
 - [x] Test: `FrontOfficeDesignSystemTest` (24 casi) e aggiornamento dei test dell'header, del dettaglio, della registrazione e della SEO (AC 11)
 - [x] Screenshot dopo a 1440/390 in chiaro e scuro, contrasti misurati, audit con prima/dopo in `docs/audit/` (AC 11)
 - [ ] Foto vere degli incontri (proprietario, con consenso) per chi siamo, eventi passati e copertine
-- [ ] Decisioni del proprietario: Livewire sulle pagine statiche (Volt), campi del `RegisterWidget` del modulo Gdpr, redirect di `/my-events` e `/profile`
+- [ ] Decisioni del proprietario: Livewire sulle pagine statiche (Volt)
+- [x] Campi del `RegisterWidget` e redirect di `/my-events` e `/profile`: story 7-13 (#619)
 - [ ] Back office con gli stessi colori e font (lavoro separato)
 
 ## Dev Agent Record
