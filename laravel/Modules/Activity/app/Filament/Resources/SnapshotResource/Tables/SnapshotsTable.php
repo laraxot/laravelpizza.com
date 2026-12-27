@@ -14,6 +14,9 @@ use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
 use function Safe\json_encode;
 
+/**
+ * @see Modules/Activity/docs/admin-panel-pages.md
+ */
 class SnapshotsTable extends XotBaseResourceTable
 {
     /**
@@ -23,6 +26,8 @@ class SnapshotsTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {

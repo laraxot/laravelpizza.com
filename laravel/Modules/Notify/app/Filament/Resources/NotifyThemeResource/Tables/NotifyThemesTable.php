@@ -12,6 +12,9 @@ use Modules\Notify\Models\NotifyTheme;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Notify/docs/admin-panel-pages.md
+ */
 class NotifyThemesTable extends XotBaseResourceTable
 {
     /**
@@ -35,6 +38,8 @@ class NotifyThemesTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Notify/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {

@@ -14,3 +14,14 @@ issue: laraxot/laravelpizza.com#620
   (= attivo).
 
 Default generali: `Modules/Xot/docs/back-office-internal-pages.md`.
+
+## Altri elenchi
+
+- Job in coda e job in attesa: nome del job dal payload (`Filament\Support\JobPayload`, classe nel tooltip), coda,
+  tentativi, quando parte. Tolto il filtro "stato" su una colonna che `jobs` non ha; tolta la tabella doppia
+  `JobsWaitingResource/Tables/JobsTable.php` (vinceva sulla `JobsWaitingsTable` e mostrava una colonna `name`
+  inesistente).
+- Job falliti: job, coda, prima riga dell'errore (rossa), quando; "Riprova" per riga (`queue:retry <uuid>`),
+  "Riprova tutti" ed "Elimina tutti" con messaggi tradotti.
+- Esportazioni e importazioni: file, classe, righe elaborate / totali, riuscite, completato il.
+- Righe d'importazione scartate: importazione, errore di validazione, dati.

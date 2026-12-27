@@ -15,10 +15,15 @@ use Modules\Media\Models\TemporaryUpload;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Media/docs/admin-panel-pages.md
+ */
 class TemporaryUploadsTable extends XotBaseResourceTable
 {
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Media/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {

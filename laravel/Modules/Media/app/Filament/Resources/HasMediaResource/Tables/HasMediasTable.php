@@ -9,10 +9,15 @@ use Filament\Tables\Columns\TextColumn;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Media/docs/admin-panel-pages.md
+ */
 class HasMediasTable extends XotBaseResourceTable
 {
     /**
      * @return array<int|string, Column>
+     *
+     * @see Modules/Media/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {

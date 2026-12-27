@@ -13,6 +13,9 @@ use Modules\Notify\Models\Notification;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Notify/docs/admin-panel-pages.md
+ */
 class NotificationsTable extends XotBaseResourceTable
 {
     /**
@@ -40,6 +43,8 @@ class NotificationsTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Notify/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {

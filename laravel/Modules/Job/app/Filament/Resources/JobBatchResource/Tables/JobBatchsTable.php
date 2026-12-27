@@ -9,10 +9,15 @@ use Filament\Tables\Columns\TextColumn;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Job/docs/admin-panel-pages.md
+ */
 class JobBatchsTable extends XotBaseResourceTable
 {
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {

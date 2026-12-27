@@ -10,6 +10,9 @@ use Modules\Notify\Models\MailTemplate;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Notify/docs/admin-panel-pages.md
+ */
 class MailTemplatesTable extends XotBaseResourceTable
 {
     /**
@@ -19,6 +22,8 @@ class MailTemplatesTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Notify/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
