@@ -87,8 +87,8 @@ describe('Verify Email Action', function (): void {
         // chiamato per la tabella (vedi docblock XotBaseListRecords) — un
         // primo tentativo aveva aggiunto l'azione li', restando invisibile
         // in produzione senza nessun errore.
-        $table = app(UsersTable::class);
-        $actions = $table->getTableActions();
+        // Nel menu "⋮" delle azioni di riga (Modules/User/docs/admin-panel-navigation.md).
+        $actions = collect(app(UsersTable::class)->getTableActions()['more']->getActions())->keyBy(static fn ($action): string => $action->getName())->all();
 
         Assert::assertArrayHasKey('verify_email', $actions);
         Assert::assertInstanceOf(VerifyEmailAction::class, $actions['verify_email']);
