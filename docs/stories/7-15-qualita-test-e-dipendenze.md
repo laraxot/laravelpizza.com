@@ -39,6 +39,12 @@ Issue: laraxot/laravelpizza.com#621.
 - Badge: cache di 5 minuti invece del JSON (che non si aggiornava piu' dopo il primo conteggio).
 - TCPDF: niente alias forzato a 7 (html2pdf si rompe), mitigazione con il punto di estensione previsto da TCPDF 6.
 
-### Verifiche
+### Verifiche (dopo il merge di dev con #618, #619, #620)
 
-Vedi il report del commit finale di #621 e [`docs/quality/test-xot-cause.md`](../quality/test-xot-cause.md).
+- `vendor/bin/pest Modules/Xot/tests`: 1285 passati, 0 falliti, 97 saltati con motivo, 1 deprecato (vendor Mustache nel preset `php` di Pest arch).
+- `vendor/bin/pest --testsuite=Project`: 667/667.
+- `phpstan analyse Modules`: 0 errori. `composer audit`: solo `tecnickcom/tcpdf` (bloccato, mitigato).
+- `git status` pulito dopo le suite Xot, User e Tenant.
+- Port: module_xot_fila5 `63ee415`, module_tenant_fila5 `32c4de9`, module_geo_fila5 `6a41c20`, module_media_fila5 `2f27391`, module_meetup_fila5 `602c600`; module_rating_fila5 `f9ec818` committato ma non pubblicato (repository non autorizzato in sessione).
+
+Cause e decisioni: [`docs/quality/test-xot-cause.md`](../quality/test-xot-cause.md).
