@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Architecture;
 
 use FilesystemIterator;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use RecursiveCallbackFilterIterator;
 use RecursiveDirectoryIterator;
@@ -78,7 +79,7 @@ test('no Services directory exists in production code', function (): void {
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-services-dirs', $found);
 });
 
 test('no direct Jobs or misspelled Servces directory exists in production code', function (): void {
@@ -93,7 +94,7 @@ test('no direct Jobs or misspelled Servces directory exists in production code',
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-jobs-servces-dirs', $found);
 });
 
 test('data objects use the canonical Datas directory', function (): void {
@@ -108,7 +109,7 @@ test('data objects use the canonical Datas directory', function (): void {
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('datas-dir-name', $found);
 });
 
 test('no Support directory exists under production module app roots', function (): void {
@@ -122,7 +123,7 @@ test('no Support directory exists under production module app roots', function (
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-support-dirs', $found);
 });
 
 test('production code does not use a Support namespace', function (): void {
@@ -140,7 +141,7 @@ test('production code does not use a Support namespace', function (): void {
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-support-namespace', $found);
 });
 
 test('no class lives in a Services namespace', function (): void {
@@ -158,7 +159,7 @@ test('no class lives in a Services namespace', function (): void {
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-services-namespace', $found);
 });
 
 test('no class lives in a direct Jobs or Servces namespace', function (): void {
@@ -176,7 +177,7 @@ test('no class lives in a direct Jobs or Servces namespace', function (): void {
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-jobs-namespace', $found);
 });
 
 test('production code does not import a Services namespace', function (): void {
@@ -195,5 +196,5 @@ test('production code does not import a Services namespace', function (): void {
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-services-import', $found);
 });

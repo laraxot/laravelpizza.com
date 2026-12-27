@@ -15,6 +15,9 @@ return [
         'icon' => 'ui-settings',
     ],
     'fields' => [
+        'enabled' => [
+            'label' => 'Geo features enabled',
+        ],
         'default_map_provider' => [
             'label' => 'Provider Mappa Predefinito',
             'tooltip' => '',

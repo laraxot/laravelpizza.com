@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 
 use function Safe\glob;
@@ -54,7 +55,7 @@ test('nessun file nuovo in docs/chat porta la data nel nome', function (): void 
     $offenders = chatFilesWithDateInName();
 
     expect(count($offenders))->toBeLessThanOrEqual(
-        CHAT_FILES_WITH_DATE_BASELINE,
+        GovernanceBaseline::number('chat-files-with-date', CHAT_FILES_WITH_DATE_BASELINE),
         'Un file nuovo con la data nel nome: la data va nel frontmatter o in una sezione '
         .'del documento, non nel filename. Vedi docs/wiki/rules/docs-chat-filename-no-dates.md'
     );
@@ -66,13 +67,16 @@ test('il tetto e allineato al debito reale, cosi il test resta utile', function 
     $offenders = chatFilesWithDateInName();
 
     expect(count($offenders))->toBeGreaterThan(
-        CHAT_FILES_WITH_DATE_BASELINE - 10,
-        'Sono stati rinominati piu'."'".' di 10 file: abbassa CHAT_FILES_WITH_DATE_BASELINE '
+        GovernanceBaseline::number('chat-files-with-date', CHAT_FILES_WITH_DATE_BASELINE) - 10,
+        'Sono stati rinominati piu'."'".' di 10 file: abbassa CHAT_FILES_WITH_DATE_BASELINE (o la soglia chat-files-with-date in docs/quality/governance-baseline.json) '
         .'al numero attuale ('.count($offenders).').'
     );
 });
 
 test('i file senza data sono la forma corretta', function (): void {
+    if (! is_dir(base_path('../docs/chat'))) {
+        $this->markTestSkipped('Questo repository non ha l\'archivio docs/chat.');
+    }
     /** @var list<string> $files */
     $files = glob(base_path('../docs/chat/*.md'));
 

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use Webmozart\Assert\Assert;
 
@@ -31,7 +32,8 @@ it('non esiste alcuna cartella Modules/*/app/Http/Livewire', function (): void {
         $found = array_merge($found, $matches);
     }
 
-    expect($found)->toBe([], 'Cartelle Livewire residue: '.implode(', ', $found));
+    $found = array_map(static fn (string $dir): string => str_replace(base_path().'/', '', $dir), $found);
+    GovernanceBaseline::assertWithin('livewire-dirs', array_values($found), 'Cartelle Livewire residue');
 });
 
 it('non esiste Modules/User/app/Livewire', function (): void {

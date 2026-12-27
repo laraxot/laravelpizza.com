@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Docs;
 
 use Modules\Xot\Tests\TestCase;
+use Symfony\Component\Process\Process;
 
 use function Safe\file_get_contents;
 use function Safe\preg_match;
@@ -51,6 +52,11 @@ test('ogni file citato nei CLAUDE.md esiste nel repo', function (): void {
             if (preg_match('#(^|/)docs/wiki/(rules|memories|skills|commands)/#', $reference) === 1 && ! is_dir(base_path('../bashscripts'))) {
                 continue;
             }
+            // Cartelle locali che il repository ignora per scelta (.cursor, .claude, bashscripts clonato accanto): il
+            // CLAUDE.md lo dice e cita la fonte versionata accanto. Si controllano solo dove esistono.
+            if (referenceIsInIgnoredLocalDir($reference)) {
+                continue;
+            }
             if (str_starts_with($reference, '-') || referenceExistsInRepo($reference)) {
                 continue;
             }
@@ -61,6 +67,19 @@ test('ogni file citato nei CLAUDE.md esiste nel repo', function (): void {
 
     expect(array_values(array_unique($missing)))->toBe([]);
 });
+
+function referenceIsInIgnoredLocalDir(string $reference): bool
+{
+    $topDir = explode('/', $reference)[0];
+    if ($topDir === $reference || is_dir(base_path('../'.$topDir))) {
+        return false;
+    }
+
+    $process = new Process(['git', 'check-ignore', '-q', $topDir], base_path('..'));
+    $process->run();
+
+    return $process->getExitCode() === 0;
+}
 
 function referenceExistsInRepo(string $reference): bool
 {

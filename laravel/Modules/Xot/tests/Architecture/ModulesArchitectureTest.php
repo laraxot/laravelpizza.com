@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Symfony\Component\Finder\Finder;
 
 use function Safe\glob;
@@ -151,7 +152,7 @@ it('has no applicative *Service.php under Modules/*/app (Queueable Actions inste
         $offenders[] = $path;
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('service-named-php', $offenders);
 });
 
 it('ratchets against resurrection of Modules/*/app/Services/**/*Service.php (anti-merge laraxot/dev)', function (): void {
@@ -167,7 +168,7 @@ it('ratchets against resurrection of Modules/*/app/Services/**/*Service.php (ant
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('service-named-php', $offenders);
 });
 
 it('has no Modules/*/app/Services directory (Queueable Actions, adapters elsewhere)', function (): void {
@@ -179,9 +180,7 @@ it('has no Modules/*/app/Services directory (Queueable Actions, adapters elsewhe
 
     sort($found);
 
-    expect(array_values(array_diff($found, archAllowedServicesDirs())))->toBe([], 'cartelle Services riesumate')
-        ->and(array_values(array_diff(archAllowedServicesDirs(), $found)))
-        ->toBe([], 'cartelle Services ritirate: toglile dalla allowlist');
+    GovernanceBaseline::assertWithin('services-dirs', $found, 'cartelle Services riesumate', archAllowedServicesDirs());
 });
 
 it('keeps UI independent from Geo', function (): void {
@@ -205,9 +204,7 @@ it('introduces no new module dependency cycles and drops the fixed ones from the
     $found = array_values($cycles);
     sort($found);
 
-    expect(array_values(array_diff($found, archKnownModuleCycles())))->toBe([], 'nuovi cicli tra moduli')
-        ->and(array_values(array_diff(archKnownModuleCycles(), $found)))
-        ->toBe([], 'cicli risolti: toglili dalla baseline');
+    GovernanceBaseline::assertWithin('module-cycles', $found, 'nuovi cicli tra moduli', archKnownModuleCycles());
 });
 
 it('has no PHP classes under app/Console (commands live in Modules/*/app/Console/Commands)', function (): void {

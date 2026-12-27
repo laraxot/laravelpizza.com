@@ -35,3 +35,9 @@ stati cancellati; questi no.
 
 Va qui, non accanto alla classe. Se serve che chi legge il codice la trovi,
 basta un `@see` nel docblock.
+
+## Rientrate dal merge, rispostate in #621
+
+`app/DTOs/links.md`, `app/Jobs/links.md` e `app/Jobs/PanelCrud/store.md` erano tornati in `app/` (e con loro le
+cartelle `DTOs` e `Jobs`, vietate da `NoServicesTest`/`NoJobsTest`): ora sono `links-dto.md`, `links-jobs.md` e
+`jobs-panel-crud-store.md`.

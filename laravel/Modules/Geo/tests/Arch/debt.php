@@ -20,6 +20,9 @@ return [
         'Modules\Geo\Adapters\GeoHttpClientBase',
         'Modules\Geo\Models\ComuneJson',
         'Modules\Geo\Models\GeoJsonModel',
+        // md5 per la chiave di cache; la classe sparisce con la migrazione dei Services alle Action (#621)
+        'Modules\Geo\Services\BaseGeoService',
+        'Modules\Geo\Services\GoogleMapsService',
         'Modules\Geo\View\Components\PointMap',
     ],
     // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle

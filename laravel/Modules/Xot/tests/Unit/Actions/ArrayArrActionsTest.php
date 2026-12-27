@@ -39,12 +39,9 @@ it('normalizes numeric strings in diff rows through fixType', function (): void 
 });
 
 it('throws when fixType receives a non-array item', function (): void {
-    try {
+    expect(static function (): void {
         DiffAssocRecursiveAction::fixType(['items' => ['a' => '1'], 'invalid' => 'string']);
-        Assert::fail('Expected exception not thrown');
-    } catch (Exception) {
-        // Expected
-    }
+    })->toThrow(Exception::class);
 });
 
 it('returns rows of left that are missing in right', function (): void {
@@ -117,11 +114,8 @@ it('dispatches save strategy by format in SaveArrayAction', function (): void {
 });
 
 it('throws on unsupported save format in SaveArrayAction', function (): void {
-    try {
+    expect(static function (): void {
         $action = new SaveArrayAction;
         $action->execute(['x' => 1], '/tmp/unused', 'xml');
-        Assert::fail('Expected exception not thrown');
-    } catch (InvalidArgumentException) {
-        // Expected
-    }
+    })->toThrow(InvalidArgumentException::class);
 });

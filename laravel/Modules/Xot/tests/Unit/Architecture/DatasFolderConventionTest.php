@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Architecture;
 
 use Illuminate\Support\Facades\File;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use Spatie\LaravelData\Support\Caching\DataClassFinder;
 
@@ -45,7 +46,7 @@ test('i data object vivono solo in app/Datas (e i loro test in tests/*/Datas)', 
     }
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('datas-folder', $found);
 });
 
 /*

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Filament;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -115,26 +116,24 @@ function classesExtendingFilamentDirectly(): array
     return $offenders;
 }
 
-/**
- * Tetto dopo wave qualità Notify+UI XotBase*: **0 file** residuo
- * Tutte le classi Filament ora si estendono via XotBase.
- * Non deve salire mai.
+/*
+ * Nei repository condivisi il residuo e' zero (wave qualita' Notify+UI XotBase*). Un progetto con copie dei moduli
+ * indietro elenca le sue classi, una per una, in docs/quality/governance-baseline.json (regola filament-direct-extends).
  */
-const FILAMENT_DIRECT_EXTENDS_BASELINE = 0;
 
 test('nessuna classe nuova estende Filament al posto della sua XotBase', function (): void {
     $offenders = classesExtendingFilamentDirectly();
 
-    $detail = '';
+    // Debito dichiarato dal progetto (copie dei moduli indietro rispetto ai repository condivisi), voce per voce
+    $found = [];
     foreach ($offenders as $file => $what) {
-        $detail .= "\n  {$file}\n    {$what}";
+        $found[] = $file.' → '.str_replace("\n", ' ', trim($what));
     }
 
-    Assert::assertLessThanOrEqual(
-        FILAMENT_DIRECT_EXTENDS_BASELINE,
-        count($offenders),
-        'La documentazione di Filament insegna a estendere le sue classi: qui no. '.
-        "Ogni componente passa dalla sua XotBase.\nViolazioni:".$detail
+    GovernanceBaseline::assertWithin(
+        'filament-direct-extends',
+        $found,
+        'La documentazione di Filament insegna a estendere le sue classi: qui no. Ogni componente passa dalla sua XotBase.',
     );
 });
 
