@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 36" role="img" aria-label="LaravelPizza">
+    <!-- Logo dei pannelli Filament (tema dark): fetta del marchio + nome. Modules/Meetup/docs/back-office-panels.md -->
+    <path d="M18 3 L33 31 L3 31 Z" fill="#DC2626"/>
+    <path d="M18 3 L33 31 L30.5 32 L17 6 Z" fill="#F59E0B"/>
+    <circle cx="16" cy="17" r="2.4" fill="#7F1D1D"/>
+    <circle cx="21.5" cy="23.5" r="2" fill="#7F1D1D"/>
+    <circle cx="12" cy="25.5" r="2.1" fill="#7F1D1D"/>
+    <text x="42" y="25" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="700" letter-spacing="-0.4" fill="#F9FAFB">Laravel<tspan fill="#F87171">Pizza</tspan></text>
+</svg>

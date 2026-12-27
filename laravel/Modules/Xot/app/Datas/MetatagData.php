@@ -100,6 +100,19 @@ class MetatagData extends Data implements Wireable
 
     public string $logo_height = '2em';
 
+    /**
+     * Logo dei pannelli Filament, se diverso da quello del sito (es. con il nome accanto all'icona). Vuoto = `logo_header`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public string $panel_logo = '';
+
+    /** Logo dei pannelli nel tema scuro. Vuoto = `logo_header_dark`. */
+    public string $panel_logo_dark = '';
+
+    /** Altezza del logo nei pannelli. Vuoto = `logo_height`. */
+    public string $panel_logo_height = '';
+
     public string $logo_footer = '';
 
     public string $logo_alt = '';
@@ -457,12 +470,65 @@ class MetatagData extends Data implements Wireable
     /**
      * Get the favicon URL.
      */
+    /**
+     * URL assoluto della favicon. Un valore relativo (`favicon.ico`) finiva nell'attributo `href` cosi' com'era e il
+     * browser lo risolveva sulla pagina corrente: `/meetup/admin/events/favicon.ico`, 404 su ogni pagina interna.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public function getFavicon(): string
     {
         try {
-            return app(AssetAction::class)->execute($this->favicon);
+            $url = app(AssetAction::class)->execute($this->favicon);
         } catch (\Throwable $e) {
-            return asset($this->favicon);
+            $url = $this->favicon;
+        }
+
+        if ($url === '' || \Safe\preg_match('#^([a-z][a-z0-9+.-]*:|//)#i', $url) === 1) {
+            return $url;
+        }
+
+        return asset(ltrim($url, '/'));
+    }
+
+    /**
+     * Logo dei pannelli: `panel_logo` se impostato, altrimenti il logo del sito.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public function getPanelBrandLogo(): string
+    {
+        return $this->panel_logo === '' ? $this->getBrandLogo() : $this->assetUrl($this->panel_logo);
+    }
+
+    /**
+     * Logo dei pannelli nel tema scuro: `panel_logo_dark`, poi `panel_logo`, poi il logo scuro del sito.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public function getPanelDarkModeBrandLogo(): string
+    {
+        if ($this->panel_logo_dark !== '') {
+            return $this->assetUrl($this->panel_logo_dark);
+        }
+
+        return $this->panel_logo === '' ? $this->getDarkModeBrandLogo() : $this->getPanelBrandLogo();
+    }
+
+    public function getPanelBrandLogoHeight(): string
+    {
+        return $this->panel_logo_height === '' ? $this->getBrandLogoHeight() : $this->panel_logo_height;
+    }
+
+    private function assetUrl(string $logo): string
+    {
+        try {
+            /** @var string $path */
+            $path = app(AssetAction::class)->execute($logo);
+
+            return $this->normalizeBrandLogoUrl($path);
+        } catch (\Throwable $e) {
+            return $this->fallbackPublicAssetUrl($logo);
         }
     }
 
