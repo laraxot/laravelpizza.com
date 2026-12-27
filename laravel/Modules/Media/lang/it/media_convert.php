@@ -132,7 +132,7 @@ return [
         ],
     ],
     'model' => [
-        'singular' => 'conversione',
+        'label' => 'conversione',
         'plural' => 'Conversioni video',
         'create' => 'Nuova conversione',
     ],

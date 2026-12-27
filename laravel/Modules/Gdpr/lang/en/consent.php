@@ -77,7 +77,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'consent',
+        'label' => 'consent',
         'plural' => 'Consents',
         'create' => 'New consent',
     ],

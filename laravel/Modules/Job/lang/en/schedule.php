@@ -262,8 +262,7 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'schedule.model',
-        'singular' => 'scheduled task',
+        'label' => 'scheduled task',
         'plural' => 'Scheduled tasks',
         'create' => 'New scheduled task',
     ],

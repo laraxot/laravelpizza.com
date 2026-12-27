@@ -272,7 +272,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'job run',
+        'label' => 'job run',
         'plural' => 'Job runs',
         'create' => 'New run',
     ],

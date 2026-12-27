@@ -169,10 +169,9 @@ return [
         'sort' => '73',
     ],
     'model' => [
-        'label' => 'File Traduzione',
+        'label' => 'file di traduzione',
         'placeholder' => 'Seleziona file traduzione',
         'helper_text' => 'File di traduzione per la gestione delle lingue',
-        'singular' => 'file di traduzione',
         'plural' => 'File di traduzione',
         'create' => 'Nuovo file di traduzione',
     ],

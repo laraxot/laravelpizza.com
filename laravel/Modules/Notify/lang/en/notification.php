@@ -226,7 +226,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'notification',
+        'label' => 'notification',
         'plural' => 'Notifications',
         'create' => 'New notification',
     ],

@@ -413,9 +413,8 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'Sezione',
+        'label' => 'Abschnitt',
         'plural' => 'Abschnitte',
-        'singular' => 'Abschnitt',
         'create' => 'Neuer Abschnitt',
     ],
     'actions' => [

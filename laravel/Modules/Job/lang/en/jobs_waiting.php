@@ -250,7 +250,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'waiting job',
+        'label' => 'waiting job',
         'plural' => 'Waiting jobs',
         'create' => 'New job',
     ],

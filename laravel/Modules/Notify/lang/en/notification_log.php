@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'model' => [
-        'singular' => 'notification log',
+        'label' => 'notification log',
         'plural' => 'Notification logs',
         'create' => 'New log',
     ],

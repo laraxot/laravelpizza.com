@@ -31,7 +31,7 @@ Chiavi facoltative nel file di lingua della risorsa (es. `notify::contact`):
 
 ```php
 'model' => [
-    'singular' => 'contatto',      // getModelLabel(): «Modifica contatto», conferme di eliminazione
+    'label' => 'contatto',         // getModelLabel(): «Modifica contatto», conferme di eliminazione
     'plural' => 'Contatti',        // getPluralModelLabel(): titolo dell'elenco e briciole
     'create' => 'Nuovo contatto',  // getCreateLabel(): pulsante "Nuovo" e titolo della pagina di creazione
 ],

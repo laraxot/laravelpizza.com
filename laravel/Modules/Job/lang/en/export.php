@@ -172,7 +172,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'export',
+        'label' => 'export',
         'plural' => 'Exports',
         'create' => 'New export',
     ],

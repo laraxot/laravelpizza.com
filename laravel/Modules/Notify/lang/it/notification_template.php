@@ -121,7 +121,7 @@ return [
     'label' => 'Notification Template',
     'plural_label' => 'Notification Template (Plurale)',
     'model' => [
-        'singular' => 'template notifica',
+        'label' => 'template notifica',
         'plural' => 'Template delle notifiche',
         'create' => 'Nuovo template notifica',
     ],

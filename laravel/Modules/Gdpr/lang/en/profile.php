@@ -70,7 +70,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'privacy profile',
+        'label' => 'privacy profile',
         'plural' => 'Privacy profiles',
         'create' => 'New privacy profile',
     ],

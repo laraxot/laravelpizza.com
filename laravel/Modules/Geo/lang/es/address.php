@@ -27,7 +27,7 @@ return [
         'max' => 'La dirección no puede superar los :max caracteres.',
     ],
     'model' => [
-        'singular' => 'dirección',
+        'label' => 'dirección',
         'plural' => 'Direcciones',
         'create' => 'Nueva dirección',
     ],

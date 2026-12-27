@@ -122,7 +122,7 @@ return [
         ],
     ],
     'model' => [
-        'singular' => 'evento privacy',
+        'label' => 'evento privacy',
         'plural' => 'Eventi privacy',
         'create' => 'Nuovo evento privacy',
     ],

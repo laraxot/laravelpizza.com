@@ -208,7 +208,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'Kontakt',
+        'label' => 'Kontakt',
         'plural' => 'Kontakte',
         'create' => 'Neuer Kontakt',
     ],

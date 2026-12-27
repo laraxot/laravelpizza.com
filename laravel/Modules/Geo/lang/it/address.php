@@ -51,7 +51,7 @@ return [
     ],
     'label' => 'address',
     'model' => [
-        'singular' => 'indirizzo',
+        'label' => 'indirizzo',
         'plural' => 'Indirizzi',
         'create' => 'Nuovo indirizzo',
     ],

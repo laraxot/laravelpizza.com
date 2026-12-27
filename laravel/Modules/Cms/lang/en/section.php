@@ -414,9 +414,8 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'Section',
+        'label' => 'section',
         'plural' => 'Sections',
-        'singular' => 'section',
         'create' => 'New section',
     ],
     'actions' => [

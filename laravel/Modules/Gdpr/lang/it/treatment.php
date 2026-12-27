@@ -143,7 +143,7 @@ return [
         ],
     ],
     'model' => [
-        'singular' => 'trattamento',
+        'label' => 'trattamento',
         'plural' => 'Registro dei trattamenti',
         'create' => 'Nuovo trattamento',
     ],

@@ -116,7 +116,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'media item',
+        'label' => 'media item',
         'plural' => 'Media',
         'create' => 'New media item',
     ],

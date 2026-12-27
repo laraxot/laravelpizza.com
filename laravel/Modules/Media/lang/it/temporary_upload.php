@@ -73,7 +73,7 @@ return [
         ],
     ],
     'model' => [
-        'singular' => 'caricamento temporaneo',
+        'label' => 'caricamento temporaneo',
         'plural' => 'Caricamenti temporanei',
         'create' => 'Nuovo caricamento',
     ],

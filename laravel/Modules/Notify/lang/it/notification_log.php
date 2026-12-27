@@ -31,7 +31,7 @@ return [
     ],
     'label' => 'notification log',
     'model' => [
-        'singular' => 'log notifica',
+        'label' => 'log notifica',
         'plural' => 'Log delle notifiche',
         'create' => 'Nuovo log',
     ],

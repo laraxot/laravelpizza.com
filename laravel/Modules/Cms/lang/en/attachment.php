@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'model' => [
-        'singular' => 'attachment',
+        'label' => 'attachment',
         'plural' => 'Attachments',
         'create' => 'New attachment',
     ],

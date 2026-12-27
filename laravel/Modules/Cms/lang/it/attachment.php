@@ -187,8 +187,7 @@ return [
         'heading' => 'Nessun allegato presente',
     ],
     'model' => [
-        'label' => 'attachment.model',
-        'singular' => 'allegato',
+        'label' => 'allegato',
         'plural' => 'Allegati',
         'create' => 'Nuovo allegato',
     ],

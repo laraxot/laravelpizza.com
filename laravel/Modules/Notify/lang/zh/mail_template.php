@@ -290,7 +290,6 @@ return [
     ],
     'model' => [
         'label' => '邮件模板',
-        'singular' => '邮件模板',
         'plural' => '邮件模板',
         'create' => '新建邮件模板',
     ],

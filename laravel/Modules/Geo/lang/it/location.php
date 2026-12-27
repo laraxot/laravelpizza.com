@@ -105,7 +105,7 @@ return [
     'label' => 'Location',
     'plural_label' => 'Location (Plurale)',
     'model' => [
-        'singular' => 'località',
+        'label' => 'località',
         'plural' => 'Località',
         'create' => 'Nuova località',
     ],

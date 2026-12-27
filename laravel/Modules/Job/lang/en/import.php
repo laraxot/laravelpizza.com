@@ -249,7 +249,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'import',
+        'label' => 'import',
         'plural' => 'Imports',
         'create' => 'New import',
     ],

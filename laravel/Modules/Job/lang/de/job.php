@@ -252,7 +252,7 @@ return [
         'time' => 'Zeit',
     ],
     'model' => [
-        'singular' => 'Job',
+        'label' => 'Job',
         'plural' => 'Jobs in der Warteschlange',
         'create' => 'Neuer Job',
     ],

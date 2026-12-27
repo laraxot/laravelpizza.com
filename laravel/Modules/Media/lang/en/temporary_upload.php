@@ -12,7 +12,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'temporary upload',
+        'label' => 'temporary upload',
         'plural' => 'Temporary uploads',
         'create' => 'New upload',
     ],

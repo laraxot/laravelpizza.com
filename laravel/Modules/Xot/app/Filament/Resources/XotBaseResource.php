@@ -75,7 +75,7 @@ abstract class XotBaseResource extends FilamentResource
     }
 
     /**
-     * Nome del record al singolare («Modifica contatto», «Elimina contatto»): `<risorsa>.model.singular` se tradotto,
+     * Nome del record al singolare («Modifica contatto», «Elimina contatto»): `<risorsa>.model.label` (stessa chiave del modulo condiviso) se tradotto,
      * altrimenti quello che Filament ricava dalla classe del modello («Contact»).
      *
      * @see Modules/Xot/docs/back-office-internal-pages.md
@@ -83,7 +83,7 @@ abstract class XotBaseResource extends FilamentResource
     #[\Override]
     public static function getModelLabel(): string
     {
-        return static::translatedModelLabel('singular') ?? parent::getModelLabel();
+        return static::translatedModelLabel('label') ?? parent::getModelLabel();
     }
 
     /**
@@ -133,7 +133,8 @@ abstract class XotBaseResource extends FilamentResource
     }
 
     /**
-     * La traduzione di `<risorsa>.<key>` solo se esiste davvero (non la chiave stessa né un segnaposto «fix:»).
+     * La traduzione di `<risorsa>.<key>` solo se esiste davvero: non la chiave stessa, non un segnaposto «fix:», non il
+     * valore di comodo «<risorsa>.model» che il vecchio salvataggio automatico scriveva in `model.label`.
      *
      * @see Modules/Xot/docs/back-office-internal-pages.md
      */
@@ -141,7 +142,7 @@ abstract class XotBaseResource extends FilamentResource
     {
         $label = static::trans($key);
 
-        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') ? null : $label;
+        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || str_ends_with($label, '.model') ? null : $label;
     }
 
     public function hasCombinedRelationManagerTabsWithContent(): bool

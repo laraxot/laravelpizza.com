@@ -17,9 +17,8 @@ return [
         'icon' => 'job-failed-job',
     ],
     'model' => [
-        'label' => 'Job Fallito',
+        'label' => 'fehlgeschlagener Job',
         'plural' => 'Fehlgeschlagene Jobs',
-        'singular' => 'fehlgeschlagener Job',
         'create' => 'Neuer Job',
     ],
     'fields' => [

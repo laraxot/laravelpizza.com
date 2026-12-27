@@ -178,8 +178,7 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'Tema Notifica',
-        'singular' => 'Benachrichtigungsdesign',
+        'label' => 'Benachrichtigungsdesign',
         'plural' => 'Benachrichtigungsdesigns',
         'create' => 'Neues Design',
     ],

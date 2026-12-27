@@ -73,7 +73,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'notification template',
+        'label' => 'notification template',
         'plural' => 'Notification templates',
         'create' => 'New notification template',
     ],

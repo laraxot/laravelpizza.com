@@ -252,7 +252,7 @@ return [
         'time' => 'Time',
     ],
     'model' => [
-        'singular' => 'job',
+        'label' => 'job',
         'plural' => 'Queued jobs',
         'create' => 'New job',
     ],

@@ -366,7 +366,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'stored event',
+        'label' => 'stored event',
         'plural' => 'Stored events',
     ],
 ];

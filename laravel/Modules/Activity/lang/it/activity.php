@@ -122,7 +122,7 @@ return [
     'label' => 'Activity',
     'plural_label' => 'Activity (Plurale)',
     'model' => [
-        'singular' => 'attività',
+        'label' => 'attività',
         'plural' => 'Registro attività',
     ],
 ];

@@ -292,7 +292,7 @@ return [
     'label' => 'Notification',
     'plural_label' => 'Notification (Plurale)',
     'model' => [
-        'singular' => 'notifica',
+        'label' => 'notifica',
         'plural' => 'Notifiche',
         'create' => 'Nuova notifica',
     ],

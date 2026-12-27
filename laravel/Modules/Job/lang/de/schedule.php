@@ -262,8 +262,7 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'schedule.model',
-        'singular' => 'geplante Aufgabe',
+        'label' => 'geplante Aufgabe',
         'plural' => 'Geplante Aufgaben',
         'create' => 'Neue geplante Aufgabe',
     ],

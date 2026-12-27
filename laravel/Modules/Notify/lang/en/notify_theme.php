@@ -178,8 +178,7 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'Notification Theme',
-        'singular' => 'notification theme',
+        'label' => 'notification theme',
         'plural' => 'Notification themes',
         'create' => 'New theme',
     ],

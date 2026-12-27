@@ -77,7 +77,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'privacy event',
+        'label' => 'privacy event',
         'plural' => 'Privacy events',
         'create' => 'New privacy event',
     ],

@@ -136,7 +136,7 @@ return [
         ],
     ],
     'model' => [
-        'singular' => 'profilo privacy',
+        'label' => 'profilo privacy',
         'plural' => 'Profili privacy',
         'create' => 'Nuovo profilo privacy',
     ],

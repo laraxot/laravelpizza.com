@@ -124,8 +124,7 @@ return [
         'blocks_required' => 'I blocchi di contenuto sono obbligatori',
     ],
     'model' => [
-        'label' => 'page content.model',
-        'singular' => 'content',
+        'label' => 'content',
         'plural' => 'Page contents',
         'create' => 'New content',
     ],

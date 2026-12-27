@@ -367,7 +367,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => '活动',
+        'label' => '活动',
         'plural' => '活动日志',
     ],
 ];

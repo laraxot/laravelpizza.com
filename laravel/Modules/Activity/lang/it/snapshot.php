@@ -65,7 +65,7 @@ return [
         ],
     ],
     'model' => [
-        'singular' => 'snapshot',
+        'label' => 'snapshot',
         'plural' => 'Snapshot',
     ],
 ];

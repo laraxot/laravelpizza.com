@@ -38,7 +38,7 @@ Issue: laraxot/laravelpizza.com#620 (seguito di #617). Audit e prima/dopo: [`doc
 ### Scelte
 
 - I default nuovi di XotBase cambiano tutti i pannelli di tutti i progetti, di proposito: azioni dopo le colonne e secondarie nel menu, filtri in tendina, un solo "Nuovo", date del tenant, "Modifica" dalla scheda, "Elimina" nel menu della modifica. Le tabelle che vogliono altro sovrascrivono il metodo (`getTableFiltersLayout()`, `getTableRecordActionsPosition()`, `getTableActions()`).
-- Le etichette `model.singular/plural/create` sono facoltative: senza chiavi resta il comportamento di prima.
+- Le etichette `model.label/plural/create` sono facoltative: senza chiavi resta il comportamento di prima.
 - Registri di Activity in sola lettura: le pagine `Create…`/`Edit…` sono state tolte, l'eliminazione resta (pulizia del super-admin).
 - Lo smoke test sta nella suite `Project` (Meetup) perché la lista dei pannelli è quella del tenant e quella suite blocca la CI.
 - Il cluster Gdpr "Profilo" è nascosto solo per LaravelPizza (config del tenant), non tolto dal modulo.

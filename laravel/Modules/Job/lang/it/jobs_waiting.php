@@ -144,7 +144,7 @@ return [
     'label' => 'Job in attesa',
     'plural_label' => 'Jobs in attesa',
     'model' => [
-        'singular' => 'job in attesa',
+        'label' => 'job in attesa',
         'plural' => 'Job in attesa',
         'create' => 'Nuovo job',
     ],

@@ -366,7 +366,7 @@ return [
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'model' => [
-        'singular' => 'gespeichertes Ereignis',
+        'label' => 'gespeichertes Ereignis',
         'plural' => 'Gespeicherte Ereignisse',
     ],
 ];

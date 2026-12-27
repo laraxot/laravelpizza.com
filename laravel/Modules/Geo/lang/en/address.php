@@ -27,7 +27,7 @@ return [
         'max' => 'The address may not be greater than :max characters.',
     ],
     'model' => [
-        'singular' => 'address',
+        'label' => 'address',
         'plural' => 'Addresses',
         'create' => 'New address',
     ],

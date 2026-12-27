@@ -266,7 +266,7 @@ return [
     'label' => 'Contact',
     'plural_label' => 'Contact (Plurale)',
     'model' => [
-        'singular' => 'contatto',
+        'label' => 'contatto',
         'plural' => 'Contatti',
         'create' => 'Nuovo contatto',
     ],

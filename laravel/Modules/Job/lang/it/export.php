@@ -172,7 +172,7 @@ return [
     'label' => 'Export',
     'plural_label' => 'Export (Plurale)',
     'model' => [
-        'singular' => 'esportazione',
+        'label' => 'esportazione',
         'plural' => 'Esportazioni',
         'create' => 'Nuova esportazione',
     ],

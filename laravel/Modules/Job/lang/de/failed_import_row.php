@@ -17,9 +17,8 @@ return [
         'icon' => 'job-failed-job',
     ],
     'model' => [
-        'label' => 'Job Fallito',
+        'label' => 'fehlgeschlagene Importzeile',
         'plural' => 'Fehlgeschlagene Importzeilen',
-        'singular' => 'fehlgeschlagene Importzeile',
         'create' => 'Neue Zeile',
     ],
     'fields' => [

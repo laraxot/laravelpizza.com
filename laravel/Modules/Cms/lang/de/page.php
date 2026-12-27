@@ -199,8 +199,7 @@ return [
         'content_required' => 'Der Inhalt ist erforderlich',
     ],
     'model' => [
-        'label' => 'page.model',
-        'singular' => 'Seite',
+        'label' => 'Seite',
         'plural' => 'Seiten',
         'create' => 'Neue Seite',
     ],
