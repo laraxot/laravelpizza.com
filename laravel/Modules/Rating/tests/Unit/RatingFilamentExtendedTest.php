@@ -36,7 +36,7 @@ test('BetTableAction configura label e schema modale', function (): void {
  * `BaseRatingsTableStub` dichiara la sua Resource (`getResource()`): fuori da `{Resource}\Tables\`
  * l'asserzione di `XotBaseResourceTable` fallisce, ed e' giusto che fallisca.
  *
- * @see Modules/Rating/docs/filament-table-architecture.md
+ * @see Modules/Rating/docs/testing-and-coverage.md
  */
 test('BaseRatingsTable espone colonne filtri e azioni attese', function (): void {
     $tabella = new BaseRatingsTableStub;
@@ -82,7 +82,7 @@ test('EditRating espone DeleteAction in header', function (): void {
 /*
  * La list page non configura la tabella (`ListRecords::table()` restituisce la Table cosi' com'e'):
  * la costruisce la Resource via `getTableClass()`, come fa Filament in `makeTable()`.
- * Le colonne sono quelle di `rating_morph`: `ratingable_*` non esistono nello schema.
+ * Le colonne sono quelle di `rating_morph` (compresa `percentage`, calcolata): `ratingable_*` non esistono nello schema.
  *
  * Il pulsante di creazione e' quello di `XotBaseListRecords::getHeaderActions()`: `getActions()` e'
  * l'alias deprecato di Filament, che la base non richiama.
@@ -94,7 +94,7 @@ test('ListRatingMorphs dichiara colonne e create action', function (): void {
     $table = ListRatingMorphs::getResource()::table(Table::make($page));
 
     Assert::assertSame(
-        ['id', 'rating.title', 'rating_id', 'user_id', 'model_type', 'model_id', 'value', 'note', 'is_winner', 'reward', 'created_at', 'updated_at'],
+        ['id', 'rating.title', 'rating_id', 'user_id', 'model_type', 'model_id', 'value', 'note', 'is_winner', 'reward', 'percentage', 'created_at', 'updated_at'],
         array_keys($table->getColumns()),
     );
 

@@ -31,7 +31,6 @@ use Modules\Rating\Models\BaseRating;
 use Modules\Rating\Models\Contracts\RatingContract;
 use Modules\Rating\Models\Rating;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
-use RuntimeException;
 use Webmozart\Assert\Assert;
 
 /**
@@ -46,6 +45,26 @@ use Webmozart\Assert\Assert;
  */
 trait HasRatingsTrait
 {
+    /**
+     * Modello Rating del modulo che ospita il trait (`Modules\Progressioni\Models\X` → `Modules\Progressioni\Models\Rating`),
+     * altrimenti quello di questo modulo. Si ricava da `$this`, non dal backtrace di `Rating::getClassName()`, che
+     * falliva quando il chiamante non stava in un namespace `Models\` (relazioni caricate da Filament, test, fixture).
+     *
+     * @return class-string<BaseRating>
+     */
+    protected function ratingClass(): string
+    {
+        $host = static::class;
+        if (str_contains($host, '\\Models\\')) {
+            $candidate = Str::beforeLast($host, '\\Models\\').'\\Models\\Rating';
+            if (class_exists($candidate) && is_subclass_of($candidate, BaseRating::class)) {
+                return $candidate;
+            }
+        }
+
+        return Rating::class;
+    }
+
     /**
      * Le righe pivot della valutazione, **entrambe le forme di `model_type`**.
      *
@@ -69,7 +88,7 @@ trait HasRatingsTrait
      */
     public function ratingMorphs(): HasMany
     {
-        $pivot = $this->guessMorphPivot(Rating::getClassName());
+        $pivot = $this->guessMorphPivot($this->ratingClass());
 
         /** @var HasMany<MorphPivot, TModel> $relation */
         $relation = $this->hasMany($pivot::class, 'model_id', $this->getKeyName())
@@ -103,8 +122,7 @@ trait HasRatingsTrait
      */
     public function ratings(): MorphToMany
     {
-        /** @var class-string<BaseRating> $related */
-        $related = Rating::getClassName();
+        $related = $this->ratingClass();
         Assert::implementsInterface($related, RatingContract::class);
 
         /** @var MorphToMany<BaseRating, TModel, MorphPivot, 'pivot'> $relation */
@@ -159,13 +177,7 @@ trait HasRatingsTrait
             if (! $rating instanceof BaseRating) {
                 // Carrier in-memory per una pivot orfana (rating non caricato in
                 // `ratings`): serve solo ->id + accessors BaseRating, mai una query.
-                // getClassName() fallisce da caller non-Models (test stub, fixtures).
-                try {
-                    /** @var class-string<BaseRating> $related */
-                    $related = Rating::getClassName();
-                } catch (RuntimeException) {
-                    $related = Rating::class;
-                }
+                $related = $this->ratingClass();
                 Assert::implementsInterface($related, RatingContract::class);
                 $rating = new $related;
                 $rating->setRawAttributes(['id' => $ratingId]);
@@ -206,8 +218,7 @@ trait HasRatingsTrait
     {
         $userId = Auth::id();
 
-        /** @var class-string<BaseRating> $related */
-        $related = Rating::getClassName();
+        $related = $this->ratingClass();
         Assert::implementsInterface($related, RatingContract::class);
 
         /** @var HasMany<BaseRating, TModel> $query */
@@ -252,8 +263,7 @@ trait HasRatingsTrait
     {
         $userId = Auth::id();
 
-        /** @var class-string<BaseRating> $related */
-        $related = Rating::getClassName();
+        $related = $this->ratingClass();
         Assert::implementsInterface($related, RatingContract::class);
 
         /** @var MorphToMany<BaseRating, TModel, MorphPivot, 'pivot'> $query */
@@ -338,8 +348,7 @@ trait HasRatingsTrait
      */
     public function syncRatingsWhere(array $where): Collection
     {
-        /** @var class-string<BaseRating> $ratingClass */
-        $ratingClass = Rating::getClassName();
+        $ratingClass = $this->ratingClass();
         Assert::implementsInterface($ratingClass, RatingContract::class);
 
         $ratings = $ratingClass::withExtraAttributes($where)->get();

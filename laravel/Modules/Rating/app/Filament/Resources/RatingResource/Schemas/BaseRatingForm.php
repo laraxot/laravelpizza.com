@@ -67,7 +67,9 @@ abstract class BaseRatingForm extends XotBaseResourceForm
                     Toggle::make('is_disabled'),
                     Toggle::make('is_readonly'),
                 ]),
-            'txt' => RichEditor::make('txt')->columnSpanFull(),
+            // Etichetta esplicita: senza, "txt" coincide con il gruppo di traduzioni lang/{it,en}/txt.php e Filament
+            // riceveva un array come etichetta (500 su Nuovo/Modifica opzione, audit di rilascio 17/11/2026).
+            'txt' => RichEditor::make('txt')->label(\trans_string('rating::rating.fields.txt.label'))->columnSpanFull(),
         ];
     }
 }

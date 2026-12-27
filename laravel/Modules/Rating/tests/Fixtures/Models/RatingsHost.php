@@ -14,7 +14,8 @@ use Modules\Rating\Tests\Fixtures\RatingsHostStub;
  * (story 5.90, fallimento rumoroso invece del database sbagliato). {@see RatingsHostStub}
  * vive in `Tests\Fixtures` e quindi non puo' chiamare `myRatings()`, `ratingObjectives()`
  * e `syncRatingsWhere()`; questo host si'. Risolve {@see Rating} delle fixture.
- *
- * @see Modules/Rating/docs/testing-and-coverage.md
  */
-class RatingsHost extends RatingsHostStub {}
+class RatingsHost extends RatingsHostStub
+{
+    // ...
+}

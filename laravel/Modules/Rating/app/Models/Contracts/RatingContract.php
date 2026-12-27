@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Rating\Models\Contracts;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Rating\Enums\RuleEnum;
 use Modules\Xot\Contracts\HasRecursiveRelationshipsContract;
+use Spatie\SchemalessAttributes\SchemalessAttributes;
 
 /**
  * Il criterio di valutazione, visto da chi lo consuma.
@@ -48,8 +49,9 @@ use Modules\Xot\Contracts\HasRecursiveRelationshipsContract;
  * @property bool|null $is_readonly
  * @property bool|null $is_disabled
  * @property int|null $order_column
- * @property Collection<int, Model> $children
+ * @property EloquentCollection<int, Model> $children
  * @property RuleEnum $rule
+ * @property SchemalessAttributes|null $extra_attributes `anno` e `type` del catalogo vivono qui, non in colonna
  */
 interface RatingContract extends HasRecursiveRelationshipsContract
 {
@@ -61,4 +63,6 @@ interface RatingContract extends HasRecursiveRelationshipsContract
      * dedurre il comportamento dal testo e' il difetto che questo modulo ha gia' pagato.
      */
     public function getLabel(): string;
+
+    public function getTxtHtml(): string;
 }

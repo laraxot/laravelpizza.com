@@ -76,7 +76,7 @@ Campi che **non** sono nel form, e perche':
 - `percentage`: colonna calcolata (`HasRating::getRatingsPercentageBy*`), nessun codice la scrive e non e'
   in `$fillable`. Fino al 2026-11-25 il form la mostrava, ma `fill()` scartava il valore in silenzio.
   Guardia: il test `ogni campo del form del rating morph e assegnabile in massa` fallisce se un campo del
-  form non e' in `$fillable`.
+  form non e' in `$fillable`. Nella lista (`RatingMorphsTable`) invece si vede, in sola lettura e ordinabile.
 
 ## Lista dei criteri (`RatingsTable`)
 

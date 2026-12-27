@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'sections' => [
         'empty' => [
-            'label' => 'empty',
+            'label' => 'Empty',
             'heading' => 'empty',
         ],
     ],

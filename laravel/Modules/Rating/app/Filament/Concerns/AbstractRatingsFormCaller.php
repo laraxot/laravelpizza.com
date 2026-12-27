@@ -17,7 +17,6 @@ use Modules\Rating\Models\Contracts\RatingContract;
  * `final` così il trait resta analizzato anche senza page host che la estendono.
  *
  * @see Modules/Rating/docs/wiki/concepts/phpstan-compliance.md
- * @see Modules/Rating/docs/wiki/concepts/schema-form-dai-rating.md
  */
 final class AbstractRatingsFormCaller implements RatingsFormCallerContract
 {

@@ -1,93 +1,117 @@
-*.jar
-*.log
-*.lock
-package-lock.json
-*.phar
-.git-rewrite
-.php-cs-fixer.cache
-package-lock.json
-vendor/
-node_modules/
-.env
-/.vagrant
-.phpunit.result.cache
-.DS_Store
-error_log
-.phpintel
-/.idea
 
-*.stackdump
-*.cache
-*.log
-*.lock
-*.bakup
-*.old
-*.old1
-package-lock.json
-
-node_modules
-.git-blame-ignore-revs
-node_modules
-vendor
-.git-blame-ignore-revs
-build/
-vendor/
-build/
-node_modules
-docs/cache/
-cache/
-*:Zone.Identifier
-
-# Backup files
-*.bak
-*.backup
-*.backup.*
-
-# PHPStan documentation
-docs/phpstan/
-lang/lang/
-_docs/
-_docs/
-
-# Second brain: no-docs-archive (wiki) — non tracciare albero legacy docs/archive/
-docs/archive/
-# Copie residue da merge/rebase o editor (mai committare — es. `.agent~HEAD`, `*.md~head`)
-*~HEAD
 *~BASE
+*~head
+*~HEAD
 *~LOCAL
 *~REMOTE
-*.orig
-*.rej
-*~head
-
-
-# Laraxot — agenti e tool di qualita locali (module-theme-root-hygiene)
-.agents/
-.codex/
-.cursor/
-.opencode/
-.qwen/
+agentdb.rvf
+/.ai*
 audit-coverage/
+*.backup
+*.backup.*
+# Backup files
+*.bak
+*.bakup
+/bashscripts
+/_bmad
+build/
+*.cache
+cache/
+# Cartelle di configurazione IDE: non stanno nella root di un modulo o di un tema.
+.claude-audit/
+# claude-audit bridge (non committare)
+# Copie residue da merge/rebase o editor (mai committare — es. `.agent~HEAD`, `*.md~head`)
+.cursor/
+/.cursor
+/.cursor/
+.cursor~*
+.devcontainer/
+_docs/
+/_docs
+/docs/archive
+docs/archive/
+docs/cache/
+/docs/legacy
+docs/phpstan/
+.DS_Store
+.env
+.env.*
+!.env.example
+error_log
+.git-blame-ignore-revs
+.git-rewrite
+# graphify-out: generated AST/knowledge graph — never commit (no git-lfs; rebuild with graphify update)
+graphify-out/
+/.idea
+*.jar
+lang/lang/
+# Laraxot — forbidden at module/theme root (rector.php, phpinsights.php, .cursor, .windsurf, .vscode)
+*.lock
+*.log
+node_modules
+node_modules/
+*.old
+*.old1
+*.orig
+package-lock.json
+# Pest + audit-coverage bridge (claude-audit — path /tests/ nel matcher)
+*.phar
+.php-cs-fixer.cache
+/phpinsights.php
+.phpintel
+# PHPStan documentation
+.phpunit.result.cache
+/rector.php
 rector.php
-phpinsights.php
-.php-cs-fixer.php
-.php-cs-fixer.dist.php
-tests/coverage-*.*
-docs/screenshots/
+# Regola tests-auditcoverage-forbidden: artefatti audit, mai nel repo
+*.rej
+# repository condiviso fra basi diverse producono conflitti a ogni sync (XOT-5.38).
+# Second brain: no-docs-archive (wiki) — non tracciare albero legacy docs/archive/
+# Sono impostazioni personali di chi sviluppa, non contratto del modulo, e su un
+*.stackdump
+!tests/
+!tests/**
+tests/AuditCoverage/
+/.vagrant
+vendor
+vendor/
+.vscode
+.vscode/
+/.vscode
+/.vscode/
+.windsurf/
+/.windsurf
+/.windsurf/
+.windsurf~*
+*:Zone.Identifier
+test-results/
+rating.code-workspace
+*.lock
+
+# module-root-hygiene (story module-root-hygiene)
+/.github/skills/
+docs/graphify
+resources/lang
 
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
 
-# fila5-guard: mai nel repo di un modulo/tema
+# Dalla copia di laravelpizza.com: tool locali, coverage, niente archivi in docs (ADR Xot 0041)
+.agents/
+.codex/
+.opencode/
+.qwen/
+phpinsights.php
+.php-cs-fixer.php
+.php-cs-fixer.dist.php
+tests/coverage-*.*
+docs/screenshots/
 /node_modules/
 /laravel/
-graphify-out/
 /tests/coverage/
 /tests/coverage.xml/
 /tests/*coverage*.xml
-
-# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
 docs/**/archivio/
 docs/**/archive/
 docs/**/_archive/
@@ -95,18 +119,10 @@ docs/**/archived/
 docs/**/*backup*/
 docs/**/wiki-archive/
 docs/**/historical/
-
-# No docs archive folders — restore via Git only (Xot ADR 0041)
 docs/archivio/
-docs/**/archivio/
-docs/archive/
-docs/**/archive/
 docs/_archive/
-docs/**/_archive/
 docs/archived/
-docs/**/archived/
 docs/historical/
-docs/**/historical/
 docs/backup/
 docs/**/backup/
 docs/backups/

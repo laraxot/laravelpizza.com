@@ -17,8 +17,6 @@ gh_discussion: "https://github.com/provtv/module_rating_fila5/discussions/38"
 related_repo_remote: "provtv/module_rating_fila5"
 related_stories:
   - "laravel/Modules/Rating/docs/stories/5.91.rating-contract-usage.story.md"
-  - "docs/stories/0059-5-84-docs-md-naming-compliance.story.md"
-  - "docs/stories/0060-5-85-stop-using-docs-chat-use-bmad-stories.story.md"
 ---
 # Story
 

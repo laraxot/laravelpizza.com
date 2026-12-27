@@ -8,7 +8,6 @@ use Modules\Rating\Filament\Resources\RatingResource\Pages\ListRatings;
 use Modules\Rating\Filament\Resources\RatingResource\Tables\RatingsTable;
 use Modules\Rating\Tests\TestCase;
 use PHPUnit\Framework\Assert;
-use ReflectionMethod;
 
 uses(TestCase::class);
 
@@ -43,23 +42,18 @@ test('the column set lives in RatingsTable', function (): void {
     ], array_keys($columns));
 });
 
-/*
- * Filtri e azioni, come le colonne, li dichiara `RatingsTable` (la Table class che
- * `RatingResource::getTableClass()` sceglie): gli hook `getTable*()` di `XotBaseListRecords`
- * restituiscono `[]` per contratto, e invocarli sulla pagina misurava il posto sbagliato.
- *
- * @see Modules/Rating/docs/filament-table-architecture.md
- */
-test('defines default empty filters and header actions', function (): void {
+test('the list page offers create; the table class has no default filters', function (): void {
+    // filtri, azioni e colonne stanno in RatingsTable (la pagina elenco li delega); la pagina ha solo «Nuovo»
+    $headerMethod = new ReflectionMethod(ListRatings::class, 'getHeaderActions');
+    /** @var array<string, mixed> $headerActions */
+    $headerActions = $headerMethod->invoke(new ListRatings);
+
     Assert::assertSame(RatingsTable::class, RatingResource::getTableClass());
-
-    $table = new RatingsTable;
-
-    Assert::assertSame([], $table->getTableFilters());
-    Assert::assertNotEmpty($table->getTableHeaderActions());
+    Assert::assertSame([], (new RatingsTable)->getTableFilters());
+    Assert::assertArrayHasKey('create', $headerActions);
 });
 
-test('defines view edit delete actions and bulk delete', function (): void {
+test('RatingsTable defines view edit delete actions and bulk delete', function (): void {
     $table = new RatingsTable;
 
     $actions = $table->getTableActions();

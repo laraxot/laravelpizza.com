@@ -30,7 +30,7 @@ class RatingMorphsTable extends XotBaseResourceTable
     {
         return [
             'id' => TextColumn::make('id')->sortable()->searchable(),
-            'rating' => TextColumn::make('rating.title'),
+            'rating.title' => TextColumn::make('rating.title')->searchable(),
             'rating_id' => TextColumn::make('rating_id')->sortable(),
             'user_id' => TextColumn::make('user_id')->searchable()->sortable(),
             'model_type' => TextColumn::make('model_type')->searchable()->sortable(),
@@ -39,6 +39,7 @@ class RatingMorphsTable extends XotBaseResourceTable
             'note' => TextColumn::make('note')->searchable(),
             'is_winner' => TextColumn::make('is_winner')->badge()->sortable(),
             'reward' => TextColumn::make('reward'),
+            'percentage' => TextColumn::make('percentage')->sortable(),
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];

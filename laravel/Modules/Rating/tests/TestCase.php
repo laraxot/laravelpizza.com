@@ -67,4 +67,20 @@ abstract class TestCase extends XotBaseTestCase
             DB::purge($connection);
         }
     }
+
+    /**
+     * Il trait DatabaseTransactions ridefinisce connectionsToTransact() e nasconderebbe quello di XotBaseTestCase
+     * (connessioni non configurate saltate, una transazione per connessione fisica). Con uno Xot che non lo ha ancora
+     * vale l'elenco della proprieta', come nel trait.
+     *
+     * @return array<int, string|null>
+     */
+    protected function connectionsToTransact()
+    {
+        if (method_exists(XotBaseTestCase::class, 'connectionsToTransact')) {
+            return parent::connectionsToTransact();
+        }
+
+        return $this->connectionsToTransact;
+    }
 }
