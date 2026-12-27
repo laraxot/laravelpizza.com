@@ -28,9 +28,9 @@ return [
     ],
     'navigation' => [
         'sort' => 17,
-        'label' => 'address.navigation',
-        'group' => 'address.navigation',
-        'icon' => 'address.navigation',
+        'label' => 'Indirizzi',
+        'group' => 'Geo',
+        'icon' => 'heroicon-o-map-pin',
     ],
     'actions' => [
         'create' => [

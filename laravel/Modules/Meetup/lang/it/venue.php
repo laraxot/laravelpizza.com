@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'label' => 'Sedi',
-        'group' => 'Meetups',
+        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
         'icon' => 'heroicon-o-map-pin',
         'sort' => 12,
     ],

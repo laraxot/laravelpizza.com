@@ -81,6 +81,14 @@ fondo alla sidebar compare solo a chi vede più di un pannello ed è reso come l
 - `CoolModulesServiceProvider`: gli hook della sidebar si registrano per istanza di pannello, non per id (con
   un'applicazione ricreata, come nei test, i pannelli nuovi restavano senza titolo).
 
+## Marchio dei pannelli (`config/local/<tenant>/metatag.php`)
+
+- `panel_logo`, `panel_logo_dark`, `panel_logo_height`: logo dei pannelli se diverso da quello del sito (vuoti = come
+  prima, `logo_header` e `logo_header_dark`). `ApplyMetatagToPanelAction` li passa a `brandLogo()` e
+  `darkModeBrandLogo()`.
+- `MetatagData::getFavicon()` restituisce sempre un URL assoluto: con un valore relativo il browser cercava la favicon
+  sotto la pagina corrente (404 su ogni pagina interna dei pannelli).
+
 ## Badge, azioni di riga ed export
 
 - `XotBaseResource::getNavigationBadge()`: il conteggio solo se ce n'è almeno un record (un "0" non segnala niente);

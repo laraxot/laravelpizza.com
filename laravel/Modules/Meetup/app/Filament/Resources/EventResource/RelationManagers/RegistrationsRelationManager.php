@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -23,10 +24,31 @@ use Webmozart\Assert\Assert;
 /**
  * PRD FR-4: l'organizzatore vede chi si e' iscritto, puo' annullare un'iscrizione e scaricare l'elenco in CSV.
  * Righe della pivot `event_user` con l'utente caricato a parte (vive su un altro database: niente join).
+ *
+ * @see Modules/Meetup/docs/back-office-panels.md
  */
 class RegistrationsRelationManager extends XotBaseRelationManager
 {
     protected static string $relationship = 'registrations';
+
+    /**
+     * Numero di iscritti nella tab "Iscritti (N)" della modifica evento; niente badge a zero.
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
+     */
+    #[Override]
+    public static function getBadge(Model $ownerRecord, string $pageClass): ?string
+    {
+        $count = EventUser::query()->where('event_id', $ownerRecord->getKey())->where('status', 'attending')->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    #[Override]
+    public static function getTitle(Model $ownerRecord, string $pageClass): string
+    {
+        return (string) __('meetup::registration.plural_label');
+    }
 
     #[Override]
     public function table(Table $table): Table
@@ -39,6 +61,8 @@ class RegistrationsRelationManager extends XotBaseRelationManager
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
      */
     #[Override]
     public function getTableColumns(): array
@@ -47,10 +71,32 @@ class RegistrationsRelationManager extends XotBaseRelationManager
             // Utente cancellato o di un altro tenant: la riga resta, con un trattino al posto del nome.
             'user.name' => TextColumn::make('user.name')->placeholder('—'),
             'user.email' => TextColumn::make('user.email')->copyable()->placeholder('—'),
+            // Verde per chi partecipa, grigio per chi ha annullato: il rosso del marchio sembrava un errore.
             'status' => TextColumn::make('status')
                 ->badge()
-                ->formatStateUsing(static fn (string $state): string => (string) __('meetup::registration.fields.status.options.'.$state)),
+                ->formatStateUsing(static fn (string $state): string => (string) __('meetup::registration.fields.status.options.'.$state))
+                ->color(static fn (string $state): string => $state === 'attending' ? 'success' : 'gray')
+                ->icon(static fn (string $state): string => $state === 'attending' ? 'heroicon-m-check-circle' : 'heroicon-m-x-circle'),
             'created_at' => TextColumn::make('created_at')->dateTime('d/m/Y H:i')->sortable(),
+        ];
+    }
+
+    /**
+     * Filtro per stato (iscritti / annullate).
+     *
+     * @return array<string, SelectFilter>
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
+     */
+    #[Override]
+    public function getTableFilters(): array
+    {
+        return [
+            'status' => SelectFilter::make('status')
+                ->options([
+                    'attending' => __('meetup::registration.fields.status.options.attending'),
+                    'cancelled' => __('meetup::registration.fields.status.options.cancelled'),
+                ]),
         ];
     }
 

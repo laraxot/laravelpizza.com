@@ -6,7 +6,7 @@ return [
     'event' => [
         'navigation' => [
             'label' => 'Eventi',
-            'group' => 'Meetups',
+            'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
             'icon' => 'heroicon-o-calendar',
             'sort' => 11,
         ],
@@ -53,7 +53,7 @@ return [
     ],
     'navigation' => [
         'label' => 'Eventi',
-        'group' => 'Meetups',
+        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
         'icon' => 'heroicon-o-calendar',
         'sort' => 11,
     ],
@@ -310,4 +310,25 @@ return [
     // Titolo della pagina di creazione (Filament direbbe "Nuovo :label", sbagliato per i nomi femminili)
     'create_title' => 'Nuovo evento',
     'edit_title' => 'Modifica evento',
+    // Back office (story 7-11): tab della lista, azioni della modifica, stato vuoto.
+    'tabs' => [
+        'upcoming' => 'In arrivo',
+        'drafts' => 'Bozze',
+        'past' => 'Passati',
+        'all' => 'Tutti',
+        'details' => 'Dettagli',
+    ],
+    'admin_actions' => [
+        'view_public' => ['label' => 'Vedi sul sito'],
+        'replicate' => [
+            'label' => 'Duplica',
+            'modal_heading' => 'Duplicare l\'evento?',
+            'modal_description' => 'La copia nasce come bozza, senza iscritti, con gli stessi relatori e sponsor: aggiorna data e dettagli prima di pubblicarla.',
+            'title_prefix' => 'Copia di',
+        ],
+    ],
+    'empty_state' => [
+        'heading' => 'Nessun evento qui',
+        'description' => 'Crea il prossimo meetup: titolo, data, sede e posti bastano per partire.',
+    ],
 ];

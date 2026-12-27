@@ -9,9 +9,17 @@ use Modules\Meetup\Actions\Event\CreateEventAction;
 use Modules\Meetup\Filament\Resources\EventResource as EventResourceClass;
 use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
 
+/**
+ * Nuovo evento: stesso modulo a due colonne della modifica, "Salva" fisso in basso.
+ *
+ * @see Modules/Meetup/docs/back-office-panels.md
+ */
 class CreateEvent extends XotBaseCreateRecord
 {
     protected static string $resource = EventResourceClass::class;
+
+    /** "Salva" sempre in vista: il modulo e' lungo, soprattutto su un telefono. */
+    public static bool $formActionsAreSticky = true;
 
     /**
      * La creazione passa da CreateEventAction (autore e organizzatore = utente corrente, transazione):

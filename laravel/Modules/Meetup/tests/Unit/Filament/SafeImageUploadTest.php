@@ -19,7 +19,9 @@ uses(TestCase::class);
  */
 
 test('the event cover accepts only jpeg, png and webp with a size limit', function (): void {
-    $section = app(EventForm::class)->getFormSchema()['event_details'];
+    // Modulo a due colonne (story 7-11): la copertina sta nella sezione "details" della colonna principale.
+    $main = app(EventForm::class)->getFormSchema()['main'];
+    $section = collect($main->getDefaultChildComponents())->first(static fn ($component): bool => $component instanceof Section);
     expect($section)->toBeInstanceOf(Section::class);
 
     $cover = collect($section->getDefaultChildComponents())

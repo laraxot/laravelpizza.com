@@ -25,5 +25,5 @@ test('it returns stats array', function () {
 
     $stats = $widget->getStatsForTest();
     expect($stats)->toBeArray()
-        ->and(count($stats))->toBe(3);
+        ->and(count($stats))->toBe(4); // iscrizioni, posti liberi, prossimo evento, bozze (story 7-11)
 });

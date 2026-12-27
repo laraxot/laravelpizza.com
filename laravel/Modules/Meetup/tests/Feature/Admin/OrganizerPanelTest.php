@@ -131,8 +131,9 @@ test('the panel follows the preferred language of the user (users.lang)', functi
         ->assertSee('lang="'.$htmlLang.'"', false)
         ->assertSee($label);
 })->with([
-    'inglese' => ['en', 'en', 'When'],
-    'italiano' => ['it', 'it', 'Quando'],
-    'lingua non supportata: resta quella del sito' => ['xx', 'it', 'Quando'],
-    'nessuna preferenza' => [null, 'it', 'Quando'],
+    // Etichetta della prima tab della lista (story 7-11: "Quando" era un filtro, ora le tab In arrivo / Bozze / Passati).
+    'inglese' => ['en', 'en', 'Upcoming'],
+    'italiano' => ['it', 'it', 'In arrivo'],
+    'lingua non supportata: resta quella del sito' => ['xx', 'it', 'In arrivo'],
+    'nessuna preferenza' => [null, 'it', 'In arrivo'],
 ]);

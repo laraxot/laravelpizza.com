@@ -6,7 +6,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'label' => 'Attendees',
-        'group' => 'Meetups',
+        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
         'icon' => 'heroicon-o-users',
         'sort' => 15,
     ],
@@ -60,5 +60,12 @@ return [
             'modal_description' => 'The seat becomes available again. The person is not notified automatically.',
             'notification' => 'Registration cancelled',
         ],
+    ],
+    // Organizer alerts in the panel bell (NotifyOrganizerOfRegistrationAction).
+    'organizer_notifications' => [
+        'first' => ['title' => 'First sign-up', 'body' => '“:title” has its first attendee.'],
+        'almost_full' => ['title' => 'Event almost full', 'body' => '“:title”: :count attendees out of :max seats.'],
+        'full' => ['title' => 'Event full', 'body' => '“:title” has filled all :max seats.'],
+        'view' => 'Open the event',
     ],
 ];

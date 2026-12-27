@@ -1,0 +1,67 @@
+---
+title: "Back office di LaravelPizza: pannelli, area organizzatori, eventi, dashboard, marchio"
+type: reference
+module: Meetup
+updated: 2026-12-26
+qmd: "back office pannelli area organizzatori ListEvents getTabs EventsTable FiltersLayout Dropdown EventForm due colonne EditEvent ReplicateAction view_public RegistrationsRelationManager NotifyOrganizerOfRegistrationAction GetOrganizerDashboardStatsAction MeetupStatsOverviewWidget panel-logo favicon disabled_panels hidden_panel_components"
+related:
+  - ../../Xot/docs/panels-per-tenant.md
+  - ../../Xot/docs/auto-label-write.md
+  - ../../User/docs/admin-panel-navigation.md
+  - ../../../../docs/audit/ui-ux-back-office.md
+  - ../../../../docs/stories/7-11-filament-back-office.md
+---
+# Back office di LaravelPizza
+
+Scelte del sito per i pannelli Filament. I meccanismi generici stanno nei moduli condivisi
+([Xot: pannelli per tenant](../../Xot/docs/panels-per-tenant.md), [Xot: scritture di lingua](../../Xot/docs/auto-label-write.md));
+qui c'è cosa LaravelPizza ne fa. Audit e prima/dopo: `docs/audit/ui-ux-back-office.md`; story: `docs/stories/7-11-filament-back-office.md`.
+
+## Config del tenant (`config/local/laravelpizza`)
+
+| File | Chiave | Valore | Perché |
+|---|---|---|---|
+| `xot.php` | `auto_label.write` | `false` | Navigare i pannelli non scrive più file di lingua |
+| `xra.php` | `disabled_panels` | AI, Rating, Seo, Tenant, UI | Moduli installati ma non usati dal sito: niente pannelli vuoti |
+| `xra.php` | `hidden_panel_components` | mappe di prova di Geo, test di Notify e Media, OAuth/Passport/Socialite/SSO/Team/Tenant di User | Pagine di prova e integrazioni di altri progetti |
+| `xra.php` | `admin_hub` | Meetup, User, Cms, Notify, Activity | Ordine delle schede in `/admin` |
+| `xra.php` | `panels_spa` | `true` | Cambio pagina senza ricaricare |
+| `metatag.php` | `favicon` | `/favicon.svg` | Percorso assoluto (prima 404 sulle pagine interne) |
+| `metatag.php` | `panel_logo`, `panel_logo_dark`, `panel_logo_height` | `meetup::svg/panel-logo.svg`, `...-dark.svg`, `2rem` | Fetta con il nome; variante chiara per il tema scuro |
+
+Il colore primario resta `filament_primary = red` e il font Inter locale (servito da `public_html/fonts/filament`), come il sito.
+
+## Area organizzatori (`/meetup/admin`)
+
+- **Pannello**: titolo della sidebar "Area organizzatori" (`lang/*/panel.php`, `sidebar_title`), nessun gruppo nel menu
+  (quattro voci), campanella delle notifiche (`AdminPanelProvider::$databaseNotifications`).
+- **Dashboard** (`MeetupStatsOverviewWidget` + `GetOrganizerDashboardStatsAction`): iscrizioni degli ultimi 30 giorni con
+  grafico e confronto coi 30 giorni prima, posti liberi nei prossimi eventi pubblicati, prossimo evento (link alla
+  modifica, o "Crea il prossimo meetup"), bozze da pubblicare (arancio se ce ne sono). Grigio per l'informazione.
+  `RecentEventsWidget`: riga cliccabile, "tra 2 settimane" sotto la data, capienza colorata a 50/80/100%, stato vuoto con
+  "Nuovo evento". Tolti i widget morti (`CalendarWidget`, `EventCalendarWidget`, `EventsStats`, `EventsTimelineChart`,
+  `EventStatsOverviewWidget`) e la pagina doppia `MeetupDashboard`.
+- **Lista eventi** (`ListEvents`, `EventsTable`): tab "In arrivo" (default, dal più vicino), "Bozze" (badge arancio),
+  "Passati", "Tutti"; filtri in un menu a tendina (pubblicazione, date, posti); azioni dopo le colonne, matita grigia e
+  "⋮" con "Vedi sul sito" ed "Elimina" (conferma con il numero di iscritti); città e sede nascoste su schermi piccoli;
+  stato vuoto con "Nuovo evento". Niente riquadri di statistiche sopra la tabella: stanno nella dashboard.
+- **Modulo evento** (`EventForm`, tre colonne da `lg`): a sinistra Contenuto (titolo, descrizione, copertina) e
+  Relatori e sponsor; a destra Quando (picker non nativi `d/m/Y H:i`, settimana dal lunedì), Dove (modalità in presenza /
+  online / mista; sede e città nascoste o facoltative online, link obbligatorio online e nascosto in presenza), Stato e
+  posti (pubblicazione con colori, stato schema.org, lingua, posti, iscritti in sola lettura solo in modifica).
+  "Salva" fisso in basso (`$formActionsAreSticky`).
+- **Modifica evento** (`EditEvent`): tab "Dettagli" e "Iscritti (N)" in cima; "Vedi sul sito" (solo pubblicati),
+  "Duplica" (`ReplicateAction`: bozza, zero iscritti, titolo "Copia di …", stessi relatori e sponsor, poi alla modifica
+  della copia), "Elimina" nel menu "⋮".
+- **Iscritti** (`RegistrationsRelationManager`): stato verde/grigio con icona, filtro per stato, badge con il numero di
+  iscritti nella tab.
+- **Notifiche** (`NotifyOrganizerOfRegistrationAction`, chiamata da `RegisterAttendeeToEventAction`): prima iscrizione,
+  evento quasi pieno (80% dei posti, solo con almeno 5 posti) ed evento pieno, nella campanella dell'organizzatore con il
+  link alla modifica. Un errore della notifica non fa fallire l'iscrizione.
+
+## Test
+
+- `tests/Feature/Admin/BackOfficePanelsTest.php`: pannelli disattivati e componenti nascosti per il tenant, hub `/admin`,
+  redirect dell'organizzatore, titolo della sidebar.
+- `tests/Feature/Admin/EventBackOfficeTest.php`: tab, filtri a tendina, azioni raggruppate, stato vuoto, campi
+  condizionali, "Duplica", notifiche, numeri della dashboard.

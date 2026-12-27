@@ -17,5 +17,5 @@ test('it uses correct model', function () {
 test('it has form schema', function () {
     $schema = app(EventResource::getFormClass())->getFormSchema();
     expect($schema)->toBeArray()
-        ->and(isset($schema['event_details']))->toBeTrue();
+        ->and(array_keys($schema))->toBe(['main', 'side']);
 });
