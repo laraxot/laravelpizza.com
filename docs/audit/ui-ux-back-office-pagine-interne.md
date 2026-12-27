@@ -114,3 +114,11 @@ Dove il modulo condiviso era già più avanti il port si è adattato o non ha po
 | Cms, Header di Aspetto | tolto `InteractsWithForms` | già corretto: non portato |
 | Job (tabelle, stati, job falliti) | colonne e "Riprova" | già più avanti (story Job 0030, `Describe*Action`): non portato |
 | Gdpr, profili privacy | nome, cognome, email | tabella più ricca: non toccata. Consensi ed eventi senza IP in lista, come la scelta di minimizzazione del modulo (allineato anche il progetto) |
+
+Seguito (#623 factory, #625 pagine Job e log, story [7-16](../stories/7-16-factory-e-pagine-job.md)): Notify `2676e40`,
+Gdpr `6832bd3`, Cms `f87ab1e`, Media `b29d807` e `a93dea9`, Activity `fed1416`, Job `89999ba` e `9d22062`. Il modulo
+condiviso era più avanti su elenchi di Job (`Describe*Action`, esecuzioni già in sola lettura), modello `Notification`
+(schema standard di Laravel, invio tramite Laravel: la migrazione con le colonne di consegna resta solo nel progetto) e
+icona del menu Cms (`IconPicker`, allineato anche il progetto): lì si è portato solo ciò che mancava (factory, Job Monitor,
+Job Status, `RetryFailedJobsAction`, log, caricamenti temporanei).
+
