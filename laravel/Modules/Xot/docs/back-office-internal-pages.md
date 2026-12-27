@@ -37,7 +37,8 @@ Chiavi facoltative nel file di lingua della risorsa (es. `notify::contact`):
 ],
 ```
 
-Senza chiavi il comportamento resta quello di prima (nome della classe del modello, voce di menu, testo di Filament).
+Con `model.plural` tradotto le maiuscole le decide il file di lingua (`hasTitleCaseModelLabel()` falso): Filament
+altrimenti scriverebbe «Job In Attesa». Senza chiavi il comportamento resta quello di prima (nome della classe del modello, voce di menu, testo di Filament).
 `getCreateLabel()` usa anche `actions.create.label`, ma scarta i valori grezzi (`create`, `Crea`, `New`, `Nuovo`):
 il pulsante mostrava «create». `model.create` serve per il genere: Filament direbbe «Nuovo Pagina».
 

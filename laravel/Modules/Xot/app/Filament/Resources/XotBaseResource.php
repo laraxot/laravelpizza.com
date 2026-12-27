@@ -99,6 +99,18 @@ abstract class XotBaseResource extends FilamentResource
     }
 
     /**
+     * Con le etichette `model.*` tradotte la maiuscola la decide il file di lingua («Job in attesa», «Modifica
+     * contatto»): Filament altrimenti mette la maiuscola a ogni parola («Job In Attesa», «Modifica Contatto»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public static function hasTitleCaseModelLabel(): bool
+    {
+        return static::translatedModelLabel('plural') === null && parent::hasTitleCaseModelLabel();
+    }
+
+    /**
      * Testo del pulsante "Nuovo" e titolo della pagina di creazione, con il genere giusto («Nuova pagina», «Nuovo
      * contatto»): `<risorsa>.model.create`, poi `<risorsa>.actions.create.label`; `null` se manca o è ancora grezzo
      * («create», «Crea»), così resta il testo di Filament.
