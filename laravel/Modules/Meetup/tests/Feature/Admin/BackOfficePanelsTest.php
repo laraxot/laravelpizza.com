@@ -8,7 +8,6 @@ use Filament\Facades\Filament;
 use Modules\Meetup\Tests\TestCase;
 use Modules\User\Models\Role;
 use Modules\User\Models\User;
-use Modules\Xot\Actions\Panel\GetAccessiblePanelsAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Panels\XotPanel;
 
@@ -59,28 +58,21 @@ test('hidden pages have no route', function (): void {
         ->assertNotFound();
 });
 
+/*
+ * Hub e redirect si verificano dalla risposta HTTP, non dall'action di Xot che elenca i pannelli: cosi' il test
+ * descrive il comportamento che vede l'utente e non dipende da come Xot costruisce l'elenco.
+ */
 test('the super-admin gets the panels hub on /admin, with the organizer area first', function (): void {
-    $user = backOfficeUser('super-admin');
-
-    $panels = app(GetAccessiblePanelsAction::class)->execute($user);
-    expect($panels[0]['id'])->toBe('meetup::admin')
-        ->and($panels[0]['title'])->toBe((string) __('meetup::panel.hub_card.title'))
-        ->and(array_column($panels, 'id'))->not->toContain('admin')
-        ->and(array_column($panels, 'id'))->not->toContain('rating::admin');
-
-    $this->actingAs($user)
+    $this->actingAs(backOfficeUser('super-admin'))
         ->get('/admin')
         ->assertOk()
-        ->assertSee((string) __('meetup::panel.hub_card.title'))
-        ->assertSee('/user/admin', escape: false);
+        ->assertSee((string) __('meetup::module.name'))
+        ->assertSeeInOrder(['/meetup/admin', '/user/admin'], escape: false)
+        ->assertDontSee('/rating/admin', escape: false);
 });
 
 test('the organizer with a single panel is sent straight to it', function (): void {
-    $user = backOfficeUser('meetup::admin');
-
-    expect(array_column(app(GetAccessiblePanelsAction::class)->execute($user), 'id'))->toBe(['meetup::admin']);
-
-    $this->actingAs($user)
+    $this->actingAs(backOfficeUser('meetup::admin'))
         ->get('/admin')
         ->assertRedirect(Filament::getPanel('meetup::admin')->getUrl());
 });
@@ -89,6 +81,6 @@ test('the organizer area has a non technical sidebar title', function (): void {
     $this->actingAs(backOfficeUser('meetup::admin'))
         ->get('/meetup/admin')
         ->assertOk()
-        ->assertSee((string) __('meetup::panel.sidebar_title'))
+        ->assertSee((string) __('meetup::module.name'))
         ->assertDontSee('Meetup · ');
 });

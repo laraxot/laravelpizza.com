@@ -1,13 +1,19 @@
 {
-    "name": "laraxot/module_meetup",
-    "description": "Meetup module for Laravel Pizza",
+    "name": "laraxot/module_meetup_fila5",
+    "description": "Meetup module for Laravel Pizza: events, calendar, attendees and locations, with Folio/Volt front office and Filament back office.",
     "keywords": [
-        "laraxot",
+        "meetup",
+        "events",
+        "calendar",
+        "fullcalendar",
+        "attendees",
+        "folio",
+        "volt",
         "laravel",
+        "laravel-module",
         "filament",
-        "module_meetup",
-        "Laravel",
-        "Meetup module"
+        "laraxot",
+        "php"
     ],
     "license": "MIT",
     "authors": [
@@ -42,6 +48,6 @@
             ],
             "aliases": {}
         }
-    }
+    },
+    "homepage": "https://github.com/laraxot/module_meetup_fila5"
 }
-
