@@ -12,6 +12,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
 use Modules\Meetup\Actions\Event\ExportEventRegistrationsAction;
 use Modules\Meetup\Actions\Event\UnregisterAttendeeFromEventAction;
 use Modules\Meetup\Models\Event;
@@ -42,6 +43,18 @@ class RegistrationsRelationManager extends XotBaseRelationManager
         $count = EventUser::query()->where('event_id', $ownerRecord->getKey())->where('status', 'attending')->count();
 
         return $count > 0 ? (string) $count : null;
+    }
+
+    /**
+     * Gli iscritti di un evento li vede solo chi puo' modificarlo (il suo organizzatore o il super-admin): la pagina
+     * di modifica e' gia' filtrata da EventResource::getEloquentQuery(), questo copre il componente da solo.
+     *
+     * @see Modules/Meetup/docs/back-office-authorization.md
+     */
+    #[Override]
+    public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
+    {
+        return Gate::allows('update', $ownerRecord);
     }
 
     #[Override]

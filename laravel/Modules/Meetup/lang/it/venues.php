@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+// Colonne, filtri e azioni della tabella sedi (Tables\VenuesTable).
 return [
     'fields' => [
         'name' => [
@@ -10,14 +11,14 @@ return [
         'city' => [
             'label' => 'Città',
         ],
-        'address' => [
-            'label' => 'Indirizzo',
-        ],
         'capacity' => [
             'label' => 'Capienza',
         ],
         'events_count' => [
             'label' => 'Eventi',
+        ],
+        'in_use' => [
+            'label' => 'Usato in eventi',
         ],
     ],
     'actions' => [
@@ -28,22 +29,14 @@ return [
         'edit' => [
             'label' => 'Modifica',
             'tooltip' => 'Modifica',
-            'icon' => 'edit',
         ],
         'delete' => [
             'label' => 'Elimina',
             'tooltip' => 'Elimina',
-            'icon' => 'delete',
-        ],
-        'view' => [
-            'label' => 'Apri',
-            'tooltip' => 'Apri',
-            'icon' => 'view',
         ],
         'layout' => [
             'label' => 'Cambia vista',
             'tooltip' => 'Cambia vista (tabella o schede)',
-            'icon' => 'layout',
         ],
     ],
 ];

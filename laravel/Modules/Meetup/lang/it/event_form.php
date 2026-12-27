@@ -30,6 +30,10 @@ return [
         ],
     ],
     'fields' => [
+        'organizer_id' => [
+            'label' => 'Organizzatore',
+            'helper_text' => 'Chi gestisce l\'evento nel pannello: solo questa persona (e il super-admin) può vederlo e modificarlo. Se lo lasci vuoto, l\'evento è tuo.',
+        ],
         'event_attendance_mode' => [
             'label' => 'Modalità',
             'placeholder' => '',

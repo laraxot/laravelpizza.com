@@ -2,123 +2,30 @@
 
 declare(strict_types=1);
 
+// Resource sponsor: menu, titoli, stato vuoto, conferma di eliminazione (Modules/Meetup/docs/back-office-catalog.md).
 return [
     'navigation' => [
         'label' => 'Sponsor',
-        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
+        'group' => '',
         'icon' => 'heroicon-o-building-office',
         'sort' => 14,
     ],
     'label' => 'Sponsor',
     'plural_label' => 'Sponsor',
-    'fields' => [
-        'name' => [
-            'label' => 'Nome',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'level' => [
-            'label' => 'Livello',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-            'options' => [
-                'platinum' => 'Platinum',
-                'gold' => 'Gold',
-                'silver' => 'Silver',
-                'bronze' => 'Bronze',
-                'community' => 'Community',
-            ],
-        ],
-        'website' => [
-            'label' => 'Sito web',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'logo' => [
-            'label' => 'Logo (URL)',
-            'placeholder' => 'https://',
-            'helper_text' => 'Indirizzo di un\'immagine del logo.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_name' => [
-            'label' => 'Referente',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_email' => [
-            'label' => 'Email del referente',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'order' => [
-            'label' => 'Ordine',
-            'placeholder' => '',
-            'helper_text' => 'I numeri più bassi vengono mostrati per primi.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'description' => [
-            'label' => 'Descrizione',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'events_count' => [
-            'label' => 'Eventi',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-    ],
-    'actions' => [
-        'create' => [
-            'tooltip' => 'Nuovo sponsor',
-            'label' => 'Nuovo sponsor',
-            'icon' => 'create',
-        ],
-        'logout' => [
-            'tooltip' => 'Esci',
-            'icon' => 'logout',
-            'label' => 'Esci',
-        ],
-        'createAnother' => [
-            'label' => 'createAnother',
-            'icon' => 'createAnother',
-            'tooltip' => 'createAnother',
-        ],
-        'cancel' => [
-            'label' => 'Annulla',
-            'icon' => 'cancel',
-            'tooltip' => 'Annulla',
-        ],
-        'profile' => [
-            'label' => 'profile',
-            'icon' => 'profile',
-            'tooltip' => 'profile',
-        ],
-        'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
-        ],
-        'openColumnManager' => [
-            'label' => 'openColumnManager',
-        ],
-        'resetColumnManager' => [
-            'label' => 'resetColumnManager',
-        ],
-    ],
     'create_title' => 'Nuovo sponsor',
     'edit_title' => 'Modifica sponsor',
+    'empty_state' => [
+        'heading' => 'Nessuno sponsor',
+        'description' => 'Aggiungi chi sostiene i meetup: logo e livello compaiono nella pagina dell\'evento.',
+    ],
+    'delete_confirmation' => '{0} Lo sponsor non è collegato a nessun evento.|{1} Lo sponsor sarà tolto da 1 evento.|[2,*] Lo sponsor sarà tolto da :count eventi.',
+    'actions' => [
+        'create' => [
+            'label' => 'Nuovo sponsor',
+            'tooltip' => 'Nuovo sponsor',
+        ],
+        'delete' => [
+            'label' => 'Elimina',
+        ],
+    ],
 ];

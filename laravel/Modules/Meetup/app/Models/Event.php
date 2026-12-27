@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\Activity\Models\Snapshot;
@@ -149,6 +148,7 @@ use Spatie\EventSourcing\StoredEvents\Models\EloquentStoredEventCollection;
  *
  * @method static Builder<static>|Event visibleTo(?\Modules\User\Models\User $user = null)
  * @method static Builder<static>|Event whereOrganizerId($value)
+ * @method static Builder<static>|Event managedBy(?\Modules\Xot\Contracts\UserContract $user)
  *
  * @mixin \Eloquent
  */
@@ -327,6 +327,36 @@ class Event extends BaseModel
     }
 
     /**
+     * Eventi che l'utente gestisce nel back office: tutti per il super-admin, altrimenti quelli che organizza
+     * (`organizer_id`). Usato da EventResource (lista, modifica, azioni multiple), tab e dashboard.
+     *
+     * @param  Builder<$this>  $query
+     * @return Builder<$this>
+     *
+     * @see Modules/Meetup/docs/back-office-authorization.md
+     */
+    public function scopeManagedBy(Builder $query, ?UserContract $user): Builder
+    {
+        if ($user === null) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        if ($user->hasRole('super-admin')) {
+            return $query;
+        }
+
+        return $query->where($this->qualifyColumn('organizer_id'), (string) $user->id);
+    }
+
+    /**
+     * @see Modules/Meetup/docs/back-office-authorization.md
+     */
+    public function isOrganizedBy(UserContract $user): bool
+    {
+        return $this->organizer_id !== null && $this->organizer_id === (string) $user->id;
+    }
+
+    /**
      * Scope: events visible to a specific user.
      * Super-admin sees all; published events are public; draft/pending only for owner.
      *
@@ -496,21 +526,13 @@ class Event extends BaseModel
     }
 
     /**
-     * URL pubblico della copertina: le immagini caricate dal pannello stanno sul disco `public`
-     * (servono `php artisan storage:link`); URL assoluti e percorsi gia' pubblici restano com'erano.
+     * URL pubblico della copertina.
+     *
+     * @see Modules/Meetup/docs/back-office-catalog.md
      */
     public function coverImageUrl(): ?string
     {
-        $path = $this->cover_image;
-        if ($path === null || $path === '') {
-            return null;
-        }
-
-        if (Str::startsWith($path, ['http://', 'https://', '/'])) {
-            return $path;
-        }
-
-        return Storage::disk('public')->url($path);
+        return $this->publicImageUrl($this->cover_image);
     }
 
     /**

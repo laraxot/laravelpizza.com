@@ -78,22 +78,22 @@
                                 </a>
                             @endcan
 
-                            <a href="{{ LaravelLocalization::localizeUrl('/events/mine') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
+                            <a href="{{ LaravelLocalization::localizeUrl('/events/my') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
                                 <x-filament::icon icon="heroicon-o-calendar-days" class="w-4 h-4 mr-2" />
                                 <span>{{ __('pub_theme::navigation.user_menu.my_events.label') }}</span>
                             </a>
 
-                            <a href="{{ LaravelLocalization::localizeUrl('/events/nearby') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
+                            <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
                                 <x-filament::icon icon="heroicon-o-map-pin" class="w-4 h-4 mr-2" />
                                 <span>{{ __('pub_theme::navigation.user_menu.nearby_events.label') }}</span>
                             </a>
 
-                            <a href="{{ LaravelLocalization::localizeUrl('/profile') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
+                            <a href="{{ LaravelLocalization::localizeUrl('/profile/edit') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
                                 <x-filament::icon icon="heroicon-o-user" class="w-4 h-4 mr-2" />
                                 <span>{{ __('pub_theme::navigation.user_menu.my_profile.label') }}</span>
                             </a>
 
-                            <a href="{{ LaravelLocalization::localizeUrl('/settings') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
+                            <a href="{{ LaravelLocalization::localizeUrl('/profile/edit') }}" class="flex items-center px-4 py-2 hover:bg-slate-800">
                                 <x-filament::icon icon="heroicon-o-cog-6-tooth" class="w-4 h-4 mr-2" />
                                 <span>{{ __('pub_theme::navigation.user_menu.settings.label') }}</span>
                             </a>
@@ -148,13 +148,13 @@
                     <x-heroicon-o-home class="w-4 h-4" /> {{ __('pub_theme::navigation.user_menu.dashboard.label') }}
                 </a>
             @endcan
-            <a href="{{ LaravelLocalization::localizeUrl('/events/mine') }}" class="flex items-center gap-2 hover:text-red-400">
+            <a href="{{ LaravelLocalization::localizeUrl('/events/my') }}" class="flex items-center gap-2 hover:text-red-400">
                 <x-heroicon-o-calendar-days class="w-4 h-4" /> {{ __('pub_theme::navigation.user_menu.my_events.label') }}
             </a>
-            <a href="{{ LaravelLocalization::localizeUrl('/events/nearby') }}" class="flex items-center gap-2 hover:text-red-400">
+            <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="flex items-center gap-2 hover:text-red-400">
                 <x-heroicon-o-map-pin class="w-4 h-4" /> {{ __('pub_theme::navigation.user_menu.nearby_events.label') }}
             </a>
-            <a href="{{ LaravelLocalization::localizeUrl('/profile') }}" class="flex items-center gap-2 hover:text-red-400">
+            <a href="{{ LaravelLocalization::localizeUrl('/profile/edit') }}" class="flex items-center gap-2 hover:text-red-400">
                 <x-heroicon-o-user class="w-4 h-4" /> {{ __('pub_theme::navigation.user_menu.my_profile.label') }}
             </a>
 

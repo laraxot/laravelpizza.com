@@ -32,6 +32,27 @@ return [
             'tooltip' => '',
             'description' => '',
         ],
+        'registration_ask_name' => [
+            'label' => 'Chiedi nome e cognome alla registrazione',
+            'placeholder' => '',
+            'helper_text' => "Spento: si chiedono solo email e password; nome e cognome si aggiungono dopo, nel profilo. Il nome mostrato intanto è la parte dell'email prima della @.",
+            'tooltip' => '',
+            'description' => '',
+        ],
+        'registration_confirm_password' => [
+            'label' => 'Chiedi di ripetere la password',
+            'placeholder' => '',
+            'helper_text' => 'Spento: una sola casella password con il pulsante Mostra password.',
+            'tooltip' => '',
+            'description' => '',
+        ],
+        'registration_single_consent' => [
+            'label' => 'Privacy e termini in una sola casella',
+            'placeholder' => '',
+            'helper_text' => 'Una casella obbligatoria che linka entrambi i documenti. Le due prove di accettazione si salvano comunque separate. Il consenso al marketing resta a parte, facoltativo e non spuntato.',
+            'tooltip' => '',
+            'description' => '',
+        ],
     ],
     'actions' => [
         'save' => [

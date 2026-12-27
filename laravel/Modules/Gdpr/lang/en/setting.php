@@ -32,6 +32,27 @@ return [
             'tooltip' => '',
             'description' => '',
         ],
+        'registration_ask_name' => [
+            'label' => 'Ask for first and last name at sign-up',
+            'placeholder' => '',
+            'helper_text' => 'Off: only email and password are asked; the name is added later in the profile. Meanwhile the display name is the part of the email before the @.',
+            'tooltip' => '',
+            'description' => '',
+        ],
+        'registration_confirm_password' => [
+            'label' => 'Ask to repeat the password',
+            'placeholder' => '',
+            'helper_text' => 'Off: a single password field with the Show password button.',
+            'tooltip' => '',
+            'description' => '',
+        ],
+        'registration_single_consent' => [
+            'label' => 'Privacy and terms in one checkbox',
+            'placeholder' => '',
+            'helper_text' => 'One mandatory checkbox linking both documents. The two acceptance records are still saved separately. Marketing consent stays separate, optional and unchecked.',
+            'tooltip' => '',
+            'description' => '',
+        ],
     ],
     'actions' => [
         'save' => [

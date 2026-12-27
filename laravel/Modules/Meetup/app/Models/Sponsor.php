@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use Modules\Meetup\Contracts\EventCatalogItemContract;
+use Modules\Meetup\Models\Traits\IsEventCatalogItem;
 use Modules\Xot\Contracts\ProfileContract;
 
 /**
@@ -21,8 +23,6 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property string|null $website
  * @property string|null $logo
  * @property string|null $description
- * @property string|null $email
- * @property string|null $contact_person
  * @property array<array-key, mixed>|null $meta_data
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -62,9 +62,13 @@ use Modules\Xot\Contracts\ProfileContract;
  * @method static Builder<static>|Sponsor whereWebsite($value)
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Meetup/docs/back-office-catalog.md
  */
-class Sponsor extends BaseModel
+class Sponsor extends BaseModel implements EventCatalogItemContract
 {
+    use IsEventCatalogItem;
+
     protected static function booted(): void
     {
         // Le tabelle pivot non hanno foreign key con cascade: i collegamenti agli eventi vanno tolti qui.
@@ -107,9 +111,20 @@ class Sponsor extends BaseModel
     }
 
     /**
+     * URL pubblico del logo caricato dal pannello (disco `public`); i vecchi logo salvati come URL restano validi.
+     *
+     * @see Modules/Meetup/docs/back-office-catalog.md
+     */
+    public function logoUrl(): ?string
+    {
+        return $this->publicImageUrl($this->logo);
+    }
+
+    /**
      * Generate Schema.org Organization JSON-LD structured data.
      *
      * @see https://schema.org/Organization
+     * @see Modules/Meetup/docs/back-office-catalog.md
      *
      * @return array<string, mixed>
      */
@@ -124,24 +139,23 @@ class Sponsor extends BaseModel
             $data['url'] = $this->website;
         }
 
-        if ($this->logo !== null) {
-            $data['logo'] = asset($this->logo);
+        $logo = $this->logoUrl();
+        if ($logo !== null) {
+            $data['logo'] = $logo;
         }
 
         if ($this->description !== null) {
             $data['description'] = $this->description;
         }
 
-        if ($this->email !== null) {
-            $data['email'] = $this->email;
-        }
-
-        if ($this->contact_person !== null) {
-            $data['contactPoint'] = [
+        // Prima leggeva `email` e `contact_person`, colonne che non esistono: il contatto non finiva mai nel JSON-LD.
+        if ($this->contact_email !== null || $this->contact_name !== null) {
+            $data['contactPoint'] = array_filter([
                 '@type' => 'ContactPoint',
                 'contactType' => 'sponsor contact',
-                'name' => $this->contact_person,
-            ];
+                'name' => $this->contact_name,
+                'email' => $this->contact_email,
+            ]);
         }
 
         return $data;

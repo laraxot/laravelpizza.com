@@ -10,7 +10,6 @@ use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Meetup\Filament\Actions\ImportEventsAction;
 use Modules\Meetup\Filament\Resources\EventResource;
-use Modules\Meetup\Models\Event;
 use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
 
 /**
@@ -36,8 +35,11 @@ class ListEvents extends XotBaseListRecords
     }
 
     /**
+     * I conteggi delle tab partono dalla query della resource: un organizzatore conta solo i suoi eventi.
+     *
      * @return array<string, Tab>
      *
+     * @see Modules/Meetup/docs/back-office-authorization.md
      * @see Modules/Meetup/docs/back-office-panels.md
      */
     public function getTabs(): array
@@ -50,11 +52,11 @@ class ListEvents extends XotBaseListRecords
             'upcoming' => Tab::make(__('meetup::event.tabs.upcoming'))
                 ->icon('heroicon-m-calendar-days')
                 ->modifyQueryUsing($upcoming)
-                ->badge(static fn (): int => $upcoming(Event::query())->count()),
+                ->badge(static fn (): int => $upcoming(EventResource::getEloquentQuery())->count()),
             'drafts' => Tab::make(__('meetup::event.tabs.drafts'))
                 ->icon('heroicon-m-pencil')
                 ->modifyQueryUsing($drafts)
-                ->badge(static fn (): ?int => ($count = $drafts(Event::query())->count()) > 0 ? $count : null)
+                ->badge(static fn (): ?int => ($count = $drafts(EventResource::getEloquentQuery())->count()) > 0 ? $count : null)
                 ->badgeColor('warning'),
             'past' => Tab::make(__('meetup::event.tabs.past'))
                 ->icon('heroicon-m-archive-box')
