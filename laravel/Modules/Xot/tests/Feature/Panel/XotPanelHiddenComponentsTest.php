@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\Pages\MainDashboard;
 use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Filament\Widgets\PanelsHubWidget;
@@ -48,5 +49,5 @@ it('keeps unsaved changes alerts on and SPA off by default in the base provider'
     expect($defaults['unsavedChangesAlerts'])->toBeTrue()
         ->and($defaults['spa'])->toBeNull()
         ->and($defaults['databaseNotifications'])->toBeFalse()
-        ->and((new ReflectionClass(Modules\Xot\Datas\XotData::class))->getProperty('panels_spa')->getDefaultValue())->toBeFalse();
+        ->and((new ReflectionClass(XotData::class))->getProperty('panels_spa')->getDefaultValue())->toBeFalse();
 });
