@@ -45,6 +45,7 @@ use Modules\Xot\View\Composers\XotComposer;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Webmozart\Assert\Assert;
 
+use function Safe\define;
 use function Safe\realpath;
 
 /**
