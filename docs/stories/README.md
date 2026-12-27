@@ -29,3 +29,4 @@ document_type: index
 | [Story 7.11: Back office Filament al massimo](7-11-filament-back-office.md) | review |
 | [Story 7.12: Back office di relatori, sponsor e sedi; organizzatori solo sui propri eventi](7-12-back-office-relatori-sponsor-sedi.md) | review |
 | [Story 7.13: Registrazione corta, indirizzi dell'area personale e Passport senza password grant](7-13-registrazione-e-account.md) | review |
+| [Story 7.15: Suite Xot verde, test senza effetti collaterali e dipendenze sicure](7-15-qualita-test-e-dipendenze.md) | review |
