@@ -25,8 +25,14 @@ use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\MainDashboard;
+use Modules\Xot\Filament\Widgets\PanelsHubWidget;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 
+/**
+ * Pannello principale `/admin`: hub dei pannelli dei moduli e profilo.
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
+ */
 abstract class XotBaseMainPanelProvider extends PanelProvider
 {
     protected bool $topNavigation = false;
@@ -88,7 +94,7 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
         }
         $panel = $panel
             ->widgets([
-                // Widgets\AccountWidget::class,
+                PanelsHubWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -147,18 +153,17 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
          */
         $panel->navigationItems($navs);
 
-        // Temporaneamente disabilitato per debug tenancy
-        // $profile_url = MyProfilePage::getUrl(panel: $panel->getId());
-        $profile_url = '#';
-
+        // "Profilo" porta alla pagina del profilo del pannello: prima l'URL era '#' (disattivato per un debug mai chiuso).
+        // Closure: le rotte del pannello non esistono ancora mentre il pannello si costruisce.
+        $panelId = $panel->getId();
         $profileLabelRaw = __('user::default.profile.my_profile');
         $profileLabel = is_string($profileLabelRaw) ? $profileLabelRaw : null;
 
         $panel->userMenuItems([
             Action::make('profile')
                 ->label($profileLabel)
-                ->url($profile_url)
-                ->icon('heroicon-o-user'),
+                ->url(static fn (): string => MyProfilePage::getUrl(panel: $panelId))
+                ->icon('heroicon-o-user-circle'),
         ]);
 
         return $panel;

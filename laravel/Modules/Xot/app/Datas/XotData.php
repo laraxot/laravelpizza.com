@@ -78,6 +78,42 @@ class XotData extends Data implements Wireable
 
     public string $video_player = 'html5';
 
+    /**
+     * Pannelli Filament da non registrare per questo tenant (id, es. `rating::admin`): il modulo resta installato
+     * ma non espone un pannello. Vuoto = tutti i pannelli, come prima.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     *
+     * @var list<string>
+     */
+    public array $disabled_panels = [];
+
+    /**
+     * Pagine, resource e widget da togliere da un pannello per questo tenant: id del pannello => pattern
+     * `Str::is()` sul nome della classe (corto o completo), es. `['geo::admin' => ['*Map*']]`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     *
+     * @var array<string, list<string>>
+     */
+    public array $hidden_panel_components = [];
+
+    /**
+     * Ordine dei pannelli nell'hub di `/admin` (id); quelli non elencati seguono in ordine alfabetico.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     *
+     * @var list<string>
+     */
+    public array $admin_hub = [];
+
+    /**
+     * Navigazione SPA in tutti i pannelli dei moduli (`XotBasePanelProvider::$spa` null). Default spenta, come prima.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public bool $panels_spa = false;
+
     private static ?self $instance = null;
 
     private ?ProfileContract $profile = null;
