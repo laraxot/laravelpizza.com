@@ -41,9 +41,10 @@ test('header guest auth ctas keep secondary primary visual hierarchy', function 
     $response->assertStatus(200);
 
     expect(headerOf($response))
-        ->toContain('border-white/15 bg-white/5')
-        // Primario rosso pieno: bianco su red-600/red-700 >= 4,5:1 (il vecchio red-500 -> orange-500 scendeva a 2,8:1).
-        // Themes/Meetup/docs/front-office-audit-fixes.md
-        ->toContain('bg-gradient-to-r from-red-600 to-red-700')
+        // Story 7-10: "Accedi" leggero (btn-ghost), un solo primario pomodoro pieno (btn-primary, bianco su #c8281c 5,56:1),
+        // niente gradienti. Themes/Meetup/docs/design-system.md
+        ->toContain('class="btn-ghost"')
+        ->toContain('class="btn-primary" data-header-cta')
+        ->not->toContain('bg-gradient-to-r')
         ->not->toContain('to-orange-500');
 });

@@ -12,7 +12,10 @@ uses(TestCase::class);
 test('header renders correct navigation items for guests', function (): void {
     $this->get('/it')
         ->assertStatus(200)
-        ->assertSee('Home')
+        // La home e' il logo; le voci sono Eventi, Chi siamo, Contatti (story 7-10)
+        ->assertSee('Eventi')
+        ->assertSee('Chi siamo')
+        ->assertSee('Contatti')
         ->assertSee('Accedi')
         ->assertSee('Registrati')
         ->assertDontSee('Dashboard');

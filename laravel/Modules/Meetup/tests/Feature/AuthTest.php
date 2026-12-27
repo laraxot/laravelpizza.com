@@ -23,6 +23,8 @@ test('register route is accessible and has correct UI', function () {
     $response->assertDontSee('Sign up');
     $response->assertSee('Nome');
     $response->assertSee('Cognome');
-    $response->assertSee('Email');
+    // Etichetta del widget Gdpr ("Indirizzo email"): story 7-10, un solo titolo "Crea l'account"
+    $response->assertSee('Indirizzo email');
     $response->assertSee('Password');
+    $response->assertSee('Crea l&#039;account', false);
 });

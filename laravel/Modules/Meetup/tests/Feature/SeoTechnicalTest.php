@@ -118,7 +118,8 @@ test('the events list is rendered by the server: links and titles are in the HTM
 
     // Google legge link e titoli senza eseguire JavaScript; prima arrivavano da un <template x-for> di Alpine
     expect($html)->toContain('href="'.url('/it/events/'.$event->slug).'"')
-        ->and($html)->toMatch('#<h2[^>]*>\s*'.preg_quote(e($event->title), '#').'\s*</h2>#')
+        // titolo della card nell'h2, con il link dentro (tutta la card e' cliccabile con after:inset-0)
+        ->and($html)->toMatch('#<h2[^>]*>\s*<a [^>]*>'.preg_quote(e($event->title), '#').'</a>\s*</h2>#')
         ->and($html)->not->toContain('x-for="event in');
 });
 
