@@ -37,7 +37,7 @@ Issue: laraxot/laravelpizza.com#623 (factory) e laraxot/laravelpizza.com#625 (pa
   `$dateFormat = 'U'`, `Export` con `HasXotFactory`; factory riscritte; test in `tests/Feature/Factories` di Notify, Job,
   Gdpr, Cms
 - [x] AC3: `laravel/Themes/Meetup/docs/manuale-utente/tools/seed-demo.php` usa le factory per i dati del pannello Job
-- [x] AC4: `JobMonitor` con `QueueOverviewWidget`, `FailedJobsWidget`, `LatestJobRunsWidget`; `RetryFailedJobsAction`
+- [x] AC4: `JobMonitor` con `JobMonitorOverviewWidget`, `FailedJobsWidget`, `LatestJobRunsWidget`; `RetryFailedJobsAction`
 - [x] AC5: `JobStatus` con `QueueConfigurationWidget` e comandi in due gruppi (come il modulo condiviso)
 - [x] AC6: `JobBatchesTable`, `JobManagersTable` (+ risorsa in sola lettura), schede, `TemporaryUploadsTable`
 - [x] AC7: `LogViewer` con `NavigationLabelTrait`, `levelCounts`, blocchi da 50

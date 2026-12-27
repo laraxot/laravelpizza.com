@@ -16,7 +16,7 @@ use Modules\Job\Models\JobManager;
 use Modules\Xot\Filament\Widgets\XotBaseStatsOverviewWidget;
 
 /**
- * Riepilogo delle code per il Job Monitor: job in coda (e in esecuzione), job falliti, esecuzioni delle ultime 24 ore
+ * Riepilogo delle code per il Job Monitor (nome distinto dal `QueueOverviewWidget` della dashboard del modulo condiviso): job in coda (e in esecuzione), job falliti, esecuzioni delle ultime 24 ore
  * con l'esito, lotti in corso. Ogni riquadro porta all'elenco relativo; il colore dice se c'e' da intervenire.
  *
  * Solo letture sul database: nessun comando artisan (prima la pagina lanciava `queue:monitor` e `worker:check`, che
@@ -24,7 +24,7 @@ use Modules\Xot\Filament\Widgets\XotBaseStatsOverviewWidget;
  *
  * @see Modules/Job/docs/admin-panel-pages.md
  */
-class QueueOverviewWidget extends XotBaseStatsOverviewWidget
+class JobMonitorOverviewWidget extends XotBaseStatsOverviewWidget
 {
     protected ?string $pollingInterval = '30s';
 

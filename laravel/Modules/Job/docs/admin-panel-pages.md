@@ -29,7 +29,7 @@ Default generali: `Modules/Xot/docs/back-office-internal-pages.md`.
 ## Job Monitor, Job Status, lotti ed esecuzioni (laraxot/laravelpizza.com#625)
 
 - **Job Monitor** (`Filament/Pages/JobMonitor`): solo widget che leggono il database, nessun comando artisan.
-  - `Widgets/QueueOverviewWidget`: in coda (e in esecuzione), job falliti, esecuzioni delle ultime 24 ore con
+  - `Widgets/JobMonitorOverviewWidget`: in coda (e in esecuzione), job falliti, esecuzioni delle ultime 24 ore con
     riuscite/fallite, lotti in corso (e con job falliti). Colore = c'è da intervenire; ogni riquadro porta all'elenco.
     Aggiornamento ogni 30 s.
   - `Widgets/FailedJobsWidget`: ultimi 5 job falliti (job dal payload, coda, prima riga dell'errore, da quanto), "Riprova"

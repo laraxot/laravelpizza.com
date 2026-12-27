@@ -9,7 +9,7 @@ use Modules\Job\Filament\Resources\JobManagerResource;
 use Modules\Job\Filament\Resources\JobManagerResource\Tables\JobManagersTable;
 use Modules\Job\Filament\Widgets\FailedJobsWidget;
 use Modules\Job\Filament\Widgets\LatestJobRunsWidget;
-use Modules\Job\Filament\Widgets\QueueOverviewWidget;
+use Modules\Job\Filament\Widgets\JobMonitorOverviewWidget;
 use Modules\Job\Models\JobBatch;
 use Modules\Job\Models\JobManager;
 use Modules\Job\Tests\TestCase;
@@ -26,7 +26,7 @@ it('builds the job monitor from widgets, without artisan commands', function ():
     $header = (new ReflectionMethod($page, 'getHeaderWidgets'))->invoke($page);
     $footer = (new ReflectionMethod($page, 'getFooterWidgets'))->invoke($page);
 
-    expect($header)->toBe([QueueOverviewWidget::class])
+    expect($header)->toBe([JobMonitorOverviewWidget::class])
         ->and($footer)->toBe([FailedJobsWidget::class, LatestJobRunsWidget::class]);
 });
 

@@ -6,7 +6,7 @@ namespace Modules\Job\Filament\Pages;
 
 use Modules\Job\Filament\Widgets\FailedJobsWidget;
 use Modules\Job\Filament\Widgets\LatestJobRunsWidget;
-use Modules\Job\Filament\Widgets\QueueOverviewWidget;
+use Modules\Job\Filament\Widgets\JobMonitorOverviewWidget;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Override;
@@ -36,7 +36,7 @@ class JobMonitor extends XotBasePage
     protected function getHeaderWidgets(): array
     {
         return [
-            QueueOverviewWidget::class,
+            JobMonitorOverviewWidget::class,
         ];
     }
 
