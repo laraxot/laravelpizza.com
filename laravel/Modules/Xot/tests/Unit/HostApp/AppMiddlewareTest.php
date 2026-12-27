@@ -10,6 +10,8 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Session\ArraySessionHandler;
+use Illuminate\Session\Store;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Session;
@@ -133,7 +135,13 @@ test('logout action clears the web guard and the session', function (): void {
         $calls[] = 'regenerateToken';
     });
 
-    (new Logout)();
+    // Logout risponde con redirect('/'): il Redirector chiede lo store di sessione al SessionManager, che qui e' il
+    // mock della facade. Gli si da' uno store in memoria, cosi' il test arriva alla risposta e la verifica.
+    Session::shouldReceive('driver')->andReturn(new Store('logout-test', new ArraySessionHandler(1)));
+
+    $response = (new Logout)();
 
     Assert::assertSame(['logout', 'invalidate', 'regenerateToken'], $calls);
+    Assert::assertInstanceOf(RedirectResponse::class, $response);
+    Assert::assertSame(url('/'), $response->getTargetUrl());
 });

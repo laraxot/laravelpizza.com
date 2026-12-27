@@ -106,7 +106,7 @@ trait HasXotTable
         $actions = [];
         // Niente "Nuovo" se la risorsa non ha la pagina `create` (es. moderazione commenti):
         // il pulsante portava a una rotta inesistente.
-        $createPageResource = $this->resolveCreatePageResource();
+        $createPageResource = $this->getCreatePageResource();
         if ($createPageResource === null || array_key_exists('create', $createPageResource::getPages())) {
             // Rispetta canCreate() della risorsa (es. registri in sola lettura): prima il pulsante compariva
             // sempre e portava a una pagina 403.
@@ -642,9 +642,11 @@ trait HasXotTable
      * nulla sulla creazione di un record della relazione. `null` = nessuna Resource da
      * interrogare, quindi "Nuovo" resta visibile.
      *
+     * @see Modules/Xot/docs/xotbase-extension-rules.md
+     *
      * @return class-string<resource>|null
      */
-    private function resolveCreatePageResource(): ?string
+    private function getCreatePageResource(): ?string
     {
         $resourceClass = null;
         if ($this instanceof ListRecords) {

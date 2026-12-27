@@ -64,7 +64,6 @@ use Modules\Xot\Filament\Widgets\StateOverviewWidget;
 use Modules\Xot\Filament\Widgets\StatesChartWidget;
 use Modules\Xot\Filament\Widgets\TestWidget;
 use Modules\Xot\Filament\Widgets\XotBaseChartWidget;
-use Modules\Xot\Helpers\ResourceFormSchemaGenerator;
 use Modules\Xot\Http\Middleware\FilamentMemoryMonitorMiddleware;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Models\Cache as CacheModel;
@@ -874,11 +873,6 @@ describe('Xot execute coverage floor 50', function (): void {
         }
         try {
             $cmd->run(new ArrayInput(['--module' => 'MissingModuleXYZ', '--dry-run' => true]), new NullOutput);
-        } catch (\Throwable) {
-        }
-
-        try {
-            ResourceFormSchemaGenerator::generateForAllResources();
         } catch (\Throwable) {
         }
 

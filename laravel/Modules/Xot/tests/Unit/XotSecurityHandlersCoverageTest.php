@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\RateLimiter;
 use Mockery;
 use Modules\Xot\Exceptions\Handlers\HandlersRepository;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
@@ -48,8 +49,11 @@ describe('Xot security handlers deep', function (): void {
         Cache::store('array')->flush();
         Log::shouldReceive('warning')->once();
 
+        // Il middleware conta con RateLimiter per gruppo di indirizzi (ADR security-middleware-rate-limit): una GET
+        // cade nel gruppo `default` (300 al minuto). Prima il test riempiva la vecchia chiave `rate_limit:ip:*`,
+        // che il middleware non legge piu', e la richiesta passava.
         $ip = '203.0.113.99';
-        Cache::put("rate_limit:ip:{$ip}", 60, 60);
+        RateLimiter::increment("security:rate_limit:default:{$ip}", 60, 300);
         $request = Request::create('/api/flood', 'GET', [], [], [], ['REMOTE_ADDR' => $ip]);
 
         try {

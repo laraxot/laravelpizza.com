@@ -56,7 +56,7 @@ describe('Tenant statement coverage — actions', function (): void {
         File::put($path, "<?php\nreturn ['driver' => 'smtp', 'from' => ['address' => 'a@b.c']];\n");
 
         $this->mockAppService(GetTenantFilePathAction::class, static function (MockInterface $mock) use ($path): void {
-            $mock->allows(['execute' => $path]);
+            $mock->allows(['executeForWrite' => $path]);
         });
 
         app(SaveTenantConfigAction::class)->execute('mail', [

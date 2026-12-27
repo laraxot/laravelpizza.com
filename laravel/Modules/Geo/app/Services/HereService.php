@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Geo\Services;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Modules\Tenant\Actions\Config\ResolveTenantConfigValueAction;
 
 class HereService
@@ -14,6 +15,11 @@ class HereService
     // https://router.hereapi.com/v8/routes?transportMode=car&origin=52.5308,13.3847&destination=52.5323,13.3789&return=summary
 
     /**
+     * Durata e lunghezza del percorso in auto tra due punti (HERE Routing v8). `null` se HERE non restituisce un
+     * percorso (chiave errata, quota, punti irraggiungibili): la risposta va nel log, non a schermo.
+     *
+     * @see Modules/Xot/docs/no-debug-calls-in-app-code.md
+     *
      * @return array<string, mixed>|null
      */
     public static function getDurationAndLength(float $lat1, float $lon1, float $lat2, float $lon2): ?array
@@ -41,7 +47,8 @@ class HereService
         }
 
         if (! isset($json['routes'])) {
-            dddx($json);
+            // Prima dddx($json): in produzione fermava la richiesta mostrando la risposta di HERE all'utente.
+            Log::warning('HERE routing: risposta senza percorsi', ['response' => $json]);
 
             return null;
         }

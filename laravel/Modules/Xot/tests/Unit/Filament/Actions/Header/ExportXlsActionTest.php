@@ -20,8 +20,9 @@ describe('ExportXlsAction — XLS header UX', function (): void {
         $action = ExportXlsAction::make('export_xls');
 
         Assert::assertSame('xot-files.xls', $action->getIcon());
-        Assert::assertTrue($action->isIconButton());
-        Assert::assertSame('', $action->getLabel());
+        // Bottone con etichetta solo per i lettori di schermo (non piu' iconButton: non sembrava un comando)
+        Assert::assertFalse($action->isIconButton());
+        Assert::assertTrue($action->isLabelHidden());
         Assert::assertFileExists(module_path('Xot', 'resources/svg/files/xls.svg'));
     });
 });
@@ -34,6 +35,7 @@ describe('ExportXlsLazyAction — stessa icona xot-files.xls', function (): void
         $action = ExportXlsLazyAction::make('export_xls');
 
         Assert::assertSame('xot-files.xls', $action->getIcon());
+        // La variante lazy e' ancora un iconButton: allinearla alle altre e' lavoro del layer Filament (#620)
         Assert::assertTrue($action->isIconButton());
         Assert::assertSame('', $action->getLabel());
         Assert::assertNotSame('xot::actions.export_xls.icon', $action->getIcon());

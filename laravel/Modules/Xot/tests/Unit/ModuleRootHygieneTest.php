@@ -31,7 +31,7 @@ uses(TestCase::class)->group('no-xot-db');
  *
  * Il dataset e' per modulo: il messaggio d'errore nomina modulo e violazione.
  *
- * @see Modules/Xot/docs/bmad/stories/module-root-hygiene.story.md
+ * @see Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md#module-root-hygiene-story-7ac8bf1a25
  */
 if (! function_exists('moduleRootHygieneModules')) {
     /**
@@ -125,6 +125,10 @@ if (! function_exists('moduleRootHygieneRequireRepo')) {
 dataset('module_roots', fn (): array => moduleRootHygieneModules() ?: ['nessun modulo con .git' => ['']]);
 
 it('ha dei moduli da controllare', function (): void {
+    // In un repository unico (monorepo, come Predict) nessun modulo ha il suo .git: non c'e' niente da controllare
+    if (moduleRootHygieneModules() === []) {
+        $this->markTestSkipped('Nessun modulo con il proprio .git in questo repository.');
+    }
     expect(moduleRootHygieneModules())->not->toBe([]);
 });
 

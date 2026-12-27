@@ -10,6 +10,10 @@ use Modules\Tenant\Actions\GetTenantNameAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
+ * Percorso di un file del tenant (`config/<tenant>/...`). Nei test i file scritti a runtime vivono in una copia sotto
+ * `storage/framework/testing`: nessun test riscrive un file versionato.
+ *
+ * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
  * @see docs/contracts/get-tenant-file-path-action.md
  *
  * @contract docs/contracts/get-tenant-file-path-action.md
@@ -46,6 +50,69 @@ class GetTenantFilePathAction
             }
         }
 
+        // Una config del tenant scritta da un test (executeForWrite) si rilegge dalla copia, come in produzione si
+        // rileggerebbe il file appena salvato.
+        if (app()->runningUnitTests() && ! str_starts_with($normalizedFilename, 'database/content/')) {
+            $isolated = self::testingConfigPath($tenantName, $normalizedFilename);
+            if (is_file($isolated)) {
+                $path = $isolated;
+            }
+        }
+
+        return self::nativeSeparators($path);
+    }
+
+    /**
+     * Percorso su cui scrivere un file del tenant. In produzione e' il file versionato; nei test e' una copia sotto
+     * storage, inizializzata con il contenuto reale, cosi' il merge di SaveTenantConfigAction parte dagli stessi dati.
+     * Prima un test che salvava le impostazioni (metatag, morph_map) riscriveva `config/<tenant>/metatag.php` in git.
+     *
+     * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
+     */
+    public function executeForWrite(string $filename): string
+    {
+        $path = $this->execute($filename);
+        $normalizedFilename = str_replace('\\', '/', $filename);
+
+        if (! app()->runningUnitTests() || str_starts_with($normalizedFilename, 'database/content/')) {
+            return $path;
+        }
+
+        $tenantName = app(GetTenantNameAction::class)->execute();
+        $isolated = self::testingConfigPath($tenantName, $normalizedFilename);
+        if (! is_file($isolated)) {
+            File::ensureDirectoryExists(dirname($isolated));
+            $source = base_path('config/'.$tenantName.'/'.$normalizedFilename);
+            if (is_file($source)) {
+                File::copy($source, $isolated);
+            }
+        }
+
+        return self::nativeSeparators($isolated);
+    }
+
+    /** @var array<string, true> tenant la cui copia delle config scritte e' gia' stata azzerata in questo processo */
+    private static array $preparedTestingConfigTenants = [];
+
+    /**
+     * Copia di test di un file del tenant. Una volta per processo la cartella riparte vuota: le scritture di
+     * un'esecuzione precedente non restano.
+     *
+     * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
+     */
+    private static function testingConfigPath(string $tenantName, string $filename): string
+    {
+        $root = storage_path('framework/testing/tenant-config/'.$tenantName);
+        if (! isset(self::$preparedTestingConfigTenants[$tenantName])) {
+            self::$preparedTestingConfigTenants[$tenantName] = true;
+            File::deleteDirectory($root);
+        }
+
+        return $root.'/'.$filename;
+    }
+
+    private static function nativeSeparators(string $path): string
+    {
         return str_replace(['/', '\\'], [\DIRECTORY_SEPARATOR, \DIRECTORY_SEPARATOR], $path);
     }
 

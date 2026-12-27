@@ -149,7 +149,8 @@ return [
     'string' => 'Значение поля :attribute должно быть строкой.',
     'timezone' => 'Значение поля :attribute должно быть действительным часовым поясом.',
     'unique' => 'Такое значение поля :attribute уже существует.',
-    'uploaded' => 'Загрузка файла из поля :attribute не удалась.',
+    // Livewire passa il nome interno del campo (data.images.f…): il messaggio non lo nomina (#621)
+    'uploaded' => 'Не удалось загрузить файл: возможно, он слишком большой. Попробуйте файл меньшего размера.',
     'uppercase' => 'Значение поля :attribute должно быть в верхнем регистре.',
     'url' => 'Значение поля :attribute не является ссылкой или имеет некорректный формат.',
     'ulid' => 'Значение поля :attribute должно быть корректным ULID.',

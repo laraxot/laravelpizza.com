@@ -12,6 +12,7 @@ Architettura di LaravelPizza: Laraxot, moduli, service provider minimali, config
 
 | Pagina | Di cosa parla |
 |---|---|
+| [modules/](modules/README.md) | Note trasversali ai moduli (prima in `laravel/Modules/docs`, spostate qui in #621: in `Modules/` ogni cartella deve essere un modulo con `module.json`) |
 | [🛠️ Filament 5.x Core Migration Guide](01-filament-5-migration-guide.md) | This guide outlines the mandatory steps for upgrading Laraxot modules to Filament 5.x. |
 | [Creazione Risorse Filament 5.x - Laravel Pizza Meetup](02-filament-5-resource-creation.md) | La creazione di risorse Filament 5.x è il processo attraverso cui definisci le tabelle di database, le form di modifica e le interfacce di… |
 | [Architettura Avanzata del Framework Xot basata sui Principi Filament](advanced-framework-architecture.md) | Basandoci sui principi architetturali osservati nel pacchetto filament-spatie-laravel-database-mail-templates, questo documento illustra come… |

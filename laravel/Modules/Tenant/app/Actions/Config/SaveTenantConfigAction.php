@@ -10,6 +10,9 @@ use Modules\Xot\Actions\Arr\SaveArrayAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
+ * Salva (con merge) un file di config del tenant. Nei test scrive sulla copia isolata di GetTenantFilePathAction.
+ *
+ * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
  * @see docs/contracts/save-tenant-config-action.md
  *
  * @contract docs/contracts/save-tenant-config-action.md
@@ -20,10 +23,12 @@ class SaveTenantConfigAction
 
     /**
      * @param  array<string, mixed>  $data
+     *
+     * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
      */
     public function execute(string $name, array $data): void
     {
-        $path = app(GetTenantFilePathAction::class)->execute($name.'.php');
+        $path = app(GetTenantFilePathAction::class)->executeForWrite($name.'.php');
 
         $configData = [];
         if (File::exists($path)) {
