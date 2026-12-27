@@ -62,6 +62,11 @@ class EnvData extends Data implements Wireable
                 if ($v === 'true') {
                     $v = true;
                 }
+                // `env()` di Laravel legge `null` come assente: qui restava la stringa «null», che per la crittografia mail
+                // non e' un'opzione valida e impediva di salvare tutto il form.
+                if ($v === 'null') {
+                    $v = '';
+                }
                 $data[$k] = $v;
             }
 
@@ -114,10 +119,13 @@ class EnvData extends Data implements Wireable
             // le variabili vere (base_quaeris_fila5#244).
             throw new \RuntimeException(sprintf('Nessun file di ambiente da modificare in %s.', $env_path));
         }
-
         $env_content = File::get($env_path);
 
         foreach (array_intersect_key($data, get_object_vars($this)) as $k => $v) {
+            // Un campo di testo svuotato, o «Nessuna» in una Select, arriva come null: va scritto vuoto, non ignorato.
+            if ($v === null && is_string($this->$k)) {
+                $v = '';
+            }
             if ($v !== $this->$k && (is_bool($v) || is_int($v) || is_string($v))) {
                 $env_content = $this->updateVar($k, $v, $env_content);
             }

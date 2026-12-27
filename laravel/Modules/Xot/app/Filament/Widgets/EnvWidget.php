@@ -25,9 +25,6 @@ class EnvWidget extends XotBaseSchemaWidget
     /** @var list<string> */
     public array $only = [];
 
-    /** @var view-string */
-    protected string $view = 'xot::filament.widgets.env';
-
     /**
      * Raggruppamento visivo dei campi per Section, stile Laravel — un
      * campo non elencato qui compare comunque (fuori da qualunque Section,
@@ -59,6 +56,8 @@ class EnvWidget extends XotBaseSchemaWidget
      */
     public function mount(): void
     {
+        abort_unless(static::canView(), 403);
+
         /** @var array<string, mixed> */
         $data = EnvData::make()->toArray();
 
@@ -74,14 +73,15 @@ class EnvWidget extends XotBaseSchemaWidget
         $this->form->fill($this->data);
     }
 
+    /** Solo in locale, come EnvPage: in produzione il `.env` non si tocca dal pannello. */
     public static function canView(): bool
     {
-        return static::canAccess();
+        return app()->isLocal() && static::canAccess();
     }
 
     public function submit(): void
     {
-        abort_unless(static::canAccess(), 403);
+        abort_unless(static::canView(), 403);
 
         try {
             // getState(), non $this->data: lo stato Livewire è modificabile dal client, il form no.
@@ -108,7 +108,7 @@ class EnvWidget extends XotBaseSchemaWidget
         // .env nuovo viene ignorato. Senza questa riga l'utente cambiava
         // MAIL_HOST dal pannello, non succedeva niente, e concludeva che la
         // pagina non funziona — proprio il motivo per cui questa pagina esiste
-        // (module_<nome progetto>_fila5#47: nessun accesso SSH al server).
+        // (module_quaeris_fila5#47: nessun accesso SSH al server).
         //
         // `config:clear` e non `config:cache`: è quello che fa già
         // SocialiteProviderSettingsPage dopo aver scritto la sua

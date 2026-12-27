@@ -47,6 +47,10 @@ function envWidgetLoginAs(bool $isSuperAdmin): void
 }
 
 beforeEach(function (): void {
+    // Il widget si apre solo in locale (EnvWidget::canView): i test girano in `testing`, quindi senza questa riga
+    // mount() e submit() rispondevano 403 prima di provare qualunque cosa.
+    $this->app['env'] = 'local';
+
     // Un file di ambiente **usa e getta**, non quello della macchina.
     //
     // Qui c'era `base_path('.env')`: questi test scrivevano sul file vero e lo
@@ -203,8 +207,11 @@ it('does not drop a field that is selected but missing from the GROUPS map', fun
 it('refuses to write the env file for a user who is not super-admin', function (): void {
     envWidgetLoginAs(false);
 
+    // mount() blocca gia' chi non e' super-admin (EnvWidget::canView); submit() ricontrolla per chi chiama Livewire
+    // direttamente con uno stato costruito a mano.
+    expect(fn () => (new EnvWidget)->mount())->toThrow(HttpException::class);
+
     $widget = new EnvWidget;
-    $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
 
     expect(fn () => $widget->submit())->toThrow(HttpException::class);
@@ -237,7 +244,7 @@ it('resolves field labels and section headings from the translation file, not fr
 });
 
 /*
- * module_<nome progetto>_fila5#47. Scrivere nel .env non basta: con la configurazione
+ * module_quaeris_fila5#47. Scrivere nel .env non basta: con la configurazione
  * in cache (`php artisan config:cache`, la norma in produzione) Laravel legge
  * i valori da bootstrap/cache/config.php e il .env nuovo viene ignorato.
  * Senza la pulizia, l'utente cambiava MAIL_HOST dal pannello, non succedeva
@@ -255,6 +262,18 @@ it('clears the config cache after writing, otherwise a cached config keeps the o
     $widget->submit();
 
     $artisan->shouldHaveReceived('call')->with('config:clear')->once();
+});
+
+it('writes an empty value when a select or a text field is cleared', function (): void {
+    $env = new EnvData;
+    $env->mail_encryption = 'tls';
+    File::put($this->envPath, "MAIL_ENCRYPTION=tls\nMAIL_HOST=mailpit\n");
+
+    $env->update([
+        'mail_encryption' => null,
+    ]);
+
+    expect(File::get($this->envPath))->not->toContain('tls')->toContain('MAIL_ENCRYPTION=')->toContain('MAIL_HOST=mailpit');
 });
 
 /**
