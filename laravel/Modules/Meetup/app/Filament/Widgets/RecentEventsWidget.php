@@ -22,6 +22,7 @@ class RecentEventsWidget extends XotBaseTableWidget
      * PRD FR-3: i prossimi eventi con le iscrizioni rispetto ai posti, per capire subito dove serve promozione.
      * Riga intera cliccabile verso la modifica, niente ricerca su otto righe, stato vuoto con "Nuovo evento".
      *
+     * @see Modules/Meetup/docs/back-office-authorization.md
      * @see Modules/Meetup/docs/back-office-panels.md
      */
     #[\Override]
@@ -29,7 +30,8 @@ class RecentEventsWidget extends XotBaseTableWidget
     {
         return $table
             ->query(
-                Event::query()
+                // Solo gli eventi dell'utente (tutti per il super-admin): stessa query della lista eventi.
+                EventResource::getEloquentQuery()
                     ->with(['venue'])
                     ->where('start_date', '>=', now())
                     ->orderBy('start_date')

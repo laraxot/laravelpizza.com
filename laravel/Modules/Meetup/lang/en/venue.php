@@ -2,94 +2,30 @@
 
 declare(strict_types=1);
 
+// Resource venue: menu, titoli, stato vuoto, conferma di eliminazione (Modules/Meetup/docs/back-office-catalog.md).
 return [
     'navigation' => [
         'label' => 'Venues',
-        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
+        'group' => '',
         'icon' => 'heroicon-o-map-pin',
         'sort' => 12,
     ],
     'label' => 'Venue',
     'plural_label' => 'Venues',
-    'fields' => [
-        'name' => [
-            'label' => 'Name',
-            'placeholder' => 'E.g. Talent Garden Calabiana',
-            'helper_text' => 'The name of the venue or room.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'address' => [
-            'label' => 'Address',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'city' => [
-            'label' => 'City',
-            'placeholder' => 'E.g. Milan',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'country' => [
-            'label' => 'Country',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'capacity' => [
-            'label' => 'Capacity',
-            'placeholder' => '',
-            'helper_text' => 'Maximum number of people.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'website' => [
-            'label' => 'Website',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'phone' => [
-            'label' => 'Phone',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'latitude' => [
-            'label' => 'Latitude',
-            'placeholder' => '',
-            'helper_text' => 'Optional: used for the map.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'longitude' => [
-            'label' => 'Longitude',
-            'placeholder' => '',
-            'helper_text' => 'Optional: used for the map.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'description' => [
-            'label' => 'Notes',
-            'placeholder' => '',
-            'helper_text' => 'How to get there, which floor, parking…',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'events_count' => [
-            'label' => 'Events',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-    ],
     'create_title' => 'New venue',
     'edit_title' => 'Edit venue',
+    'empty_state' => [
+        'heading' => 'No venues yet',
+        'description' => 'Add the places where your meetups happen: address and map go on the event page.',
+    ],
+    'delete_confirmation' => '{0} The venue is not used by any event.|{1} 1 event will lose its venue (the city stays).|[2,*] :count events will lose their venue (the city stays).',
+    'actions' => [
+        'create' => [
+            'label' => 'New venue',
+            'tooltip' => 'New venue',
+        ],
+        'delete' => [
+            'label' => 'Delete',
+        ],
+    ],
 ];

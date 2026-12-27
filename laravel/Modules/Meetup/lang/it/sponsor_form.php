@@ -2,78 +2,55 @@
 
 declare(strict_types=1);
 
-// Etichette del form (SponsorResource/Schemas/SponsorForm, usato anche dal form evento).
+// Modulo sponsor (SponsorResource/Schemas/SponsorForm), usato anche dal form evento.
 return [
+    'sections' => [
+        'details' => [
+            'heading' => 'Sponsor',
+        ],
+        'contact' => [
+            'heading' => 'Referente',
+        ],
+        'logo' => [
+            'heading' => 'Logo',
+        ],
+        'visibility' => [
+            'heading' => 'Visibilità',
+        ],
+    ],
     'fields' => [
         'name' => [
             'label' => 'Nome',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'level' => [
-            'label' => 'Livello',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-            'options' => [
-                'platinum' => 'Platinum',
-                'gold' => 'Gold',
-                'silver' => 'Silver',
-                'bronze' => 'Bronze',
-                'community' => 'Community',
-            ],
-        ],
-        'website' => [
-            'label' => 'Sito web',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'logo' => [
-            'label' => 'Logo (URL)',
-            'placeholder' => 'https://',
-            'helper_text' => 'Indirizzo di un\'immagine del logo.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_name' => [
-            'label' => 'Referente',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_email' => [
-            'label' => 'Email del referente',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'order' => [
-            'label' => 'Ordine',
-            'placeholder' => '',
-            'helper_text' => 'I numeri più bassi vengono mostrati per primi.',
-            'description' => '',
-            'tooltip' => '',
         ],
         'description' => [
             'label' => 'Descrizione',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'Una o due frasi: chi sono e perché sostengono i meetup.',
         ],
-        'events_count' => [
-            'label' => 'Eventi',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+        'contact_name' => [
+            'label' => 'Nome del referente',
+        ],
+        'contact_email' => [
+            'label' => 'Email del referente',
+            'helper_text' => 'Visibile solo agli organizzatori.',
+        ],
+        'logo' => [
+            'label' => 'Logo',
+            'helper_text' => 'PNG o WebP con sfondo trasparente, orizzontale, massimo 2 MB.',
+        ],
+        'level' => [
+            'label' => 'Livello',
+            'helper_text' => 'Decide grandezza e ordine nella pagina dell\'evento.',
+            'options' => [
+                'platinum' => 'Platinum',
+                'gold' => 'Oro',
+                'silver' => 'Argento',
+                'bronze' => 'Bronzo',
+                'community' => 'Community',
+            ],
+        ],
+        'order' => [
+            'label' => 'Ordine',
+            'helper_text' => 'Numero più basso = mostrato prima, a parità di livello.',
         ],
     ],
 ];

@@ -2,22 +2,29 @@
 
 declare(strict_types=1);
 
-// Etichette del form (PerformerResource/Schemas/PerformerForm, usato anche dal form evento).
+// Modulo relatore (PerformerResource/Schemas/PerformerForm), usato anche dal form evento.
 return [
+    'sections' => [
+        'profile' => [
+            'heading' => 'Profile',
+        ],
+        'links' => [
+            'heading' => 'Links',
+        ],
+        'photo' => [
+            'heading' => 'Photo',
+        ],
+        'contact' => [
+            'heading' => 'Private contact',
+        ],
+    ],
     'fields' => [
         'name' => [
             'label' => 'Full name',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
         ],
         'type' => [
             'label' => 'Role',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'How they appear in the event schedule.',
             'options' => [
                 'speaker' => 'Speaker',
                 'host' => 'Host',
@@ -26,59 +33,27 @@ return [
         ],
         'company' => [
             'label' => 'Company',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'email' => [
-            'label' => 'Email',
-            'placeholder' => '',
-            'helper_text' => 'Visible to organizers only.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'website' => [
-            'label' => 'Website',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'github' => [
-            'label' => 'GitHub',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'linkedin' => [
-            'label' => 'LinkedIn',
-            'placeholder' => 'https://linkedin.com/in/…',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'twitter' => [
-            'label' => 'X / Twitter',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'placeholder' => 'Where they work',
         ],
         'bio' => [
             'label' => 'Bio',
-            'placeholder' => '',
-            'helper_text' => 'Two or three lines about who they are and their talk.',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'Two or three lines on who they are and what they talk about (max 2,000 characters).',
         ],
-        'events_count' => [
-            'label' => 'Events',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+        'github' => [
+            'label' => 'GitHub',
+            'helper_text' => 'Username only.',
+        ],
+        'twitter' => [
+            'label' => 'X / Twitter',
+            'helper_text' => 'Username only, without @.',
+        ],
+        'photo' => [
+            'label' => 'Photo',
+            'helper_text' => 'JPG, PNG or WebP, up to 2 MB. Square works best: it is cropped to a circle.',
+        ],
+        'email' => [
+            'label' => 'Email',
+            'helper_text' => 'Visible to organizers only.',
         ],
     ],
 ];

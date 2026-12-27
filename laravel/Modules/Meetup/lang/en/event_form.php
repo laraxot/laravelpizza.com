@@ -30,6 +30,10 @@ return [
         ],
     ],
     'fields' => [
+        'organizer_id' => [
+            'label' => 'Organizer',
+            'helper_text' => 'Who manages the event in the panel: only this person (and the super-admin) can see and edit it. Leave it empty to keep the event yourself.',
+        ],
         'event_attendance_mode' => [
             'label' => 'Format',
             'placeholder' => '',

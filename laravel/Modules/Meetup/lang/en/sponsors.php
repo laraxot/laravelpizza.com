@@ -2,23 +2,26 @@
 
 declare(strict_types=1);
 
-// Colonne e azioni della tabella sponsors (Tables\SponsorsTable).
+// Colonne, filtri e azioni della tabella sponsor (Tables\SponsorsTable).
 return [
     'fields' => [
+        'logo' => [
+            'label' => 'Logo',
+        ],
         'name' => [
             'label' => 'Name',
         ],
         'level' => [
-            'label' => 'Level',
-        ],
-        'website' => [
-            'label' => 'Website',
+            'label' => 'Tier',
         ],
         'order' => [
             'label' => 'Order',
         ],
         'events_count' => [
             'label' => 'Events',
+        ],
+        'in_use' => [
+            'label' => 'Used in events',
         ],
     ],
     'actions' => [
@@ -34,13 +37,9 @@ return [
             'label' => 'Delete',
             'tooltip' => 'Delete',
         ],
-        'view' => [
-            'label' => 'Open',
-            'tooltip' => 'Open',
-        ],
         'layout' => [
-            'label' => 'Change view',
-            'tooltip' => 'Change view (table or cards)',
+            'label' => 'Switch view',
+            'tooltip' => 'Switch view (table or cards)',
         ],
     ],
 ];
