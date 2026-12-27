@@ -14,6 +14,8 @@ use Spatie\QueueableAction\QueueableAction;
  * @see docs/contracts/count-action.md
  *
  * @contract docs/contracts/count-action.md
+ *
+ * @see Modules/Xot/docs/navigation-badge-counts.md
  */
 class CountAction
 {

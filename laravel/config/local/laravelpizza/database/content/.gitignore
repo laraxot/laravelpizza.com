@@ -1,0 +1,4 @@
+# Dati di runtime, non contenuti del sito: il conteggio dei badge dei pannelli sta nella cache di Laravel
+# (Modules/Xot/docs/navigation-badge-counts.md). Il seeder demo di InformationSchemaTable puo' ancora creare
+# il file: non entra nel repository.
+information_schema_tables.json
