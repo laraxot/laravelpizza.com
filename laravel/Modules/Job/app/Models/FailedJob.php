@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Modules\Job\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Modules\Job\Database\Factories\FailedJobFactory;
 use Modules\Xot\Contracts\ProfileContract;
 use Override;
@@ -21,7 +22,7 @@ use Override;
  * @property string $queue
  * @property array<array-key, mixed> $payload
  * @property string $exception
- * @property string $failed_at
+ * @property Carbon|null $failed_at
  * @property-read ProfileContract|null $creator
  * @property-read ProfileContract|null $updater
  *
@@ -40,9 +41,17 @@ use Override;
  * @property-read ProfileContract|null $deleter
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class FailedJob extends BaseModel
 {
+    /**
+     * `failed_jobs` e' la tabella del queue worker di Laravel: solo `failed_at`, niente created_at/updated_at.
+     * Con i timestamp attivi ogni insert (factory, seeder) falliva con "Unknown column 'updated_at'".
+     */
+    public $timestamps = false;
+
     protected $fillable = [
         'id',
         'uuid',
@@ -66,6 +75,7 @@ class FailedJob extends BaseModel
             'created_by' => 'string',
             'deleted_by' => 'string',
             'payload' => 'array',
+            'failed_at' => 'datetime',
         ];
     }
 }

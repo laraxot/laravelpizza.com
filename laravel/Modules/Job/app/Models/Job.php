@@ -52,10 +52,21 @@ use Webmozart\Assert\Assert;
  * @property-read ProfileContract|null $deleter
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class Job extends BaseModel
 {
     use JobMutators;
+
+    /** Il queue worker scrive solo `created_at` (intero): Eloquent non deve toccare `updated_at`. */
+    public const ?string UPDATED_AT = null;
+
+    /**
+     * `jobs` e' la tabella della coda database di Laravel: `created_at` e' un intero (Unix), come `available_at`.
+     * Con il formato di default il cast `datetime` scriveva «2026-12-27 18:30:00»: "Data truncated".
+     */
+    protected $dateFormat = 'U';
 
     protected $fillable = [
         'id',

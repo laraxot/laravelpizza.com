@@ -6,19 +6,20 @@ namespace Modules\Cms\Filament\Resources\MenuResource\Schemas;
 
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Filament\Schemas\Components\Grid;
-use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class MenuForm extends XotBaseResourceForm
 {
     /**
+     * Niente caricamento dell'icona: `Menu` e' un modello Sushi su file JSON, non `HasMedia`, e il campo
+     * `SpatieMediaLibraryFileUpload` mandava in 500 la modifica di ogni menu.
+     *
      * @return array<int|string, SchemaComponent>
      *
-     * @see Modules/UI/docs/media-upload.md
+     * @see Modules/Cms/docs/factories.md
      */
     public function getFormSchema(): array
     {
@@ -39,9 +40,6 @@ class MenuForm extends XotBaseResourceForm
                     '_blank' => 'New window',
                 ])
                 ->default('_self'),
-            SafeImageUpload::apply(SpatieMediaLibraryFileUpload::make('icon'))
-                ->collection('cms-icons')
-                ->helperText('Upload an icon for the menu'),
         ];
     }
 }

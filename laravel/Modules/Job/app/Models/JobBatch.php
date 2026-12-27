@@ -51,10 +51,18 @@ use Override;
  * @property-read ProfileContract|null $deleter
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class JobBatch extends BaseModel
 {
     public const ?string UPDATED_AT = null;
+
+    /**
+     * `job_batches` e' la tabella del Bus di Laravel: `created_at`, `cancelled_at`, `finished_at` sono interi (Unix).
+     * Con il formato di default i cast `datetime` scrivevano «2026-12-27 18:30:00»: "Data truncated".
+     */
+    protected $dateFormat = 'U';
 
     public $incrementing = false;
 

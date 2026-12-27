@@ -11,6 +11,14 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Hash;
+use Modules\Job\Models\Export;
+use Modules\Job\Models\FailedImportRow;
+use Modules\Job\Models\FailedJob;
+use Modules\Job\Models\Import;
+use Modules\Job\Models\Job;
+use Modules\Job\Models\JobBatch;
+use Modules\Job\Models\JobManager;
+use Modules\Media\Models\TemporaryUpload;
 use Modules\Meetup\Models\Event;
 use Modules\Meetup\Models\EventUser;
 use Modules\Meetup\Models\Performer;
@@ -103,6 +111,21 @@ $host = Performer::query()->create(['name' => 'Luca Neri', 'type' => 'host', 'co
 $sponsor = Sponsor::query()->create(['name' => 'Forno Digitale', 'level' => 'gold', 'website' => 'https://example.com']);
 $events[0]->performers()->attach([$speaker->id, $host->id]);
 $events[0]->sponsors()->attach([$sponsor->id]);
+
+// Pannello Job e caricamenti temporanei (capitolo dei pannelli tecnici): dati dalle factory dei moduli.
+Job::factory()->count(3)->create();
+Job::factory()->reserved()->create();
+FailedJob::factory()->count(2)->create();
+JobManager::factory()->count(5)->create();
+JobManager::factory()->failed()->count(2)->create();
+JobManager::factory()->running()->create();
+JobBatch::factory()->count(2)->create();
+JobBatch::factory()->failing()->create();
+JobBatch::factory()->pending()->create();
+Export::factory()->count(2)->create();
+FailedImportRow::factory()->count(2)->create();
+Import::factory()->create();
+TemporaryUpload::factory()->count(2)->create();
 
 foreach ($events as $e) {
     echo $e->status.' '.$e->slug."\n";
