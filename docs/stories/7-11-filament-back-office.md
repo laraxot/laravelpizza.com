@@ -56,3 +56,7 @@ Xot: `Actions/Trans/ShouldWriteMissingTranslationsAction`, `Actions/Panel/GetAcc
 ### Test
 
 `Modules/Xot/tests/Feature/Lang/AutoLabelWriteTest.php`, `Modules/Xot/tests/Feature/Panel/XotPanelHiddenComponentsTest.php`, `Modules/User/tests/Feature/Filament/AdminPanelNavigationTest.php`, `Modules/Lang/tests/Feature/ActionViewNotForcedTest.php`, `Modules/Meetup/tests/Feature/Admin/BackOfficePanelsTest.php`, `Modules/Meetup/tests/Feature/Admin/EventBackOfficeTest.php`.
+
+### Port nei moduli condivisi
+
+Fatto: 12 repo, un commit ciascuno. Le differenze tra progetto e moduli (traduzioni, hub, nomi dei pannelli, opzioni SPA) e la decisione sulla sincronizzazione delle copie sono in `docs/audit/ui-ux-back-office.md`, sezione "Port nei moduli condivisi e differenze aperte".

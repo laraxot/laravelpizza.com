@@ -62,3 +62,18 @@ Correzioni nella story [7-11](../stories/7-11-filament-back-office.md); dettagli
 | `/meetup/admin` | 95% | 90% | tutte le pagine riviste a 1440/390, chiaro/scuro; test Pest su tab, filtri, azioni, campi condizionali, duplica, notifiche, dashboard |
 | Hub e pannelli per tenant | 90% | 90% | test su pannelli disattivati, componenti nascosti (anche 404), hub, redirect |
 | Pannelli tecnici (Cms, Notify, Job, Xot, Activity, Gdpr, Lang, Media) | 65% | 75% | dashboard viste in SPA senza errori JS; contenuti interni non rivisti |
+
+## Port nei moduli condivisi e differenze aperte
+
+Le modifiche di #617 sono nei repo `module_*_fila5` e `theme_meetup_fila5` (un commit per repo, `Refs laraxot/laravelpizza.com#617`). In tre punti il modulo aveva già un meccanismo suo e il port si è adattato al modulo:
+
+| Argomento | Nel progetto (oggi) | Nel modulo condiviso |
+|---|---|---|
+| Scrittura delle traduzioni mancanti | `xot.auto_label.write` + `ShouldWriteMissingTranslationsAction` | `lang.save_missing_translations` (ADR 0010 di Lang), spento di default |
+| Hub `/admin` | `PanelsHubWidget` + `GetAccessiblePanelsAction`, ordine in `xra.admin_hub` | hub di `MainDashboard` con `GetAccessibleModulePanelsAction`, ordine da `navigation_sort` dei moduli |
+| Nomi dei pannelli nell'hub | `lang/*/panel.php` (`hub_card`, `sidebar_title`) | `lang/*/module.php` (`name`, `description`) |
+| SPA e avvisi di modifiche non salvate | `xra.panels_spa` | `xra.filament.spa`, `xra.filament.unsaved_changes_alerts` |
+
+Le copie dei moduli dentro il progetto restano com'erano: allinearle è la sincronizzazione completa delle copie, che va decisa insieme al default di Xot `multi_factor_authentication` (nel modulo è obbligatorio; per gli organizzatori serve `optional` o `disabled` in `xra.php`). Già allineata: la pagina Ambiente (`EnvWidget`, `EnvData`), vedi `laravel/Modules/Xot/docs/env-page-secrets.md`.
+
+Residui dei test di Xot: la suite di modulo (`vendor/bin/pest Modules/Xot/tests`) ha 112 fallimenti già presenti prima di #617, riscrive `config/local/laravelpizza/metatag.php` e lascia una cartella vuota `laravel/Xot`. Non bloccano la CI (che usa la suite `Project`), ma vanno sistemati.
