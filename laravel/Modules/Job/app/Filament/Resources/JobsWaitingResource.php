@@ -12,6 +12,11 @@ use Modules\Job\Models\JobsWaiting;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
 
+/**
+ * Job in attesa sul modello `JobsWaiting` (sottoclasse di `Job`).
+ *
+ * @see Modules/Job/docs/admin-panel-pages.md
+ */
 class JobsWaitingResource extends XotBaseResource
 {
     protected static ?string $model = JobsWaiting::class;
