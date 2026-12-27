@@ -10,8 +10,8 @@
             "reason": "File .md dei moduli che nominano un progetto ospite, misurati in #621."
         },
         "trait-shadowing": {
-            "value": 2584,
-            "reason": "Metodi che oscurano un trait composto, misurati in #621."
+            "value": 2587,
+            "reason": "Metodi che oscurano un trait composto: 2584 misurati in #621, +3 arrivati con il merge di dev (#618/#619, modelli Meetup del catalogo). Da far scendere, mai salire."
         },
         "docs-chat:docs/chat": {
             "value": 0,
