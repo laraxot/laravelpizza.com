@@ -3,7 +3,8 @@ title: "Pagina di registrazione"
 type: guide
 status: active
 theme: Meetup
-qmd: "register page registrazione signup clickbait gdpr consensi widget layout animazioni wcag seo traduzioni gdpr::register particles"
+updated: 2026-12-27
+qmd: "registrazione corta email password casella unica privacy termini requisiti password validazione in linea register page registrazione signup clickbait gdpr consensi widget layout animazioni wcag seo traduzioni gdpr::register particles"
 ---
 
 # Pagina di registrazione
@@ -14,43 +15,49 @@ La registrazione e' la pagina a piu' alta conversione del sito: deve essere acca
 
 | Livello | File | Responsabilita' |
 |---|---|---|
-| Tema | `Themes/Meetup/resources/views/pages/auth/register.blade.php` (Folio, `name('register')`, `middleware(['guest'])`) | cornice: sfondo animato, logo, `h1`, scheda del form, benefici |
-| Modulo Gdpr | `Modules\Gdpr\Filament\Widgets\Auth\RegisterWidget` (Livewire, estende `XotBaseWidget`) | campi, validazione, rate limit, consensi, creazione utente |
-| Modulo Gdpr | `Modules/Gdpr/lang/<locale>/register.php` (`gdpr::register.*`) | tutti i testi della pagina e del form |
-| Modulo User | `CreateUserAction`, `LogRegistrationAction`, `PasswordData` | creazione utente, log, regole password |
-| Modulo Gdpr e tema | `Modules/Gdpr/resources/views/filament/widgets/auth/register.blade.php` e la copia in `Themes/Meetup/resources/views/filament/widgets/auth/register.blade.php` | markup custom del form (non usa `getFormSchema()`): campi e consensi con link cliccabili a privacy e termini; entrambe contengono ancora `<svg>` inline (vedi debiti) |
+| Tema | `Themes/Meetup/resources/views/pages/auth/register.blade.php` (Folio, `name('register')`, `middleware(['guest'])`) | cornice: titolo, vantaggi, link al login, scheda del form |
+| Modulo Gdpr | `Modules\Gdpr\Filament\Widgets\Auth\RegisterWidget` (Livewire, estende `XotBaseWidget`) | campi (secondo il tenant), validazione anche in linea, rate limit, consensi, creazione utente, requisiti password |
+| Modulo Gdpr | `Modules/Gdpr/lang/<locale>/register.php` (`gdpr::register.*`) | testi del form |
+| Modulo User | `CreateUserAction`, `LogRegistrationAction`, `PasswordData`, `GetPostLoginUrlAction` | creazione utente, log, regole password, pagina d'arrivo |
+| Tema | `Themes/Meetup/resources/views/filament/widgets/auth/register.blade.php` | markup del form sul design system del sito (la vista di riserva del modulo resta per gli altri temi) |
+| Tenant | `config/local/laravelpizza/gdpr.php`, `auth.php` (`post_register_path`) | quali campi chiedere, dove arrivare dopo |
 
-La pagina del tema non contiene logica: e' una scelta dell'[ADR](adr/auth-forms-are-module-widgets.md) ed e' verificata da `PagesAndAuthFormsContractTest`. Proprieta' dei testi del widget: `Modules/Gdpr/docs/register-widget-copy-ownership.md`.
+La pagina del tema non contiene logica: e' una scelta dell'[ADR](adr/auth-forms-are-module-widgets.md) ed e' verificata da `PagesAndAuthFormsContractTest`. Proprieta' dei testi del widget: `Modules/Gdpr/docs/register-widget-copy-ownership.md`; campi per tenant: `Modules/Gdpr/docs/registration-short-form.md`.
 
-## Il form (RegisterWidget)
+## Il form di LaravelPizza (registrazione corta, #619)
 
-- Campi: `first_name`, `last_name` (obbligatori, 2-255), `email` (unica in `user.users`), `password` (`Password::defaults()`, cioe' le regole di `PasswordData`), `password_confirmation` (`same:password`), `privacy_accepted` e `terms_accepted` (devono essere `accepted`, messaggi tradotti `gdpr::register.consents.*_required`), `marketing_consent` (facoltativo), `show_password` (toggle visibilita').
-- I messaggi di errore usano le stesse etichette visibili sopra i campi, nella lingua della pagina (`validationAttributes()`).
-- Anti-abuso: massimo 10 invii per IP in 600 secondi (`MAX_ATTEMPTS`, `DECAY_SECONDS`), ogni invio conta; superato il limite l'errore e' su `email` con `gdpr::register.throttle`.
-- Invio: validazione, `ValidateGdprConsentAction`, `ValidateUserDataAction`, poi in una transazione sulla connessione `user`: `CreateUserAction` + `SaveGdprConsentsAction` + `LogRegistrationAction` (consensi tracciati con l'utente); infine `HandleSuccessfulRegistrationAction`. Il nome mostrato (`name`) e' `first_name + last_name`; nel log di debug l'email e' solo in hash.
-- Il widget e' visibile solo agli ospiti (`canView()` = `! Auth::check()`).
-- Dopo la registrazione parte l'email di verifica ([authentication-ui-ux](authentication-ui-ux.md): `verification.notice`).
+Solo cio' che serve per creare l'account e restare conformi:
 
-## Cornice del tema
+1. **Email** (`autocomplete="email"`, `autocapitalize="none"`, `spellcheck="false"`), unica.
+2. **Password** (`autocomplete="new-password"`) con "Mostra password" (Alpine, senza richiesta al server, `aria-pressed`)
+   e, sotto, i **requisiti** della politica del tenant (`PasswordData`: 12 caratteri, maiuscola e minuscola, numero,
+   simbolo, non compromessa) collegati al campo con `aria-describedby="password-rules"`; ogni requisito si spunta
+   mentre si scrive (stesse espressioni Unicode delle regole Laravel) e ha lo stato anche per i lettori di schermo.
+   Niente "Conferma password": la vede chi la scrive, e la verifica email e il recupero password coprono gli errori.
+3. **Una casella obbligatoria** "Ho letto l'informativa privacy e accetto le condizioni d'uso", non spuntata, con i link
+   localizzati (nuova scheda) a `/privacy` e `/terms`. Si salvano due prove distinte (privacy e termini).
+4. **Marketing**: casella separata, facoltativa, non spuntata.
+5. **Un solo pulsante primario** "Crea l'account" e, sotto, "Nome, foto e biografia li aggiungi dopo, dal tuo profilo."
 
-- Sfondo `bg-gradient-to-br from-slate-900 via-slate-800 to-red-900` (varianti `dark:`), `main` con `role="main"` e `aria-labelledby="main-heading"`, `h2` `sr-only` per scheda e benefici, particelle interattive (`@include('pub_theme::components.ui.particles')`, vedi [design-system](design-system.md)).
-- Logo da file SVG con `<x-filament::icon icon="meetup-logo">` e link localizzato a `LaravelLocalization::localizeUrl('/')`.
-- Tre "benefici" (community, tutorial, networking) con testi `gdpr::register.benefits.*`; testo `gdpr::register.form.terms_notice` sotto il form.
-- Animazioni decorative (blob, emoji pizza fluttuanti, gradienti) definite in blocchi `<style>` della Blade con `@keyframes`; **tutte annullate** da `@media (prefers-reduced-motion: reduce)`. Elementi decorativi con `aria-hidden="true"`.
-- Titolo e description della pagina: `gdpr::register.title` e `gdpr::register.subtitle` passati a `<x-layouts.app>`.
+Nome e cognome si chiedono dopo: la registrazione porta a `/{lingua}/profile/edit` (`auth.post_register_path`), salvo
+che si arrivi da una pagina protetta (URL intended, es. `/events/my`). Il nome mostrato intanto e' la parte dell'email
+prima della @, come per l'iscrizione dalla pagina di un evento.
+
+Errori: in linea all'uscita dall'email (solo la forma) e al cambio delle caselle; all'invio tutti, sotto ogni campo con
+`role="alert"`, `aria-invalid` e `aria-describedby`; nomi dei campi uguali alle etichette (`validationAttributes()`).
+Anti-abuso: 10 invii per IP in 600 secondi. Il widget e' visibile solo agli ospiti; dopo l'invio parte l'email di
+verifica (`verification.notice`).
+
+Verificato a 1440 e 390 px, chiaro e scuro (nessuno scorrimento orizzontale), e con una registrazione vera nel browser
+fino al profilo, consensi in tabella e mail di verifica nel log.
+Test: `Modules/Meetup/tests/Feature/RegistrationAndAccountTest.php`, `Modules/Meetup/tests/Feature/Auth/AuthTest.php`.
 
 ## Decisioni e lezioni
 
-- **La pagina non e' una copia 1:1 di laravelpizza.com/register**: l'originale ha tre campi e nessun consenso; la nostra ha conferma password e consensi GDPR obbligatori per legge e per scelta di prodotto. Non "correggerla" verso l'originale togliendo i consensi. Lezione generale: prima di allineare una pagina all'originale, guardarla davvero (vedi [visual-parity](visual-parity.md)) e non aggiungere o togliere elementi a memoria.
+- **La pagina non e' una copia 1:1 di laravelpizza.com/register**: l'originale ha tre campi e nessun consenso; la nostra ha email, password e la casella obbligatoria di informativa e condizioni (piu' il marketing facoltativo). Non togliere la casella obbligatoria per accorciare ancora. Lezione generale: prima di allineare una pagina all'originale, guardarla davvero (vedi [visual-parity](visual-parity.md)) e non aggiungere o togliere elementi a memoria.
 - Tono "clickbait" (titolo, sottotitolo, benefici, CTA orientata all'azione) ma sempre veritiero: niente numeri inventati (utenti, urgenza finta). I testi vivono in chiavi di traduzione; vedi social-share-and-marketing.
 - Contrasto, focus visibile, bersagli 44x44 px, errori associati ai campi: criteri in [accessibility](accessibility.md); consensi e informative: gdpr-compliance.
-- Idee valutate e **non implementate** (non assumerle presenti): registrazione con social login in primo piano (esiste `SocialLoginWidget` nel modulo User ma la pagina non lo usa), wizard multi-step con progress, indicatore di forza password dedicato, signup a zero campi, etichette flottanti. Sono candidate per [roadmap](roadmap.md), da fare dentro il widget (logica nel modulo), non nella Blade.
-
-## Debiti noti sulla Blade
-
-- Le icone dei tre benefici sono `<svg>` inline: la regola del progetto e' un file in `Modules/Meetup/resources/svg/` richiamato con `<x-filament::icon icon="meetup-...">` ([svg-icons-no-hardcoded-blade](svg-icons-no-hardcoded-blade.md)).
-- I `@keyframes` stanno in `<style>` nella pagina; spostarli in `resources/css/app.css` evita duplicati (esiste un secondo blocco `@keyframes blob`).
-- Le emoji pizza decorative sono testo nella Blade: accettabili perche' `aria-hidden`.
+- Idee valutate e **non implementate** (non assumerle presenti): registrazione con social login in primo piano (esiste `SocialLoginWidget` nel modulo User ma la pagina non lo usa), wizard multi-step con progress, signup a zero campi (link magico), etichette flottanti. Sono candidate per [roadmap](roadmap.md), da fare dentro il widget (logica nel modulo), non nella Blade.
 
 ## Vedi anche
 

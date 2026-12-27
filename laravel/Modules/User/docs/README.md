@@ -3,7 +3,7 @@ title: "User Module Documentation"
 type: documentation
 tags: [module, documentation]
 created: 2026-06-05
-updated: 2026-11-19
+updated: 2026-12-27
 qmd: "documentazione completa indice overview funzionalità principali autenticazione autorizzazione modelli trait disponibili created updated hasteams hasroles hastenants"
 ---
 
@@ -19,6 +19,7 @@ Questo README e' l'**unico indice** della cartella `docs/` del modulo (i vecchi 
 | Story BMAD del modulo | [stories/](./stories/) · [bmad/stories/](./bmad/stories/) |
 | Audit qualita' corrente | [stories/audit-qualita.story.md](stories/0084-audit-qualita.story.md) |
 | Wiki (concetti, decisioni, troubleshooting) | [wiki/](./wiki/) |
+| Password grant di Passport per tenant (decisione e verifica) | [passport-password-grant.md](passport-password-grant.md) |
 | Roadmap | roadmap.md |
 | Storico / documenti superati | legacy/ |
 

@@ -12,6 +12,7 @@ return [
         'submitting' => 'Creazione dell\'account in corso...',
     ],
     'form' => [
+        'profile_later' => 'Nome, foto e biografia li aggiungi dopo, dal tuo profilo.',
         'cta_title' => 'Crea il tuo account',
         'cta_subtitle' => 'Inserisci i tuoi dati e accetta i consensi obbligatori.',
         'terms_notice' => 'Registrandoti accetti i nostri Termini e Privacy Policy',
@@ -71,6 +72,8 @@ return [
         'registration_form' => 'Form di registrazione',
     ],
     'consents' => [
+        'single_label' => 'Ho letto l\'informativa privacy e accetto le condizioni d\'uso',
+        'single_required' => 'Per creare l\'account devi accettare informativa privacy e condizioni d\'uso.',
         'title' => 'Consensi',
         'privacy_policy_label' => 'Ho letto e accetto l\'Informativa Privacy',
         'privacy_policy_hint' => 'Ai sensi degli artt. 13 e 14 GDPR',
@@ -121,5 +124,16 @@ return [
     'already_have_account' => 'Hai già un account?',
     'links' => [
         'and' => 'e',
+    ],
+    'password_rules' => [
+        'title' => 'La password deve avere:',
+        'min' => 'almeno :min caratteri',
+        'mixed' => 'una lettera maiuscola e una minuscola',
+        'letters' => 'almeno una lettera',
+        'numbers' => 'almeno un numero',
+        'symbols' => 'almeno un simbolo (es. ! ? # @)',
+        'uncompromised' => 'non deve comparire in violazioni di dati note',
+        'met' => 'requisito soddisfatto',
+        'not_met' => 'requisito mancante',
     ],
 ];

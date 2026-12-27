@@ -80,36 +80,30 @@ test('a wrong password does not log the user in', function (): void {
     $this->assertGuest();
 });
 
-test('a visitor can create an account and is logged in', function (): void {
+test('a visitor can create an account with only email, password and one consent box', function (): void {
+    // Registrazione corta di LaravelPizza (config/local/laravelpizza/gdpr.php, #619): il nome si completa nel profilo.
     $email = authEmail('register');
 
     Livewire::test(RegisterWidget::class)
-        ->set('first_name', 'Giulia')
-        ->set('last_name', 'Rossi')
         ->set('email', $email)
         ->set('password', 'Pizza!Margherita26')
-        ->set('password_confirmation', 'Pizza!Margherita26')
         ->set('privacy_accepted', true)
-        ->set('terms_accepted', true)
         ->call('submit')
         ->assertHasNoErrors()
-        ->assertRedirect();
+        ->assertRedirect(LaravelLocalization::localizeUrl('/profile/edit', 'it'));
 
     $user = User::query()->where('email', $email)->first();
     expect($user)->not->toBeNull()
-        ->and($user?->name)->toBe('Giulia Rossi');
+        ->and($user?->name)->toBe(strstr($email, '@', true))
+        ->and($user?->email_verified_at)->toBeNull();
     $this->assertAuthenticatedAs($user);
 });
 
-test('registration needs an email and both consents', function (array $override, string $field): void {
+test('registration needs an email, a valid password and the privacy and terms box', function (array $override, string $field): void {
     Livewire::test(RegisterWidget::class)
-        ->set('first_name', 'Mario')
-        ->set('last_name', 'Bianchi')
         ->set('email', authEmail('consent'))
         ->set('password', 'Pizza!Margherita26')
-        ->set('password_confirmation', 'Pizza!Margherita26')
         ->set('privacy_accepted', true)
-        ->set('terms_accepted', true)
         ->set($override)
         ->call('submit')
         ->assertHasErrors([$field]);
@@ -117,21 +111,17 @@ test('registration needs an email and both consents', function (array $override,
     $this->assertGuest();
 })->with([
     'no email' => [['email' => ''], 'email'],
-    'no privacy consent' => [['privacy_accepted' => false], 'privacy_accepted'],
-    'no terms consent' => [['terms_accepted' => false], 'terms_accepted'],
+    'weak password' => [['password' => 'pizza'], 'password'],
+    'no privacy and terms consent' => [['privacy_accepted' => false], 'privacy_accepted'],
 ]);
 
 test('an email cannot be registered twice', function (): void {
     $existing = User::factory()->create(['email' => authEmail('twice')]);
 
     Livewire::test(RegisterWidget::class)
-        ->set('first_name', 'Mario')
-        ->set('last_name', 'Bianchi')
         ->set('email', $existing->email)
         ->set('password', 'Pizza!Margherita26')
-        ->set('password_confirmation', 'Pizza!Margherita26')
         ->set('privacy_accepted', true)
-        ->set('terms_accepted', true)
         ->call('submit')
         ->assertHasErrors(['email']);
 });
