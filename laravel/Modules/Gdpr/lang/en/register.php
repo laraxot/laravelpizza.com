@@ -12,6 +12,7 @@ return [
         'submitting' => 'Creating your account...',
     ],
     'form' => [
+        'profile_later' => 'You can add your name, photo and bio later, from your profile.',
         'cta_title' => 'Create your account',
         'cta_subtitle' => 'Enter your details and accept the required consents.',
         'terms_notice' => 'By registering you agree to our Terms and Privacy Policy',
@@ -71,6 +72,8 @@ return [
         'registration_form' => 'Registration Form',
     ],
     'consents' => [
+        'single_label' => 'I have read the privacy notice and accept the terms of use',
+        'single_required' => 'To create the account you must accept the privacy notice and the terms of use.',
         'title' => 'Privacy Consents',
         'privacy_policy_label' => 'I have read and understood the Privacy Policy and accept the processing of my personal data as described in the policy.',
         'privacy_policy_hint' => 'Full privacy notice pursuant to Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR)',
@@ -117,5 +120,16 @@ return [
     'already_have_account' => 'Already have an account?',
     'links' => [
         'and' => 'and',
+    ],
+    'password_rules' => [
+        'title' => 'Your password needs:',
+        'min' => 'at least :min characters',
+        'mixed' => 'an uppercase and a lowercase letter',
+        'letters' => 'at least one letter',
+        'numbers' => 'at least one number',
+        'symbols' => 'at least one symbol (e.g. ! ? # @)',
+        'uncompromised' => 'not to appear in known data breaches',
+        'met' => 'requirement met',
+        'not_met' => 'requirement missing',
     ],
 ];

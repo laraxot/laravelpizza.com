@@ -20,7 +20,12 @@ use Spatie\LaravelData\Data;
  * il banner dall'informazione alla richiesta di consenso, lo fa il modulo che lo imposta) e i
  * testi dei consensi (contenuto legale, non preferenza).
  *
+ * Le tre impostazioni `registration_*` accorciano il modulo di registrazione (RegisterWidget): i default tengono il
+ * modulo completo di sempre, un sito che vuole solo email e password le spegne nel proprio `config/{tenant}/gdpr.php`.
+ * Privacy e termini restano obbligatori in ogni caso; il marketing resta facoltativo e non spuntato.
+ *
  * @see SettingPage
+ * @see Modules/Gdpr/docs/registration-short-form.md
  */
 class GdprConfigData extends Data
 {
@@ -42,4 +47,22 @@ class GdprConfigData extends Data
 
     /** Pagina della cookie policy linkata dal banner: path senza prefisso lingua (lo aggiunge LaravelLocalization::localizeURL). */
     public string $policy_path = '/cookie-policy';
+
+    /**
+     * Nome e cognome nel modulo di registrazione. false: si chiedono dopo, nel profilo; intanto il nome mostrato e' la
+     * parte dell'email prima della @ (CreateUserAction), come per l'iscrizione dalla pagina di un evento.
+     */
+    public bool $registration_ask_name = true;
+
+    /**
+     * Seconda casella "Conferma password". false: una sola casella con il pulsante "Mostra password" (chi sbaglia a
+     * digitare la vede prima di inviare, e la mail di verifica e il recupero password coprono il resto).
+     */
+    public bool $registration_confirm_password = true;
+
+    /**
+     * Privacy e termini in una sola casella obbligatoria che nomina e linka entrambi i documenti. Si salvano comunque
+     * due prove distinte (`privacy_policy` e `terms_conditions`, SaveGdprConsentsAction).
+     */
+    public bool $registration_single_consent = false;
 }

@@ -2,7 +2,7 @@
 title: "Modulo Gdpr"
 type: readme
 module: Gdpr
-updated: 2026-11-25
+updated: 2026-12-27
 ---
 
 # Modulo Gdpr
@@ -19,7 +19,7 @@ legali, i recapiti del titolare o le scelte di conservazione, che sono del proge
 | Funzione | Dove | Pagina |
 |---|---|---|
 | Prova dei consensi: una riga `consents` per scelta, revoca con `revoked_at` | `Actions/SaveGdprConsentsAction`, `Actions/Consent/*`, trait `HasGdpr` | consents.md |
-| Registrazione con tre consensi (privacy, termini, marketing) | `Filament/Widgets/Auth/RegisterWidget` | registration.md, [register-widget-copy-ownership.md](register-widget-copy-ownership.md) |
+| Registrazione con tre consensi (privacy, termini, marketing) | `Filament/Widgets/Auth/RegisterWidget` (campi per tenant: nome, conferma password, privacy e termini in una casella) | registration.md, [register-widget-copy-ownership.md](register-widget-copy-ownership.md), [registration-short-form.md](registration-short-form.md) |
 | Cancellazione dell'account (soft delete + revoca) | `Actions/Account/DeleteAccountAction`, rotta `account.delete` | account-deletion.md |
 | Banner cookie e inventario dei cookie | `GdprServiceProvider`, `Http/Middleware/InjectCookieBanner`, `Actions/Cookie/GetCookieInventoryAction` | cookie-banner.md |
 | Back office di trattamenti, consensi, eventi, profili | `Filament/Resources/*`, `Filament/Pages/SettingPage` | admin-panel.md |

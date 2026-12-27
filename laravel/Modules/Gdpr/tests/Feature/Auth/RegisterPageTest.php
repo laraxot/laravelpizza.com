@@ -7,11 +7,14 @@ namespace Modules\Gdpr\Tests\Feature\Auth;
 use Livewire\Livewire;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\Gdpr\Filament\Widgets\Auth\RegisterWidget;
+use Modules\Gdpr\Tests\Support\FakeTenantGdprConfig;
 use Modules\Gdpr\Tests\TestCase;
 
 uses(TestCase::class);
 
 beforeEach(function (): void {
+    // Modulo completo (default del modulo), qualunque sia la scelta del sito che esegue i test.
+    FakeTenantGdprConfig::bind();
     /* @var \Modules\Gdpr\Tests\TestCase $this */
     LaravelLocalization::setLocale('en');
     app()->setLocale('en');

@@ -3,9 +3,9 @@ title: "GetPostLoginUrlAction — contratto"
 type: contract
 owner: User
 status: accepted
-updated: 2026-11-24
+updated: 2026-12-27
 action: "Modules\\User\\Actions\\Auth\\GetPostLoginUrlAction"
-qmd: "GetPostLoginUrlAction pagina dopo login area-personale post_login_path locale localizeURL tenant"
+qmd: "GetPostLoginUrlAction pagina dopo login area-personale post_login_path post_register_path forRegistration locale localizeURL tenant"
 ---
 
 # GetPostLoginUrlAction
@@ -14,7 +14,8 @@ Restituisce la pagina d'arrivo dopo login e registrazione quando nessuna pagina 
 
 ## Input
 
-- Nessuno: legge la lingua corrente e la config.
+- Nessuno. `forRegistration()` e' la variante usata dopo una registrazione (`HandleSuccessfulRegistrationAction` del modulo Gdpr).
+- Legge la lingua corrente e la config.
 
 ## Output
 
@@ -26,6 +27,7 @@ Restituisce la pagina d'arrivo dopo login e registrazione quando nessuna pagina 
 |---|---|---|---|
 | `POST-LOGIN-INV-1` | Se la lingua corrente non è tra quelle supportate si usa `app.locale` (default `it`). | righe 28-31 | `tests/Feature/Auth/AuthFlowRedirectsTest.php` e `tests/Unit/Filament/Widgets/Auth/LoginWidgetLocalizationTest.php` (riferimento alla classe) |
 | `POST-LOGIN-INV-2` | Il percorso è letto da `auth.post_login_path`, con default `/area-personale`. | righe 35-37 | come sopra |
+| `POST-LOGIN-INV-3` | `forRegistration()`: vale `auth.post_register_path` se è una stringa non vuota (LaravelPizza: `/profile/edit`, il profilo da completare dopo la registrazione corta); altrimenti la pagina del login. | `forRegistration()` | `tests/Feature/Auth/PostRegisterUrlTest.php` |
 
 ## Effetti collaterali
 

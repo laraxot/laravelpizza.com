@@ -3,8 +3,16 @@
   Un <form> vero: Invio da tastiera invia, i lettori di schermo lo annunciano come modulo.
   Etichette = `gdpr::register.fields.*.label`, le stesse di RegisterWidget::validationAttributes(): campo e messaggio d'errore dicono la stessa parola.
   Contratto condiviso con le viste dei temi: Modules/Gdpr/docs/register-widget-copy-ownership.md
+  Campi secondo il tenant (RegisterWidget::getViewData, GdprConfigData::registration_*): Modules/Gdpr/docs/registration-short-form.md
 --}}
+@php
+    $askName ??= true;
+    $confirmPassword ??= true;
+    $singleConsent ??= false;
+    $passwordRules ??= [];
+@endphp
 <form wire:submit="submit" class="space-y-4" novalidate>
+    @if($askName)
     {{-- Nome --}}
     <div>
         <label for="first_name" class="block text-sm font-medium text-white mb-1">
@@ -47,6 +55,7 @@
             <p id="last_name_error" class="mt-1 text-sm text-red-400">{{ $message }}</p>
         @enderror
     </div>
+    @endif
 
     {{-- Email --}}
     <div>
@@ -86,7 +95,7 @@
                 aria-describedby="password_error"
             >
             <button
-                wire:click="togglePassword"
+                wire:click="$toggle('show_password')"
                 type="button"
                 class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
                 aria-label="{{ $show_password ? __('gdpr::register.form.hide_password') : __('gdpr::register.form.show_password') }}"
@@ -101,8 +110,19 @@
         @error('password')
             <p id="password_error" class="mt-1 text-sm text-red-400">{{ $message }}</p>
         @enderror
+        @if($passwordRules !== [])
+            <div id="password_rules" class="mt-2 text-sm text-slate-300">
+                <p>{{ __('gdpr::register.password_rules.title') }}</p>
+                <ul class="mt-1 list-disc pl-5">
+                    @foreach($passwordRules as $text)
+                        <li>{{ $text }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
     </div>
 
+    @if($confirmPassword)
     {{-- Confirm Password --}}
     <div>
         <label for="password_confirmation" class="block text-sm font-medium text-white mb-1">
@@ -122,6 +142,7 @@
             <p id="password_confirmation_error" class="mt-1 text-sm text-red-400">{{ $message }}</p>
         @enderror
     </div>
+    @endif
 
     {{-- Consensi GDPR --}}
     <div class="space-y-3 pt-2 border-t border-slate-700/50">
@@ -135,14 +156,19 @@
                 class="mt-1 w-4 h-4 text-red-600 border-slate-600 rounded bg-slate-800 focus:ring-red-500 focus:ring-2"
             >
             <label for="privacy_accepted" class="text-sm text-slate-300">
-                {{ __('gdpr::register.consents.privacy_policy_label') }}
-                <a href="{{ url('/'.app()->getLocale().'/privacy') }}" target="_blank" rel="noopener" class="underline text-white">{{ __('gdpr::register.consents.privacy_policy_link') }}<span class="sr-only"> ({{ __('gdpr::register.consents.opens_new_tab') }})</span></a>
+                {{ __('gdpr::register.consents.'.($singleConsent ? 'single_label' : 'privacy_policy_label')) }}
+                <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/privacy') }}" target="_blank" rel="noopener" class="underline text-white">{{ __('gdpr::register.consents.privacy_policy_link') }}<span class="sr-only"> ({{ __('gdpr::register.consents.opens_new_tab') }})</span></a>
             </label>
         </div>
         @error('privacy_accepted')
             <p class="text-sm text-red-400">{{ $message }}</p>
         @enderror
 
+        @if($singleConsent)
+            <p class="ml-7 text-sm">
+                <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/terms') }}" target="_blank" rel="noopener" class="underline text-white">{{ __('gdpr::register.consents.terms_link') }}<span class="sr-only"> ({{ __('gdpr::register.consents.opens_new_tab') }})</span></a>
+            </p>
+        @else
         <div class="flex items-start gap-3">
             <input
                 wire:model="terms_accepted"
@@ -154,12 +180,13 @@
             >
             <label for="terms_accepted" class="text-sm text-slate-300">
                 {{ __('gdpr::register.consents.terms_label') }}
-                <a href="{{ url('/'.app()->getLocale().'/terms') }}" target="_blank" rel="noopener" class="underline text-white">{{ __('gdpr::register.consents.terms_link') }}<span class="sr-only"> ({{ __('gdpr::register.consents.opens_new_tab') }})</span></a>
+                <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/terms') }}" target="_blank" rel="noopener" class="underline text-white">{{ __('gdpr::register.consents.terms_link') }}<span class="sr-only"> ({{ __('gdpr::register.consents.opens_new_tab') }})</span></a>
             </label>
         </div>
         @error('terms_accepted')
             <p class="text-sm text-red-400">{{ $message }}</p>
         @enderror
+        @endif
 
         <div class="flex items-start gap-3">
             <input
