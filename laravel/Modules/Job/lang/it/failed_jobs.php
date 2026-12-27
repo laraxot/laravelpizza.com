@@ -5,33 +5,36 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'connection' => [
-            'label' => 'connection',
+            'label' => 'Connessione',
         ],
         'queue' => [
-            'label' => 'queue',
+            'label' => 'Coda',
         ],
         'failed_at' => [
-            'label' => 'failed_at',
+            'label' => 'Fallito il',
         ],
         'uuid' => [
-            'label' => 'uuid',
+            'label' => 'UUID',
         ],
         'payload' => [
-            'label' => 'payload',
+            'label' => 'Payload',
         ],
         'exception' => [
-            'label' => 'exception',
+            'label' => 'Errore',
+        ],
+        'job' => [
+            'label' => 'Job',
         ],
     ],
     'actions' => [
         'retry_all' => [
-            'label' => 'retry_all',
+            'label' => 'Riprova tutti',
         ],
         'delete_all' => [
-            'label' => 'delete_all',
+            'label' => 'Elimina tutti',
         ],
         'view' => [
             'label' => 'view',
@@ -42,5 +45,13 @@ return [
         'delete' => [
             'label' => 'delete',
         ],
+        'retry' => [
+            'label' => 'Riprova',
+        ],
+    ],
+    'messages' => [
+        'retried' => 'Job rimesso in coda.',
+        'retried_all' => 'Tutti i job falliti sono stati rimessi in coda.',
+        'deleted_all' => 'Tutti i job falliti sono stati eliminati.',
     ],
 ];

@@ -15,20 +15,25 @@ use Modules\Media\Models\TemporaryUpload;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Media/docs/admin-panel-pages.md
+ */
 class TemporaryUploadsTable extends XotBaseResourceTable
 {
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Media/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
         return [
-            'id' => IDColumn::make('id')->searchable()->sortable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->searchable()->sortable(),
             'file_name' => TextColumn::make('file_name')->searchable()->placeholder('—'),
             'mime_type' => TextColumn::make('mime_type')->placeholder('—')->toggleable(),
             'file_size' => TextColumn::make('file_size')->numeric()->placeholder('—')->toggleable(),
             'status' => TextColumn::make('status')->badge(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->toggleable(isToggledHiddenByDefault: true),
         ];
     }

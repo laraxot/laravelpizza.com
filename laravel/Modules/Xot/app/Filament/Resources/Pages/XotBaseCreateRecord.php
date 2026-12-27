@@ -5,11 +5,28 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Resources\Pages;
 
 use Filament\Resources\Pages\CreateRecord as FilamentCreateRecord;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Filament\Links\RecordAnchor;
+use Modules\Xot\Filament\Resources\XotBaseResource;
 
 abstract class XotBaseCreateRecord extends FilamentCreateRecord
 {
+    /**
+     * Titolo con il genere giusto («Nuova pagina») dal file di lingua della risorsa; altrimenti quello di Filament
+     * («Nuovo :label», che dava «Nuovo Pagina» e «Nuovo Page Content»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public function getTitle(): string|Htmlable
+    {
+        $resource = static::getResource();
+        $label = is_subclass_of($resource, XotBaseResource::class) ? $resource::getCreateLabel() : null;
+
+        return $label ?? parent::getTitle();
+    }
+
     protected function getRecordReturnUrl(string $fallback): string
     {
         $record = $this->getRecord();

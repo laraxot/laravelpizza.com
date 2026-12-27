@@ -64,7 +64,7 @@ test('the video codec offers both vp9 and vp8', function (): void {
 test('the table lists the identifier and both timestamps', function (): void {
     $columns = (new MediaConvertsTable)->getTableColumns();
 
-    Assert::assertSame(['id', 'created_at', 'updated_at'], array_keys($columns));
+    Assert::assertSame(['id', 'media_id', 'format', 'codec_video', 'codec_audio', 'resolution', 'percentage', 'created_at', 'updated_at'], array_keys($columns));
 
     foreach ($columns as $key => $column) {
         Assert::assertInstanceOf(TextColumn::class, $column);

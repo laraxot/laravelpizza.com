@@ -22,25 +22,28 @@ return [
     ],
     'fields' => [
         'event_class' => [
-            'label' => 'event_class',
+            'label' => 'Evento',
         ],
         'aggregate_uuid' => [
-            'label' => 'aggregate_uuid',
+            'label' => 'Aggregato',
         ],
         'aggregate_version' => [
-            'label' => 'aggregate_version',
+            'label' => 'Versione aggregato',
         ],
         'event_version' => [
-            'label' => 'event_version',
+            'label' => 'Versione evento',
         ],
         'event_properties' => [
-            'label' => 'event_properties',
+            'label' => 'Dati dell\'evento',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
             'label' => 'updated_at',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
 ];

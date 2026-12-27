@@ -37,6 +37,24 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'administrative_area_level_2' => [
+            'label' => 'Province',
+        ],
+        'administrative_area_level_3' => [
+            'label' => 'Municipality',
+        ],
+        'locality' => [
+            'label' => 'Town',
+        ],
+        'postal_code' => [
+            'label' => 'Postal code',
+        ],
+        'route' => [
+            'label' => 'Street',
+        ],
+        'type' => [
+            'label' => 'Type',
+        ],
     ],
     'messages' => [
         'validation' => [

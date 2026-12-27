@@ -27,6 +27,15 @@ return [
         'revoked_at' => [
             'label' => 'Revocato il',
         ],
+        'type' => [
+            'label' => 'Tipo',
+        ],
+        'ip_address' => [
+            'label' => 'Indirizzo IP',
+        ],
+        'name' => [
+            'label' => 'Nome',
+        ],
     ],
     'actions' => [
         'delete' => [

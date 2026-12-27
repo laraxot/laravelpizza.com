@@ -182,9 +182,11 @@ return [
         'type_in' => 'Il tipo deve essere uno tra: main, footer, sidebar',
     ],
     'model' => [
-        'label' => 'Modello Menu',
+        'label' => 'menu',
         'tooltip' => 'Modello dati del menu',
         'description' => 'Rappresentazione del modello del menu nel sistema',
+        'plural' => 'Menu',
+        'create' => 'Nuovo menu',
     ],
     'label' => 'Menu',
     'plural_label' => 'Menu (Plurale)',

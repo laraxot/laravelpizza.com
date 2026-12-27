@@ -72,4 +72,9 @@ return [
             'label' => 'resetColumnManager',
         ],
     ],
+    'model' => [
+        'label' => 'caricamento temporaneo',
+        'plural' => 'Caricamenti temporanei',
+        'create' => 'Nuovo caricamento',
+    ],
 ];

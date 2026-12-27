@@ -74,6 +74,77 @@ abstract class XotBaseResource extends FilamentResource
         return Str::before(Str::after(static::class, 'Modules\\'), '\\');
     }
 
+    /**
+     * Nome del record al singolare («Modifica contatto», «Elimina contatto»): `<risorsa>.model.label` (stessa chiave del modulo condiviso) se tradotto,
+     * altrimenti quello che Filament ricava dalla classe del modello («Contact»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public static function getModelLabel(): string
+    {
+        return static::translatedModelLabel('label') ?? parent::getModelLabel();
+    }
+
+    /**
+     * Titolo dell'elenco e briciole: `<risorsa>.model.plural` se tradotto («Contatti»), altrimenti la voce di menu
+     * (che in molti file di lingua è al singolare o è un titolo di sezione, es. «Gestione Notifiche»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public static function getPluralModelLabel(): string
+    {
+        return static::translatedModelLabel('plural') ?? static::getNavigationLabel();
+    }
+
+    /**
+     * Con le etichette `model.*` tradotte la maiuscola la decide il file di lingua («Job in attesa», «Modifica
+     * contatto»): Filament altrimenti mette la maiuscola a ogni parola («Job In Attesa», «Modifica Contatto»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public static function hasTitleCaseModelLabel(): bool
+    {
+        return static::translatedModelLabel('plural') === null && parent::hasTitleCaseModelLabel();
+    }
+
+    /**
+     * Testo del pulsante "Nuovo" e titolo della pagina di creazione, con il genere giusto («Nuova pagina», «Nuovo
+     * contatto»): `<risorsa>.model.create`, poi `<risorsa>.actions.create.label`; `null` se manca o è ancora grezzo
+     * («create», «Crea»), così resta il testo di Filament.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    public static function getCreateLabel(): ?string
+    {
+        $label = static::translatedModelLabel('create') ?? static::translatedKey('actions.create.label');
+
+        return $label === null || in_array(Str::lower($label), ['create', 'crea', 'new', 'nuovo'], true) ? null : $label;
+    }
+
+    /**
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    protected static function translatedModelLabel(string $form): ?string
+    {
+        return static::translatedKey('model.'.$form);
+    }
+
+    /**
+     * La traduzione di `<risorsa>.<key>` solo se esiste davvero: non la chiave stessa, non un segnaposto «fix:», non il
+     * valore di comodo «<risorsa>.model» che il vecchio salvataggio automatico scriveva in `model.label`.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    protected static function translatedKey(string $key): ?string
+    {
+        $label = static::trans($key);
+
+        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || str_ends_with($label, '.model') ? null : $label;
+    }
+
     public function hasCombinedRelationManagerTabsWithContent(): bool
     {
         return true;
@@ -343,7 +414,13 @@ abstract class XotBaseResource extends FilamentResource
     }
 
     /**
+     * Pagine trovate per convenzione (`List…`, `Create…`, `Edit…`, `View…`): solo quelle la cui classe esiste, così una
+     * risorsa in sola lettura (registri, eventi archiviati) non ha la pagina di creazione o di modifica e il pulsante
+     * "Nuovo" sparisce da solo (prima la rotta puntava a una classe inesistente).
+     *
      * @return array<string, PageRegistration>
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function getPages(): array
     {
@@ -366,8 +443,12 @@ abstract class XotBaseResource extends FilamentResource
 
         $pages = [];
         $pages['index'] = $index::route('/');
-        $pages['create'] = $create::route('/create');
-        $pages['edit'] = $edit::route('/{record}/edit');
+        if (class_exists($create)) {
+            $pages['create'] = $create::route('/create');
+        }
+        if (class_exists($edit)) {
+            $pages['edit'] = $edit::route('/{record}/edit');
+        }
 
         if (class_exists($view)) {
             $pages['view'] = $view::route('/{record}');

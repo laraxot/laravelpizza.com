@@ -377,4 +377,8 @@ return [
     ],
     'label' => 'Stored Event',
     'plural_label' => 'Stored Event (Plurale)',
+    'model' => [
+        'label' => 'evento archiviato',
+        'plural' => 'Eventi archiviati',
+    ],
 ];

@@ -69,4 +69,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'privacy profile',
+        'plural' => 'Privacy profiles',
+        'create' => 'New privacy profile',
+    ],
 ];

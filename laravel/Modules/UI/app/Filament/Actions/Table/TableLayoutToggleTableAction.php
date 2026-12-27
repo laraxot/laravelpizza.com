@@ -23,7 +23,9 @@ final class TableLayoutToggleTableAction extends XotBaseAction implements HasTab
             ->label(fn (): string => $this->resolveTargetLayout()->getLabel())
             ->hiddenLabel()
             ->tooltip(fn (): string => $this->resolveTargetLayout()->getLabel())
-            ->icon(fn (): string => $this->resolveTargetLayout()->getIcon())
+            // ?string: EnumTrait::getIcon() restituisce null se l'icona non è tradotta
+            // (vedi Modules/Xot/docs/back-office-internal-pages.md).
+            ->icon(fn (): ?string => $this->resolveTargetLayout()->getIcon())
             ->action($this->toggleLayout(...));
     }
 

@@ -73,7 +73,7 @@ Correzioni nella story [7-11](../stories/7-11-filament-back-office.md); dettagli
 | `/meetup/admin` | 95% | 92% | tutte le pagine riviste a 1440/390, chiaro/scuro (relatori, sponsor e sedi con 7-12); test Pest su tab, filtri, azioni, campi condizionali, duplica, notifiche, dashboard, moduli e liste del catalogo, upload |
 | Autorizzazione back office (eventi, catalogo) | 95% | 92% | `BackOfficeAuthorizationTest` (lista, badge, URL 404, policy, azioni multiple, iscritti, dashboard, super-admin) e regola del catalogo in `CatalogBackOfficeTest`; verificata a mano con due organizzatori e il super-admin |
 | Hub e pannelli per tenant | 90% | 90% | test su pannelli disattivati, componenti nascosti (anche 404), hub, redirect |
-| Pannelli tecnici (Cms, Notify, Job, Xot, Activity, Gdpr, Lang, Media) | 65% | 75% | dashboard viste in SPA senza errori JS; contenuti interni non rivisti |
+| Pannelli tecnici (Cms, Notify, Job, Xot, Activity, Gdpr, Lang, Media) | 85% | 85% | dashboard viste in SPA senza errori JS; pagine interne riviste in [ui-ux-back-office-pagine-interne.md](ui-ux-back-office-pagine-interne.md) (#620) |
 
 ## Port nei moduli condivisi e differenze aperte
 

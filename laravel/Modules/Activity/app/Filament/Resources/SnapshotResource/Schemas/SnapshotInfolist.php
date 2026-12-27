@@ -6,26 +6,33 @@ namespace Modules\Activity\Filament\Resources\SnapshotResource\Schemas;
 
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
+use Modules\Activity\Filament\Support\JsonPreview;
+use Modules\Activity\Models\Snapshot;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
 
 /**
- * SnapshotInfolist Schema.
+ * Scheda di uno snapshot: aggregato, versione, data e stato salvato. Prima elencava campi che la tabella non ha
+ * (`model_type`, `created_by_type`…).
+ *
+ * @see Modules/Activity/docs/admin-panel-pages.md
  */
 class SnapshotInfolist extends XotBaseResourceInfolist
 {
     /**
      * @return array<int|string, Component>
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
      */
     public function getInfolistSchema(): array
     {
         return [
-            'id' => TextEntry::make('id'),
-            'model_type' => TextEntry::make('model_type'),
-            'model_id' => TextEntry::make('model_id'),
-            'created_by_type' => TextEntry::make('created_by_type'),
-            'created_by_id' => TextEntry::make('created_by_id'),
-            'created_at' => TextEntry::make('created_at')
-                ->dateTime(),
+            'aggregate_uuid' => TextEntry::make('aggregate_uuid')->copyable(),
+            'aggregate_version' => TextEntry::make('aggregate_version')->numeric(),
+            'created_at' => TextEntry::make('created_at')->dateTime()->placeholder('—'),
+            'state' => TextEntry::make('state')
+                ->state(static fn (Snapshot $record): string => JsonPreview::html($record->getAttribute('state')))
+                ->html()
+                ->columnSpanFull(),
         ];
     }
 }

@@ -118,4 +118,9 @@ return [
     ],
     'label' => 'Consenso',
     'plural_label' => 'Consensi',
+    'model' => [
+        'label' => 'consenso',
+        'plural' => 'Consensi',
+        'create' => 'Nuovo consenso',
+    ],
 ];

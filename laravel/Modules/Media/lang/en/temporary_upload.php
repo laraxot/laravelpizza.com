@@ -11,4 +11,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'temporary upload',
+        'plural' => 'Temporary uploads',
+        'create' => 'New upload',
+    ],
 ];

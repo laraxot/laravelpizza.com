@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => '批次',
+        ],
+        'causer' => [
+            'label' => '執行者',
+        ],
+        'causer_id' => [
+            'label' => '執行者 ID',
+        ],
+        'causer_type' => [
+            'label' => '執行者類型',
+        ],
+        'description' => [
+            'label' => '描述',
+        ],
+        'event' => [
+            'label' => '事件',
+        ],
+        'log_name' => [
+            'label' => '日誌',
+        ],
+        'properties' => [
+            'label' => '記錄的值',
+        ],
+        'subject' => [
+            'label' => '記錄',
+        ],
+        'subject_id' => [
+            'label' => '記錄 ID',
+        ],
+        'subject_type' => [
+            'label' => '記錄類型',
+        ],
+    ],
 ];

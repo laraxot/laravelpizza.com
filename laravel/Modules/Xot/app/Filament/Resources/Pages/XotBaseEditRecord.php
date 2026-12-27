@@ -7,7 +7,9 @@ namespace Modules\Xot\Filament\Resources\Pages;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord as FilamentEditRecord;
+use Filament\Resources\Resource;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentView;
 use Illuminate\Database\Eloquent\Model;
@@ -113,16 +115,31 @@ abstract class XotBaseEditRecord extends FilamentEditRecord
     }
 
     /**
-     * Get the header actions.
+     * "Visualizza" se la risorsa ha la scheda; "Elimina" nel menu "⋮" invece del pulsante rosso in cima alla pagina,
+     * dove era l'azione più evidente del modulo di modifica.
      *
      * @return array<string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     protected function getHeaderActions(): array
     {
+        $view = static::resourceHasPage('view')
+            ? ['view' => ViewAction::make()->color('gray')->icon('heroicon-o-eye')]
+            : [];
+
         return [
-            'delete' => DeleteAction::make()
-                ->icon('heroicon-o-trash')
-                ->visible(fn (Model $record) => static::canDelete($record)),
+            ...$view,
+            'more' => ActionGroup::make([
+                DeleteAction::make()
+                    ->icon('heroicon-o-trash')
+                    ->visible(fn (Model $record) => static::canDelete($record)),
+            ])
+                ->icon('heroicon-m-ellipsis-vertical')
+                ->label((string) __('xot::actions.more'))
+                ->tooltip((string) __('xot::actions.more'))
+                ->color('gray')
+                ->iconButton(),
             /*
             'forceDelete' => Actions\ForceDeleteAction::make()
                 ->icon('heroicon-o-trash')
@@ -133,5 +150,17 @@ abstract class XotBaseEditRecord extends FilamentEditRecord
             // ...
             */
         ];
+    }
+
+    /**
+     * Se la risorsa registra la pagina `$name` (view, edit…): il pulsante relativo compare solo se porta da qualche parte.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    protected static function resourceHasPage(string $name): bool
+    {
+        $resource = static::getResource();
+
+        return is_subclass_of($resource, Resource::class) && array_key_exists($name, $resource::getPages());
     }
 }

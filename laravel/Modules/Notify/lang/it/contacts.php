@@ -136,34 +136,37 @@ return [
             'description' => '',
         ],
         'contact_type' => [
-            'label' => 'contact_type',
+            'label' => 'Tipo di recapito',
         ],
         'value' => [
-            'label' => 'value',
+            'label' => 'Recapito',
         ],
         'first_name' => [
-            'label' => 'first_name',
+            'label' => 'Nome',
         ],
         'last_name' => [
-            'label' => 'last_name',
+            'label' => 'Cognome',
         ],
         'user_id' => [
-            'label' => 'user_id',
+            'label' => 'Utente',
         ],
         'verified_at' => [
-            'label' => 'verified_at',
+            'label' => 'Verificato il',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Modificato il',
         ],
         'active' => [
             'label' => 'active',
         ],
         'inactive' => [
             'label' => 'inactive',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
     'actions' => [

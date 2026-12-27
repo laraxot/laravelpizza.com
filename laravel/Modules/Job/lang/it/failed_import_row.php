@@ -17,10 +17,9 @@ return [
         'icon' => 'job-failed-job',
     ],
     'model' => [
-        'label' => 'Job Fallito',
-        'plural' => [
-            'label' => 'Jobs Falliti',
-        ],
+        'label' => 'riga scartata',
+        'plural' => 'Righe d\'importazione scartate',
+        'create' => 'Nuova riga',
     ],
     'fields' => [
         'id' => [

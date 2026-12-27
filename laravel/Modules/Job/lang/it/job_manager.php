@@ -285,4 +285,9 @@ return [
     ],
     'label' => 'Job Manager',
     'plural_label' => 'Job Manager (Plurale)',
+    'model' => [
+        'label' => 'esecuzione',
+        'plural' => 'Esecuzioni dei job',
+        'create' => 'Nuova esecuzione',
+    ],
 ];

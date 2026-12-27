@@ -8,8 +8,6 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Arr;
@@ -25,12 +23,15 @@ use Webmozart\Assert\Assert;
 /**
  * Page class for managing header navigation appearance settings.
  *
+ * Come Footer: niente `InteractsWithForms` di Filament 3, che sostituiva lo schema della pagina con un form senza
+ * `statePath('data')` e riempiva le proprietà della classe (`$view` protetta → errore 500).
+ *
+ * @see Modules/Cms/docs/admin-panel-pages.md
+ *
  * @property Schema $form
  */
-class Headernav extends XotBasePage implements HasForms
+class Headernav extends XotBasePage
 {
-    use InteractsWithForms;
-
     /**
      * @var HeadernavData the form data
      */

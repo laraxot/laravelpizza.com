@@ -91,6 +91,8 @@ trait HasXotTable
      * @return array<int|string, Action|ActionGroup>
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public function getTableHeaderActions(): array
     {
@@ -110,8 +112,11 @@ trait HasXotTable
         if ($createPageResource === null || array_key_exists('create', $createPageResource::getPages())) {
             // Rispetta canCreate() della risorsa (es. registri in sola lettura): prima il pulsante compariva
             // sempre e portava a una pagina 403.
+            // Sulla pagina elenco della risorsa "Nuovo" sta gia' nell'intestazione (XotBaseListRecords): il secondo
+            // pulsante nella tabella era un doppione. Resta nei relation manager, nei widget e nelle pagine custom.
             $actions[] = CreateAction::make()
-                ->visible(static fn (): bool => $createPageResource === null || $createPageResource::canCreate());
+                ->visible(static fn (mixed $livewire = null): bool => ! $livewire instanceof ListRecords
+                    && ($createPageResource === null || $createPageResource::canCreate()));
         }
 
         if ($this->shouldShowAssociateAction()) {
@@ -196,13 +201,17 @@ trait HasXotTable
     }
 
     /**
-     * Get table filters form columns.
+     * Colonne del form dei filtri: al massimo 2 nella tendina (default), fino a 6 se la tabella li mette sopra.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public function getTableFiltersFormColumns(): int
     {
-        $count = count($this->getTableFilters()) + 1;
+        $count = count($this->getTableFilters());
 
-        return min($count, 6);
+        return $this->getTableFiltersLayout() === FiltersLayout::Dropdown
+            ? max(1, min($count, 2))
+            : min($count + 1, 6);
     }
 
     /**
@@ -324,9 +333,14 @@ trait HasXotTable
      * CRITICO: Deve essere public perché viene chiamato da Filament/Livewire dall'esterno.
      * Vedi: Modules/Xot/docs/filament/widget-method-visibility-rules.md
      *
+     * Sulla riga restano solo "Visualizza" e "Modifica" (icone grigie); elimina, duplica e scollega vanno nel menu "⋮"
+     * (groupSecondaryRecordActions): prima il cestino rosso stava accanto alla matita in ogni tabella dei pannelli.
+     *
      * @return array<int|string, Action|ActionGroup>
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public function getTableActions(): array
     {
@@ -394,7 +408,7 @@ trait HasXotTable
             }
         }
 
-        return $actions;
+        return static::groupSecondaryRecordActions($actions, ['view', 'edit']);
     }
 
     /**
@@ -694,19 +708,25 @@ trait HasXotTable
     }
 
     /**
-     * Get table filters layout.
+     * Filtri nella tendina con il contatore (lo standard di Filament): sopra la tabella, sempre aperti e con il pulsante
+     * "Applica filtri", spingevano i dati sotto la piega anche quando nessuno li usava. Una tabella che li vuole a
+     * vista sovrascrive questo metodo.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     protected function getTableFiltersLayout(): FiltersLayout
     {
-        return FiltersLayout::AboveContent;
+        return FiltersLayout::Dropdown;
     }
 
     /**
-     * Get table record actions position.
+     * Azioni di riga dopo le colonne (lo standard di Filament): ogni riga comincia con i dati, non con le icone.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     protected function getTableRecordActionsPosition(): RecordActionsPosition
     {
-        return RecordActionsPosition::BeforeColumns;
+        return RecordActionsPosition::AfterColumns;
     }
 
     /**

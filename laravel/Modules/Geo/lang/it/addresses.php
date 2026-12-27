@@ -38,22 +38,22 @@ return [
             'description' => '',
         ],
         'route' => [
-            'label' => 'route',
+            'label' => 'Via',
         ],
         'locality' => [
-            'label' => 'locality',
+            'label' => 'Località',
         ],
         'administrative_area_level_3' => [
-            'label' => 'administrative_area_level_3',
+            'label' => 'Comune',
         ],
         'administrative_area_level_2' => [
-            'label' => 'administrative_area_level_2',
+            'label' => 'Provincia',
         ],
         'postal_code' => [
-            'label' => 'postal_code',
+            'label' => 'CAP',
         ],
         'type' => [
-            'label' => 'type',
+            'label' => 'Tipo',
         ],
     ],
     'messages' => [

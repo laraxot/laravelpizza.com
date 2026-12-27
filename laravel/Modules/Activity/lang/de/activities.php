@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Stapel',
+        ],
+        'causer' => [
+            'label' => 'Ausgeführt von',
+        ],
+        'causer_id' => [
+            'label' => 'Ausführender (ID)',
+        ],
+        'causer_type' => [
+            'label' => 'Ausführender (Typ)',
+        ],
+        'description' => [
+            'label' => 'Beschreibung',
+        ],
+        'event' => [
+            'label' => 'Ereignis',
+        ],
+        'log_name' => [
+            'label' => 'Protokoll',
+        ],
+        'properties' => [
+            'label' => 'Protokollierte Werte',
+        ],
+        'subject' => [
+            'label' => 'Datensatz',
+        ],
+        'subject_id' => [
+            'label' => 'Datensatz-ID',
+        ],
+        'subject_type' => [
+            'label' => 'Datensatztyp',
+        ],
+    ],
 ];

@@ -131,4 +131,9 @@ return [
             'label' => 'resetFilters',
         ],
     ],
+    'model' => [
+        'label' => 'conversione',
+        'plural' => 'Conversioni video',
+        'create' => 'Nuova conversione',
+    ],
 ];

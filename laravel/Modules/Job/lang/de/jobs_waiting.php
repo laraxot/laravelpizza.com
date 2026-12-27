@@ -249,4 +249,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'wartender Job',
+        'plural' => 'Wartende Jobs',
+        'create' => 'Neuer Job',
+    ],
 ];
