@@ -26,6 +26,9 @@ use Webmozart\Assert\Assert;
 
 class ExportXlsAction extends XotBaseAction
 {
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -50,6 +53,8 @@ class ExportXlsAction extends XotBaseAction
                 return (string) __('xot::export_xls.tooltip');
             })
             ->icon('xot-files.xls')
+            // Azione secondaria: grigia. Il primario resta a "Nuovo" (una sola azione colorata per schermata).
+            ->color('gray')
             // Ability dichiarata (default deny) in XotBasePolicy: senza il metodo Laravel salta before() e nega anche super-admin.
             ->authorize('xlsExport')
             ->action(static function (ListRecords $livewire, ExportXlsAction $action) {

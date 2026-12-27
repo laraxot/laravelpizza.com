@@ -312,17 +312,34 @@ abstract class XotBaseResource extends FilamentResource
         return [];
     }
 
+    /**
+     * Numero di record come badge della voce di menu, solo se ce n'e' almeno uno: un badge "0" non segnala niente e
+     * aggiunge rumore (dieci voci su tredici nel pannello Utenti).
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public static function getNavigationBadge(): ?string
     {
         try {
             $count = app(CountAction::class)->execute(static::getModel());
 
-            return number_format($count, 0).'';
+            return $count > 0 ? number_format($count, 0) : null;
         } catch (\Throwable $e) {
             report($e);
 
             return '--';
         }
+    }
+
+    /**
+     * Grigio: il conteggio e' un'informazione, non un avviso. Il colore primario (rosso in molti marchi) sembrava
+     * un errore; una resource che vuole segnalare qualcosa da fare lo sovrascrive (`warning`, `danger`).
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'gray';
     }
 
     /**

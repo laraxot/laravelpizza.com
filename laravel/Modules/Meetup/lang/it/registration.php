@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'label' => 'Iscritti',
-        'group' => 'Meetups',
+        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
         'icon' => 'heroicon-o-users',
         'sort' => 15,
     ],
@@ -69,5 +69,12 @@ return [
             'icon' => 'resetColumnManager',
             'label' => 'resetColumnManager',
         ],
+    ],
+    // Avvisi all'organizzatore nella campanella del pannello (NotifyOrganizerOfRegistrationAction).
+    'organizer_notifications' => [
+        'first' => ['title' => 'Prima iscrizione', 'body' => '«:title» ha il suo primo iscritto.'],
+        'almost_full' => ['title' => 'Evento quasi pieno', 'body' => '«:title»: :count iscritti su :max posti.'],
+        'full' => ['title' => 'Evento pieno', 'body' => '«:title» ha esaurito i :max posti.'],
+        'view' => 'Apri l\'evento',
     ],
 ];

@@ -5,6 +5,21 @@ declare(strict_types=1);
 // Etichette del form evento (EventResource/Schemas/EventForm): stessi testi di event.php.
 return [
     'sections' => [
+        'details' => [
+            'heading' => 'Content',
+        ],
+        'people' => [
+            'heading' => 'Speakers and sponsors',
+        ],
+        'when' => [
+            'heading' => 'When',
+        ],
+        'where' => [
+            'heading' => 'Where',
+        ],
+        'publish' => [
+            'heading' => 'Status and seats',
+        ],
         'Event Details' => [
             'label' => 'Event details',
             'heading' => 'Event details',
@@ -15,6 +30,34 @@ return [
         ],
     ],
     'fields' => [
+        'event_attendance_mode' => [
+            'label' => 'Format',
+            'placeholder' => '',
+            'helper_text' => 'In person, online or hybrid: decides which fields are needed.',
+            'description' => '',
+            'tooltip' => '',
+        ],
+        'url' => [
+            'label' => 'Online link',
+            'placeholder' => '',
+            'helper_text' => 'Address of the live stream or virtual room. Required for an online event.',
+            'description' => '',
+            'tooltip' => '',
+        ],
+        'event_status' => [
+            'label' => 'Event status',
+            'placeholder' => '',
+            'helper_text' => 'For search engines: scheduled, postponed, moved online, cancelled.',
+            'description' => '',
+            'tooltip' => '',
+        ],
+        'in_language' => [
+            'label' => 'Language',
+            'placeholder' => '',
+            'helper_text' => 'Language the event is held in.',
+            'description' => '',
+            'tooltip' => '',
+        ],
         'location_id' => [
             'label' => 'Venue',
             'placeholder' => '',
@@ -67,7 +110,7 @@ return [
         'location' => [
             'label' => 'City or place',
             'placeholder' => 'E.g. Milan',
-            'helper_text' => 'Shown on the event card.',
+            'helper_text' => 'Shown on the event card; required if you do not pick a saved venue.',
             'description' => '',
             'tooltip' => '',
         ],

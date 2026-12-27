@@ -8,23 +8,25 @@ use Filament\Panel;
 use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Modules\Xot\Actions\File\AssetAction;
-use Modules\Xot\Filament\Pages\MainDashboard;
 
+/**
+ * @see Modules/Xot/docs/panels-per-tenant.md
+ */
 class AdminPanelProvider extends XotBasePanelProvider
 {
     protected string $module = 'Xot';
 
     /**
      * Register pages for the Xot admin panel.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
      */
     public function panel(Panel $panel): Panel
     {
         $panel = parent::panel($panel);
 
-        // Ensure a dashboard page exists for this panel so the topbar home link works.
-        $panel = $panel->pages([
-            MainDashboard::class,
-        ]);
+        // Niente MainDashboard qui: il pannello ha gia' la sua Dashboard (stessa rotta), e la MainDashboard e' l'hub
+        // del pannello principale `/admin` (Modules/Xot/docs/panels-per-tenant.md). Prima il menu mostrava entrambe.
 
         // Story xot-artisan-commands-manager-layout-and-composer-dump-autoload.md:
         // il pannello "xot" non ha un tema Vite proprio, quindi il contenitore

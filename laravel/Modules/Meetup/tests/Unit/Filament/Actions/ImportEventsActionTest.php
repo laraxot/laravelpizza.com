@@ -21,7 +21,7 @@ test('it has the correct configuration', function () {
     $action = ImportEventsAction::make();
 
     expect($action->getIcon())->toBe('heroicon-o-arrow-down-tray')
-        ->and($action->getColor())->toBe('info')
+        ->and($action->getColor())->toBe('gray')
         ->and($action->isConfirmationRequired())->toBeTrue();
 });
 

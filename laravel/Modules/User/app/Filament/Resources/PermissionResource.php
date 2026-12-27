@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources;
 
+use Modules\User\Enums\UserNavigationGroup;
 use Modules\User\Filament\Resources\PermissionResource\Pages\CreatePermission;
 use Modules\User\Filament\Resources\PermissionResource\Pages\EditPermission;
 use Modules\User\Filament\Resources\PermissionResource\Pages\ListPermissions;
@@ -16,6 +17,14 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 
 class PermissionResource extends XotBaseResource
 {
+    /**
+     * @see Modules/User/docs/admin-panel-navigation.md
+     */
+    public static function getNavigationGroup(): UserNavigationGroup
+    {
+        return UserNavigationGroup::People;
+    }
+
     protected static ?string $model = Permission::class;
 
     #[\Override]

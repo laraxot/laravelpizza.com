@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\User\Filament\Resources;
 
+use Modules\User\Enums\UserNavigationGroup;
 use Modules\User\Filament\Resources\ProfileResource\Pages\CreateProfile;
 use Modules\User\Filament\Resources\ProfileResource\Pages\EditProfile;
 use Modules\User\Filament\Resources\ProfileResource\Pages\ListProfiles;
@@ -11,6 +12,14 @@ use Modules\User\Models\Profile;
 
 class ProfileResource extends BaseProfileResource
 {
+    /**
+     * @see Modules/User/docs/admin-panel-navigation.md
+     */
+    public static function getNavigationGroup(): UserNavigationGroup
+    {
+        return UserNavigationGroup::People;
+    }
+
     protected static ?string $model = Profile::class;
 
     /**

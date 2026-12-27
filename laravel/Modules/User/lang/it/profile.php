@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Profilo',
+        'label' => 'Profili',
         'plural' => 'Profili',
         'group' => [
             'label' => 'Gestione Utenti',

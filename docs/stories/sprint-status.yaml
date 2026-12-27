@@ -98,6 +98,7 @@ development_status:
   7-8-prontezza-al-rilascio-in-produzione: review
   7-9-audit-completo-e-correzioni: review
   7-10-ui-ux-front-office: review
+  7-11-filament-back-office: review
   epic-7-retrospective: optional
 
 # Note 2026-11-11 (Claude, sessione di completamento):
@@ -124,3 +125,6 @@ development_status:
 
 # Note 2026-12-26 (Claude): story 7-10, redesign UI/UX del front office (#617). Design system "Forno e pomodoro"
 # (laravel/Themes/Meetup/docs/design-system.md), audit con prima/dopo in docs/audit/ui-ux-front-office.md.
+# Note 2026-12-27 (Claude): story 7-11, back office Filament (#617). Niente scritture di lingua navigando, hub /admin,
+# pannelli e pagine nascosti per tenant, menu Utenti in gruppi, area organizzatori con tab, modulo a due colonne,
+# dashboard con trend, notifiche all'organizzatore, marchio. Audit e prima/dopo: docs/audit/ui-ux-back-office.md.

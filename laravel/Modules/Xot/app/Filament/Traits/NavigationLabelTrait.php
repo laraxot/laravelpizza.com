@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Traits;
 
-use Modules\Lang\Actions\SaveTransAction;
 use Modules\Xot\Actions\File\SvgExistsAction;
 
 trait NavigationLabelTrait
@@ -49,19 +48,22 @@ trait NavigationLabelTrait
         return static::transFunc(__FUNCTION__);
     }
 
+    /**
+     * Ordine della voce nel menu: il valore tradotto `<chiave>.navigation.sort` se e' un intero diverso da zero,
+     * altrimenti `null` (Filament ordina allora per gruppo e per ordine di registrazione, sempre uguale).
+     *
+     * Prima, senza traduzione, si salvava nel file di lingua un numero casuale da 1 a 100: il menu cambiava ordine da
+     * un'installazione all'altra e ogni visita al pannello scriveva file nel repository.
+     *
+     * @see Modules/Xot/docs/auto-label-write.md
+     */
     public static function getNavigationSort(): ?int
     {
-        $res = static::transFunc(__FUNCTION__);
+        // resolveTransFuncValue() e non transFunc(): quest'ultimo, a chiave mancante, scriverebbe un'etichetta di comodo.
+        $trans = static::resolveTransFuncValue(static::getKeyTransFunc(__FUNCTION__));
+        $value = is_numeric($trans) ? (int) $trans : 0;
 
-        $value = intval($res);
-
-        if ($value === 0) {
-            $key = static::getKeyTransFunc(__FUNCTION__);
-            $value = rand(1, 100);
-            app(SaveTransAction::class)->execute($key, $value);
-        }
-
-        return $value;
+        return $value === 0 ? null : $value;
     }
 
     public static function getNavigationIcon(): \BackedEnum|string|null

@@ -49,15 +49,17 @@ test('list users page has correct table filters', function (): void {
 });
 
 test('list users page has correct table actions', function (): void {
-    $actions = usersTable()->getTableActions();
+    // Sulla riga la matita, il resto nel menu "⋮" (Modules/User/docs/admin-panel-navigation.md).
+    expect(array_keys(usersTable()->getTableActions()))->toBe(['edit', 'more']);
+    $actions = collect(usersTable()->getTableActions()['more']->getActions())->keyBy(static fn ($action): string => $action->getName())->all();
 
-    expect($actions)->toHaveKeys(['change_password', 'deactivate'])
-        ->and($actions['change_password'])->toBeInstanceOf(ChangePasswordAction::class);
+    expect($actions)->toHaveKeys(['changePassword', 'deactivate'])
+        ->and($actions['changePassword'])->toBeInstanceOf(ChangePasswordAction::class);
 
     $deactivateAction = $actions['deactivate'];
     Assert::assertInstanceOf(Action::class, $deactivateAction);
     expect($deactivateAction->getColor())->toBe('danger')
-        ->and($deactivateAction->getIcon())->toBe('heroicon-o-trash');
+        ->and($deactivateAction->getIcon())->toBe('heroicon-o-no-symbol');
 });
 
 test('list users page has correct header widgets', function (): void {

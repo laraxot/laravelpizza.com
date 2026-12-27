@@ -7,8 +7,10 @@ namespace Coolsam\FilamentModules;
 use Filament\Facades\Filament;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Modules\Xot\Actions\Panel\GetAccessiblePanelsAction;
 use Nwidart\Modules\LaravelModulesServiceProvider;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -44,22 +46,24 @@ class CoolModulesServiceProvider extends PackageServiceProvider
                 $id = Str::of($panel->getId());
                 $panelId = $panel->getId();
 
-                // Controlla se questo panel è già stato processato
-                if (isset(self::$processedPanels[$panelId])) {
+                // Controlla se questo panel è già stato processato. Chiave = istanza, non id: con un'applicazione
+                // ricreata (test, worker Octane) i pannelli sono oggetti nuovi e con l'id restavano senza hook.
+                $panelKey = $panelId.'#'.spl_object_id($panel);
+                if (isset(self::$processedPanels[$panelKey])) {
                     continue;
                 }
 
                 if ($id->contains('::')) {
                     $panel->renderHook(
                         'panels::sidebar.nav.start',
-                        static fn (): HtmlString => new HtmlString("<h2 class='m-2 p-2 font-black text-xl'>".e(self::sidebarTitle($panelId)).'</h2>'),
+                        static fn (): HtmlString => new HtmlString('<p class="fi-xot-sidebar-title" style="margin:0 0 .75rem;padding:0 .5rem;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.7">'.e(self::sidebarTitle($panelId)).'</p>'),
                     )->renderHook(
                         'panels::sidebar.nav.end',
                         static fn (): HtmlString => self::mainPanelLink(),
                     );
 
                     // Marca questo panel come processato
-                    self::$processedPanels[$panelId] = true;
+                    self::$processedPanels[$panelKey] = true;
                 }
             }
         });
@@ -68,22 +72,22 @@ class CoolModulesServiceProvider extends PackageServiceProvider
     }
 
     /**
-     * `roosko::customer` -> "Roosko · Area clienti": il nome del modulo piu' il tipo di pannello tradotto
-     * (`xot::panel.sidebar_types.{tipo}`); senza traduzione resta il titolo ricavato dall'id.
+     * Titolo della sidebar: `<modulo>::panel.sidebar_title` se il modulo lo traduce (es. "Area organizzatori"),
+     * altrimenti il nome del modulo piu' il tipo di pannello tradotto (`roosko::customer` -> "Roosko · Area clienti").
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
      */
     private static function sidebarTitle(string $panelId): string
     {
-        $module = Str::of($panelId)->before('::')->replace('-', ' ')->title()->toString();
-        $type = Str::of($panelId)->after('::')->toString();
-        $key = 'xot::panel.sidebar_types.'.$type;
-        $translated = __($key);
-
-        return $module.' · '.(\is_string($translated) && $translated !== $key ? $translated : Str::of($type)->replace('-', ' ')->title()->toString());
+        return GetAccessiblePanelsAction::panelTitle($panelId);
     }
 
     /**
-     * Link di ritorno al pannello principale `/admin`, solo per chi puo' entrarci: nell'area clienti
-     * (e per chiunque non abbia accesso a `/admin`) il link portava a una pagina vietata. Testo tradotto.
+     * Link di ritorno all'hub `/admin`, solo per chi vede **piu' di un** pannello: per l'organizzatore con un solo
+     * pannello `/admin` lo rimandava subito indietro, un link che non portava da nessuna parte. Reso come una voce
+     * della sidebar di Filament (stesso corpo e rientro delle altre), icona dal set Heroicons.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
      */
     private static function mainPanelLink(): HtmlString
     {
@@ -93,12 +97,15 @@ class CoolModulesServiceProvider extends PackageServiceProvider
             return new HtmlString('');
         }
 
-        $label = e(__('xot::panel.back_to_main_panel'));
-        $url = e($main->getUrl());
+        if (\count(app(GetAccessiblePanelsAction::class)->execute($user)) < 2) {
+            return new HtmlString('');
+        }
 
-        return new HtmlString('<a href="'.$url.'" class="fi-sidebar-item-btn">'
-            .'<svg class="fi-icon fi-size-lg fi-sidebar-item-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">'
-            .'<path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" /></svg>'
-            .$label.'</a>');
+        return new HtmlString(Blade::render(
+            '<ul class="fi-sidebar-group-items" style="margin-top:.5rem"><li class="fi-sidebar-item"><a href="{{ $url }}" class="fi-sidebar-item-btn">'
+            .'<x-filament::icon icon="heroicon-o-squares-2x2" class="fi-sidebar-item-icon fi-size-lg" />'
+            .'<span class="fi-sidebar-item-label">{{ $label }}</span></a></li></ul>',
+            ['url' => $main->getUrl(), 'label' => __('xot::panel.back_to_main_panel')],
+        ));
     }
 }

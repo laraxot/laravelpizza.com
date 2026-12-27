@@ -10,6 +10,9 @@ use Modules\Xot\Datas\MetatagData;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
+ * Colori, logo (chiaro e scuro, `panel_logo*` se impostati), nome e favicon dei pannelli dalla config `metatag` del tenant.
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
  * @see docs/contracts/apply-metatag-to-panel-action.md
  *
  * @contract docs/contracts/apply-metatag-to-panel-action.md
@@ -25,10 +28,10 @@ class ApplyMetatagToPanelAction
 
             return $panel
                 ->colors($metatag->getFilamentColors())
-                ->brandLogo($metatag->getBrandLogo())
+                ->brandLogo($metatag->getPanelBrandLogo())
                 ->brandName($metatag->getBrandName())
-                ->darkModeBrandLogo($metatag->getDarkModeBrandLogo())
-                ->brandLogoHeight($metatag->getBrandLogoHeight())
+                ->darkModeBrandLogo($metatag->getPanelDarkModeBrandLogo())
+                ->brandLogoHeight($metatag->getPanelBrandLogoHeight())
                 ->favicon($metatag->getFavicon());
         } catch (\Exception $e) {
             // Log l'errore ma non bloccare l'applicazione

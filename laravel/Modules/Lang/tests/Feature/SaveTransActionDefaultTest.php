@@ -14,7 +14,7 @@ uses(TestCase::class);
 /*
  * C-05 (DCP-282): l'auto-writer delle chiavi mancanti scriveva nei file di lingua a runtime anche in produzione, perche' il default era
  * "acceso, tranne sotto test". Un file lang riscritto a meta o con la riga appesa dopo `return [];` rompe il PHP e manda in 500 ogni pagina
- * che lo carica. Ora il default e' acceso solo con APP_ENV=local; l'override `lang.save_missing_translations` (true o false) resta e vince.
+ * che lo carica. Ora il default e' acceso solo con APP_ENV=local, mai in produzione ne' sotto test; poi vincono `xot.auto_label.write` e `lang.save_missing_translations`.
  *
  * Il file di destinazione e' sostituito da un percorso temporaneo: nessun test di questo file tocca i file di lingua dell'albero.
  */
@@ -41,6 +41,10 @@ beforeEach(function (): void {
     unset($lang['save_missing_translations']);
     Config::set('lang', $lang);
     Assert::assertFalse(Config::has('lang.save_missing_translations'));
+    // Anche la chiave di Xot che la precede (il tenant del progetto puo' impostarla): qui si prova il default.
+    $xot = (array) Config::get('xot', []);
+    unset($xot['auto_label']);
+    Config::set('xot', $xot);
 });
 
 afterEach(function (): void {
@@ -86,14 +90,34 @@ it('does not write under the test environment by default', function (): void {
     Assert::assertFalse(file_exists($this->target));
 })->group('LANG-SAVETRANS-INV-1');
 
-it('lets the configuration switch it on in production', function (): void {
+it('never writes in production, even when the configuration switches it on', function (): void {
+    // Mai in produzione: un file di lingua riscritto a meta' manda in 500 ogni pagina (Modules/Xot/docs/auto-label-write.md).
     $this->app['env'] = 'production';
     Config::set('lang.save_missing_translations', true);
+    Config::set('xot.auto_label.write', true);
 
     trySavingMissingKey();
 
-    Assert::assertTrue(file_exists($this->target));
+    Assert::assertFalse(file_exists($this->target));
 })->group('LANG-SAVETRANS-INV-3');
+
+it('lets xot.auto_label.write win over the legacy lang key', function (): void {
+    $this->app['env'] = 'local';
+    Config::set('lang.save_missing_translations', true);
+    Config::set('xot.auto_label.write', false);
+
+    trySavingMissingKey();
+
+    Assert::assertFalse(file_exists($this->target));
+})->group('LANG-SAVETRANS-INV-3');
+
+it('never writes under the test environment, even when the configuration switches it on', function (): void {
+    Config::set('xot.auto_label.write', true);
+
+    trySavingMissingKey();
+
+    Assert::assertFalse(file_exists($this->target));
+})->group('LANG-SAVETRANS-INV-1');
 
 it('lets the configuration switch it off in the local environment', function (): void {
     $this->app['env'] = 'local';

@@ -14,4 +14,10 @@ return [
     'disable_frontend_dynamic_route' => false,
     'register_adm_theme' => false,
     'register_pub_theme' => true,
+    // Niente chiavi di traduzione scritte a runtime navigando i pannelli: le etichette mancanti restano quelle
+    // di Filament e il repository non cambia. Per raccogliere le chiavi mancanti in locale: true, poi rimetterlo.
+    // Regola e ordine di precedenza: Modules/Xot/docs/auto-label-write.md
+    'auto_label' => [
+        'write' => false,
+    ],
 ];

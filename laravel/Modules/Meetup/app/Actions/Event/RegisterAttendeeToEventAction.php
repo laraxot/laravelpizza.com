@@ -17,6 +17,9 @@ use Spatie\QueueableAction\QueueableAction;
  * - L'evento viene riletto con `lockForUpdate()` dentro la transazione, così due
  *   iscrizioni concorrenti non possono superare la capienza leggendo un contatore stantio.
  * - Solo eventi pubblicati e non ancora iniziati accettano iscrizioni.
+ * - Dopo l'iscrizione l'organizzatore riceve un avviso alle soglie utili (NotifyOrganizerOfRegistrationAction).
+ *
+ * @see Modules/Meetup/docs/back-office-panels.md
  */
 class RegisterAttendeeToEventAction
 {
@@ -60,6 +63,9 @@ class RegisterAttendeeToEventAction
         });
 
         $event->refresh();
+
+        // Prima iscrizione, evento quasi pieno o pieno: avviso nella campanella dell'organizzatore.
+        app(NotifyOrganizerOfRegistrationAction::class)->execute($event);
 
         return $registration;
     }

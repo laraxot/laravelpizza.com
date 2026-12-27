@@ -105,32 +105,15 @@ class LangServiceProvider extends XotBaseServiceProvider
             // ->translateLabel()
         });
 
+        // Solo testi: etichetta, icona e tooltip tradotti. Niente stile: prima ogni azione senza record diventava
+        // `->button()`, e la vista esplicita scavalcava quella di default che Filament sceglie per il contesto (link nel
+        // menu utente e nei filtri, icona o link nelle righe, pulsante nell'intestazione). "Disconnetti" e "Reimposta"
+        // erano pulsanti pieni del colore primario. Vedi Modules/Lang/docs/filament-auto-labels.md
         Action::configureUsing(function (Action $component) {
             $component = app(AutoLabelAction::class)->execute($component);
             $component = app(AutoLabelAction::class)->execute($component, 'icon');
-            $component = app(AutoLabelAction::class)->execute($component, 'tooltip');
 
-            // if (method_exists($component, 'iconButton')) {
-            //    // $component->iconButton();
-            // }
-            /*
-            dddx([
-            'methods' => get_class_methods($component),
-            'getRecord' => $component->getRecord(),
-            ]);
-            */
-            if (method_exists($component, 'getRecord') && $component->getRecord() === null) {
-                if (method_exists($component, 'button')) {
-                    $component->button();
-                }
-            }
-
-            // if (method_exists($component, 'icon')) {
-            // $component->icon('heroicon-o-plus');
-            // }
-
-            // ->translateLabel()
-            return $component;
+            return app(AutoLabelAction::class)->execute($component, 'tooltip');
         });
 
         // Method Filament\Widgets\StatsOverviewWidget\Stat::configureUsing does not exist.

@@ -28,7 +28,7 @@ lingue. Decisioni: [ADR 0003](adr/0003-filament-labels-are-autoconfigured-by-lan
 | `Section` | solo `heading` (in Filament 5 la `label` si disegna sopra il riquadro: il titolo comparirebbe due volte) |
 | `BaseFilter`, `Step` | `label` |
 | `Column` | `label`, poi `wrapHeader()->verticallyAlignStart()->grow()` |
-| `Action` | `label`, `icon`, `tooltip`; senza record diventa `button()` |
+| `Action` | `label`, `icon`, `tooltip`; nessuno stile (dal 2026-12-26 non forza più `button()`: la vista la sceglie Filament secondo il contesto) |
 | `Select` | `placeholder` da `filament-forms::components.select.placeholder` |
 
 `registerTranslator()` (sostituzione del `translator` con `TranslatorAdapter`) esiste ma la chiamata in `boot()` e' commentata: di default Laravel usa il suo
@@ -61,7 +61,9 @@ File: `Modules/<Modulo>/lang/<locale>/<classe_snake>.php`; formato completo dell
 ## Chiave mancante e testi ausiliari
 
 - Se la traduzione di `label` non esiste, `AutoLabelAction` chiede a `SaveTransAction::execute()` di scrivere la chiave con il nome del campo come valore;
-  la scrittura avviene solo in ambiente `local` (o con `lang.save_missing_translations = true`): [ADR 0007](adr/0007-missing-translations-written-only-in-local.md).
+  la scrittura avviene solo se `ShouldWriteMissingTranslationsAction` (Xot) lo permette: mai in produzione né sotto test, poi `xot.auto_label.write`,
+  poi `lang.save_missing_translations`, altrimenti solo in `local` ([ADR 0007](adr/0007-missing-translations-written-only-in-local.md),
+  [Xot: auto-label-write](../../Xot/docs/auto-label-write.md)).
 - **Mai** si scrivono automaticamente `placeholder`, `helper_text`, `description`, `tooltip`: il «valore di comodo» era il nome del campo e finiva a schermo.
   Un testo ausiliare vuoto, o uguale al nome del campo, non viene applicato.
 - I segnaposto gia' finiti nei file si tolgono con `php artisan lang:clean-placeholders [Modulo...] [--dry-run]` (`CleanPlaceholderTranslationsAction`).

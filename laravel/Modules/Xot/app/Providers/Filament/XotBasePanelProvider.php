@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Providers\Filament;
 
 use Filament\Auth\Pages\Login;
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -24,9 +25,15 @@ use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Webmozart\Assert\Assert;
 
+/**
+ * Provider di base dei pannelli dei moduli (`{modulo}::admin`).
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
+ */
 abstract class XotBasePanelProvider extends PanelProvider
 {
     protected string $module;
@@ -76,6 +83,49 @@ abstract class XotBasePanelProvider extends PanelProvider
      */
     protected bool $hasTenancy = false;
 
+    /**
+     * Avviso del browser se si lascia una pagina con un form modificato e non salvato
+     * (https://filamentphp.com/docs/5.x/panel-configuration#unsaved-changes-alerts). Acceso di default: non cambia
+     * nessun comportamento, evita solo di perdere modifiche.
+     */
+    protected bool $unsavedChangesAlerts = true;
+
+    /**
+     * Navigazione SPA (Livewire `wire:navigate`). Null = la decide il tenant (`xra.panels_spa`, default false), cosi' un
+     * progetto la attiva per tutti i suoi pannelli senza toccare i provider; un provider puo' forzarla.
+     */
+    protected ?bool $spa = null;
+
+    /**
+     * Campanella delle notifiche database di Filament (tabella `notifications`), con polling. Opt-in per pannello:
+     * il modulo Notify ha un suo trigger globale (`xra.disable_database_notifications`) e i due non vanno accesi insieme.
+     */
+    protected bool $databaseNotifications = false;
+
+    /**
+     * Il pannello non si registra se il tenant lo elenca in `xra.disabled_panels`: il modulo resta installato, ma niente
+     * rotte, voce nell'hub o link. L'id si calcola senza costruire il pannello (stessa regola di `panel()`).
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    #[\Override]
+    public function register(): void
+    {
+        if (\in_array($this->getPanelId(), XotData::make()->disabled_panels, true)) {
+            return;
+        }
+
+        Filament::registerPanel(fn (): Panel => $this->panel(XotPanel::make()));
+    }
+
+    public function getPanelId(): string
+    {
+        return $this->panelId ?? Str::lower($this->module).'::admin';
+    }
+
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public function panel(Panel $panel): Panel
     {
         $moduleNamespace = $this->getModuleNamespace();
@@ -101,7 +151,9 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->globalSearch($this->globalSearch)
             ->readOnlyRelationManagersOnResourceViewPagesByDefault(false)
             ->navigation($this->navigation)
-            ->id($this->panelId ?? $moduleLow.'::admin')
+            ->id($this->getPanelId())
+            ->unsavedChangesAlerts($this->unsavedChangesAlerts)
+            ->spa($this->spa ?? XotData::make()->panels_spa)
             ->path($this->panelPath ?? $moduleLow.'/admin')
             ->middleware([
                 EncryptCookies::class,
@@ -151,6 +203,10 @@ abstract class XotBasePanelProvider extends PanelProvider
                 fn (): string => app(GetSidebarStateScriptAction::class)->execute(),
             );
 
+        if ($this->databaseNotifications) {
+            $panel->databaseNotifications()->databaseNotificationsPollingInterval('30s');
+        }
+
         if ($this->hasTenancy) {
             $panel->tenant(XotData::make()->getTenantClass(), slugAttribute: 'slug');
         }
@@ -168,6 +224,12 @@ abstract class XotBasePanelProvider extends PanelProvider
                 ->discoverPages($path.'/Pages', $namespace.'\\Pages')
                 ->discoverWidgets($path.'/Widgets', $namespace.'\\Widgets')
                 ->discoverClusters($path.'/Clusters', $namespace.'\\Clusters');
+        }
+
+        // Pagine di prova e integrazioni di altri progetti tolte per questo tenant (xra.hidden_panel_components).
+        $hidden = XotData::make()->hidden_panel_components[$this->getPanelId()] ?? [];
+        if ($hidden !== [] && $panel instanceof XotPanel) {
+            $panel->hiddenComponents($hidden);
         }
 
         return $panel;

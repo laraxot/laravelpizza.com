@@ -5,17 +5,21 @@ declare(strict_types=1);
 namespace Modules\Meetup\Filament\Resources\EventResource\Tables;
 
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\FiltersLayout;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Meetup\Enums\EventAttendanceMode;
-use Modules\Meetup\Enums\EventStatus;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Modules\Meetup\Filament\Resources\EventResource;
 use Modules\Meetup\Filament\TableFilters\EventStartDateFilter;
 use Modules\Meetup\Models\Event;
@@ -23,6 +27,11 @@ use Modules\UI\Filament\Actions\Table\TableLayoutToggleTableAction;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Override;
 
+/**
+ * Tabella eventi del pannello organizzatori.
+ *
+ * @see Modules/Meetup/docs/back-office-panels.md
+ */
 class EventsTable extends XotBaseResourceTable
 {
     /**
@@ -47,10 +56,12 @@ class EventsTable extends XotBaseResourceTable
             'location' => TextColumn::make('location')->placeholder('—')
                 ->searchable()
                 ->limit(30)
-                ->toggleable(),
+                ->toggleable()
+                ->visibleFrom('md'),
             'venue.name' => TextColumn::make('venue.name')->placeholder('—')
                 ->searchable()
-                ->toggleable(),
+                ->toggleable()
+                ->visibleFrom('lg'),
             'status' => TextColumn::make('status')->placeholder('—')
                 ->badge()
                 ->formatStateUsing(static fn (string $state): string => (string) __('meetup::event_form.fields.status.options.'.$state))
@@ -86,9 +97,13 @@ class EventsTable extends XotBaseResourceTable
     }
 
     /**
-     * Get the table filters.
+     * Filtri in un menu a tendina (FiltersLayout::Dropdown): prima sette campi sempre aperti spingevano il primo evento a
+     * circa 1.700 px su un telefono. "In arrivo / Bozze / Passati" sono tab (ListEvents::getTabs()); stato schema.org e
+     * modalita' sono colonne attivabili.
      *
      * @return array<string, Filter|SelectFilter|TernaryFilter>
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
      */
     #[Override]
     public function getTableFilters(): array
@@ -106,28 +121,7 @@ class EventsTable extends XotBaseResourceTable
                 ])
                 ->multiple(),
 
-            'timing' => SelectFilter::make('timing')
-                ->label((string) __('meetup::event.event.filters.timing.label'))
-                ->options([
-                    'upcoming' => __('meetup::event.event.filters.timing.upcoming'),
-                    'past' => __('meetup::event.event.filters.timing.past'),
-                ])
-                ->query(static fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
-                    'upcoming' => $query->where('start_date', '>=', now()),
-                    'past' => $query->where('start_date', '<', now()),
-                    default => $query,
-                }),
-
             'start_date' => EventStartDateFilter::make(),
-
-            'event_status' => SelectFilter::make('event_status')
-                ->label((string) __('meetup::event.event.filters.event_status.label'))
-                ->options(EventStatus::class)
-                ->multiple(),
-
-            'event_attendance_mode' => SelectFilter::make('event_attendance_mode')
-                ->label((string) __('meetup::event.event.filters.attendance_mode.label'))
-                ->options(EventAttendanceMode::class),
 
             'has_capacity' => TernaryFilter::make('has_capacity')
                 ->label((string) __('meetup::event.event.filters.has_capacity.label'))
@@ -141,17 +135,74 @@ class EventsTable extends XotBaseResourceTable
     }
 
     /**
-     * Modifica ed eliminazione dalla riga: l'eliminazione passa da DeleteEventAction (conferma con il numero di iscritti).
+     * @see Modules/Meetup/docs/back-office-panels.md
+     */
+    #[Override]
+    protected function getTableFiltersLayout(): FiltersLayout
+    {
+        return FiltersLayout::Dropdown;
+    }
+
+    /**
+     * Azioni dopo le colonne (standard Filament): ogni riga comincia con il titolo, non con matita e cestino.
      *
-     * @return array<string, Action>
+     * @see Modules/Meetup/docs/back-office-panels.md
+     */
+    #[Override]
+    protected function getTableRecordActionsPosition(): RecordActionsPosition
+    {
+        return RecordActionsPosition::AfterColumns;
+    }
+
+    /**
+     * Stato vuoto con un'azione: "Nessun evento" e il pulsante per crearne uno (prima un generico "Nessun risultato").
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
+     */
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateIcon('heroicon-o-calendar-days')
+            ->emptyStateHeading((string) __('meetup::event.empty_state.heading'))
+            ->emptyStateDescription((string) __('meetup::event.empty_state.description'));
+    }
+
+    /**
+     * @return array<string, CreateAction>
+     */
+    #[Override]
+    protected function getTableEmptyStateActions(): array
+    {
+        return [
+            'create' => CreateAction::make()
+                ->label((string) __('meetup::event.actions.create.label'))
+                ->icon('heroicon-o-plus')
+                ->url(static fn (): string => EventResource::getUrl('create')),
+        ];
+    }
+
+    /**
+     * Sulla riga la matita grigia; "Vedi sul sito" ed "Elimina" nel menu "⋮" (prima il cestino rosso stava accanto alla
+     * matita). L'eliminazione passa da DeleteEventAction (conferma con il numero di iscritti).
+     *
+     * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/Meetup/docs/back-office-panels.md
      */
     #[Override]
     public function getTableActions(): array
     {
-        return [
+        return static::groupSecondaryRecordActions([
             'edit' => EditAction::make()->iconButton(),
-            'delete' => EventResource::configureDeleteAction(DeleteAction::make())->iconButton(),
-        ];
+            'view_public' => Action::make('view_public')
+                ->label((string) __('meetup::event.admin_actions.view_public.label'))
+                ->icon('heroicon-o-arrow-top-right-on-square')
+                ->url(static fn (Event $record): string => LaravelLocalization::localizeUrl('/events/'.$record->slug))
+                ->openUrlInNewTab()
+                ->visible(static fn (Event $record): bool => $record->status === 'published'),
+            'delete' => EventResource::configureDeleteAction(DeleteAction::make()),
+        ]);
     }
 
     /**

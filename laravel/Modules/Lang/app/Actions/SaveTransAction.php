@@ -6,10 +6,10 @@ namespace Modules\Lang\Actions;
 
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Arr\SaveArrayAction;
+use Modules\Xot\Actions\Trans\ShouldWriteMissingTranslationsAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -17,6 +17,7 @@ use Spatie\QueueableAction\QueueableAction;
  * permette), `persist()` per il salvataggio voluto dal pannello di traduzione.
  *
  * @see Modules/Lang/docs/translation-files.md
+ * @see Modules/Xot/docs/auto-label-write.md
  *
  * @contract docs/contracts/save-trans-action.md
  */
@@ -29,17 +30,12 @@ class SaveTransAction
      */
     public function execute(string $key, int|string|array|Htmlable|null $data): void
     {
-        // Scrivere la chiave mancante aiuta chi sviluppa e rovina i test: la suite
-        // passa su migliaia di etichette e riscriverebbe i file di lingua dell'albero
-        // di lavoro, lasciando in `git status` modifiche che nessuno ha fatto a mano.
-        //
-        // Il default e' "acceso solo in ambiente locale" (C-05, DCP-282): in produzione un file
-        // di lingua riscritto a runtime puo' restare a meta o con la riga appesa dopo `return [];`,
-        // e un file con errore di sintassi manda in 500 ogni pagina che lo carica. Sotto test
-        // l'ambiente e' `testing`, quindi resta spento. L'override `lang.save_missing_translations`
-        // (true o false) vince sempre; la config del modulo non e' caricata con questo nome, quindi
-        // un default preso solo da li' sarebbe rimasto acceso proprio dove serve spento.
-        if (Config::get('lang.save_missing_translations', app()->isLocal()) !== true) {
+        // Scrivere la chiave mancante aiuta chi sviluppa e rovina i test e la produzione: la suite
+        // riscriverebbe i file di lingua dell'albero di lavoro, e in produzione un file riscritto a meta'
+        // manda in 500 ogni pagina che lo carica (C-05, DCP-282). La decisione sta in un solo punto,
+        // ShouldWriteMissingTranslationsAction (Xot): mai in produzione, mai sotto test, poi
+        // `xot.auto_label.write`, poi la chiave storica `lang.save_missing_translations`, altrimenti solo in `local`.
+        if (! app(ShouldWriteMissingTranslationsAction::class)->execute()) {
             return;
         }
 

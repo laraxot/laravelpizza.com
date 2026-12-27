@@ -20,4 +20,22 @@ return [
     'disable_frontend_dynamic_route' => false,
     'register_adm_theme' => false,
     'register_pub_theme' => true,
+    // Back office (Modules/Xot/docs/panels-per-tenant.md). Pannelli di moduli che LaravelPizza non usa: il modulo resta
+    // installato (codice condiviso), ma niente pannello vuoto nell'hub.
+    'disabled_panels' => ['ai::admin', 'rating::admin', 'seo::admin', 'tenant::admin', 'ui::admin'],
+    // Pagine di prova e integrazioni di altri progetti tolte dai pannelli che restano.
+    'hidden_panel_components' => [
+        'geo::admin' => ['*Map*', '*MapTable*', 'LatLng*', 'GeoMapWidget', 'LocationWidget'],
+        'notify::admin' => ['Test', 'TestSmtpPage', 'Send*', 'SlackNotification*'],
+        'media::admin' => ['Test', 'AwsTest', 'S3Test'],
+        'xot::admin' => ['Test', 'TestWidget'],
+        'user::admin' => [
+            'Oauth*', 'Client*', 'PersonalAccessToken*', 'Passport*', 'Socialite*', 'SocialProvider*', 'SsoProvider*',
+            'Team*', 'Tenant*', 'Feature*', 'PasswordReset*',
+        ],
+    ],
+    // Ordine dell'hub /admin: prima l'area organizzatori, poi utenti e contenuti.
+    'admin_hub' => ['meetup::admin', 'user::admin', 'cms::admin', 'notify::admin', 'activity::admin'],
+    // Cambio pagina senza ricaricare in tutti i pannelli dei moduli.
+    'panels_spa' => true,
 ];

@@ -54,8 +54,24 @@ return [
         ],
     ],
     'stats' => [
-        'total' => ['label' => 'Eventi totali', 'description' => 'Da sempre'],
-        'upcoming' => ['label' => 'Eventi in arrivo', 'description' => 'Programmati nel futuro'],
-        'published' => ['label' => 'Eventi pubblicati', 'description' => 'Visibili sul sito'],
+        'registrations' => [
+            'label' => 'Iscrizioni negli ultimi 30 giorni',
+            'more' => ':count in più dei 30 giorni prima',
+            'less' => ':count in meno dei 30 giorni prima',
+        ],
+        'free_seats' => [
+            'label' => 'Posti liberi nei prossimi eventi',
+            'description' => '{0} Nessun evento pubblicato in arrivo|{1} In :count evento pubblicato|[2,*] In :count eventi pubblicati',
+        ],
+        'next_event' => [
+            'label' => 'Prossimo evento',
+            'none' => 'Nessuno',
+            'create' => 'Crea il prossimo meetup',
+        ],
+        'drafts' => [
+            'label' => 'Bozze',
+            'pending' => 'Da completare e pubblicare',
+            'none' => 'Tutto pubblicato',
+        ],
     ],
 ];

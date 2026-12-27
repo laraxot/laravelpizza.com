@@ -9,6 +9,10 @@ return [
         'admin' => 'Amministrazione',
         'customer' => 'Area clienti',
     ],
+    'hub' => [
+        'heading' => 'Pannelli di amministrazione',
+        'empty' => 'Non hai accesso a nessun pannello.',
+    ],
     'description' => 'Gestione del pannello di amministrazione',
     'navigation' => [
         'dashboard' => 'Dashboard',
@@ -128,5 +132,11 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+    ],
+    // Scheda del pannello nell'hub di /admin (Modules/Xot/docs/panels-per-tenant.md).
+    'hub_card' => [
+        'title' => 'Sistema',
+        'description' => 'Moduli, ambiente, cache, log e stato del server.',
+        'icon' => 'heroicon-o-wrench-screwdriver',
     ],
 ];

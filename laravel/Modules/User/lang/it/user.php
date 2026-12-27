@@ -11,7 +11,7 @@ return [
             'description' => 'Gestione degli utenti e dei loro permessi',
         ],
         'label' => 'Utenti',
-        'sort' => 26,
+        'sort' => 25,
         'icon' => 'ui-user-main',
     ],
     'fields' => [

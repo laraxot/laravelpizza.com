@@ -133,7 +133,6 @@ describe('Lang coverage gaps closeout', function (): void {
 
     test('SaveTransAction catch and non-array require paths', function (): void {
         TestCase::bindRealSaveTransAction();
-        config(['lang.save_missing_translations' => true]);
         $file = sys_get_temp_dir().'/save_trans_'.uniqid().'.php';
         file_put_contents($file, '<?php throw new Exception("x");');
 
@@ -143,11 +142,11 @@ describe('Lang coverage gaps closeout', function (): void {
 
         // File illeggibile (throw a runtime): l'action riporta ed esce senza
         // riscrivere, per non sostituire il file con la sola chiave nuova.
-        app(SaveTransAction::class)->execute('lang::x.y', 'v');
+        app(SaveTransAction::class)->persist('lang::x.y', 'v');
         Assert::assertSame('<?php throw new Exception("x");', file_get_contents($file));
 
         file_put_contents($file, "<?php\nreturn 'scalar';\n");
-        app(SaveTransAction::class)->execute('lang::x.y', 'v');
+        app(SaveTransAction::class)->persist('lang::x.y', 'v');
         /** @var array<string, mixed> $loaded */
         $loaded = require $file;
         Assert::assertSame('v', $loaded['y']);

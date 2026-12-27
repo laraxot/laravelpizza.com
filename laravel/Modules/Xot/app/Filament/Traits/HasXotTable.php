@@ -398,6 +398,44 @@ trait HasXotTable
     }
 
     /**
+     * Le azioni di riga in vista (di norma solo `edit`, come icona) e tutte le altre in un menu "⋮": meno icone per riga,
+     * bersagli piu' grandi, l'azione distruttiva non sta piu' accanto alla matita. Le azioni raggruppate tornano alla vista
+     * di voce di menu (etichetta e icona) anche se erano `iconButton()`.
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     * @param  list<string>  $primary  chiavi delle azioni che restano visibili sulla riga
+     * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public static function groupSecondaryRecordActions(array $actions, array $primary = ['edit']): array
+    {
+        $visible = array_map(
+            // Matita grigia: sulla riga il colore primario segnala solo cio' che va fatto, non ogni comando.
+            static fn (Action|ActionGroup $action): Action|ActionGroup => $action instanceof Action ? $action->color('gray') : $action,
+            array_intersect_key($actions, array_flip($primary)),
+        );
+        $grouped = [];
+        foreach (array_diff_key($actions, $visible) as $action) {
+            $grouped[] = $action instanceof Action ? $action->grouped() : $action;
+        }
+
+        if ($grouped === []) {
+            return $visible;
+        }
+
+        return [
+            ...$visible,
+            'more' => ActionGroup::make($grouped)
+                ->icon('heroicon-m-ellipsis-vertical')
+                ->label((string) __('xot::actions.more'))
+                ->tooltip((string) __('xot::actions.more'))
+                ->color('gray')
+                ->iconButton(),
+        ];
+    }
+
+    /**
      * Azione di riga con `return_to`: dalla pagina view/edit si torna all'elenco sulla stessa riga
      * (`#record-N`, vedi IDColumn). L'URL di destinazione e' quello che Filament assegnerebbe
      * comunque; dove non ce n'e' uno (modale, widget) resta `null`.

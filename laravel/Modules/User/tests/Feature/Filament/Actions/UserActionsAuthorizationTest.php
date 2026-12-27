@@ -55,7 +55,8 @@ test('verify_email chiede update sul record', function (): void {
 });
 
 test('deactivate chiede delete sul record e una conferma', function (): void {
-    $deactivate = app(UsersTable::class)->getTableActions()['deactivate'];
+    // Nel menu "⋮" delle azioni di riga (Modules/User/docs/admin-panel-navigation.md).
+    $deactivate = collect(app(UsersTable::class)->getTableActions()['more']->getActions())->keyBy(static fn ($action): string => $action->getName())->all()['deactivate'];
 
     Assert::assertInstanceOf(Action::class, $deactivate);
     expect(userActionsAuthorizationOf($deactivate))->toMatchArray(['type' => 'all', 'abilities' => ['delete']])

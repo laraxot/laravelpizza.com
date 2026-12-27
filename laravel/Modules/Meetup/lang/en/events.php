@@ -6,7 +6,7 @@ return [
     'navigation' => [
         'label' => 'Events',
         'plural_label' => 'Events',
-        'group' => 'Meetups',
+        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
         'icon' => 'heroicon-o-calendar',
         'sort' => 11,
     ],

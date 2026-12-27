@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'label' => 'Events',
-        'group' => 'Meetups',
+        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
         'icon' => 'heroicon-o-calendar',
         'sort' => 11,
     ],
@@ -160,4 +160,25 @@ return [
     ],
     'create_title' => 'New event',
     'edit_title' => 'Edit event',
+    // Back office (story 7-11): tab della lista, azioni della modifica, stato vuoto.
+    'tabs' => [
+        'upcoming' => 'Upcoming',
+        'drafts' => 'Drafts',
+        'past' => 'Past',
+        'all' => 'All',
+        'details' => 'Details',
+    ],
+    'admin_actions' => [
+        'view_public' => ['label' => 'View on site'],
+        'replicate' => [
+            'label' => 'Duplicate',
+            'modal_heading' => 'Duplicate this event?',
+            'modal_description' => 'The copy starts as a draft with no attendees and the same speakers and sponsors: update date and details before publishing it.',
+            'title_prefix' => 'Copy of',
+        ],
+    ],
+    'empty_state' => [
+        'heading' => 'No events here',
+        'description' => 'Create the next meetup: title, date, venue and seats are enough to get started.',
+    ],
 ];

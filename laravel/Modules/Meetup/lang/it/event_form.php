@@ -5,6 +5,21 @@ declare(strict_types=1);
 // Etichette del form evento (EventResource/Schemas/EventForm): stessi testi di event.php.
 return [
     'sections' => [
+        'details' => [
+            'heading' => 'Contenuto',
+        ],
+        'people' => [
+            'heading' => 'Relatori e sponsor',
+        ],
+        'when' => [
+            'heading' => 'Quando',
+        ],
+        'where' => [
+            'heading' => 'Dove',
+        ],
+        'publish' => [
+            'heading' => 'Stato e posti',
+        ],
         'Event Details' => [
             'label' => 'Dettagli dell\'evento',
             'heading' => 'Dettagli dell\'evento',
@@ -15,6 +30,34 @@ return [
         ],
     ],
     'fields' => [
+        'event_attendance_mode' => [
+            'label' => 'Modalità',
+            'placeholder' => '',
+            'helper_text' => 'In presenza, online o mista: decide quali campi servono.',
+            'description' => '',
+            'tooltip' => '',
+        ],
+        'url' => [
+            'label' => 'Link per partecipare online',
+            'placeholder' => '',
+            'helper_text' => 'Indirizzo della diretta o della stanza virtuale. Obbligatorio per un evento online.',
+            'description' => '',
+            'tooltip' => '',
+        ],
+        'event_status' => [
+            'label' => 'Stato dell\'evento',
+            'placeholder' => '',
+            'helper_text' => 'Per i motori di ricerca: programmato, rinviato, spostato online, annullato.',
+            'description' => '',
+            'tooltip' => '',
+        ],
+        'in_language' => [
+            'label' => 'Lingua',
+            'placeholder' => '',
+            'helper_text' => 'Lingua in cui si svolge l\'evento.',
+            'description' => '',
+            'tooltip' => '',
+        ],
         'location_id' => [
             'label' => 'Sede',
             'placeholder' => '',
@@ -67,7 +110,7 @@ return [
         'location' => [
             'label' => 'Città o luogo',
             'placeholder' => 'Es. Milano',
-            'helper_text' => 'Mostrato nella scheda dell\'evento.',
+            'helper_text' => 'Mostrato nella scheda dell\'evento; obbligatorio se non scegli una sede salvata.',
             'description' => '',
             'tooltip' => '',
         ],

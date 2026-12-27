@@ -35,14 +35,17 @@ abstract class BaseUsersTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/User/docs/admin-panel-navigation.md
      */
     public function getTableColumns(): array
     {
         return [
             'name' => TextColumn::make('name')->searchable()->sortable(),
             'email' => TextColumn::make('email')->searchable()->sortable()->copyable(),
-            'first_name' => TextColumn::make('first_name')->searchable()->sortable(),
-            'last_name' => TextColumn::make('last_name')->searchable()->sortable(),
+            // Nome e cognome sono gia' in `name`: colonne attivabili, nascoste di default (tabella senza scroll a 1440 px).
+            'first_name' => TextColumn::make('first_name')->searchable()->sortable()->toggleable(isToggledHiddenByDefault: true),
+            'last_name' => TextColumn::make('last_name')->searchable()->sortable()->toggleable(isToggledHiddenByDefault: true),
             'is_active' => IconColumn::make('is_active')->boolean()->sortable(),
             'email_verified_at' => TextColumn::make('email_verified_at')->dateTime()->sortable()->placeholder('—'),
             'is_otp' => IconColumn::make('is_otp')->boolean()->sortable()->toggleable(isToggledHiddenByDefault: true),
@@ -52,7 +55,7 @@ abstract class BaseUsersTable extends XotBaseResourceTable
             'state' => TextColumn::make('state')->searchable()->toggleable(isToggledHiddenByDefault: true),
             'password_expires_at' => TextColumn::make('password_expires_at')->dateTime()->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->sortable()->copyable()->toggleable(isToggledHiddenByDefault: true),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->placeholder('—'),
+            'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->placeholder('—')->toggleable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
         ];
     }

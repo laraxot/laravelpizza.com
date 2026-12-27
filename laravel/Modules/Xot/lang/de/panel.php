@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 return [
     'title' => 'Pannello di Amministrazione',
+    'hub' => [
+        'heading' => 'Verwaltungsbereiche',
+        'empty' => 'Sie haben keinen Zugriff auf einen Bereich.',
+    ],
     'description' => 'Gestione del pannello di amministrazione',
     'navigation' => [
         'dashboard' => 'Dashboard',
@@ -104,4 +108,10 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    // Scheda del pannello nell'hub di /admin (Modules/Xot/docs/panels-per-tenant.md).
+    'hub_card' => [
+        'title' => 'System',
+        'description' => 'Module, Umgebung, Cache, Logs und Serverzustand.',
+        'icon' => 'heroicon-o-wrench-screwdriver',
+    ],
 ];

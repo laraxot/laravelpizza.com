@@ -177,4 +177,25 @@ return [
             'description' => 'Wird angezeigt, wenn der Ort noch nicht feststeht',
         ],
     ],
+    // Back office (story 7-11): tab della lista, azioni della modifica, stato vuoto.
+    'tabs' => [
+        'upcoming' => 'Demnächst',
+        'drafts' => 'Entwürfe',
+        'past' => 'Vergangen',
+        'all' => 'Alle',
+        'details' => 'Details',
+    ],
+    'admin_actions' => [
+        'view_public' => ['label' => 'Auf der Website ansehen'],
+        'replicate' => [
+            'label' => 'Duplizieren',
+            'modal_heading' => 'Event duplizieren?',
+            'modal_description' => 'Die Kopie startet als Entwurf ohne Teilnehmer, mit denselben Referenten und Sponsoren.',
+            'title_prefix' => 'Kopie von',
+        ],
+    ],
+    'empty_state' => [
+        'heading' => 'Keine Events',
+        'description' => 'Erstelle das nächste Meetup.',
+    ],
 ];

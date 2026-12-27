@@ -40,8 +40,10 @@ describe('User Resource', function (): void {
     });
 
     test('has navigation configuration', function (): void {
+        // Il badge c'e' solo con almeno un record (Modules/Xot/docs/panels-per-tenant.md), ed e' grigio.
         $navigationBadge = UserResource::getNavigationBadge();
-        Assert::assertNotNull($navigationBadge);
+        Assert::assertTrue($navigationBadge === null || is_numeric(str_replace([',', '.'], '', $navigationBadge)));
+        Assert::assertSame('gray', UserResource::getNavigationBadgeColor());
     });
 
     test('can get navigation items', function (): void {

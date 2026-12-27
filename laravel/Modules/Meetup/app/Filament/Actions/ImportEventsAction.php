@@ -28,6 +28,6 @@ class ImportEventsAction extends Action
                     ->send();
             })
             ->requiresConfirmation()
-            ->color('info');
+            ->color('gray');
     }
 }

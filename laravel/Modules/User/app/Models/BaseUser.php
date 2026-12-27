@@ -36,6 +36,7 @@ use Modules\User\Models\Traits\HasTeams;
 use Modules\Xot\Actions\Model\ModelHasColumnAction;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Models\Traits as XotTraits;
 use Modules\Xot\Models\Traits\HasXotFactory;
 use Parental\HasChildren;
@@ -285,6 +286,9 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
         $this->assignRole($role);
     }
 
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public function canAccessPanel(Panel $panel): bool
     {
         // P0: niente bypass cieco su panel `access`.
@@ -293,9 +297,10 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             return false;
         }
 
-        // Admin e super admin entrano solo nel pannello di amministrazione del ristorante (`restaurant::admin`): il pannello principale `admin`
-        // li rimanderebbe alla home del sito. Comanda, cassa, cucina, banco e HACCP restano dei rispettivi ruoli.
-        if ($panel->getId() === 'restaurant::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
+        // Il ruolo generico `admin` entra nel pannello del modulo principale del tenant (`xra.main_module`, es.
+        // `restaurant::admin`): prima l'id del pannello di un progetto era scritto qui, in un modulo condiviso.
+        // Gli altri pannelli del modulo (comanda, cassa, cucina...) restano dei rispettivi ruoli.
+        if ($panel->getId() === Str::lower(XotData::make()->main_module).'::admin' && $this->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
 
@@ -320,7 +325,8 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, HasAuth
             return $this->hasRole(Str::contains($role, '::') ? [$role, $operatorRole] : $role);
         }
 
-        if ($this->hasAnyRole(['super-admin', 'admin', 'restaurant::admin'])) {
+        // Un ruolo `{modulo}::admin` (anche quello del modulo principale) entra comunque dal ramo isModuleAdmin() sotto.
+        if ($this->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
 
