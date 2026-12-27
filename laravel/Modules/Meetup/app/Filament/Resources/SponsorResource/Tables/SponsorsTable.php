@@ -5,50 +5,81 @@ declare(strict_types=1);
 namespace Modules\Meetup\Filament\Resources\SponsorResource\Tables;
 
 use Filament\Tables\Columns\Column;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
-use Modules\UI\Filament\Actions\Table\TableLayoutToggleTableAction;
-use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\SelectFilter;
+use Illuminate\Support\Str;
+use Modules\Meetup\Filament\Resources\SponsorResource\Schemas\SponsorForm;
+use Modules\Meetup\Filament\Tables\EventCatalogTable;
+use Modules\Meetup\Models\Sponsor;
 use Override;
 
-class SponsorsTable extends XotBaseResourceTable
+/**
+ * Sponsor: logo, nome con il sito sotto, livello colorato, ordine, eventi.
+ *
+ * @see Modules/Meetup/docs/back-office-catalog.md
+ */
+class SponsorsTable extends EventCatalogTable
 {
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Meetup/docs/back-office-catalog.md
      */
     #[Override]
     public function getTableColumns(): array
     {
         return [
-            'name' => TextColumn::make('name')->placeholder('—')->searchable()->sortable(),
+            'logo' => ImageColumn::make('logo')
+                ->disk('public')
+                ->imageHeight(32)
+                ->defaultImageUrl(asset('assets/meetup/img/placeholder-logo.svg'))
+                ->grow(false),
+            'name' => TextColumn::make('name')
+                ->searchable()
+                ->sortable()
+                ->weight('medium')
+                ->description(static fn (Sponsor $record): string => Str::of((string) $record->website)->after('://')->replaceStart('www.', '')->rtrim('/')->toString()),
             'level' => TextColumn::make('level')->placeholder('—')
                 ->badge()
-                ->formatStateUsing(static fn (?string $state): string => $state === null ? '' : (string) __('meetup::sponsor_form.fields.level.options.'.$state)),
-            'website' => TextColumn::make('website')->placeholder('—')->toggleable(),
-            'order' => TextColumn::make('order')->placeholder('—')->numeric()->sortable(),
-            'events_count' => TextColumn::make('events_count')->placeholder('—')->counts('events')->sortable(),
+                ->formatStateUsing(static fn (string $state): string => SponsorForm::levelOptions()[$state] ?? $state)
+                ->color(static fn (string $state): string => match ($state) {
+                    'platinum' => 'info',
+                    'gold' => 'warning',
+                    'silver', 'bronze' => 'gray',
+                    default => 'success',
+                }),
+            'order' => TextColumn::make('order')->placeholder('—')
+                ->numeric()
+                ->sortable()
+                ->toggleable(isToggledHiddenByDefault: true),
+            'events_count' => TextColumn::make('events_count')
+                ->counts('events')
+                ->sortable()
+                ->alignEnd(),
         ];
-    }
-
-    public function getDefaultTableSortColumn(): ?string
-    {
-        return 'name';
-    }
-
-    public function getDefaultTableSortDirection(): ?string
-    {
-        return 'asc';
     }
 
     /**
-     * Il pulsante "Nuovo" e' gia' nell'intestazione della pagina: qui resta solo il cambio vista (tabella o schede).
+     * @return array<string, BaseFilter>
      *
-     * @return array<string, TableLayoutToggleTableAction>
+     * @see Modules/Meetup/docs/back-office-catalog.md
      */
     #[Override]
-    public function getTableHeaderActions(): array
+    public function getTableFilters(): array
     {
         return [
-            'layout' => TableLayoutToggleTableAction::make('layout'),
+            'level' => SelectFilter::make('level')->options(SponsorForm::levelOptions())->multiple(),
+            'in_use' => $this->inUseFilter(),
         ];
+    }
+
+    /**
+     * @see Modules/Meetup/docs/back-office-catalog.md
+     */
+    protected function getEmptyStateIcon(): string
+    {
+        return 'heroicon-o-building-storefront';
     }
 }

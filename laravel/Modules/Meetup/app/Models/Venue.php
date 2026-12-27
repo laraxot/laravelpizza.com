@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\Geo\Models\Traits\GeoTrait;
 use Modules\Geo\Models\Traits\HasAddress;
+use Modules\Meetup\Contracts\EventCatalogItemContract;
+use Modules\Meetup\Models\Traits\IsEventCatalogItem;
 use Modules\Xot\Contracts\ProfileContract;
 
 /**
@@ -63,13 +65,17 @@ use Modules\Xot\Contracts\ProfileContract;
  * @method static Builder<static>|Venue whereWebsite($value)
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Meetup/docs/back-office-catalog.md
  */
-class Venue extends BaseModel
+class Venue extends BaseModel implements EventCatalogItemContract
 {
     use GeoTrait;
 
     /** @use HasAddress<Venue> */
     use HasAddress;
+
+    use IsEventCatalogItem;
 
     protected static function booted(): void
     {

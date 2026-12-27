@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use Modules\Meetup\Contracts\EventCatalogItemContract;
+use Modules\Meetup\Models\Traits\IsEventCatalogItem;
 use Modules\Xot\Contracts\ProfileContract;
 
 /**
@@ -65,9 +67,13 @@ use Modules\Xot\Contracts\ProfileContract;
  * @method static Builder<static>|Performer whereWebsite($value)
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Meetup/docs/back-office-catalog.md
  */
-class Performer extends BaseModel
+class Performer extends BaseModel implements EventCatalogItemContract
 {
+    use IsEventCatalogItem;
+
     protected static function booted(): void
     {
         // Le tabelle pivot non hanno foreign key con cascade: i collegamenti agli eventi vanno tolti qui.
@@ -115,6 +121,16 @@ class Performer extends BaseModel
     }
 
     /**
+     * URL pubblico della foto caricata dal pannello (disco `public`).
+     *
+     * @see Modules/Meetup/docs/back-office-catalog.md
+     */
+    public function photoUrl(): ?string
+    {
+        return $this->publicImageUrl($this->photo);
+    }
+
+    /**
      * Scope: filter by performer type.
      *
      * @param  Builder<Performer>  $query
@@ -143,8 +159,9 @@ class Performer extends BaseModel
             $data['description'] = $this->bio;
         }
 
-        if ($this->photo !== null) {
-            $data['image'] = asset($this->photo);
+        $photo = $this->photoUrl();
+        if ($photo !== null) {
+            $data['image'] = $photo;
         }
 
         if ($this->website !== null) {

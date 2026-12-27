@@ -12,6 +12,7 @@ return [
         'submitting' => 'Creando tu cuenta...',
     ],
     'form' => [
+        'profile_later' => 'Podrás añadir tu nombre, foto y biografía más tarde, desde tu perfil.',
         'cta_title' => 'Crea tu cuenta',
         'cta_subtitle' => 'Introduce tus datos y acepta los consentimientos obligatorios.',
         'terms_notice' => 'Al registrarte aceptas nuestros Términos y Política de Privacidad',
@@ -71,6 +72,8 @@ return [
         'registration_form' => 'Formulario de registro',
     ],
     'consents' => [
+        'single_label' => 'He leído la política de privacidad y acepto las condiciones de uso',
+        'single_required' => 'Para crear la cuenta debes aceptar la política de privacidad y las condiciones de uso.',
         'title' => 'Consentimientos de Privacidad',
         'privacy_policy_label' => 'He leído y entendido la política de privacidad y acepto el procesamiento de mis datos personales como se describe en la política.',
         'privacy_policy_hint' => 'Aviso de privacidad completo conforme a los artículos 13 y 14 del Reglamento (UE) 2016/679 (GDPR)',
@@ -117,5 +120,16 @@ return [
     'already_have_account' => '¿Ya tienes una cuenta?',
     'links' => [
         'and' => 'y',
+    ],
+    'password_rules' => [
+        'title' => 'Tu contraseña necesita:',
+        'min' => 'al menos :min caracteres',
+        'mixed' => 'una letra mayúscula y una minúscula',
+        'letters' => 'al menos una letra',
+        'numbers' => 'al menos un número',
+        'symbols' => 'al menos un símbolo (p. ej. ! ? # @)',
+        'uncompromised' => 'no aparecer en filtraciones de datos conocidas',
+        'met' => 'requisito cumplido',
+        'not_met' => 'requisito pendiente',
     ],
 ];

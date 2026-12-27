@@ -2,22 +2,44 @@
 
 declare(strict_types=1);
 
-// Etichette del form (SponsorResource/Schemas/SponsorForm, usato anche dal form evento).
+// Modulo sponsor (SponsorResource/Schemas/SponsorForm), usato anche dal form evento.
 return [
+    'sections' => [
+        'details' => [
+            'heading' => 'Sponsor',
+        ],
+        'contact' => [
+            'heading' => 'Contact person',
+        ],
+        'logo' => [
+            'heading' => 'Logo',
+        ],
+        'visibility' => [
+            'heading' => 'Visibility',
+        ],
+    ],
     'fields' => [
         'name' => [
             'label' => 'Name',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+        ],
+        'description' => [
+            'label' => 'Description',
+            'helper_text' => 'One or two sentences: who they are and why they support the meetups.',
+        ],
+        'contact_name' => [
+            'label' => 'Contact name',
+        ],
+        'contact_email' => [
+            'label' => 'Contact email',
+            'helper_text' => 'Visible to organizers only.',
+        ],
+        'logo' => [
+            'label' => 'Logo',
+            'helper_text' => 'PNG or WebP with a transparent background, landscape, up to 2 MB.',
         ],
         'level' => [
-            'label' => 'Level',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'label' => 'Tier',
+            'helper_text' => 'Sets size and order on the event page.',
             'options' => [
                 'platinum' => 'Platinum',
                 'gold' => 'Gold',
@@ -26,54 +48,9 @@ return [
                 'community' => 'Community',
             ],
         ],
-        'website' => [
-            'label' => 'Website',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'logo' => [
-            'label' => 'Logo (URL)',
-            'placeholder' => 'https://',
-            'helper_text' => 'Address of the logo image.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_name' => [
-            'label' => 'Contact person',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_email' => [
-            'label' => 'Contact email',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
         'order' => [
             'label' => 'Order',
-            'placeholder' => '',
-            'helper_text' => 'Lower numbers are shown first.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'description' => [
-            'label' => 'Description',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'events_count' => [
-            'label' => 'Events',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'Lower number = shown first within the same tier.',
         ],
     ],
 ];

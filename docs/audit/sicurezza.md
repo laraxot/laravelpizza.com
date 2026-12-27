@@ -23,7 +23,7 @@ Metodo: lettura del codice e di `vendor`, `route:list` e `tinker` su una copia c
 | 6 | Bassa | Manca `AuthenticateSession` nel gruppo `web`: "esci dagli altri dispositivi" non funziona nel front office | aperto |
 | 7 | Bassa | Reset e cambio password accettano 8 caratteri (`[token].blade.php:34`, `ProfileEditForm.php:127`), la registrazione ne chiede 12 con regole complete | aperto (`Password::defaults()` in entrambi) |
 | 8 | Bassa | Iscrizione rapida accetta account cancellati e rivela le email registrate | aperto |
-| 9 | Bassa (probabile) | Password grant Passport attivo: `/oauth/token` 60 tentativi/minuto | aperto |
+| 9 | Bassa (probabile) | Password grant Passport attivo: `/oauth/token` 60 tentativi/minuto | **corretto** (#619): nessun client lo usava (MCP con token personali), spento per tenant (`config/local/laravelpizza/user.php`), `grant_type=password` risponde 400; `Modules/User/docs/passport-password-grant.md` |
 | 10 | Bassa | Segreti: `APP_KEY` reale in `.env.testing`; `DB_PASSWORD` di sviluppo; id_token Google nei docs | `.env.latest` tolto in `289523503`; i docs con id_token tolti nella pulizia di `docs/` (`c2e8c8e62`); `.env.testing` aperto |
 | 11 | Bassa | Nessuna CSP; `-Indexes` dentro `<IfModule mod_negotiation.c>`; debugbar e Boost si accendono con `APP_DEBUG=true` | aperto |
 | 12 | Bassa | `User::create($request->all())` in un controller API senza rotta | aperto (da eliminare) |

@@ -12,6 +12,7 @@ return [
         'submitting' => 'Ihr Konto wird erstellt...',
     ],
     'form' => [
+        'profile_later' => 'Name, Foto und Bio kannst du später in deinem Profil ergänzen.',
         'cta_title' => 'Konto erstellen',
         'cta_subtitle' => 'Geben Sie Ihre Daten ein und akzeptieren Sie die erforderlichen Einwilligungen.',
         'terms_notice' => 'Mit der Registrierung akzeptierst du unsere AGB und Datenschutzerklärung',
@@ -71,6 +72,8 @@ return [
         'registration_form' => 'Registrierungsformular',
     ],
     'consents' => [
+        'single_label' => 'Ich habe die Datenschutzhinweise gelesen und akzeptiere die Nutzungsbedingungen',
+        'single_required' => 'Um das Konto zu erstellen, musst du die Datenschutzhinweise und die Nutzungsbedingungen akzeptieren.',
         'title' => 'Datenschutz-Zustimmungen',
         'privacy_policy_label' => 'Ich habe die Datenschutzerklärung gelesen und verstanden und stimme der Verarbeitung meiner persönlichen Daten zu, wie in der Richtlinie beschrieben.',
         'privacy_policy_hint' => 'Vollständige Information gemäß Art. 13 und 14 der Verordnung (EU) 2016/679 (DSGVO)',
@@ -117,5 +120,16 @@ return [
     'already_have_account' => 'Sie haben bereits ein Konto?',
     'links' => [
         'and' => 'und',
+    ],
+    'password_rules' => [
+        'title' => 'Dein Passwort braucht:',
+        'min' => 'mindestens :min Zeichen',
+        'mixed' => 'einen Groß- und einen Kleinbuchstaben',
+        'letters' => 'mindestens einen Buchstaben',
+        'numbers' => 'mindestens eine Zahl',
+        'symbols' => 'mindestens ein Sonderzeichen (z. B. ! ? # @)',
+        'uncompromised' => 'darf in keinem bekannten Datenleck vorkommen',
+        'met' => 'Anforderung erfüllt',
+        'not_met' => 'Anforderung fehlt',
     ],
 ];

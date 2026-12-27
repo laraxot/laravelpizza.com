@@ -81,7 +81,7 @@ Formato: problema → stato (file principali).
 | B4 | Debugbar visibile | Solo locale; in produzione `APP_DEBUG=false` (runbook) |
 | B5 | Input file nativo nel profilo | **Aperto** (vista Livewire del profilo, fuori dalle pagine dell'audit principale) |
 | B6 | Checkbox del consenso 16px | **Corretto** (20px). `autocomplete="current-password"` resta: il modulo accetta anche chi ha già un account |
-| B7 | `/it/my-events` e `/it/profile` in 404 | **Aperto**: servirebbero redirect; la regola del progetto vieta rotte front office in `web.php` (decisione del proprietario) |
+| B7 | `/it/my-events` e `/it/profile` in 404 | **Corretto** (#619, story 7-13): alias Seo 301 verso `/events/my` e `/profile/edit` (stesso meccanismo di `/login`), ospite al login con URL intended; link vecchi corretti |
 | B8 | Link del footer bassi su mobile | **Corretto** (44px su mobile) |
 
 ## 4. Testi sostituiti
@@ -106,7 +106,7 @@ Formato: problema → stato (file principali).
 - **Livewire su ogni pagina**: ogni pagina Folio è un componente Volt (regola Folio + Volt del progetto), quindi `livewire.js` serve anche agli anonimi. In produzione è minificato e compresso. Toglierlo dalle pagine statiche vorrebbe dire rinunciare a Volt lì: decisione del proprietario.
 - **Registrazione con meno campi** (nome e cognome facoltativi, niente conferma password, un consenso solo): richiede di cambiare il `RegisterWidget` del modulo Gdpr, condiviso con altri progetti, e il modo in cui si registrano i consensi.
 - **Testo del banner cookie** e **messaggio di credenziali errate**: stanno nei moduli Gdpr e User.
-- **Redirect di `/my-events` e `/profile`** (B7), **input file del profilo** (B5), **`navigation/v1`** (B1).
+- ~~Redirect di `/my-events` e `/profile` (B7)~~ fatto in story 7-13; **input file del profilo** (B5), **`navigation/v1`** (B1).
 - **Back office**: stessi colori e font nel pannello Filament (lavoro separato sul back office).
 
 ## 6. Prima/dopo

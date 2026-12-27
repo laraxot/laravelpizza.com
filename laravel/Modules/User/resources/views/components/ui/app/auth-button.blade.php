@@ -5,8 +5,9 @@ declare(strict_types=1);
 ?>
 @php
     $user = auth()->user();
-    $locale = app()->getLocale();
-    $profileUrl = url($locale . '/profile');
+    // Link localizzato (mcamara): '/profile' e' l'indirizzo generico del profilo; ogni sito lo fa puntare alla sua pagina
+    // (LaravelPizza: alias Seo profile -> profile/edit).
+    $profileUrl = \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/profile');
     $dashboardUrl = Route::has('filament.pages.dashboard') ? route('filament.pages.dashboard') : null;
 @endphp
 

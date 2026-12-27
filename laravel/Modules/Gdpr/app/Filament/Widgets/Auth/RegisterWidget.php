@@ -14,10 +14,12 @@ use Modules\Gdpr\Actions\Registration\HandleSuccessfulRegistrationAction;
 use Modules\Gdpr\Actions\SaveGdprConsentsAction;
 use Modules\Gdpr\Actions\Validation\ValidateGdprConsentAction;
 use Modules\Gdpr\Actions\Validation\ValidateUserDataAction;
+use Modules\Gdpr\Datas\RegisterFormData;
 use Modules\User\Actions\Activity\LogRegistrationAction;
 use Modules\User\Actions\User\CreateUserAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
+use Override;
 
 /**
  * GDPR-Compliant Registration Widget.
@@ -26,7 +28,14 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
  * GDPR consents are Livewire public properties so the Blade view
  * can render custom HTML with clickable links to privacy/terms pages.
  *
+ * Quali campi chiedere lo decide il tenant (`GdprConfigData::registration_*`): di default il modulo completo; un sito
+ * puo' ridurlo a email, password e una casella per privacy e termini. Gli errori dei campi compaiono quando si lascia
+ * il campo (`updated()`), non solo all'invio.
+ *
  * @see Modules/Gdpr/docs/register-widget-copy-ownership.md
+ * @see Modules/Gdpr/docs/registration-short-form.md
+ *
+ * @SuppressWarnings("PHPMD.CouplingBetweenObjects") orchestra la registrazione: ogni passo e' gia' un'Action separata
  */
 class RegisterWidget extends XotBaseWidget
 {
@@ -54,22 +63,85 @@ class RegisterWidget extends XotBaseWidget
 
     public bool $show_password = false;
 
+    /** Fuori dallo stato Livewire: si ricalcola a ogni richiesta dalla config del tenant (`formOptions()`). */
+    protected ?RegisterFormData $formOptions = null;
+
     /**
      * Regole in un solo punto. La password segue `Password::defaults()` (lunghezza, maiuscole, numeri, simboli: `PasswordData`);
-     * le due caselle obbligatorie hanno il messaggio tradotto, non quello generico con il nome del campo.
+     * le caselle obbligatorie hanno il messaggio tradotto, non quello generico con il nome del campo.
+     * Nome, cognome e conferma password si validano solo se il tenant li chiede (`GdprConfigData`).
      *
-     * @return array<string, array<int, mixed>|string>
+     * @see Modules/Gdpr/docs/registration-short-form.md
+     *
+     * @return array<string, array<int, mixed>>
      */
     protected function rules(): array
     {
-        return [
-            'first_name' => 'required|string|min:2|max:255',
-            'last_name' => 'required|string|min:2|max:255',
-            'email' => 'required|email|max:255|unique:user.users,email',
+        $rules = [
+            'email' => ['required', 'email', 'max:255', 'unique:user.users,email'],
             'password' => ['required', 'string', Password::defaults()],
-            'password_confirmation' => 'required|string|same:password',
-            'privacy_accepted' => 'accepted',
-            'terms_accepted' => 'accepted',
+            'privacy_accepted' => ['accepted'],
+        ];
+        if ($this->formOptions()->askName) {
+            $rules['first_name'] = ['required', 'string', 'min:2', 'max:255'];
+            $rules['last_name'] = ['required', 'string', 'min:2', 'max:255'];
+        }
+        if ($this->formOptions()->confirmPassword) {
+            $rules['password_confirmation'] = ['required', 'string', 'same:password'];
+        }
+        if (! $this->formOptions()->singleConsent) {
+            $rules['terms_accepted'] = ['accepted'];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Validazione in linea: quando si lascia un campo (`wire:model.blur`) si controlla solo quel campo.
+     * L'email qui si controlla solo nella forma: se un indirizzo ha gia' un account lo dice l'invio, che e' limitato per IP
+     * (MAX_ATTEMPTS), non ogni uscita dal campo. La password non si valida qui: la regola `uncompromised` interroga un
+     * servizio esterno a ogni chiamata, e la lista dei requisiti sotto il campo si aggiorna gia' mentre si scrive.
+     *
+     * @see Modules/Gdpr/docs/registration-short-form.md
+     */
+    public function updated(string $property): void
+    {
+        $rules = $this->rules();
+        if ($property === 'email') {
+            $rules['email'] = ['required', 'email', 'max:255'];
+        }
+        if ($property === 'password' || ! array_key_exists($property, $rules)) {
+            return;
+        }
+
+        $this->validateOnly($property, [$property => $rules[$property]]);
+    }
+
+    /** Campi e requisiti password del tenant, una lettura per richiesta. @see Modules/Gdpr/docs/registration-short-form.md */
+    protected function formOptions(): RegisterFormData
+    {
+        return $this->formOptions ??= RegisterFormData::current();
+    }
+
+    /**
+     * Dati per la vista (tema o modulo), oltre alle proprieta' pubbliche: quali campi mostrare e i requisiti della
+     * password. Una vista che non li legge resta valida (i default sono il modulo completo).
+     *
+     * @see Modules/Gdpr/docs/registration-short-form.md
+     *
+     * @return array<string, mixed>
+     */
+    #[Override]
+    protected function getViewData(): array
+    {
+        $options = $this->formOptions();
+
+        return [
+            'askName' => $options->askName,
+            'confirmPassword' => $options->confirmPassword,
+            'singleConsent' => $options->singleConsent,
+            'passwordRules' => $options->passwordRules,
+            'passwordMin' => $options->passwordMin,
         ];
     }
 
@@ -79,7 +151,9 @@ class RegisterWidget extends XotBaseWidget
     protected function messages(): array
     {
         return [
-            'privacy_accepted.accepted' => __('gdpr::register.consents.privacy_policy_required'),
+            'privacy_accepted.accepted' => $this->formOptions()->singleConsent
+                ? __('gdpr::register.consents.single_required')
+                : __('gdpr::register.consents.privacy_policy_required'),
             'terms_accepted.accepted' => __('gdpr::register.consents.terms_required'),
         ];
     }
@@ -114,6 +188,7 @@ class RegisterWidget extends XotBaseWidget
         return [];
     }
 
+    /** @see Modules/Gdpr/docs/registration-short-form.md */
     public function submit(): void
     {
         // Ogni invio conta, valido o no: serve a frenare chi riempie il modulo in serie
@@ -128,32 +203,37 @@ class RegisterWidget extends XotBaseWidget
         // Validate form data using Livewire attributes
         $this->validate();
 
+        // Una sola casella per privacy e termini: la stessa spunta vale per entrambi, e si salvano due prove distinte.
+        if ($this->formOptions()->singleConsent) {
+            $this->terms_accepted = $this->privacy_accepted;
+        }
+
         // Validate GDPR consents
         app(ValidateGdprConsentAction::class)->execute(
             $this->privacy_accepted,
             $this->terms_accepted
         );
 
-        // Prepare form data
+        // Nome e cognome solo se il modulo li chiede (e quindi li ha validati): altrimenti vuoti, e il nome mostrato lo
+        // ricava CreateUserAction dall'email; si completa nel profilo.
+        $asksName = $this->formOptions()->askName;
         $formData = [
-            'first_name' => $this->first_name,
-            'last_name' => $this->last_name,
+            'first_name' => $asksName ? $this->first_name : '',
+            'last_name' => $asksName ? $this->last_name : '',
             'email' => $this->email,
             'password' => $this->password,
-            'password_confirmation' => $this->password_confirmation,
         ];
 
         $validatedData = app(ValidateUserDataAction::class)->execute($formData);
         // `name` e' il nome mostrato in testata, nei commenti e nelle email: senza, la testata mostrava l'indirizzo email.
-        $validatedData['name'] = trim($this->first_name.' '.$this->last_name);
+        $validatedData['name'] = trim($formData['first_name'].' '.$formData['last_name']);
         $this->logRegistrationAttempt($formData);
 
-        $user = DB::connection('user')->transaction(function () use ($validatedData) {
+        $consents = app(CollectGdprConsentsAction::class)->execute($this->privacy_accepted, $this->terms_accepted, $this->marketing_consent);
+        $user = DB::connection('user')->transaction(function () use ($validatedData, $consents) {
             $user = app(CreateUserAction::class)->execute($validatedData);
-            app(SaveGdprConsentsAction::class)->execute($user, app(CollectGdprConsentsAction::class)->execute($this->privacy_accepted, $this->terms_accepted, $this->marketing_consent));
-            app(LogRegistrationAction::class)->execute($user, [
-                'gdpr_consents' => app(CollectGdprConsentsAction::class)->execute($this->privacy_accepted, $this->terms_accepted, $this->marketing_consent),
-            ]);
+            app(SaveGdprConsentsAction::class)->execute($user, $consents);
+            app(LogRegistrationAction::class)->execute($user, ['gdpr_consents' => $consents]);
 
             return $user;
         });

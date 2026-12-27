@@ -2,23 +2,26 @@
 
 declare(strict_types=1);
 
-// Colonne e azioni della tabella performers (Tables\PerformersTable).
+// Colonne, filtri e azioni della tabella relatori (Tables\PerformersTable).
 return [
     'fields' => [
+        'photo' => [
+            'label' => 'Foto',
+        ],
         'name' => [
             'label' => 'Nome',
         ],
         'type' => [
             'label' => 'Ruolo',
         ],
-        'company' => [
-            'label' => 'Azienda',
-        ],
         'email' => [
             'label' => 'Email',
         ],
         'events_count' => [
             'label' => 'Eventi',
+        ],
+        'in_use' => [
+            'label' => 'Usato in eventi',
         ],
     ],
     'actions' => [
@@ -33,10 +36,6 @@ return [
         'delete' => [
             'label' => 'Elimina',
             'tooltip' => 'Elimina',
-        ],
-        'view' => [
-            'label' => 'Apri',
-            'tooltip' => 'Apri',
         ],
         'layout' => [
             'label' => 'Cambia vista',

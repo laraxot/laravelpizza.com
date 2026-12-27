@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Meetup\Filament\Resources\EventResource\Schemas;
 
+use Filament\Facades\Filament;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -14,21 +15,26 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
+use Illuminate\Database\Eloquent\Builder;
 use Modules\Meetup\Enums\EventAttendanceMode;
 use Modules\Meetup\Enums\EventStatus;
 use Modules\Meetup\Filament\Resources\PerformerResource\Schemas\PerformerForm;
 use Modules\Meetup\Filament\Resources\SponsorResource\Schemas\SponsorForm;
 use Modules\Meetup\Filament\Resources\VenueResource\Schemas\VenueForm;
 use Modules\Meetup\Models\Event;
+use Modules\Meetup\Models\Policies\MeetupBasePolicy;
 use Modules\UI\Filament\Components\SafeImageUpload;
+use Modules\User\Models\User;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 /**
  * Modulo evento a due colonne: a sinistra il contenuto (titolo, descrizione, copertina, relatori e sponsor), a destra
  * il pannello laterale con quando, dove (in presenza / online / mista, con i campi che servono a quella modalita') e
  * pubblicazione (stato, stato schema.org, lingua, posti). Date in formato italiano, senza i picker nativi del browser.
+ * Il super-admin sceglie anche l'organizzatore.
  *
  * @see Modules/Meetup/docs/back-office-panels.md
+ * @see Modules/Meetup/docs/back-office-authorization.md
  */
 class EventForm extends XotBaseResourceForm
 {
@@ -44,6 +50,7 @@ class EventForm extends XotBaseResourceForm
      * @return array<int|string, Component>
      *
      * @see Modules/Meetup/docs/back-office-panels.md
+     * @see Modules/Meetup/docs/back-office-authorization.md
      * @see Modules/UI/docs/media-upload.md
      */
     public function getFormSchema(): array
@@ -136,6 +143,7 @@ class EventForm extends XotBaseResourceForm
                             ->options(['it' => 'Italiano', 'en' => 'English'])
                             ->default('it')
                             ->selectablePlaceholder(false),
+                        'organizer_id' => self::organizerField(),
                         // PRD FR-1: un evento non si salva senza una capienza valida.
                         'max_attendees' => TextInput::make('max_attendees')->numeric()->integer()->minValue(1)->required()->default(100),
                         // Contatore denormalizzato gestito solo dalle Action di iscrizione: in sola lettura, e solo in modifica.
@@ -158,6 +166,42 @@ class EventForm extends XotBaseResourceForm
             ->displayFormat('d/m/Y H:i')
             ->seconds(false)
             ->firstDayOfWeek(1);
+    }
+
+    /**
+     * Solo il super-admin sceglie chi organizza l'evento (e quindi chi lo vede nel pannello); per gli altri il campo non
+     * c'e' e CreateEventAction mette l'utente corrente.
+     *
+     * @see Modules/Meetup/docs/back-office-authorization.md
+     */
+    private static function organizerField(): Select
+    {
+        return Select::make('organizer_id')
+            ->options(static fn (?Event $record): array => self::organizerOptions($record))
+            ->searchable()
+            ->visible(static fn (): bool => Filament::auth()->user()?->hasRole('super-admin') === true);
+    }
+
+    /**
+     * Utenti con un ruolo da organizzatore, piu' l'organizzatore attuale dell'evento (puo' essere il super-admin).
+     *
+     * @return array<string, string>
+     *
+     * @see Modules/Meetup/docs/back-office-authorization.md
+     */
+    private static function organizerOptions(?Event $record): array
+    {
+        $options = [];
+        $users = User::query()
+            ->whereHas('roles', static fn (Builder $query): Builder => $query->whereIn('name', MeetupBasePolicy::ORGANIZER_ROLES))
+            ->when($record?->organizer_id !== null, static fn (Builder $query): Builder => $query->orWhere('id', $record?->organizer_id))
+            ->orderBy('name')
+            ->get(['id', 'name', 'email']);
+        foreach ($users as $user) {
+            $options[(string) $user->id] = (string) ($user->name ?? $user->email);
+        }
+
+        return $options;
     }
 
     private static function isMode(Get $get, EventAttendanceMode $mode): bool

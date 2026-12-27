@@ -133,14 +133,14 @@ test('my events empty state invites to browse events', function (): void {
         ->toContain('Scopri i prossimi meetup');
 });
 
-test('register show password button really toggles the password fields', function (): void {
+test('register show password button toggles the password field in the browser', function (): void {
+    // Alpine, senza richiesta al server (#619): il pulsante cambia il tipo del campo e il suo aria-pressed.
     Livewire::test(RegisterWidget::class)
         ->assertSeeHtml('type="password"')
-        ->assertDontSeeHtml('wire:if')
-        ->toggle('show_password')
-        ->assertSet('show_password', true)
-        ->assertSeeHtml('aria-pressed="true"')
-        ->assertDontSeeHtml('type="password"');
+        ->assertSeeHtml('x-bind:type="show ? \'text\' : \'password\'"')
+        ->assertSeeHtml('x-on:click="show = ! show"')
+        ->assertSeeHtml('x-bind:aria-pressed="show ? \'true\' : \'false\'"')
+        ->assertDontSeeHtml('wire:if');
 });
 
 test('russian native language name uses cyrillic letters only', function (): void {

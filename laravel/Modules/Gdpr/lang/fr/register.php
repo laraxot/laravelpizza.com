@@ -12,6 +12,7 @@ return [
         'submitting' => 'Création de votre compte...',
     ],
     'form' => [
+        'profile_later' => 'Vous pourrez ajouter votre nom, votre photo et votre bio plus tard, depuis votre profil.',
         'cta_title' => 'Créez votre compte',
         'cta_subtitle' => 'Saisissez vos données et acceptez les consentements obligatoires.',
         'terms_notice' => 'En vous inscrivant, vous acceptez nos Conditions et Politique de Confidentialité',
@@ -63,6 +64,8 @@ return [
         'registration_form' => 'Formulaire d\'inscription',
     ],
     'consents' => [
+        'single_label' => 'J\'ai lu la politique de confidentialité et j\'accepte les conditions d\'utilisation',
+        'single_required' => 'Pour créer le compte, vous devez accepter la politique de confidentialité et les conditions d\'utilisation.',
         'title' => 'Consentements Confidentialité',
         'privacy_policy_label' => 'J\'ai lu et compris la politique de confidentialité et j\'accepte le traitement de mes données personnelles comme décrit dans la politique.',
         'privacy_policy_hint' => 'Avis complet conformément aux articles 13 et 14 du règlement (UE) 2016/679 (RGPD)',
@@ -98,4 +101,15 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'password_rules' => [
+        'title' => 'Votre mot de passe doit contenir :',
+        'min' => 'au moins :min caractères',
+        'mixed' => 'une majuscule et une minuscule',
+        'letters' => 'au moins une lettre',
+        'numbers' => 'au moins un chiffre',
+        'symbols' => 'au moins un symbole (ex. ! ? # @)',
+        'uncompromised' => 'ne doit pas figurer dans une fuite de données connue',
+        'met' => 'critère respecté',
+        'not_met' => 'critère manquant',
+    ],
 ];

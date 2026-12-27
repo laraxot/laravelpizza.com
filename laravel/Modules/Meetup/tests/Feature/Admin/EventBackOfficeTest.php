@@ -48,6 +48,8 @@ function backOfficeEvent(array $attributes = []): Event
         'start_date' => now()->addWeek(),
         'end_date' => now()->addWeek()->addHours(2),
         'status' => 'published',
+        // Dell'utente autenticato: un organizzatore vede solo i suoi eventi (back-office-authorization.md).
+        'organizer_id' => auth()->id() === null ? null : (string) auth()->id(),
         'max_attendees' => 10,
         ...$attributes,
     ]);

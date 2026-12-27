@@ -2,7 +2,7 @@
 title: "Back office di LaravelPizza: pannelli, area organizzatori, eventi, dashboard, marchio"
 type: reference
 module: Meetup
-updated: 2026-12-26
+updated: 2026-12-27
 qmd: "back office pannelli area organizzatori ListEvents getTabs EventsTable FiltersLayout Dropdown EventForm due colonne EditEvent ReplicateAction view_public RegistrationsRelationManager NotifyOrganizerOfRegistrationAction GetOrganizerDashboardStatsAction MeetupStatsOverviewWidget panel-logo favicon disabled_panels hidden_panel_components"
 related:
   - ../../Xot/docs/panels-per-tenant.md
@@ -10,6 +10,8 @@ related:
   - ../../User/docs/admin-panel-navigation.md
   - ../../../../docs/audit/ui-ux-back-office.md
   - ../../../../docs/stories/7-11-filament-back-office.md
+  - back-office-authorization.md
+  - back-office-catalog.md
 ---
 # Back office di LaravelPizza
 
@@ -55,6 +57,11 @@ Il colore primario resta `filament_primary = red` e il font Inter locale (servit
   della copia), "Elimina" nel menu "⋮".
 - **Iscritti** (`RegistrationsRelationManager`): stato verde/grigio con icona, filtro per stato, badge con il numero di
   iscritti nella tab.
+- **Chi vede cosa** (story 7-12): ogni organizzatore vede e modifica solo i suoi eventi, il super-admin tutti e
+  sceglie l'organizzatore; lista, tab, badge, dashboard e iscritti sono filtrati. Dettagli in
+  [back-office-authorization.md](back-office-authorization.md).
+- **Relatori, sponsor, sedi** (story 7-12): moduli e liste allo stesso livello del modulo evento, foto e logo caricati,
+  catalogo condiviso. Dettagli in [back-office-catalog.md](back-office-catalog.md).
 - **Notifiche** (`NotifyOrganizerOfRegistrationAction`, chiamata da `RegisterAttendeeToEventAction`): prima iscrizione,
   evento quasi pieno (80% dei posti, solo con almeno 5 posti) ed evento pieno, nella campanella dell'organizzatore con il
   link alla modifica. Un errore della notifica non fa fallire l'iscrizione.

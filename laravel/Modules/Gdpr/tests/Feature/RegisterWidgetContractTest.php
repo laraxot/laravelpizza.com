@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\ViewErrorBag;
 use Livewire\Livewire;
 use Modules\Gdpr\Filament\Widgets\Auth\RegisterWidget;
+use Modules\Gdpr\Tests\Support\FakeTenantGdprConfig;
 use Modules\Gdpr\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -15,6 +16,9 @@ use function Safe\preg_match;
 use function Safe\preg_match_all;
 
 uses(TestCase::class);
+
+// Modulo completo (default del modulo), qualunque sia la scelta del sito che esegue i test.
+beforeEach(fn () => FakeTenantGdprConfig::bind());
 
 /*
  * Cosa possiede il modulo nella registrazione, indipendentemente dal tema che ospita la pagina.
@@ -58,8 +62,9 @@ function gdprRegisterContractKeys(): array
 function gdprAssertRegisterContract(string $html): void
 {
     Assert::assertStringContainsString('wire:submit="submit"', $html);
+    // Con o senza modificatori (`wire:model.blur`, `wire:model.live`: validazione in linea della vista del tema).
     foreach (GDPR_REGISTER_MODELS as $model) {
-        Assert::assertStringContainsString('wire:model="'.$model.'"', $html, 'manca wire:model="'.$model.'"');
+        Assert::assertSame(1, preg_match('/wire:model(\.[a-z]+)*="'.$model.'"/', $html), 'manca wire:model="'.$model.'"');
     }
     foreach (gdprRegisterContractKeys() as $key) {
         $text = __($key);

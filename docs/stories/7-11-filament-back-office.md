@@ -35,7 +35,7 @@ Issue: laraxot/laravelpizza.com#617. Audit e prima/dopo: [`docs/audit/ui-ux-back
 - [x] AC9: `GetOrganizerDashboardStatsAction`, `MeetupStatsOverviewWidget`, `RecentEventsWidget`; tolti `CalendarWidget`, `EventCalendarWidget`, `EventsStats`, `EventsTimelineChart`, `EventStatsOverviewWidget`, `MeetupDashboard`
 - [x] AC10: `panel_logo*` in `MetatagData`, `getFavicon()` assoluta, `sidebar_title` e `hub_card` per modulo
 - [x] AC11: screenshot (`docs/audit/img/bo-*`), test, controlli
-- [ ] Moduli relatori, sponsor e sedi in sezioni con foto/logo (audit P2-7)
+- [x] Moduli relatori, sponsor e sedi in sezioni con foto/logo (audit P2-7): fatto nella story [7-12](7-12-back-office-relatori-sponsor-sedi.md)
 - [ ] Stati vuoti tradotti negli altri pannelli (P2-9) e pagina Ambiente senza segreti in chiaro (P2-10)
 - [ ] `information_schema_tables.json` scritto dai contatori dei badge: spostarlo fuori dal repository
 - [ ] `->databaseTransactions()`, MFA, global search, export Filament (piano dell'audit, voci 13-18)
