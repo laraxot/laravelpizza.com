@@ -32,31 +32,10 @@ class GetTenantFilePathAction
         $tenantName = app(GetTenantNameAction::class)->execute();
         $path = base_path('config/'.$tenantName.'/'.$filename);
 
-        // I contenuti JSON (Sushi: pagine, sezioni, menu...) sono dati del sito, versionati in config/<tenant>.
-        // Durante i test ogni Model::create() scriverebbe un file li' dentro e lo finirebbe in git: si usa
-        // una copia usa-e-getta sotto storage. Le altre config del tenant (database.php, xra.php...) restano reali.
-        if (app()->runningUnitTests() && str_starts_with($normalizedFilename, 'database/content/')) {
-            $sourcePath = $path;
-            self::prepareTestingContent($tenantName);
-            $path = storage_path('framework/testing/tenant-content/'.$tenantName.'/'.$filename);
-
-            // Seed the isolated store lazily so read-only tests exercise the same
-            // versioned content as production without ever writing back to config/.
-            if (is_dir($sourcePath) && ! is_dir($path)) {
-                File::copyDirectory($sourcePath, $path);
-            } elseif (is_file($sourcePath) && ! is_file($path)) {
-                File::ensureDirectoryExists(dirname($path));
-                File::copy($sourcePath, $path);
-            }
-        }
-
-        // Una config del tenant scritta da un test (executeForWrite) si rilegge dalla copia, come in produzione si
-        // rileggerebbe il file appena salvato.
-        if (app()->runningUnitTests() && ! str_starts_with($normalizedFilename, 'database/content/')) {
-            $isolated = self::testingConfigPath($tenantName, $normalizedFilename);
-            if (is_file($isolated)) {
-                $path = $isolated;
-            }
+        if (app()->runningUnitTests()) {
+            $path = str_starts_with($normalizedFilename, 'database/content/')
+                ? self::testingContentPath($tenantName, $filename, $path)
+                : self::readableTestingConfigPath($tenantName, $normalizedFilename, $path);
         }
 
         return self::nativeSeparators($path);
@@ -91,8 +70,43 @@ class GetTenantFilePathAction
         return self::nativeSeparators($isolated);
     }
 
+    /**
+     * I contenuti JSON (Sushi: pagine, sezioni, menu...) sono dati del sito, versionati in config/<tenant>. Durante i
+     * test ogni Model::create() scriverebbe un file li' dentro e lo finirebbe in git: si usa una copia usa-e-getta
+     * sotto storage, riempita con il contenuto versionato alla prima lettura.
+     *
+     * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
+     */
+    private static function testingContentPath(string $tenantName, string $filename, string $sourcePath): string
+    {
+        self::prepareTestingContent($tenantName);
+        $path = storage_path('framework/testing/tenant-content/'.$tenantName.'/'.$filename);
+
+        if (is_dir($sourcePath) && ! is_dir($path)) {
+            File::copyDirectory($sourcePath, $path);
+        } elseif (is_file($sourcePath) && ! is_file($path)) {
+            File::ensureDirectoryExists(dirname($path));
+            File::copy($sourcePath, $path);
+        }
+
+        return $path;
+    }
+
+    /**
+     * Una config del tenant scritta da un test (executeForWrite) si rilegge dalla copia, come in produzione si
+     * rileggerebbe il file appena salvato; altrimenti il file reale.
+     *
+     * @see Modules/Tenant/docs/tenant-files-isolated-in-tests.md
+     */
+    private static function readableTestingConfigPath(string $tenantName, string $filename, string $realPath): string
+    {
+        $isolated = self::testingConfigPath($tenantName, $filename);
+
+        return is_file($isolated) ? $isolated : $realPath;
+    }
+
     /** @var array<string, true> tenant la cui copia delle config scritte e' gia' stata azzerata in questo processo */
-    private static array $preparedTestingConfigTenants = [];
+    private static array $resetConfigTenants = [];
 
     /**
      * Copia di test di un file del tenant. Una volta per processo la cartella riparte vuota: le scritture di
@@ -103,8 +117,8 @@ class GetTenantFilePathAction
     private static function testingConfigPath(string $tenantName, string $filename): string
     {
         $root = storage_path('framework/testing/tenant-config/'.$tenantName);
-        if (! isset(self::$preparedTestingConfigTenants[$tenantName])) {
-            self::$preparedTestingConfigTenants[$tenantName] = true;
+        if (! isset(self::$resetConfigTenants[$tenantName])) {
+            self::$resetConfigTenants[$tenantName] = true;
             File::deleteDirectory($root);
         }
 
@@ -117,7 +131,7 @@ class GetTenantFilePathAction
     }
 
     /** @var array<string, true> tenant gia' copiati in questo processo di test */
-    private static array $preparedTestingTenants = [];
+    private static array $seededTenants = [];
 
     /**
      * La copia usa-e-getta dei contenuti va riempita: senza, nei test non esisteva nessuna pagina CMS (privacy, note legali,
@@ -126,10 +140,10 @@ class GetTenantFilePathAction
      */
     private static function prepareTestingContent(string $tenantName): void
     {
-        if (isset(self::$preparedTestingTenants[$tenantName])) {
+        if (isset(self::$seededTenants[$tenantName])) {
             return;
         }
-        self::$preparedTestingTenants[$tenantName] = true;
+        self::$seededTenants[$tenantName] = true;
 
         $source = base_path('config/'.$tenantName.'/database/content');
         $target = storage_path('framework/testing/tenant-content/'.$tenantName.'/database/content');

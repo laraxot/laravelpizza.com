@@ -73,7 +73,7 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerPaFilamentColors();
         $this->registerBulkDeleteAuthorization();
         $this->registerXotLivewireComponents();
-        $this->registerLockedPropertyTamperingAsForbidden();
+        $this->mapLockedPropertyTampering();
         $this->registerProviders();
     }
 
@@ -100,7 +100,7 @@ class XotServiceProvider extends XotBaseServiceProvider
      *
      * @see Modules/Xot/docs/locked-property-tampering.md
      */
-    private function registerLockedPropertyTamperingAsForbidden(): void
+    private function mapLockedPropertyTampering(): void
     {
         $handler = $this->app->make(ExceptionHandler::class);
         if (! $handler instanceof Handler) {
@@ -110,7 +110,7 @@ class XotServiceProvider extends XotBaseServiceProvider
         $handler->dontReport(CannotUpdateLockedPropertyException::class);
         $handler->map(
             CannotUpdateLockedPropertyException::class,
-            static fn (CannotUpdateLockedPropertyException $e): AccessDeniedHttpException => new AccessDeniedHttpException($e->getMessage(), $e),
+            static fn (CannotUpdateLockedPropertyException $exception): AccessDeniedHttpException => new AccessDeniedHttpException($exception->getMessage(), $exception),
         );
     }
 

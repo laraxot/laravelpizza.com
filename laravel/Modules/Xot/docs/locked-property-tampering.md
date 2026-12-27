@@ -11,7 +11,7 @@ Livewire lancia `CannotUpdateLockedPropertyException` quando un update prova a c
 (es. `pageSlug` delle pagine CMS). Il client legittimo non lo fa mai: arriva solo da un payload manomesso.
 
 - **Prima**: risposta 500 e una riga `ERROR` in `laravel.log` per ogni tentativo (decine al giorno da scanner).
-- **Ora**: `XotServiceProvider::registerLockedPropertyTamperingAsForbidden()` mappa l'eccezione su
+- **Ora**: `XotServiceProvider::mapLockedPropertyTampering()` mappa l'eccezione su
   `AccessDeniedHttpException` (risposta **403**) e la mette in `dontReport` (nessuna riga nel log).
 
 Sta in Xot perche' vale per ogni progetto: prima la regola era attesa in `bootstrap/app.php` di ciascun host
