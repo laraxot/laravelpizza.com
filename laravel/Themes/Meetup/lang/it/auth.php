@@ -115,7 +115,7 @@ return [
     ],
     'login' => [
         'page_title' => 'Accedi',
-        'title' => 'Bentornato su Laravel Pizza Meetups!',
+        'title' => 'Ti diamo il bentornato',
         'subtitle' => 'Accedi per iscriverti ai meetup e gestire le tue prenotazioni.',
     ],
 ];

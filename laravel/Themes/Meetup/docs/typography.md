@@ -428,7 +428,7 @@ font-display: swap;
 
 ## Related Documentation
 - [Layout System](./layout-system.md)
-- [Color Palette](./color-palette.md)
+- [Design system (colori, font, motion)](./design-system.md)
 - WCAG Accessibility
 
 ## Credits

@@ -36,15 +36,12 @@ Il tema Meetup è il front office pubblico di LaravelPizza (Folio + Volt + blocc
 |---|---|
 | [Accessibilita' (WCAG) del tema](accessibility.md) | L'accessibilita' non e' una fase finale: i criteri sotto valgono per ogni blocco, layout e pagina del tema (la registrazione e le pagine auth sono… |
 | [Routing Dinamico Agnostico - Meetup Theme](agnostic-routing.md) | Il tema Meetup utilizza un routing dinamico agnostico basato su Folio, dove il file [container0]/[slug0]/index.blade.php funge esclusivamente da… |
-| [Animation Usage Guidelines - Meetup Theme](animation-usage.md) |  |
-| [Animations System for Meetup Theme](animations.md) | Animation system for the Laravel Pizza Meetup theme providing smooth, performant, and accessible micro-interactions. |
 | [Architettura del front office del tema Meetup](architecture.md) | Spiega come una richiesta diventa una pagina del sito pubblico, chi possiede ogni pezzo (tema, Cms, Tenant, Xot, moduli di |
 | [Pagine di autenticazione](authentication-ui-ux.md) | Questa pagina e' la fonte unica per le pagine auth/ del tema: dove stanno, chi contiene la logica, come devono comportarsi e quali errori sono… |
 | [Blocchi e componenti del tema](blocks-and-components.md) | I blocchi sono i mattoni con cui i JSON del CMS compongono le pagine: Themes/Meetup/resources/views/components/blocks/. |
 | [bmad method nel tema meetup](bmad-method.md) | Applicare il BMAD Method al tema Meetup per mantenere: |
 | [Pagine pubbliche da JSON del CMS](cms-json-pages.md) | Ogni pagina pubblica del sito e' un file JSON in config/local/laravelpizza/database/content/pages/, resa da <x-page> |
 | [codex error fix](codex-error-fix.md) | See canonical documentation: ../../docs/shared-components/codex-error-fix.md |
-| [Color Palette for Meetup Theme](color-palette.md) | Complete color system for the Laravel Pizza Meetup theme designed for brand consistency, accessibility, and visual hierarchy. |
 | [🚀 Piano di Completamento - Laravel Pizza](completion-plan.md) | Piano completo per trasformare il tema Meetup in una piattaforma dual-purpose funzionante con: |
 | [Dashboard, area personale e profili](dashboard-and-profile.md) | Dove vive cosa per un utente autenticato e per i profili pubblici: nessun controller, nessuna Blade per pagina, solo JSON del CMS, un'unica pagina… |
 | [Dependencies (Theme Meetup)](dependencies.md) | Canonical dependency map: |
@@ -67,7 +64,6 @@ Il tema Meetup è il front office pubblico di LaravelPizza (Folio + Volt + blocc
 | [Logo and Component Refactor - [DATE]](logo-refactor.md) | This document details the refactoring process for the site logo and the componentization of shared elements like the navigation and footer. |
 | [MCP Server Configuration - Meetup Theme](mcp-configuration.md) | The Meetup theme's MCP configuration enables AI assistants to interact with: |
 | [Parse Error Fix - Blade Comment with @foreach](parse-error-fix.md) | ParseError - syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" |
-| [Particle System - Zero Gravity Background Animation](particle-system.md) | The LaravelPizza Meetup theme includes an interactive particle system that creates a zero-gravity background effect with mouse interaction,… |
 | [PHPStan Configuration](../../../Modules/Meetup/docs/phpstan.md) | This module adheres to PHPStan Level 10. |
 | [Pixel parity homepage (/it) vs laravelpizza.com](pixel-parity-home.md) | Rendere la homepage locale http://127.0.0.1:8002/it visivamente equivalente a https://laravelpizza.com/. |
 | [Meetup Theme - Product Requirements Document (PRD)](prd.md) | Il tema Meetup è il tema frontend per LaravelPizza — conversione e miglioramento di laravelpizza.com. Design moderno, UX coinvolgente,… |

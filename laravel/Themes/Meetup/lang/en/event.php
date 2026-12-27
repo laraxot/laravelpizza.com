@@ -95,7 +95,7 @@ return [
             'color' => 'success',
         ],
         'attendance_mode' => [
-            'label' => 'Attendance mode',
+            'label' => 'Format',
             'placeholder' => '',
             'tooltip' => 'Shows whether the event is in person, online, or hybrid',
             'helper_text' => '',

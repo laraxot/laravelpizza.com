@@ -489,7 +489,7 @@ bg-red-500 text-white focus:ring-2 focus:ring-red-500 focus:ring-offset-2
 
 ## Related Documentation
 - [Layout System](../../../laravel/Themes/Meetup/docs/layout-system.md)
-- [Color Palette](../../../laravel/Themes/Meetup/docs/color-palette.md)
+- [Design system del tema](../../../laravel/Themes/Meetup/docs/design-system.md)
 - [Typography System](../../../laravel/Themes/Meetup/docs/typography.md)
 
 ## Credits

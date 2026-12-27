@@ -9,11 +9,15 @@
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-    {{-- Tema chiaro/scuro prima del primo disegno: dentro <head> (uno script fuori da head rende l'HTML non valido) --}}
+    {{-- Tema chiaro/scuro prima del primo disegno, dentro <head> (uno script fuori da head rende l'HTML non valido).
+         Senza una scelta salvata dall'interruttore dell'header segue il sistema (prefers-color-scheme).
+         @see Themes/Meetup/docs/design-system.md --}}
     @prepend('head')
         <script>
-            (function(){var d=document.documentElement;try{var v=localStorage.getItem('theme_dark');if(v==='false')d.classList.remove('dark');else d.classList.add('dark');}catch(e){d.classList.add('dark');}})();
+            (function(){var d=document.documentElement,v=null;try{v=localStorage.getItem('theme_dark');}catch(e){}var dark=v===null?window.matchMedia('(prefers-color-scheme: dark)').matches:v!=='false';d.classList.toggle('dark',dark);})();
         </script>
+        {{-- Il font dei titoli della prima schermata (solo il file latino): niente salto di carattere sull'H1 --}}
+        <link rel="preload" href="{{ \Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2', 'themes/'.\Modules\Xot\Datas\MetatagData::make()->getPubTheme()) }}" as="font" type="font/woff2" crossorigin>
     @endprepend
     {{-- <head> del CMS (Modules/Cms/View/Components/Head): titolo, descrizione, canonical, hreflang delle sole lingue scritte,
          robots, Open Graph, dati strutturati (Organization/WebSite in home, pagina + briciole altrove). Le pagine aggiungono
@@ -21,9 +25,9 @@
     @push('head')
         @vite(['resources/js/app.js'], 'themes/'.\Modules\Xot\Datas\MetatagData::make()->getPubTheme())
     @endpush
-    <x-cms::head :title="$metaTitle" :description="$metaDescription" :stylesheet="$needsFilament ? 'resources/css/app.css' : 'resources/css/site.css'" />
-    <body class="font-sans antialiased bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-white transition-colors duration-200">
-        <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-black focus:px-4 focus:py-3 focus:rounded-lg">
+    <x-cms::head :title="$metaTitle" :description="$metaDescription" :stylesheet="$needsFilament ? 'resources/css/app.css' : 'resources/css/site.css'" theme-color="#16120f" />
+    <body class="bg-bg font-sans text-ink antialiased">
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-4 focus:py-3 focus:text-ink">
             {{ __('pub_theme::layout.skip_links.main_content.label') }}
         </a>
         {{ $slot }}

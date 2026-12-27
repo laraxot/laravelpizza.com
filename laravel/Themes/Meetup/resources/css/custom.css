@@ -1,4 +1,9 @@
-/* Regole del sito, comuni a site.css (pagine pubbliche, senza Filament) e app.css (con Filament). */
+/*
+ * Design system "Forno e pomodoro" del tema Meetup: token, tipografia, componenti, motion.
+ * Comune a site.css (pagine pubbliche senza Filament) e app.css (con Filament).
+ * Riferimento: Themes/Meetup/docs/design-system.md (token, contrasti misurati, regole d'uso).
+ */
+
 /* Viste Blade/Livewire del modulo Meetup usate nelle pagine pubbliche (es. CTA di iscrizione): Tailwind 4 rileva da solo solo i file del tema */
 @source '../../../../Modules/Meetup/resources/views';
 
@@ -6,380 +11,296 @@
 
 [x-cloak] { display: none !important; }
 
-/* WCAG: focus visibility */
-:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
-    outline: 3px solid var(--color-blue-600);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-}
-
-/* Form registration improvements */
-.form-section {
-    margin-bottom: 2rem;
-    padding: 1.5rem;
-    border-radius: 1rem;
-    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-    border: 1px solid rgba(0,0,0,0.05);
-}
-
-.form-section-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-gray-900);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.form-section-title::before {
-    content: '';
-    width: 4px;
-    height: 1.125rem;
-    background: linear-gradient(to bottom, var(--color-blue-500), var(--color-indigo-500));
-    border-radius: 2px;
-}
-
-@media (prefers-color-scheme: dark) {
-    .form-section-title {
-        color: var(--color-gray-100);
-    }
-}
-
-/* Improved input styling */
-.fi-ti-input {
-    min-height: 48px !important;
-    font-size: 1rem;
-    padding: 0.75rem 1rem !important;
-    transition: all 0.2s ease;
-}
-
-.fi-ti-input:focus {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.fi-ta-textarea {
-    min-height: 120px !important;
-    padding: 1rem !important;
-}
-
-/* Improved checkbox styling */
-.fi-fo-checkbox {
-    min-height: 48px !important;
-    display: flex !important;
-    align-items: center !important;
-    padding: 0.5rem 0 !important;
-    gap: 0.75rem !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease;
-}
-
-.fi-fo-checkbox:hover {
-    background-color: rgba(59, 130, 246, 0.05);
-}
-
-.fi-fo-checkbox:focus-within {
-    background-color: rgba(59, 130, 246, 0.1);
-}
-
-.fi-fo-checkbox input[type="checkbox"] {
-    width: 24px !important;
-    height: 24px !important;
-    flex-shrink: 0;
-}
-
-/* Section headers in Filament */
-.fi-sa-section .fi-sa-section-heading {
-    font-size: 1.25rem;
-    font-weight: 700;
-    padding: 0.75rem 1rem;
-    margin: -0.75rem -1rem 1.5rem -1rem;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(99, 102, 241, 0.05));
-    border-radius: 0.5rem;
-    border-left: 4px solid var(--color-blue-600);
-}
-
-@media (prefers-color-scheme: dark) {
-    .fi-sa-section .fi-sa-section-heading {
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(99, 102, 241, 0.1));
-        color: var(--color-gray-100);
-    }
-}
-
-/* Required section indicators */
-.required-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--color-red-500);
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-.required-indicator::before {
-    content: '*';
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-/* Form spacing improvements */
-.fi-sa-section > div > div {
-    gap: 1.25rem !important;
-}
-
-/* Button improvements */
-.fi-btn-action {
-    min-height: 48px !important;
-    font-size: 1rem !important;
-    font-weight: 600 !important;
-    transition: all 0.2s ease;
-}
-
-.fi-btn-action:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-.fi-btn-action:active {
-    transform: translateY(0);
-}
-
-/* Error message improvements */
-.fi-ti-error-message {
-    background-color: rgba(239, 68, 68, 0.1);
-    color: var(--color-red-600);
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    border-left: 3px solid var(--color-red-600);
-    font-size: 0.875rem;
-    margin-top: 0.5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    .fi-ti-error-message {
-        background-color: rgba(239, 68, 68, 0.2);
-        color: var(--color-red-400);
-    }
-}
-
-/* Success message improvements */
-.fi-fo-notification .fi-fo-notification-content {
-    border-radius: 0.75rem;
-    padding: 1rem 1.5rem;
-}
-
-/* WCAG: reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    html:focus-within {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
+/*
+ * Token. I valori del tema chiaro stanno in @theme (diventano utility: bg-bg, text-ink, border-line, bg-brand...);
+ * .dark ridefinisce le stesse variabili, quindi ogni utility segue il tema senza varianti dark: sparse.
+ */
 @theme {
     --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    /* Bricolage non ha il cirillico: per il russo i titoli ripiegano su Inter */
+    --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-    /* Spacing Scale */
-    --spacing-0: 0;
-    --spacing-px: 1px;
-    --spacing-0\.5: 0.125rem;
-    --spacing-1: 0.25rem;
-    --spacing-1\.5: 0.375rem;
-    --spacing-2: 0.5rem;
-    --spacing-2\.5: 0.625rem;
-    --spacing-3: 0.75rem;
-    --spacing-3\.5: 0.875rem;
-    --spacing-4: 1rem;
-    --spacing-5: 1.25rem;
-    --spacing-6: 1.5rem;
-    --spacing-7: 1.75rem;
-    --spacing-8: 2rem;
-    --spacing-9: 2.25rem;
-    --spacing-10: 2.5rem;
-    --spacing-11: 2.75rem;
-    --spacing-12: 3rem;
-    --spacing-14: 3.5rem;
-    --spacing-16: 4rem;
-    --spacing-20: 5rem;
-    --spacing-24: 6rem;
-    --spacing-28: 7rem;
-    --spacing-32: 8rem;
-    --spacing-36: 9rem;
-    --spacing-40: 10rem;
-    --spacing-44: 11rem;
-    --spacing-48: 12rem;
-    --spacing-52: 13rem;
-    --spacing-56: 14rem;
-    --spacing-60: 15rem;
-    --spacing-64: 16rem;
-    --spacing-72: 18rem;
-    --spacing-80: 20rem;
-    --spacing-96: 24rem;
+    /* Palette di base (unica fonte degli hex) */
+    --color-tomato-300: #ff8a7d;
+    --color-tomato-400: #ff6b5b;
+    --color-tomato-600: #c8281c;
+    --color-tomato-700: #a82118;
+    --color-basil-300: #6fd39a;
+    --color-basil-700: #2e7d4f;
+    --color-crust-300: #f2b04a;
+    --color-crust-800: #8a5a12;
 
-    /* Primary Colors - Red (Meetup Brand) */
-    --color-red-50: #fef2f2;
-    --color-red-100: #fee2e2;
-    --color-red-200: #fecaca;
-    --color-red-300: #fca5a5;
-    --color-red-400: #f87171;
-    --color-red-500: #ef4444;
-    --color-red-600: #dc2626;
-    --color-red-700: #b91c1c;
-    --color-red-800: #991b1b;
-    --color-red-900: #7f1d1d;
+    /* Token semantici, tema chiaro */
+    --color-bg: #fbf8f3;
+    --color-surface: #ffffff;
+    --color-surface-2: #f3ede4;
+    --color-line: #e6ded2;
+    --color-ink: #1c1714;
+    --color-muted: #6b6158;
+    --color-brand: var(--color-tomato-600);
+    --color-brand-strong: var(--color-tomato-700);
+    --color-brand-ink: var(--color-tomato-700);
+    --color-on-brand: #ffffff;
+    --color-ok: var(--color-basil-700);
+    --color-accent: var(--color-crust-800);
+    --color-accent-fill: var(--color-crust-300);
+    /* Testo sopra i fondi di stato: sempre scuro sulla crosta, bianco/scuro sul basilico a seconda del tema */
+    --color-on-accent: #1c1714;
+    --color-on-ok: #ffffff;
+    --color-focus: var(--color-tomato-700);
 
-    /* Primary alias - same as red for Meetup theme */
-    --color-primary-50: #fef2f2;
-    --color-primary-100: #fee2e2;
-    --color-primary-200: #fecaca;
-    --color-primary-300: #fca5a5;
-    --color-primary-400: #f87171;
-    --color-primary-500: #ef4444;
-    --color-primary-600: #dc2626;
-    --color-primary-700: #b91c1c;
-    --color-primary-800: #991b1b;
-    --color-primary-900: #7f1d1d;
+    /* Le viste dei moduli (profilo, menu utente, pagine Gdpr) usano ancora slate/gray/red: puntano alla stessa palette
+       calda, cosi' il sito resta un solo prodotto anche dove la vista non e' del tema. */
+    --color-slate-50: var(--color-stone-50);
+    --color-slate-100: var(--color-stone-100);
+    --color-slate-200: var(--color-stone-200);
+    --color-slate-300: var(--color-stone-300);
+    --color-slate-400: var(--color-stone-400);
+    --color-slate-500: var(--color-stone-500);
+    --color-slate-600: var(--color-stone-600);
+    --color-slate-700: var(--color-stone-700);
+    --color-slate-800: var(--color-stone-800);
+    --color-slate-900: var(--color-stone-900);
+    --color-slate-950: var(--color-stone-950);
+    --color-gray-50: var(--color-stone-50);
+    --color-gray-100: var(--color-stone-100);
+    --color-gray-200: var(--color-stone-200);
+    --color-gray-300: var(--color-stone-300);
+    --color-gray-400: var(--color-stone-400);
+    --color-gray-500: var(--color-stone-500);
+    --color-gray-600: var(--color-stone-600);
+    --color-gray-700: var(--color-stone-700);
+    --color-gray-800: var(--color-stone-800);
+    --color-gray-900: var(--color-stone-900);
+    --color-red-300: var(--color-tomato-300);
+    --color-red-400: var(--color-tomato-400);
+    --color-red-500: var(--color-tomato-600);
+    --color-red-600: var(--color-tomato-600);
+    --color-red-700: var(--color-tomato-700);
+    --color-red-800: var(--color-tomato-700);
 
-    /* Slate Colors - Dark Theme Base */
-    --color-slate-50: #f8fafc;
-    --color-slate-100: #f1f5f9;
-    --color-slate-200: #e2e8f0;
-    --color-slate-300: #cbd5e1;
-    --color-slate-400: #94a3b8;
-    --color-slate-500: #64748b;
-    --color-slate-600: #475569;
-    --color-slate-700: #334155;
-    --color-slate-800: #1e293b;
-    --color-slate-900: #0f172a;
-    --color-slate-950: #020617;
+    /* Un solo raggio per controlli e card, la pillola solo per i badge */
+    --radius-control: 6px;
+    --radius-card: 10px;
 
-    /* Gray Colors */
-    --color-gray-50: #f9fafb;
-    --color-gray-100: #f3f4f6;
-    --color-gray-200: #e5e7eb;
-    --color-gray-300: #d1d5db;
-    --color-gray-400: #9ca3af;
-    --color-gray-500: #6b7280;
-    --color-gray-600: #4b5563;
-    --color-gray-700: #374151;
-    --color-gray-800: #1f2937;
-    --color-gray-900: #111827;
+    --shadow-card: 0 1px 2px rgb(28 23 20 / 0.06);
+    --shadow-float: 0 12px 32px -12px rgb(28 23 20 / 0.35);
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@layer components {
+.dark {
+    --color-bg: #16120f;
+    --color-surface: #211b17;
+    --color-surface-2: #2b241f;
+    --color-line: #3a312a;
+    --color-ink: #f4efe8;
+    --color-muted: #a89d92;
+    --color-brand-ink: var(--color-tomato-400);
+    --color-ok: var(--color-basil-300);
+    --color-on-ok: #16120f;
+    --color-accent: var(--color-crust-300);
+    --color-focus: var(--color-tomato-400);
+    --shadow-card: none;
+    color-scheme: dark;
+}
 
-    /* Button Primary - Red for Meetup Theme */
-    .btn-primary {
-        @apply bg-red-600 text-white px-6 py-3 rounded-lg font-semibold;
-        @apply hover:bg-red-700 focus:outline-none;
-        @apply focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900;
-        @apply transition-colors duration-200 inline-flex items-center justify-center;
+/* Base */
+@layer base {
+    html {
+        background-color: var(--color-bg);
+        -webkit-text-size-adjust: 100%;
     }
 
-    /* Button Secondary - White/Gray for Dark Theme */
-    .btn-secondary {
-        @apply bg-slate-700 text-white px-6 py-3 rounded-lg font-semibold;
-        @apply hover:bg-slate-600 focus:outline-none;
-        @apply focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-slate-900;
-        @apply transition-colors duration-200 inline-flex items-center justify-center;
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-ink);
     }
 
-    /* Button Outline - Border style for Dark Theme */
-    .btn-outline {
-        @apply border-2 border-gray-600 text-white px-6 py-3 rounded-lg font-semibold;
-        @apply hover:border-gray-500 hover:bg-slate-800 focus:outline-none;
-        @apply focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-slate-900;
-        @apply transition-colors duration-200 inline-flex items-center justify-center;
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        text-wrap: balance;
     }
 
-    /* Event Card - Dark Theme Style */
-    .event-card {
-        @apply bg-slate-800 border border-slate-700 rounded-xl overflow-hidden;
-        @apply hover:border-red-500/50 transition-all duration-300;
+    /* Date, orari e posti con cifre tabellari: non "ballano" quando cambiano */
+    time, .tabular-nums {
+        font-variant-numeric: tabular-nums;
     }
+}
 
-    /* Feature Card - Glass morphism style */
-    .feature-card {
-        @apply bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8;
-        @apply hover:border-red-500/50 transition-colors duration-200;
+/* Focus: una sola regola, visibile su chiaro e su scuro (7,25:1 e 6,7:1 sui fondi) */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* Componenti: @utility (non @layer components) perche' Tailwind 4 permette @apply solo di utility, e cosi' escono nel CSS solo se usati */
+@utility container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+/* Pulsanti: 44px, raggio unico, nessun gradiente, ombra colorata o spostamento in hover */
+@utility btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] px-5 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand text-on-brand hover:bg-brand-strong;
+}
+
+@utility btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:bg-surface-2;
+}
+
+@utility btn-ghost {
+    @apply btn text-ink hover:bg-surface-2;
+}
+
+/* Su fondo pomodoro: pulsante chiaro */
+@utility btn-on-brand {
+    @apply btn bg-white text-tomato-700 hover:bg-stone-100;
+}
+
+@utility link {
+    @apply font-semibold text-brand-ink underline decoration-2 underline-offset-4 hover:decoration-[3px];
+}
+
+@utility card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-semibold;
+}
+
+@utility eyebrow-date {
+    @apply text-sm font-semibold text-brand-ink tabular-nums;
+}
+
+/* Campi dei form del tema e dei componenti Livewire del modulo Meetup */
+@utility field {
+    @apply block h-11 w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 text-base text-ink placeholder:text-muted;
+}
+
+@utility field-label {
+    @apply mb-1.5 block text-[0.875rem] font-semibold text-ink;
+}
+
+@utility field-error {
+    @apply mt-1.5 text-sm font-medium text-brand-ink;
+}
+
+/* Segno del marchio: il taglio a fetta, usato solo su copertine evento e fascia CTA */
+@utility slice-cut {
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+}
+
+/* Le aree di testo usano .field ma crescono con il contenuto (fuori dai layer: vince sull'altezza fissa del campo) */
+textarea.field {
+    height: auto;
+    min-height: 7rem;
+    padding-block: 0.625rem;
+}
+
+/* Moduli Filament nelle pagine pubbliche (login, password dimenticata): stessi raggi e colori, nessun movimento */
+.fi-input-wrp {
+    border-radius: var(--radius-control);
+}
+
+.fi-btn {
+    border-radius: var(--radius-control);
+}
+
+/*
+ * Banner dei cookie del modulo Gdpr (solo cookie tecnici): compatto, nei colori del sito. "html " davanti batte lo
+ * <style> che il modulo inietta dopo il CSS del tema. Il modulo lo mette fisso in basso o, se coprirebbe un controllo
+ * del primo schermo, in cima alla pagina (data-layout="flow"): in entrambi i casi resta una riga sottile.
+ */
+html .gdpr-cookiebar {
+    --bs-primary: currentColor;
+    --gdpr-pad-y: 0.625rem;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    border: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    box-shadow: var(--shadow-float);
+}
+
+html .gdpr-cookiebar[data-layout="flow"] {
+    border: 0;
+    box-shadow: none;
+}
+
+html .gdpr-cookiebar .gdpr-cookiebar__inner {
+    gap: 0.5rem 1rem;
+}
+
+html .gdpr-cookiebar .gdpr-cookiebar__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+html .gdpr-cookiebar a {
+    color: inherit;
+    font-weight: 600;
+}
+
+html .gdpr-cookiebar .gdpr-btn.gdpr-btn {
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--color-tomato-600);
+    border-color: var(--color-tomato-600);
+    color: #fff;
+    font-size: 0.875rem;
+}
+
+html .gdpr-cookiebar .gdpr-btn.gdpr-btn:hover {
+    background: var(--color-tomato-700);
+    border-color: var(--color-tomato-700);
+}
+
+@media (max-width: 40rem) {
+    html .gdpr-cookiebar {
+        font-size: 0.8125rem;
     }
+}
 
-    /* Container */
-    .container-custom {
-        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-    }
+/* Menu utente del modulo User nell'header: la sua vista ha colori fissi per fondo scuro; qui segue i token del tema */
+.lp-user-menu :is(.text-white, .text-slate-100, .text-slate-300) { color: var(--color-ink); }
+.lp-user-menu :is(.text-slate-400, .text-slate-500) { color: var(--color-muted); }
+.lp-user-menu .bg-slate-800 { background-color: var(--color-surface); }
+.lp-user-menu :is(.border-slate-700, .border-slate-700\/50) { border-color: var(--color-line); }
+.lp-user-menu a:hover, .lp-user-menu button:hover { background-color: var(--color-surface-2); }
+.lp-user-menu .bg-gradient-to-br { background: var(--color-brand); }
 
-    /* Section */
-    .section {
-        @apply py-12 md:py-16 lg:py-20;
-    }
+/* Unico momento animato: la conferma dell'iscrizione ("si stampa" da sinistra). Con reduce-motion appare e basta. */
+@keyframes lp-stamp {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
 
-    /* Hero Section */
-    .hero-section {
-        @apply py-20 md:py-32 relative overflow-hidden;
-    }
+.lp-stamp {
+    animation: lp-stamp 400ms var(--ease-out-expo) both;
+}
 
-    .hero-gradient {
-        @apply absolute inset-0 bg-gradient-to-b from-slate-800/50 to-slate-900;
-    }
+/* Reduce-motion: niente movimento, ma i cambi di stato (colori, comparse) restano visibili */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
 
-    .pizza-icon {
-        @apply h-24 w-24 text-red-500;
-    }
+    .lp-stamp { animation: none; }
 
-    /* Feature Card from HTML */
-    .feature-card-html {
-        @apply bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-red-500/50 transition-colors;
-    }
-
-    /* Event Card from HTML */
-    .event-card-html {
-        @apply bg-slate-800 border border-slate-700 rounded-xl overflow-hidden hover:border-red-500/50 transition-colors;
-    }
-
-    .event-card-gradient {
-        @apply bg-gradient-to-r from-red-600 to-red-700 p-6;
-    }
-
-    .event-card-content {
-        @apply p-6;
-    }
-
-    /* CTA Section */
-    .cta-section {
-        @apply py-20 bg-gradient-to-r from-red-600 to-red-700;
-    }
-
-    /* Navigation styling - WCAG 2.1 AA compliant */
-    .nav-container {
-        @apply sticky top-0 z-50 bg-slate-900 border-b border-slate-800;
-    }
-
-    .nav-item {
-        /* WCAG 2.1 AA: text-slate-100 on slate-800 = 9:1 contrast (4.5:1 required) */
-        @apply text-slate-100 hover:text-white transition-colors;
-    }
-
-    /* Focus indicators for WCAG 2.1 AA */
-    .nav-item:focus {
-        @apply outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900;
+    [x-transition], .transition, .transition-all, .transition-transform {
+        transition-property: color, background-color, border-color, opacity !important;
     }
 }
 
 @layer utilities {
-    .text-balance {
-        text-wrap: balance;
-    }
-
     .sr-only {
         position: absolute;
         width: 1px;
@@ -401,199 +322,5 @@
         overflow: visible;
         clip: auto;
         white-space: normal;
-    }
-
-    .animate-fade-in {
-        animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .animate-fade-out {
-        animation: fadeOut 0.3s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes fadeOut {
-        from {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        to {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-    }
-
-    /* Focus styles for accessibility - WCAG 2.1 AA compliant */
-    .focus\:ring-focus {
-        @apply focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900;
-    }
-
-    /* WCAG 2.1 AA compliant text colors on dark backgrounds */
-    .text-wcag-dark {
-        @apply text-slate-100; /* 9:1 contrast on slate-800 */
-    }
-
-    .text-wcag-secondary-dark {
-        @apply text-slate-200; /* 3.5:1 contrast on slate-800 */
-    }
-
-    /* Loading states */
-    .loading {
-        opacity: 0.7;
-        pointer-events: none;
-    }
-
-    /* Responsive typography */
-    .text-display {
-        @apply text-4xl md:text-5xl lg:text-6xl font-bold;
-    }
-
-    .text-heading {
-        @apply text-2xl md:text-3xl lg:text-4xl font-bold;
-    }
-
-    /* Shadow utilities */
-    .shadow-lg-hover {
-        @apply shadow-md hover:shadow-xl transition-shadow duration-300;
-    }
-
-    /* Gradient backgrounds */
-    .bg-gradient-pizza {
-        @apply bg-gradient-to-r from-primary-600 to-primary-700;
-    }
-
-    .bg-gradient-pizza-alt {
-        @apply bg-gradient-to-br from-primary-500 to-primary-600;
-    }
-
-    /* Enhanced Header Styles */
-    .header-logo {
-        filter: drop-shadow(0 2px 4px rgba(220, 38, 38, 0.1));
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .header-logo:hover {
-        filter: drop-shadow(0 4px 8px rgba(220, 38, 38, 0.2));
-        transform: translateY(-1px);
-    }
-
-    /* Language switcher animations */
-    .lang-dropdown {
-        transform-origin: top right;
-        animation: dropdownSlide 0.2s ease-out;
-    }
-
-    @keyframes dropdownSlide {
-        from {
-            opacity: 0;
-            transform: translateY(-10px) scale(0.95);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-    }
-
-    /* Mobile menu slide animation */
-    .mobile-menu {
-        transform-origin: top;
-        animation: mobileMenuSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    @keyframes mobileMenuSlide {
-        from {
-            opacity: 0;
-            transform: translateY(-20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* Enhanced button hover effects */
-    .btn-hover-lift {
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .btn-hover-lift:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(220, 38, 38, 0.2);
-    }
-
-    .btn-hover-lift:active {
-        transform: translateY(0);
-    }
-
-    /* Pizza icon specific styling */
-    .pizza-slice {
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    }
-
-    .pizza-slice:hover {
-        filter: drop-shadow(0 4px 8px rgba(220, 38, 38, 0.15));
-    }
-
-    /* Theme toggle animations */
-    .theme-toggle {
-        transition: all 0.3s ease;
-    }
-
-    .theme-toggle:hover {
-        transform: rotate(180deg);
-    }
-
-    /* Navigation link hover effects */
-    .nav-link {
-        position: relative;
-        transition: color 0.2s ease;
-    }
-
-    .nav-link::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: linear-gradient(90deg, #DC2626, #B91C1C);
-        transition: width 0.3s ease;
-    }
-
-    .nav-link:hover::after {
-        width: 100%;
-    }
-
-    /* Particle Canvas Background */
-    .particle-canvas {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.6;
-    }
-
-    /* Particles should be on pages but not interfere with interactions */
-    .has-particles {
-        position: relative;
-    }
-
-    .has-particles .particle-canvas {
-        pointer-events: auto;
     }
 }

@@ -1,135 +1,136 @@
 {{--
 /**
- * Header section v1 - Nav bar (dark variant).
- * NO SVG inline: tutte le icone usano file .svg in Modules/Meetup/resources/svg/
- * e <x-filament::icon icon="meetup-{nome}" />. Vedi Modules/Meetup/docs/svg-icons-no-hardcoded-blade.md
- * Voci, menu mobile e contrasti: Themes/Meetup/docs/front-office-audit-fixes.md
+ * Header del sito: logo, Eventi / Chi siamo / Contatti, lingua, tema chiaro/scuro, Accedi e "Prenota il posto".
+ * Segue il tema (token del design system), niente SVG inline (icone da file o heroicons).
+ * Il pulsante principale porta al prossimo evento aperto (GetNextPublicEventAction); senza eventi, alla registrazione.
+ * Menu mobile, interruttore del tema ed Esc: resources/js/app.js.
+ * @see Themes/Meetup/docs/design-system.md
+ * @see Themes/Meetup/docs/front-office-audit-fixes.md
  */
 --}}
-<nav class="bg-slate-900/95 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50" role="navigation" aria-label="{{ __('pub_theme::navigation.main') }}" id="main-navigation">
-    @php
-        $loginLabel = __('pub_theme::navigation.auth.login.label');
-        $registerLabel = __('pub_theme::navigation.auth.register.label');
-    @endphp
-    <div class="container mx-auto px-4">
-        <div class="flex items-center justify-between h-16">
-            <!-- Logo -->
-            <a href="{{ LaravelLocalization::localizeUrl('/') }}" class="flex items-center space-x-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 rounded-lg" aria-label="{{ __('pub_theme::navigation.site_title') }}">
-                <x-filament::icon
-                    icon="meetup-logo"
-                    class="h-12 w-12 text-red-500 transition-opacity group-hover:opacity-90"
-                    aria-hidden="true"
-                />
-                <span class="text-xl font-bold text-white group-hover:text-red-400 transition-colors" aria-hidden="true">{{ __('pub_theme::navigation.site_title') }}</span>
+@php
+    use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+    use Modules\Meetup\Actions\Event\GetNextPublicEventAction;
+
+    $next = app(GetNextPublicEventAction::class)->execute();
+    $openNext = $next !== null && ! $next->isFull() ? $next : null;
+    $primaryUrl = $openNext !== null
+        ? LaravelLocalization::localizeUrl('/events/'.$openNext->slug).'#iscrizione'
+        : LaravelLocalization::localizeUrl('/auth/register');
+    $primaryLabel = $openNext !== null ? __('pub_theme::site.next.save_seat') : __('pub_theme::navigation.auth.register.label');
+    $links = [
+        '/events' => __('pub_theme::navigation.sections.events.label'),
+        '/about' => __('pub_theme::navigation.about'),
+        '/contact' => __('pub_theme::navigation.contact'),
+    ];
+    $currentPath = '/'.implode('/', array_slice(request()->segments(), 1));
+    $navLink = 'inline-flex h-11 items-center whitespace-nowrap rounded-[var(--radius-control)] px-3 text-[0.9375rem] font-medium text-ink hover:bg-surface-2';
+@endphp
+<header class="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/85" id="main-navigation">
+    <nav class="container-site" aria-label="{{ __('pub_theme::navigation.main') }}">
+        <div class="flex h-16 items-center justify-between gap-4">
+            <a href="{{ LaravelLocalization::localizeUrl('/') }}" class="flex shrink-0 items-center gap-2.5 rounded-[var(--radius-control)]">
+                <x-filament::icon icon="meetup-logo" class="h-10 w-10 text-brand" aria-hidden="true" />
+                <span class="font-display text-lg font-bold tracking-[-0.02em] whitespace-nowrap text-ink">{{ __('pub_theme::navigation.site_title') }}</span>
             </a>
 
-            <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center space-x-6">
-                <!-- WCAG 2.1 AA: text-slate-100 on slate-800 = 9:1 contrast (4.5:1 required) -->
-                <a href="{{ LaravelLocalization::localizeUrl('/') }}" class="text-slate-100 hover:text-white transition-colors flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900" data-nav-link>
-                    <span>{{ __('pub_theme::navigation.home') }}</span>
-                </a>
-                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="text-slate-100 hover:text-white transition-colors flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900" data-nav-link>
-                    <x-filament::icon icon="meetup-icon-calendar" class="w-4 h-4 text-red-500 group-hover:scale-110 transition-transform" />
-                    <span>{{ __('pub_theme::navigation.sections.events.label') }}</span>
-                </a>
-                <a href="{{ LaravelLocalization::localizeUrl('/about') }}" class="text-slate-100 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900" data-nav-link>
-                    {{ __('pub_theme::navigation.about') }}
-                </a>
-                {{-- "Chat Community" rimosso: non esiste alcuna pagina /chat (404) — riattivare quando il modulo chat sarà disponibile --}}
-
-                {{-- Language Switcher Component --}}
-                <x-ui.language-switcher />
+            <div class="hidden items-center gap-1 lg:flex">
+                @foreach($links as $path => $label)
+                    <a href="{{ LaravelLocalization::localizeUrl($path) }}" class="{{ $navLink }}" @if(str_starts_with($currentPath, $path)) aria-current="page" @endif data-nav-link>{{ $label }}</a>
+                @endforeach
             </div>
 
-            <!-- Auth Toggle -->
-            <div class="hidden md:flex items-center space-x-4">
+            <div class="hidden items-center gap-2 lg:flex">
+                <x-ui.language-switcher />
+                <button type="button" class="inline-grid h-11 w-11 place-items-center rounded-[var(--radius-control)] text-ink hover:bg-surface-2" data-theme-toggle aria-pressed="false" aria-label="{{ __('pub_theme::site.theme.toggle') }}" title="{{ __('pub_theme::site.theme.toggle') }}">
+                    <x-filament::icon icon="heroicon-o-moon" class="h-5 w-5 dark:hidden" aria-hidden="true" />
+                    <x-filament::icon icon="heroicon-o-sun" class="hidden h-5 w-5 dark:block" aria-hidden="true" />
+                </button>
                 @guest
-                    <a href="{{ LaravelLocalization::localizeUrl('/auth/login') }}" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold tracking-tight text-slate-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900">
-                        {{ $loginLabel }}
-                    </a>
-                    <a href="{{ LaravelLocalization::localizeUrl('/auth/register') }}" class="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-red-600 to-red-700 px-5 py-2.5 text-sm font-black tracking-[0.02em] text-white shadow-[0_18px_45px_-22px_rgba(239,68,68,0.75)] ring-1 ring-white/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_55px_-22px_rgba(249,115,22,0.8)] focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 focus:ring-offset-slate-900">
-                        <span class="relative z-10">{{ $registerLabel }}</span>
-                        <span class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/15 to-white/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
-                    </a>
+                    <a href="{{ LaravelLocalization::localizeUrl('/auth/login') }}" class="btn-ghost">{{ __('pub_theme::navigation.auth.login.label') }}</a>
+                    <a href="{{ $primaryUrl }}" class="btn-primary" data-header-cta>{{ $primaryLabel }}</a>
                 @else
-                    @livewire(\Modules\User\Filament\Widgets\UserDropdown::class)
+                    @if($openNext !== null)
+                        <a href="{{ $primaryUrl }}" class="btn-primary" data-header-cta>{{ $primaryLabel }}</a>
+                    @endif
+                    {{-- Menu utente del modulo User (vista con colori per fondo scuro): .lp-user-menu in custom.css lo porta sui token --}}
+                    <div class="lp-user-menu">@livewire(\Modules\User\Filament\Widgets\UserDropdown::class)</div>
                 @endguest
             </div>
 
-            <!-- Mobile menu button -->
-            {{-- Apertura e aria-expanded gestiti da resources/js/app.js (Esc chiude e riporta il focus qui) --}}
+            {{-- Apertura, icona e aria-expanded gestiti da resources/js/app.js (Esc chiude e riporta il focus qui) --}}
             <button id="mobile-menu-button" type="button"
-                    class="md:hidden text-slate-100 hover:text-white p-2 rounded-lg hover:bg-slate-700/50 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900" 
+                    class="inline-grid h-11 w-11 place-items-center rounded-[var(--radius-control)] text-ink hover:bg-surface-2 lg:hidden"
                     aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ __('pub_theme::navigation.sections.toggle_mobile_menu.label') }}">
-                <x-filament::icon icon="meetup-icon-menu" class="w-6 h-6" aria-hidden="true" />
+                <x-filament::icon icon="meetup-icon-menu" class="h-6 w-6" aria-hidden="true" data-menu-icon="open" />
+                <x-filament::icon icon="meetup-icon-close" class="hidden h-6 w-6" aria-hidden="true" data-menu-icon="close" />
             </button>
         </div>
 
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden pb-6">
-            <div class="flex flex-col space-y-2 pt-4 border-t border-slate-700/50">
-                <a href="{{ LaravelLocalization::localizeUrl('/') }}" class="text-slate-300 hover:text-white px-4 py-3 hover:bg-slate-700/50 rounded-xl transition-colors font-medium" data-nav-link>{{ __('pub_theme::navigation.home') }}</a>
-                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="text-slate-300 hover:text-white px-4 py-3 hover:bg-slate-700/50 rounded-xl transition-colors flex items-center gap-3 font-medium" data-nav-link>
-                    <x-filament::icon icon="meetup-icon-calendar" class="w-5 h-5 text-red-500" />
-                    <span>{{ __('pub_theme::navigation.sections.events.label') }}</span>
-                </a>
-                <a href="{{ LaravelLocalization::localizeUrl('/about') }}" class="text-slate-300 hover:text-white px-4 py-3 hover:bg-slate-700/50 rounded-xl transition-colors font-medium" data-nav-link>{{ __('pub_theme::navigation.about') }}</a>
-
-                <div class="px-4 py-4 border-t border-slate-700/30 mt-2">
-                    <x-ui.language-switcher mobile />
-                </div>
-
-                @guest
-                    <div class="grid grid-cols-1 gap-3 px-4 pt-4 border-t border-slate-700/30">
-                        <a href="{{ LaravelLocalization::localizeUrl('/auth/login') }}" class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-center text-sm font-semibold tracking-tight text-slate-100 shadow-sm transition-all duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-900">{{ $loginLabel }}</a>
-                        <a href="{{ LaravelLocalization::localizeUrl('/auth/register') }}" class="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 text-center text-sm font-black tracking-[0.02em] text-white shadow-[0_18px_45px_-22px_rgba(239,68,68,0.75)] ring-1 ring-white/10 transition-all duration-200 hover:from-red-700 hover:to-red-800 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 focus:ring-offset-slate-900">{{ $registerLabel }}</a>
-                    </div>
-                @else
-                    <div class="px-4 py-2 space-y-1">
-                        <div class="flex items-center space-x-3 px-2 py-4 border-b border-slate-700/30 mb-4">
-                            @php
-                                // Foto del profilo oppure iniziali locali: nessuna richiesta a Gravatar
-                                $mobileUser = Auth::user();
-                                $mobileAvatarUrl = (string) ($mobileUser->profile?->getAvatarUrl() ?? '');
-                                $mobileInitials = collect(preg_split('/\s+/u', trim((string) $mobileUser->name)) ?: [])
-                                    ->filter()->take(2)->map(fn (string $word): string => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
-                            @endphp
-                            @if($mobileAvatarUrl !== '')
-                                <img src="{{ $mobileAvatarUrl }}" class="h-12 w-12 rounded-full border-2 border-slate-700 object-cover" alt="">
-                            @else
-                                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-700 text-sm font-bold text-white" aria-hidden="true">{{ $mobileInitials !== '' ? $mobileInitials : '?' }}</span>
-                            @endif
-                            <div>
-                                <p class="text-white font-bold">{{ $mobileUser->name }}</p>
-                                <p class="text-xs text-slate-400 font-medium">{{ $mobileUser->email }}</p>
-                            </div>
-                        </div>
-                        {{-- Stesse voci del menu desktop (Modules/User .../user-dropdown.blade.php): niente pagine inesistenti --}}
-                        <a href="{{ LaravelLocalization::localizeUrl('/events/my') }}" class="flex items-center space-x-3 text-slate-300 hover:text-white px-4 py-3 hover:bg-slate-700/50 rounded-xl transition-colors font-medium">
-                            <x-heroicon-o-calendar class="h-5 w-5 text-slate-500" aria-hidden="true" />
-                            <span>{{ __('user::common.nav.my_events.label') }}</span>
-                        </a>
-                        <a href="{{ LaravelLocalization::localizeUrl('/profile/'.$mobileUser->getAuthIdentifier()) }}" class="flex items-center space-x-3 text-slate-300 hover:text-white px-4 py-3 hover:bg-slate-700/50 rounded-xl transition-colors font-medium">
-                            <x-heroicon-o-user class="h-5 w-5 text-slate-500" aria-hidden="true" />
-                            <span>{{ __('user::common.nav.profile.label') }}</span>
-                        </a>
-                        <a href="{{ LaravelLocalization::localizeUrl('/profile/edit') }}" class="flex items-center space-x-3 text-slate-300 hover:text-white px-4 py-3 hover:bg-slate-700/50 rounded-xl transition-colors font-medium">
-                            <x-heroicon-o-pencil-square class="h-5 w-5 text-slate-500" aria-hidden="true" />
-                            <span>{{ __('user::common.nav.edit_profile.label') }}</span>
-                        </a>
-
-                        {{-- In Folio projects, we redirect to localized paths, not named routes --}}
-                        <form method="POST" action="{{ route('logout') }}" class="pt-4 mt-4 border-t border-slate-700/30">
-                            @csrf
-                            <button type="submit" class="flex w-full items-center space-x-3 text-red-400 hover:text-red-300 px-4 py-3 hover:bg-red-500/10 rounded-xl transition-colors font-bold block">
-                                <x-heroicon-o-arrow-right-start-on-rectangle class="h-5 w-5" aria-hidden="true" />
-                                <span>{{ __('pub_theme::navigation.user_menu.logout.label') }}</span>
-                            </button>
-                        </form>
-                    </div>
-                @endguest
+        <div id="mobile-menu" class="hidden border-t border-line pt-3 pb-6 lg:hidden">
+            <div class="flex flex-col gap-1">
+                @foreach($links as $path => $label)
+                    <a href="{{ LaravelLocalization::localizeUrl($path) }}" class="flex h-12 items-center rounded-[var(--radius-control)] px-3 text-base font-medium text-ink hover:bg-surface-2" @if(str_starts_with($currentPath, $path)) aria-current="page" @endif data-nav-link>{{ $label }}</a>
+                @endforeach
             </div>
+
+            <div class="mt-3 flex items-center gap-2 border-t border-line pt-3">
+                <div class="flex-1"><x-ui.language-switcher mobile /></div>
+                <button type="button" class="inline-flex h-12 items-center gap-2 rounded-[var(--radius-control)] border border-line px-3 text-sm font-medium text-ink hover:bg-surface-2" data-theme-toggle aria-pressed="false">
+                    <x-filament::icon icon="heroicon-o-moon" class="h-5 w-5 dark:hidden" aria-hidden="true" />
+                    <x-filament::icon icon="heroicon-o-sun" class="hidden h-5 w-5 dark:block" aria-hidden="true" />
+                    <span>{{ __('pub_theme::site.theme.toggle') }}</span>
+                </button>
+            </div>
+
+            @guest
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <a href="{{ LaravelLocalization::localizeUrl('/auth/login') }}" class="btn-secondary">{{ __('pub_theme::navigation.auth.login.label') }}</a>
+                    <a href="{{ $primaryUrl }}" class="btn-primary">{{ $primaryLabel }}</a>
+                </div>
+            @else
+                @php
+                    // Foto del profilo oppure iniziali locali: nessuna richiesta a Gravatar
+                    $mobileUser = Auth::user();
+                    $mobileAvatarUrl = (string) ($mobileUser->profile?->getAvatarUrl() ?? '');
+                    $mobileInitials = collect(preg_split('/\s+/u', trim((string) $mobileUser->name)) ?: [])
+                        ->filter()->take(2)->map(fn (string $word): string => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
+                    $userLink = 'flex h-12 items-center gap-3 rounded-[var(--radius-control)] px-3 text-base font-medium text-ink hover:bg-surface-2';
+                @endphp
+                <div class="mt-4 border-t border-line pt-4">
+                    <div class="mb-2 flex items-center gap-3 px-3">
+                        @if($mobileAvatarUrl !== '')
+                            <img src="{{ $mobileAvatarUrl }}" class="h-11 w-11 rounded-full object-cover" alt="">
+                        @else
+                            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-sm font-bold text-on-brand" aria-hidden="true">{{ $mobileInitials !== '' ? $mobileInitials : '?' }}</span>
+                        @endif
+                        <div class="min-w-0">
+                            <p class="truncate font-semibold text-ink">{{ $mobileUser->name }}</p>
+                            <p class="truncate text-sm text-muted">{{ $mobileUser->email }}</p>
+                        </div>
+                    </div>
+                    {{-- Stesse voci del menu desktop (Modules/User .../user-dropdown.blade.php): niente pagine inesistenti --}}
+                    <a href="{{ LaravelLocalization::localizeUrl('/events/my') }}" class="{{ $userLink }}">
+                        <x-heroicon-o-calendar class="h-5 w-5 text-muted" aria-hidden="true" />
+                        <span>{{ __('user::common.nav.my_events.label') }}</span>
+                    </a>
+                    <a href="{{ LaravelLocalization::localizeUrl('/profile/'.$mobileUser->getAuthIdentifier()) }}" class="{{ $userLink }}">
+                        <x-heroicon-o-user class="h-5 w-5 text-muted" aria-hidden="true" />
+                        <span>{{ __('user::common.nav.profile.label') }}</span>
+                    </a>
+                    <a href="{{ LaravelLocalization::localizeUrl('/profile/edit') }}" class="{{ $userLink }}">
+                        <x-heroicon-o-pencil-square class="h-5 w-5 text-muted" aria-hidden="true" />
+                        <span>{{ __('user::common.nav.edit_profile.label') }}</span>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="mt-2 border-t border-line pt-2">
+                        @csrf
+                        <button type="submit" class="{{ $userLink }} w-full text-brand-ink">
+                            <x-heroicon-o-arrow-right-start-on-rectangle class="h-5 w-5" aria-hidden="true" />
+                            <span>{{ __('pub_theme::navigation.user_menu.logout.label') }}</span>
+                        </button>
+                    </form>
+                </div>
+            @endguest
         </div>
-    </div>
-</nav>
+    </nav>
+</header>

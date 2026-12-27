@@ -1,85 +1,151 @@
 ---
-title: "Design system del tema Meetup"
+title: "Design system del tema Meetup: Forno e pomodoro"
 type: reference
 status: active
 theme: Meetup
-qmd: "design system colori palette tipografia animazioni particelle dark mode tailwind v4 theme custom.css kinetic ux motion"
+updated: 2026-12-26
+story: docs/stories/7-10-ui-ux-front-office.md
+qmd: "design system token colori palette tipografia bricolage inter tema chiaro scuro pulsanti card copertina evento motion reduce-motion cookie banner"
 ---
 
-# Design system del tema Meetup
+# Design system del tema Meetup: "Forno e pomodoro"
 
-## Perche' esiste
+## Perché esiste
 
-Il tema vuole essere piu' moderno e piu' coinvolgente di laravelpizza.com senza perdere il suo marchio: rosso su superfici slate scure, tipografia Inter, movimento sobrio. Tutto vive in due file, `resources/css/custom.css` (token, classi di componente, utility) e le classi Tailwind nelle viste. Questa pagina fissa i valori e le regole d'uso; layout e struttura sono in [layouts.md](layouts.md).
+Il front office sembrava un template scuro qualsiasi con il rosso Laravel sopra: particelle, emoji, blob, onde, griglie di card tutte uguali, tema chiaro mezzo rotto (audit: [`docs/audit/ui-ux-front-office.md`](../../../../docs/audit/ui-ux-front-office.md)). Questa pagina fissa il sistema che lo sostituisce: una community italiana che si trova la sera a mangiare la pizza parlando di codice. Il colore viene dal materiale: pomodoro per l'azione, mozzarella per le superfici chiare, carbone caldo del forno per il tema scuro, basilico per gli stati positivi, crosta dorata come accento raro. Niente gradienti, niente viola, niente slate bluastro.
 
-## Stack di stile
+Tutto il codice sta in `resources/css/custom.css` (importato sia da `site.css`, pagine senza Filament, sia da `app.css`, pagine con Filament).
 
-- **Tailwind v4, CSS-first**: `@import 'tailwindcss'` in `resources/css/app.css` (con il CSS di Filament) e in `resources/css/site.css` (senza Filament); entrambi importano `custom.css`. I token stanno in `@theme { ... }` dentro `custom.css`.
-- `tailwind.config.js` e `tailwind.config.cjs` esistono ancora ma nessun CSS li carica (`@config` assente, Tailwind v4 non li legge da solo). Per aggiungere un colore o un font si modifica `@theme`. Errore tipico: `Cannot apply unknown utility class 'focus:ring-primary-500'` significa che la scala `--color-primary-*` non e' definita in `@theme`.
-- `postcss.config.js` esporta `{ plugins: {} }` di proposito: Tailwind gira gia' dentro `@tailwindcss/vite`. Non aggiungere `@tailwindcss/postcss` (non e' in `package.json`, la build fallisce) ne' i plugin PostCSS del tema Sixteen. Vedi assets-and-build.md.
-- `@source '../../../../Modules/Meetup/resources/views'` in `custom.css` fa scansionare a Tailwind anche le viste del modulo Meetup usate nelle pagine pubbliche.
+## Token
 
-## Colori
+I valori chiari sono in `@theme` e diventano utility Tailwind (`bg-bg`, `text-ink`, `border-line`, `bg-brand`, `text-brand-ink`…). La classe `.dark` sull'elemento `html` ridefinisce le stesse variabili: **un'utility vale per entrambi i temi**, senza varianti `dark:` sparse.
 
-| Ruolo | Valore | Uso |
+| Token | Chiaro | Scuro | Uso |
+|---|---|---|---|
+| `bg` | `#fbf8f3` | `#16120f` | fondo pagina |
+| `surface` | `#ffffff` | `#211b17` | card, form |
+| `surface-2` | `#f3ede4` | `#2b241f` | fasce alternate, footer, copertine dei passati |
+| `line` | `#e6ded2` | `#3a312a` | bordi da 1px |
+| `ink` | `#1c1714` | `#f4efe8` | testo principale |
+| `muted` | `#6b6158` | `#a89d92` | testo secondario |
+| `brand` | `#c8281c` | `#c8281c` | fondi pieni: pulsante primario, fascia CTA, copertine |
+| `brand-strong` | `#a82118` | `#a82118` | hover del primario |
+| `brand-ink` | `#a82118` | `#ff6b5b` | testo e link nel colore del marchio |
+| `on-brand` | `#ffffff` | `#ffffff` | testo su `brand` |
+| `ok` / `on-ok` | `#2e7d4f` / bianco | `#6fd39a` / `#16120f` | "In corso", conferme |
+| `accent` / `accent-fill` / `on-accent` | `#8a5a12` / `#f2b04a` / `#1c1714` | `#f2b04a` | "Ultimi posti" (meno del 5% della superficie) |
+| `focus` | `#a82118` | `#ff6b5b` | anello di focus |
+
+La palette di base (`tomato-*`, `basil-*`, `crust-*`) è l'unica fonte degli hex; i token semantici puntano lì.
+
+**Viste dei moduli.** Profilo, menu utente, pagine Gdpr e Filament usano ancora `slate-*`, `gray-*`, `red-*`. In `@theme` queste scale puntano a `stone-*` (grigio caldo di Tailwind) e al pomodoro: il sito resta un solo prodotto anche dove la vista non è del tema. Le viste nuove usano solo i token semantici.
+
+### Contrasti misurati (WCAG 2.x)
+
+| Coppia | Colori | Rapporto |
 |---|---|---|
-| Rosso marchio | `red-500` `#ef4444` | logo, icone, accenti, hover |
-| Rosso azione | `red-600` `#dc2626` / `red-700` `#b91c1c` | CTA primarie, `.btn-primary`, hover |
-| Complemento caldo | `orange-500` | solo in gradienti (`from-red-500 via-red-600 to-orange-500`) |
-| Superfici scure | `slate-950`, `slate-900`, `slate-800` | footer, header, schede |
-| Testo su scuro | `white`, `slate-100` (nav), `slate-300`, `slate-400` (secondario) | |
-| Testo su chiaro | `slate-900`, `slate-700`, `slate-500` | |
-| Successo / errore | `green-*`, `red-*` | stati dei form |
+| ink su bg chiaro | `#1c1714` / `#fbf8f3` | 16,77:1 |
+| muted su bg chiaro | `#6b6158` / `#fbf8f3` | 5,70:1 |
+| muted su surface-2 chiaro | `#6b6158` / `#f3ede4` | 5,19:1 |
+| brand-ink su bg chiaro | `#a82118` / `#fbf8f3` | 6,85:1 |
+| bianco su brand | `#ffffff` / `#c8281c` | 5,56:1 |
+| ink su bg scuro | `#f4efe8` / `#16120f` | 16,28:1 |
+| muted su surface scuro | `#a89d92` / `#211b17` | 6,41:1 |
+| muted su surface-2 scuro | `#a89d92` / `#2b241f` | 5,75:1 |
+| brand-ink su bg scuro | `#ff6b5b` / `#16120f` | 6,66:1 |
+| brand-ink su surface scuro | `#ff6b5b` / `#211b17` | 6,08:1 |
+| on-accent su crosta | `#1c1714` / `#f2b04a` | 9,38:1 |
+| bianco su basilico | `#ffffff` / `#2e7d4f` | 5,05:1 |
+| tomato-700 su bianco (pulsante su fascia pomodoro) | `#a82118` / `#ffffff` | 7,25:1 |
 
-In `@theme` le scale `red`, `primary`, `slate` e `gray` sono ridefinite con i valori standard Tailwind; `primary-*` e' un alias della scala rossa (`primary-600` = `#dc2626`). Gradiente tipico dell'hero e delle pagine di accesso: `from-slate-900 via-slate-800 to-red-900`; classi pronte `.bg-gradient-pizza` e `.bg-gradient-pizza-alt`.
+Tutti sopra 4,5:1 anche per il testo piccolo. La misura nel DOM delle pagine renderizzate è nell'audit (sezione "Prima/dopo").
 
-**Regole**: un solo accento (rosso); niente blu per CTA o link. Il testo normale deve restare a contrasto WCAG AA (4.5:1): sul nav, `text-slate-100` su slate-800 e' circa 9:1 (commento in `custom.css`); evitare `text-gray-400` su bianco. Sempre uno stato `focus-visible` evidente.
+## Tema chiaro e scuro
 
-## Dark mode
-
-Basata su classe: `@variant dark (&:where(.dark, .dark *))` in `custom.css`. Il default e' scuro: lo script inline di `x-layouts.main` aggiunge `dark` a `<html>` salvo `localStorage.theme_dark === 'false'`, cosi' non c'e' flash alla prima resa. Le viste usano le varianti `dark:` (oltre 200 occorrenze). Il componente `x-ui.theme-toggle` salva la scelta con `$persist(true).as('theme_dark')`.
+- Lo script in `<head>` di `components/layouts/main.blade.php` decide prima del primo disegno: scelta salvata (`localStorage.theme_dark`) oppure `prefers-color-scheme` del sistema.
+- L'interruttore è nell'header (icona luna/sole da heroicons, accanto alla lingua; nel menu mobile con l'etichetta "Tema scuro"). `aria-pressed` = tema scuro attivo. Logica in `resources/js/app.js` (`initThemeToggle`).
+- Nessuna sezione ha colori fissi: tutte usano i token. Il vecchio `@media (prefers-color-scheme: dark)` in `custom.css`, in conflitto con la classe `.dark`, non c'è più.
 
 ## Tipografia
 
-- **Font**: Inter variabile, servito dal sito stesso con `@fontsource-variable/inter` (`@import '@fontsource-variable/inter/wght.css'`; i `.woff2` finiscono in `public/assets/`). `--font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif`. Niente Google Fonts: nessuna richiesta a terzi prima del consenso (regola R-10, vedi gdpr-compliance.md).
-- **Scala**: base 16 px (`text-base`), `leading-normal` per il corpo, `leading-tight` per i titoli; titoli responsive con i breakpoint Tailwind. Utility pronte: `.text-display` (`text-4xl md:text-5xl lg:text-6xl font-bold`) e `.text-heading` (`text-2xl md:text-3xl lg:text-4xl font-bold`).
-- Linea guida per i titoli (non imposta dal codice): h1 `text-4xl font-bold`, h2 `text-3xl font-bold`, h3 `text-2xl font-bold`, h4 `text-xl font-semibold`, piccolo `text-sm`.
+- **Titoli: Bricolage Grotesque Variable** (OFL), servita dal sito con `@fontsource-variable/bricolage-grotesque` (nessun CDN). Utility `font-display`; `h1`, `h2`, `h3` la usano già dalla base, con `text-wrap: balance`. Il file latino è precaricato nel layout. Bricolage non ha il cirillico: per il russo i titoli ripiegano su Inter (`--font-display`).
+- **Testo e interfaccia: Inter Variable**, già servita dal sito. Il subset cirillico si scarica solo se la pagina contiene caratteri cirillici (`unicode-range`): serve alle pagine `/ru` e al nome "Русский" nel selettore.
+- **Cifre tabellari** (`tabular-nums`, anche su `time`) per date, orari e posti.
 
-## Classi di componente (`@layer components` in custom.css)
+| Ruolo | Dimensione / interlinea | Peso | Tracking |
+|---|---|---|---|
+| display (H1 della home) | `clamp(2.6rem, 1.4rem + 4.6vw, 5rem)` / 0.98 | 700 | -0.035em |
+| h1 pagine | `clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem)` / 1.05 | 700 | -0.03em |
+| h2 | 1.875–2.25rem | 700 | -0.025em |
+| h3 | 1.125–1.25rem | 600 | -0.01em |
+| testo | 1rem–1.125rem / 1.6, colonna di 65 caratteri | 400 | 0 |
+| meta, label | 0.875rem | 500–600 | 0 |
 
-`.btn-primary`, `.btn-secondary`, `.btn-outline` (focus ring rosso/slate con offset), `.event-card`, `.feature-card` (glass: `bg-slate-800/50 backdrop-blur-sm`), `.container-custom`, `.section`, `.hero-section`, `.cta-section`, `.nav-container`, `.nav-item`, `.text-wcag-dark`. Utility: `.text-balance`, `.sr-only` / `focus:not-sr-only`, `.animate-fade-in` / `.animate-fade-out`. Prima di scrivere una nuova variante di bottone o scheda, riusare queste. Per i blocchi vedi [blocks-and-components.md](blocks-and-components.md).
+Niente testo a 12px nel contenuto.
 
-## Movimento
+## Componenti
 
-- **Principi**: ogni animazione ha uno scopo (feedback, orientamento); durate 150-300 ms, `ease-in-out`; solo `transform` e `opacity` (niente layout thrashing); lazy load dei componenti non visibili subito.
-- **Reduced motion**: la regola globale in `custom.css` (`@media (prefers-reduced-motion: reduce)`) porta a 0.01 ms durata di `animation` e `transition`. Copre le animazioni CSS, **non** i canvas.
-- **Keyframes del tema**: `fadeIn`, `fadeOut`, `dropdownSlide` (menu lingua), `mobileMenuSlide`; la pagina di registrazione ha i propri keyframes in uno `<style>` inline (blob, float).
+Definiti con `@utility` in `custom.css` (Tailwind 4 permette `@apply` solo di utility; così escono nel CSS solo se usati).
 
-### Particelle
+| Classe | Cosa | Regole |
+|---|---|---|
+| `container-site` | contenitore `max-w-6xl`, `px-5 sm:px-8` | un solo contenitore per tutte le sezioni |
+| `btn` | base dei pulsanti | 44px di altezza, raggio `--radius-control` (6px), solo transizione di colore 150ms |
+| `btn-primary` | pomodoro pieno | **uno per schermata**; etichetta = azione + oggetto ("Prenota il posto") |
+| `btn-secondary` | bordo `line`, fondo `surface` | azioni alternative ("Tutti gli eventi") |
+| `btn-ghost` | solo testo | azioni leggere nell'header ("Accedi") |
+| `btn-on-brand` | bianco su fascia pomodoro | solo dentro `bg-brand` |
+| `link` | testo `brand-ink`, sottolineato 2px | link nel testo |
+| `card` | raggio `--radius-card` (10px), bordo `line`, fondo `surface`, ombra solo in chiaro | niente card dentro card |
+| `badge` | pillola 13px | solo stati che cambiano la decisione: In corso, Esaurito, Ultimi posti, Iscritto |
+| `field`, `field-label`, `field-error` | campi dei form del tema e dei Livewire del modulo Meetup | label sempre visibile sopra, 44px, errore sotto in `brand-ink` |
+| `slice-cut` | taglio diagonale "a fetta" | unico segno grafico del marchio: copertine evento |
 
-Effetto di sfondo "antigravita'": particelle colorate che si allontanano dal cursore.
+Niente pillole sui pulsanti, gradienti, ombre colorate, spostamenti in hover, icone dentro quadrati colorati, emoji come icone, eyebrow sopra i titoli.
 
-- Implementazione in uso: `components/ui/particles.blade.php` (Alpine `particles()` con script inline). Canvas `fixed inset-0 pointer-events-none z-0` con `aria-hidden="true"`; numero di particelle = area finestra / 15000; supporto DPR; repulsione dal mouse entro 150 px; rientro alla velocita' base; ritorno ai bordi opposti.
-- Incluso solo in `pages/auth/register.blade.php` e `components/blocks/events/detail.blade.php` (`@include('pub_theme::components.ui.particles')`).
-- Se le particelle non compaiono: controlla errori in console e che il canvas esista nel DOM; se rallentano, riduci il numero (cambia il divisore).
-- `resources/js/particles.js` (classe `ParticleSystem`, 80 particelle) e' importato da `app.js` ma cerca `#particleCanvas`, che nessuna vista contiene: e' inerte.
-- **Lacuna**: ne' lo script Alpine ne' `particles.js` controllano `prefers-reduced-motion`. Correzione minima: in `init()` uscire subito se `window.matchMedia('(prefers-reduced-motion: reduce)').matches`.
+### Copertina evento (`x-event-cover`)
 
-### Checklist "kinetic UX"
+`resources/views/components/event-cover.blade.php`. Quando un evento non ha immagine la copertina è l'informazione stessa, tutta da `Event::toBlockArray()`: città e orario in alto, giorno grande e mese in basso, fondo pomodoro per i futuri e `surface-2` per i passati, taglio a fetta. Con un'immagine caricata dal pannello mostra la foto. Taglie: `card` (16:9), `hero` (dettaglio evento), `mini` (miniatura dello stato vuoto della home). Dati: [`Modules/Meetup/docs/event-presentation-data.md`](../../../Modules/Meetup/docs/event-presentation-data.md).
 
-Per ogni modifica di movimento: stato del menu mobile con una sola fonte di verita'; dropdown lingua e toggle tema con focus visibile e `aria-*` coerenti; micro-movimento solo su transform/opacity; reduced motion rispettato (anche canvas); animazioni non informative disattivabili. Lo stato di questi punti e' in "Da verificare".
+### Blocchi delle pagine
 
-## Da verificare
+| Blocco | Pagina | Cosa fa |
+|---|---|---|
+| `blocks.hero.next-event` | home | H1 + prossimo meetup reale (data, sede, posti, "Prenota il posto" verso `#iscrizione`); senza eventi: stato vuoto con l'ultimo incontro e "Proponi un talk" |
+| `blocks.events.list` | home, eventi, i miei eventi | card con copertina, data con giorno della settimana, città e orario, posti liberi e "Gratis"; in home `skip: 1` (il primo è già nel hero) e `hide_when_empty` |
+| `blocks.home.evening` | home | "Com'è una serata": tre passi in ordine, come una scaletta, senza orari inventati |
+| `blocks.home.community` | home | numeri contati dal database (voci a zero nascoste) e "Proponi un talk" |
+| `blocks.cta.next-event` | home, chi siamo | fascia pomodoro piena con il prossimo evento vero |
+| `blocks.hero.page` | chi siamo, contatti | titolo e una riga, allineati a sinistra |
+| `blocks.about.story` / `about.values` | chi siamo | colonna di lettura; valori in una lista divisa da linee |
+| `blocks.contact.main` | contatti | email come link grandi a sinistra, modulo a destra |
+| `blocks.events.detail` | dettaglio evento | hero basso con copertina, "Quando/Dove" (sede e indirizzo dal modello `Venue`), riquadro `#iscrizione` subito dopo su mobile, programma con relatori e host reali, organizzatore una sola volta, barra fissa in basso su mobile |
 
-- Accenti blu residui (`bg-blue-600`, `text-blue-600`...) in `ui/badge`, `ui/button`, `ui/theme-toggle`, `blocks/forms/login-card`, `layouts/auth`: da allineare al rosso. Anche l'outline globale di `:focus-visible` in `custom.css` usa `--color-blue-600`.
-- `x-ui.theme-toggle` e' incluso solo in `ui/app/header.blade.php`; l'header attivo (`sections/header/v1`) non lo contiene, quindi oggi il tema si cambia solo da `localStorage`.
-- I rapporti di contrasto "AAA" dichiarati in analisi precedenti non sono stati misurati sul CSS reale: usare AA come soglia e verificare con `npm run a11y`.
-- Le utility `.kinetic-lift` e il fallback reduced-motion per canvas, citati in analisi precedenti, non esistono nel codice.
+`hero.main`, `features.grid` e `cta.banner` restano per gli altri tenant, ridisegnati con gli stessi token.
 
-## Vedi anche
+## Motion
 
-- [layouts.md](layouts.md)
-- [header-footer-logo.md](header-footer-logo.md)
-- [blocks-and-components.md](blocks-and-components.md)
-- [accessibility.md](accessibility.md)
-- assets-and-build.md
+- Un solo momento: la conferma dell'iscrizione "si stampa" da sinistra (`lp-stamp`, 400ms, `cubic-bezier(0.16, 1, 0.3, 1)`), anche nella conferma del modulo contatti.
+- Il resto: transizioni di colore da 150ms. Nessun `translate` in hover, nessun campo che si sposta al focus.
+- `prefers-reduced-motion`: niente animazione né movimento, ma i cambi di stato (colori, comparse) restano. Non c'è più il kill globale `animation-duration: 0.01ms !important`, che cancellava anche il feedback.
+- Particelle, emoji fluttuanti, blob e onde sono stati tolti (`components/ui/particles.blade.php` non esiste più).
+
+## Barra di iscrizione su mobile
+
+Nel dettaglio di un evento futuro, con posti liberi e utente non iscritto: barra fissa in basso (`data-sticky-cta`, solo sotto `lg`) con i posti e "Prenota il posto" verso `#iscrizione`. `initStickyEventCta` in `app.js` la nasconde quando il riquadro è sullo schermo (IntersectionObserver con `rootMargin` -25% in basso). Rispetta `env(safe-area-inset-bottom)`.
+
+## Banner dei cookie
+
+Il banner è del modulo Gdpr (solo cookie tecnici, nessuna scelta da fare). Il tema lo ridisegna in `custom.css` con `html .gdpr-cookiebar` (vince sullo `<style>` iniettato dal modulo): fondo `ink`, testo `bg`, pulsante pomodoro, titolo solo per i lettori di schermo, 13px su mobile. Il testo resta quello del modulo.
+
+## Prestazioni
+
+- `site.css` (anonimi) circa 140 KB, 21 KB con gzip; la compressione in produzione la fa `public_html/.htaccess` (`mod_deflate`/`mod_brotli`).
+- Livewire è caricato su tutte le pagine perché ogni pagina Folio è un componente Volt (regola Folio + Volt del progetto); in produzione (`APP_DEBUG=false`) il file è quello minificato e compresso.
+
+## File
+
+- `resources/css/custom.css`: token, base, componenti, banner cookie, motion.
+- `resources/css/site.css`, `resources/css/app.css`: import di Tailwind, font, Filament (solo `app.css`), `custom.css`.
+- `resources/js/app.js`: menu mobile (icona, focus, chiusura), tema, barra di iscrizione.
+- `lang/{it,en,de,es,fr,ru}/site.php`: testi dei blocchi nuovi.
