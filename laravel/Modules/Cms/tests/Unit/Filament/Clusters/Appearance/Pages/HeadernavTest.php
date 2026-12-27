@@ -57,8 +57,8 @@ test('Headernav page implements HasForms', function () {
     Assert::assertContains(HasForms::class, $interfaces);
 });
 
-test('Headernav page uses InteractsWithForms trait', function () {
+test('Headernav page does not use the Filament 3 InteractsWithForms trait (it replaced the page schema: 500)', function () {
     $reflection = new ReflectionClass(Headernav::class);
     $traits = $reflection->getTraitNames();
-    Assert::assertContains(InteractsWithForms::class, $traits);
+    Assert::assertNotContains(InteractsWithForms::class, $traits);
 });

@@ -14,6 +14,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Group;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Schemas\Components\Section;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -56,9 +57,9 @@ function makePreviewNotificationTemplateTestProxy(): PreviewNotificationTemplate
 test('contact resource form schema exposes expected fields', function (): void {
     $schema = TestCase::assertNotifyArray(app(ContactForm::class)->getFormSchema());
 
-    Assert::assertArrayHasKey('name', $schema);
-    Assert::assertArrayHasKey('email', $schema);
-    Assert::assertArrayHasKey('phone', $schema);
+    // Una sezione con i campi veri della tabella contacts (tipo, recapito, nome, cognome, verifica).
+    Assert::assertSame(['recipient'], array_keys($schema));
+    Assert::assertInstanceOf(Section::class, $schema['recipient']);
 });
 
 test('edit contact page exposes delete header action', function (): void {
@@ -70,12 +71,13 @@ test('edit contact page exposes delete header action', function (): void {
 });
 
 test('list contacts page exposes expected table columns', function (): void {
-    $columns = XotBasePest::assertArray(ContactsTable::contactTableColumns());
+    $columns = (new ContactsTable)->getTableColumns();
 
-    Assert::assertArrayHasKey('id', $columns);
-    Assert::assertInstanceOf(TextColumn::class, $columns['id']);
-    Assert::assertArrayHasKey('is_read', $columns);
-    Assert::assertInstanceOf(IconColumn::class, $columns['is_read']);
+    Assert::assertSame(
+        ['id', 'value', 'contact_type', 'first_name', 'last_name', 'verified_at', 'user_id', 'created_at', 'updated_at'],
+        array_keys($columns),
+    );
+    Assert::assertInstanceOf(TextColumn::class, $columns['value']);
 });
 
 test('list mail templates page exposes expected table columns', function (): void {
