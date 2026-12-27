@@ -34,7 +34,7 @@ class ConsentsTable extends XotBaseResourceTable
             'type' => TextColumn::make('type')->badge()->color('gray')->placeholder('—')->toggleable(),
             'accepted_at' => TextColumn::make('accepted_at')->dateTime()->sortable()->placeholder('—'),
             'revoked_at' => TextColumn::make('revoked_at')->dateTime()->sortable()->placeholder('—')->color('danger'),
-            'ip_address' => TextColumn::make('ip_address')->toggleable(isToggledHiddenByDefault: true),
+            // Niente indirizzo IP nella lista: minimizzazione dei dati, l'IP resta nel record (scelta, non dimenticanza).
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->toggleable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];

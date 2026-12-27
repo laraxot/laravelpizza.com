@@ -90,3 +90,18 @@ A 390 px nessun elenco va in overflow orizzontale: `stackedOnMobile()` di `HasXo
 Documentazione tecnica: [Xot: default delle pagine interne](../../laravel/Modules/Xot/docs/back-office-internal-pages.md),
 pagine `admin-panel-pages.md` di Activity, Cms, Gdpr, Geo, Job, Lang, Media e Notify,
 [Lang: etichette automatiche](../../laravel/Modules/Lang/docs/filament-auto-labels.md).
+
+## Port nei moduli condivisi
+
+Un commit per repo su `dev` (`Refs laraxot/laravelpizza.com#620`): Xot `70feb7d`, UI `36ac25e`, Lang `d011c9b`,
+Activity `8dc7e79`, Notify `e150c82`, Gdpr `e2e33da`, Media `9d35671`, Geo `9d93b34`, Cms `6cf8592`, Meetup `9a1aeab`.
+Dove il modulo condiviso era già più avanti il port si è adattato o non ha portato niente:
+
+| Argomento | Nel progetto | Nel modulo condiviso |
+|---|---|---|
+| Azioni di riga, posizione, menu "⋮", filtri in tendina, un solo "Nuovo", date | default cambiati in `HasXotTable` / `XotServiceProvider` | già presenti con un sistema suo (`normalizeTableRecordActions()`, `xra.filament.table_filters_layout`, badge del filtro grigio a riposo): non portati |
+| Nome del record | `model.label` (allineato al modulo) | `model.label` già letto; aggiunti `model.plural`, `model.create`, scarto di «.model» |
+| Ripiego sull'etichetta di Filament | `AutoLabelAction` | già presente: non portato |
+| Cms, Header di Aspetto | tolto `InteractsWithForms` | già corretto: non portato |
+| Job (tabelle, stati, job falliti) | colonne e "Riprova" | già più avanti (story Job 0030, `Describe*Action`): non portato |
+| Gdpr, profili privacy | nome, cognome, email | tabella più ricca: non toccata. Consensi ed eventi senza IP in lista, come la scelta di minimizzazione del modulo (allineato anche il progetto) |

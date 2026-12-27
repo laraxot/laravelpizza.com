@@ -34,7 +34,7 @@ class EventsTable extends XotBaseResourceTable
             'treatment_id' => TextColumn::make('treatment_id')->limit(13)->toggleable(),
             'subject_id' => TextColumn::make('subject_id')->limit(13)->copyable()->searchable(),
             'consent_id' => TextColumn::make('consent_id')->limit(13)->toggleable(isToggledHiddenByDefault: true),
-            'ip' => TextColumn::make('ip')->toggleable(isToggledHiddenByDefault: true),
+            // Niente indirizzo IP nella lista: minimizzazione dei dati, l'IP resta nel record (scelta, non dimenticanza).
             'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->toggleable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];
