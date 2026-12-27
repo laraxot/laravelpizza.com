@@ -25,3 +25,4 @@ document_type: index
 | [Story 7.7: SEO tecnico per arrivare primi su Google](7-7-seo-primo-risultato-su-google.md) | review |
 | [Story 7.8: Prontezza al rilascio in produzione](7-8-prontezza-al-rilascio-in-produzione.md) | review |
 | [Story 7.9: Audit completo del progetto e correzioni](7-9-audit-completo-e-correzioni.md) | in-progress |
+| [Story 7.10: Redesign UI/UX del front office ("Forno e pomodoro")](7-10-ui-ux-front-office.md) | review |
