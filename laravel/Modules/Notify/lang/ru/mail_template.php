@@ -275,7 +275,9 @@ return [
         'spam' => 'Помечено как спам',
     ],
     'model' => [
-        'label' => 'email шаблон',
+        'label' => 'шаблон письма',
+        'plural' => 'Шаблоны писем',
+        'create' => 'Новый шаблон письма',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'دسته',
+        ],
+        'causer' => [
+            'label' => 'انجام‌دهنده',
+        ],
+        'causer_id' => [
+            'label' => 'شناسه انجام‌دهنده',
+        ],
+        'causer_type' => [
+            'label' => 'نوع انجام‌دهنده',
+        ],
+        'description' => [
+            'label' => 'توضیحات',
+        ],
+        'event' => [
+            'label' => 'رویداد',
+        ],
+        'log_name' => [
+            'label' => 'گزارش',
+        ],
+        'properties' => [
+            'label' => 'مقادیر ثبت‌شده',
+        ],
+        'subject' => [
+            'label' => 'رکورد',
+        ],
+        'subject_id' => [
+            'label' => 'شناسه رکورد',
+        ],
+        'subject_type' => [
+            'label' => 'نوع رکورد',
+        ],
+    ],
 ];

@@ -224,6 +224,12 @@ class AutoLabelAction
         if ($component instanceof Action && is_string($label) && $label === $val) {
             return $component;
         }
+        // Lo stesso per colonne, campi e filtri: un'etichetta uguale al nome grezzo («contact_type», «created_at»),
+        // scritta da un vecchio salvataggio automatico o mai tradotta, lascia quella leggibile di Filament
+        // («Contact type»), finché il file di lingua non ha la traduzione vera.
+        if ($type === 'label' && is_string($label) && $label === $val) {
+            return $component;
+        }
         if (! is_string($label)) {
             $component->label('FIX:'.$label_key);
 

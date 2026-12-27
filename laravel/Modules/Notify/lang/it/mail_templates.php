@@ -27,25 +27,28 @@ return [
     ],
     'fields' => [
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'mailable' => [
-            'label' => 'mailable',
+            'label' => 'Classe email',
         ],
         'slug' => [
-            'label' => 'slug',
+            'label' => 'Slug',
         ],
         'counter' => [
-            'label' => 'counter',
+            'label' => 'Invii',
         ],
         'version' => [
-            'label' => 'version',
+            'label' => 'Versione',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
 ];

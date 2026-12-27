@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 return [
     'model' => [
-        'label' => 'translation file.model',
+        'label' => 'translation file',
         'placeholder' => 'Seleziona file traduzione',
         'helper_text' => 'File di traduzione per la gestione delle lingue',
+        'plural' => 'Translation files',
+        'create' => 'New translation file',
     ],
     'navigation' => [
         'label' => 'Navigation Label',

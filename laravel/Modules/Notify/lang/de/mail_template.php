@@ -199,7 +199,9 @@ return [
         'spam' => 'Segnalata come spam',
     ],
     'model' => [
-        'label' => 'mail template.model',
+        'label' => 'E-Mail-Vorlage',
+        'plural' => 'E-Mail-Vorlagen',
+        'create' => 'Neue E-Mail-Vorlage',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

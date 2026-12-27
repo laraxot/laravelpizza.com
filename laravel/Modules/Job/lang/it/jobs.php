@@ -5,22 +5,31 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'queue' => [
-            'label' => 'queue',
+            'label' => 'Coda',
         ],
         'attempts' => [
-            'label' => 'attempts',
+            'label' => 'Tentativi',
         ],
         'available_at' => [
-            'label' => 'available_at',
+            'label' => 'Parte il',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'status' => [
             'label' => 'status',
+        ],
+        'job' => [
+            'label' => 'Job',
+        ],
+        'reserved_at' => [
+            'label' => 'Preso il',
+        ],
+        'name' => [
+            'label' => 'Nome',
         ],
     ],
     'actions' => [

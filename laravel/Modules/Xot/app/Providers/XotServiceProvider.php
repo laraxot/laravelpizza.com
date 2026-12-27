@@ -12,11 +12,13 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\TimePicker;
 use Filament\Infolists\Components\Entry;
+use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Table;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Events\MigrationsEnded;
@@ -205,6 +207,11 @@ class XotServiceProvider extends XotBaseServiceProvider
         DB::prohibitDestructiveCommands($this->app->isProduction());
     }
 
+    /**
+     * Fuso orario, lingua e formati di data del tenant per Carbon e per i componenti Filament.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
     public function registerTimezone(): void
     {
         Assert::string(
@@ -227,6 +234,23 @@ class XotServiceProvider extends XotBaseServiceProvider
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
         TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        $this->registerDefaultDateFormats($date_format);
+    }
+
+    /**
+     * Date di tabelle e schede (`->date()`, `->dateTime()` senza formato) nel formato del tenant (`app.date_format`,
+     * es. `d/m/Y` → «27/12/2026 18:30»): prima restava quello americano di Filament, «dic 27, 2026 18:30:00».
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    private function registerDefaultDateFormats(string $dateFormat): void
+    {
+        Table::configureUsing(static fn (Table $table): Table => $table
+            ->defaultDateDisplayFormat($dateFormat)
+            ->defaultDateTimeDisplayFormat($dateFormat.' H:i'));
+        Schema::configureUsing(static fn (Schema $schema): Schema => $schema
+            ->defaultDateDisplayFormat($dateFormat)
+            ->defaultDateTimeDisplayFormat($dateFormat.' H:i'));
     }
 
     /**

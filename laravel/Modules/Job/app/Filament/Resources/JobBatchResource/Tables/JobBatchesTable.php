@@ -19,17 +19,22 @@ use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 class JobBatchesTable extends XotBaseResourceTable
 {
     /**
-     * @return array<int|string, Column>
+     * Colonne con chiave (i hook dei figli le puntano per nome); id e data nascondibili come nelle altre pagine
+     * interne del pannello Job. Assorbe JobBatchsTable, doppione con refuso mai usato (rimosso in #621).
+     *
+     * @return array<string, Column>
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
         return [
-            IDColumn::make('id')->sortable(),
-            TextColumn::make('name')->searchable()->sortable(),
-            TextColumn::make('total_jobs')->sortable(),
-            TextColumn::make('pending_jobs')->sortable(),
-            TextColumn::make('failed_jobs')->sortable(),
-            TextColumn::make('created_at')->dateTime()->sortable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->sortable(),
+            'name' => TextColumn::make('name')->searchable()->sortable(),
+            'total_jobs' => TextColumn::make('total_jobs')->sortable(),
+            'pending_jobs' => TextColumn::make('pending_jobs')->sortable(),
+            'failed_jobs' => TextColumn::make('failed_jobs')->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 

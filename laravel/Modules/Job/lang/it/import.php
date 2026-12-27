@@ -258,4 +258,9 @@ return [
     ],
     'label' => 'Import',
     'plural_label' => 'Import (Plurale)',
+    'model' => [
+        'label' => 'importazione',
+        'plural' => 'Importazioni',
+        'create' => 'Nuova importazione',
+    ],
 ];

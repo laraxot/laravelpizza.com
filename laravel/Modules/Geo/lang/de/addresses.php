@@ -31,6 +31,24 @@ return [
             'label' => 'Indirizzo Principale',
             'help' => 'Designa questo come indirizzo principale (solo uno può essere principale)',
         ],
+        'administrative_area_level_2' => [
+            'label' => 'Provinz',
+        ],
+        'administrative_area_level_3' => [
+            'label' => 'Gemeinde',
+        ],
+        'locality' => [
+            'label' => 'Ort',
+        ],
+        'postal_code' => [
+            'label' => 'PLZ',
+        ],
+        'route' => [
+            'label' => 'Straße',
+        ],
+        'type' => [
+            'label' => 'Typ',
+        ],
     ],
     'messages' => [
         'validation' => [

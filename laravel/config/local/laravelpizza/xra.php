@@ -28,6 +28,8 @@ return [
         'geo::admin' => ['*Map*', '*MapTable*', 'LatLng*', 'GeoMapWidget', 'LocationWidget'],
         'notify::admin' => ['Test', 'TestSmtpPage', 'Send*', 'SlackNotification*'],
         'media::admin' => ['Test', 'AwsTest', 'S3Test'],
+        // Il cluster "Profilo" di Gdpr ripete Consensi e Profili privacy già nel menu (stessi modelli): una voce sola.
+        'gdpr::admin' => ['Modules\\Gdpr\\Filament\\Clusters\\Profile*'],
         'xot::admin' => ['Test', 'TestWidget'],
         'user::admin' => [
             'Oauth*', 'Client*', 'PersonalAccessToken*', 'Passport*', 'Socialite*', 'SocialProvider*', 'SsoProvider*',

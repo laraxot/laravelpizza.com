@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'الدفعة',
+        ],
+        'causer' => [
+            'label' => 'المنفذ',
+        ],
+        'causer_id' => [
+            'label' => 'معرّف المنفذ',
+        ],
+        'causer_type' => [
+            'label' => 'نوع المنفذ',
+        ],
+        'description' => [
+            'label' => 'الوصف',
+        ],
+        'event' => [
+            'label' => 'الحدث',
+        ],
+        'log_name' => [
+            'label' => 'السجل',
+        ],
+        'properties' => [
+            'label' => 'القيم المسجلة',
+        ],
+        'subject' => [
+            'label' => 'السجل',
+        ],
+        'subject_id' => [
+            'label' => 'معرّف السجل',
+        ],
+        'subject_type' => [
+            'label' => 'نوع السجل',
+        ],
+    ],
 ];

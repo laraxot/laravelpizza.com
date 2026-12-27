@@ -199,7 +199,9 @@ return [
         'content_required' => 'The content is required',
     ],
     'model' => [
-        'label' => 'page.model',
+        'label' => 'page',
+        'plural' => 'Pages',
+        'create' => 'New page',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

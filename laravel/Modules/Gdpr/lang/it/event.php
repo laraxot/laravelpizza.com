@@ -121,4 +121,9 @@ return [
             'label' => 'logout',
         ],
     ],
+    'model' => [
+        'label' => 'evento privacy',
+        'plural' => 'Eventi privacy',
+        'create' => 'Nuovo evento privacy',
+    ],
 ];

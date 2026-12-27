@@ -152,16 +152,19 @@ test('resources use proper xot base resource functionality', function () {
     $storedEventPages = StoredEventResource::getPages();
 
     Assert::assertArrayHasKey('index', $activityPages);
-    Assert::assertArrayHasKey('create', $activityPages);
-    Assert::assertArrayHasKey('edit', $activityPages);
+    Assert::assertArrayHasKey('view', $activityPages);
+    Assert::assertArrayNotHasKey('create', $activityPages);
+    Assert::assertArrayNotHasKey('edit', $activityPages);
 
     Assert::assertArrayHasKey('index', $snapshotPages);
-    Assert::assertArrayHasKey('create', $snapshotPages);
-    Assert::assertArrayHasKey('edit', $snapshotPages);
+    Assert::assertArrayHasKey('view', $snapshotPages);
+    Assert::assertArrayNotHasKey('create', $snapshotPages);
+    Assert::assertArrayNotHasKey('edit', $snapshotPages);
 
     Assert::assertArrayHasKey('index', $storedEventPages);
-    Assert::assertArrayHasKey('create', $storedEventPages);
-    Assert::assertArrayHasKey('edit', $storedEventPages);
+    Assert::assertArrayHasKey('view', $storedEventPages);
+    Assert::assertArrayNotHasKey('create', $storedEventPages);
+    Assert::assertArrayNotHasKey('edit', $storedEventPages);
 
     $activityRelations = ActivityResource::getRelations();
     $snapshotRelations = SnapshotResource::getRelations();

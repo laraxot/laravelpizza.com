@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 return [
     'resource' => [
-        'name' => 'Contact'],
+        'name' => 'Contact',
+    ],
     'navigation' => [
         'name' => 'contatto',
         'plural' => 'contatti',
@@ -12,7 +13,8 @@ return [
         'label' => 'Contact',
         'sort' => '49',
         'icon' => 'notify-contact-animated',
-        'description' => 'Manage a single contact for notifications'],
+        'description' => 'Manage a single contact for notifications',
+    ],
     'fields' => [
         'name' => [
             'label' => 'Name',
@@ -20,28 +22,32 @@ return [
             'placeholder' => 'es: Mario Rossi',
             'help' => 'Enter the contact\'s full name',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'email' => [
             'label' => 'Email',
             'tooltip' => 'Contact email address',
             'placeholder' => 'es: mario.rossi@example.com',
             'help' => 'Enter a valid email address',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'phone' => [
             'label' => 'Telefono',
             'tooltip' => 'Contact phone number',
             'placeholder' => 'es: +39 123 456 7890',
             'help' => 'Enter the number with international prefix',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'telegram_chat_id' => [
             'label' => 'Chat ID Telegram',
             'tooltip' => 'Contact\'s Telegram chat ID',
             'placeholder' => 'es: 123456789',
             'help' => 'ID numerico fornito dal bot Telegram',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'group' => [
             'label' => 'Gruppo',
             'tooltip' => 'Group the contact belongs to',
@@ -50,15 +56,20 @@ return [
             'options' => [
                 'admin' => [
                     'label' => 'Amministratore',
-                    'tooltip' => 'Staff amministrativo'],
+                    'tooltip' => 'Staff amministrativo',
+                ],
                 'user' => [
                     'label' => 'Utente',
-                    'tooltip' => 'Utente standard'],
+                    'tooltip' => 'Utente standard',
+                ],
                 'support' => [
                     'label' => 'Supporto',
-                    'tooltip' => 'Support team']],
+                    'tooltip' => 'Support team',
+                ],
+            ],
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'channels' => [
             'label' => 'Channels',
             'tooltip' => 'Preferred notification channels',
@@ -66,18 +77,24 @@ return [
             'options' => [
                 'email' => [
                     'label' => 'Email',
-                    'tooltip' => 'Email notifications'],
+                    'tooltip' => 'Email notifications',
+                ],
                 'sms' => [
                     'label' => 'SMS',
-                    'tooltip' => 'SMS notifications'],
+                    'tooltip' => 'SMS notifications',
+                ],
                 'telegram' => [
                     'label' => 'Telegram',
-                    'tooltip' => 'Telegram notifications'],
+                    'tooltip' => 'Telegram notifications',
+                ],
                 'push' => [
                     'label' => 'Push',
-                    'tooltip' => 'Browser push notifications']],
+                    'tooltip' => 'Browser push notifications',
+                ],
+            ],
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'preferences' => [
             'label' => 'Preferenze',
             'tooltip' => 'Notification preferences',
@@ -89,41 +106,56 @@ return [
                     'options' => [
                         'immediate' => [
                             'label' => 'Immediata',
-                            'tooltip' => 'Send notifications immediately'],
+                            'tooltip' => 'Send notifications immediately',
+                        ],
                         'daily' => [
                             'label' => 'Giornaliera',
-                            'tooltip' => 'Group notifications into a daily digest'],
+                            'tooltip' => 'Group notifications into a daily digest',
+                        ],
                         'weekly' => [
                             'label' => 'Settimanale',
-                            'tooltip' => 'Group notifications into a weekly digest']]],
+                            'tooltip' => 'Group notifications into a weekly digest',
+                        ],
+                    ],
+                ],
                 'quiet_hours' => [
                     'label' => 'Quiet hours',
                     'tooltip' => 'Period during which no notifications are sent',
-                    'help' => 'Notifications will be sent when the period ends']],
+                    'help' => 'Notifications will be sent when the period ends',
+                ],
+            ],
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'is_active' => [
             'label' => 'Active',
             'tooltip' => 'Contact activation status',
             'help' => 'Temporarily disable notifications',
             'helper_text' => '',
-            'description' => ''],
+            'description' => '',
+        ],
         'last_notified_at' => [
             'label' => 'Ultima notifica',
             'tooltip' => 'Date and time of the last notification sent',
             'helper_text' => '',
-            'description' => '']],
+            'description' => '',
+        ],
+    ],
     'actions' => [
         'import' => [
             'name' => 'Importa da file',
             'fields' => [
-                'import_file' => 'Seleziona un file XLS o CSV da caricare']],
+                'import_file' => 'Seleziona un file XLS o CSV da caricare',
+            ],
+        ],
         'export' => [
             'name' => 'Esporta dati',
             'filename_prefix' => 'Aree al',
             'columns' => [
                 'name' => 'Area name',
-                'parent_name' => 'Top-level area name']],
+                'parent_name' => 'Top-level area name',
+            ],
+        ],
         'test_notification' => [
             'label' => 'Send test',
             'tooltip' => 'Send a test notification',
@@ -133,33 +165,51 @@ return [
                 'title' => 'Conferma invio test',
                 'message' => 'Do you want to send a test notification?',
                 'confirm' => 'Yes, send',
-                'cancel' => 'No, annulla']],
+                'cancel' => 'No, annulla',
+            ],
+        ],
         'verify' => [
             'label' => 'Verifica contatto',
             'tooltip' => 'Verify the contact is valid',
             'icon' => 'heroicon-o-check-circle',
-            'color' => 'warning']],
+            'color' => 'warning',
+        ],
+    ],
     'messages' => [
         'created' => [
             'title' => 'Contact Created',
-            'message' => 'The contact was created successfully'],
+            'message' => 'The contact was created successfully',
+        ],
         'updated' => [
             'title' => 'Contact Updated',
-            'message' => 'The contact was updated successfully'],
+            'message' => 'The contact was updated successfully',
+        ],
         'deleted' => [
             'title' => 'Contact Deleted',
-            'message' => 'The contact was deleted successfully'],
+            'message' => 'The contact was deleted successfully',
+        ],
         'test_sent' => [
             'title' => 'Test Sent',
-            'message' => 'The test notification was sent successfully'],
+            'message' => 'The test notification was sent successfully',
+        ],
         'test_failed' => [
             'title' => 'Test Error',
-            'message' => 'Unable to send the test notification: :error'],
+            'message' => 'Unable to send the test notification: :error',
+        ],
         'verified' => [
             'title' => 'Verifica Completata',
-            'message' => 'The contact was verified successfully'],
+            'message' => 'The contact was verified successfully',
+        ],
         'verification_failed' => [
             'title' => 'Verification Error',
-            'message' => 'Unable to verify the contact: :error']],
+            'message' => 'Unable to verify the contact: :error',
+        ],
+    ],
     'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label'];
+    'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'contact',
+        'plural' => 'Contacts',
+        'create' => 'New contact',
+    ],
+];

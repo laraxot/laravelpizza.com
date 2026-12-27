@@ -5,10 +5,22 @@ declare(strict_types=1);
 return [
     'fields' => [
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
+        ],
+        'formatted_address' => [
+            'label' => 'Indirizzo',
+        ],
+        'city' => [
+            'label' => 'Città',
+        ],
+        'coordinates' => [
+            'label' => 'Coordinate',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
     'actions' => [

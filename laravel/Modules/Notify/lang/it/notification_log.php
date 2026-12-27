@@ -30,4 +30,9 @@ return [
         ],
     ],
     'label' => 'notification log',
+    'model' => [
+        'label' => 'log notifica',
+        'plural' => 'Log delle notifiche',
+        'create' => 'Nuovo log',
+    ],
 ];

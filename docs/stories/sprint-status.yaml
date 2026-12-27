@@ -101,6 +101,7 @@ development_status:
   7-11-filament-back-office: review
   7-12-back-office-relatori-sponsor-sedi: review
   7-13-registrazione-e-account: review
+  7-14-pannelli-tecnici-pagine-interne: review
   7-15-qualita-test-e-dipendenze: review
   epic-7-retrospective: optional
 
@@ -136,6 +137,9 @@ development_status:
 # super-admin su tutto, catalogo condiviso. Doc: laravel/Modules/Meetup/docs/back-office-{catalog,authorization}.md.
 # Note 2026-12-27 (Claude): story 7-13 (#619). Registrazione corta (email, password, una casella privacy+termini,
 # marketing facoltativo; nome nel profilo), alias /my-events e /profile, password grant di Passport spento.
+# Note 2026-12-27 (Claude): story 7-14 (#620). Pagine interne dei pannelli tecnici: sei 500/404 corretti, registri di
+# Activity in sola lettura, default XotBase (azioni in "⋮" dopo le colonne, filtri in tendina, un solo "Nuovo", date
+# d/m/Y), etichette tradotte, smoke test. Audit: docs/audit/ui-ux-back-office-pagine-interne.md.
 # Note 2026-12-27 (Claude): story 7-15 (#621). Suite Xot da 110 a 0 fallimenti (debito dei moduli in
 # docs/quality/governance-baseline.json), test senza scritture su file versionati, badge in cache, TCPDF 7 bloccato
 # da html2pdf (mitigazione K_CURLOPTS), Livewire sulle pagine statiche misurato (piano in docs/audit/front-office.md).

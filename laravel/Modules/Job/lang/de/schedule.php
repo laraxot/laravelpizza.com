@@ -262,7 +262,9 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'schedule.model',
+        'label' => 'geplante Aufgabe',
+        'plural' => 'Geplante Aufgaben',
+        'create' => 'Neue geplante Aufgabe',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

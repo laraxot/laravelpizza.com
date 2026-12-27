@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Lote',
+        ],
+        'causer' => [
+            'label' => 'Autor',
+        ],
+        'causer_id' => [
+            'label' => 'ID de autor',
+        ],
+        'causer_type' => [
+            'label' => 'Tipo de autor',
+        ],
+        'description' => [
+            'label' => 'Descripción',
+        ],
+        'event' => [
+            'label' => 'Evento',
+        ],
+        'log_name' => [
+            'label' => 'Registro',
+        ],
+        'properties' => [
+            'label' => 'Valores registrados',
+        ],
+        'subject' => [
+            'label' => 'Registro',
+        ],
+        'subject_id' => [
+            'label' => 'ID de registro',
+        ],
+        'subject_type' => [
+            'label' => 'Tipo de registro',
+        ],
+    ],
 ];

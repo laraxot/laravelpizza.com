@@ -10,7 +10,6 @@ use Modules\Activity\Events\ActivityEvent;
 use Modules\Activity\Filament\Actions\ListLogActivitiesAction;
 use Modules\Activity\Filament\Pages\Concerns\CanPaginate;
 use Modules\Activity\Filament\Resources\ActivityResource;
-use Modules\Activity\Filament\Resources\ActivityResource\Pages\EditActivity;
 use Modules\Activity\Filament\Resources\ActivityResource\Pages\ListActivities;
 use Modules\Activity\Filament\Resources\ActivityResource\Schemas\ActivityForm;
 use Modules\Activity\Filament\Resources\SnapshotResource;
@@ -24,7 +23,6 @@ use Modules\Activity\Models\Snapshot;
 use Modules\Activity\Models\StoredEvent;
 use Modules\Activity\Tests\TestCase;
 use Modules\Xot\Filament\Actions\XotBaseAction;
-use Modules\Xot\Filament\Resources\Pages\XotBaseEditRecord;
 use PHPUnit\Framework\Assert;
 
 use function Safe\class_uses;
@@ -125,23 +123,11 @@ describe('ActivityResource', function (): void {
     });
 });
 
-describe('EditActivity page', function (): void {
-    test('can be instantiated', function (): void {
-        Assert::assertTrue(class_exists(EditActivity::class));
-    });
-
-    test('uses correct resource via getResource', function (): void {
-        // Use reflection to access protected static $resource
-        $reflection = new \ReflectionClass(EditActivity::class);
-        $property = $reflection->getProperty('resource');
-        $property->setAccessible(true);
-
-        $resource = $property->getValue();
-        Assert::assertSame(ActivityResource::class, $resource);
-    });
-
-    test('extends XotBaseEditRecord', function (): void {
-        Assert::assertTrue((new \ReflectionClass(EditActivity::class))->isSubclassOf(XotBaseEditRecord::class));
+describe('ActivityResource in sola lettura', function (): void {
+    test('has no create or edit page', function (): void {
+        Assert::assertArrayNotHasKey('create', ActivityResource::getPages());
+        Assert::assertArrayNotHasKey('edit', ActivityResource::getPages());
+        Assert::assertFalse(class_exists('Modules\\Activity\\Filament\\Resources\\ActivityResource\\Pages\\EditActivity'));
     });
 });
 

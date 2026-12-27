@@ -225,4 +225,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'Benachrichtigung',
+        'plural' => 'Benachrichtigungen',
+        'create' => 'Neue Benachrichtigung',
+    ],
 ];

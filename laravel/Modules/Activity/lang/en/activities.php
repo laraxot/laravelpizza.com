@@ -32,4 +32,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Batch',
+        ],
+        'causer' => [
+            'label' => 'Done by',
+        ],
+        'causer_id' => [
+            'label' => 'Done by (ID)',
+        ],
+        'causer_type' => [
+            'label' => 'Done by (type)',
+        ],
+        'description' => [
+            'label' => 'Description',
+        ],
+        'event' => [
+            'label' => 'Event',
+        ],
+        'log_name' => [
+            'label' => 'Log',
+        ],
+        'properties' => [
+            'label' => 'Logged values',
+        ],
+        'subject' => [
+            'label' => 'Record',
+        ],
+        'subject_id' => [
+            'label' => 'Record ID',
+        ],
+        'subject_type' => [
+            'label' => 'Record type',
+        ],
+    ],
 ];

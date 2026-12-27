@@ -19,4 +19,33 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'category' => [
+            'label' => 'Kategorie',
+        ],
+        'code' => [
+            'label' => 'Code',
+        ],
+        'created_at' => [
+            'label' => 'Erstellt am',
+        ],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'is_active' => [
+            'label' => 'Aktiv',
+        ],
+        'name' => [
+            'label' => 'Name',
+        ],
+        'type' => [
+            'label' => 'Typ',
+        ],
+        'updated_at' => [
+            'label' => 'Geändert am',
+        ],
+        'version' => [
+            'label' => 'Version',
+        ],
+    ],
 ];
