@@ -2,12 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * Address component translations.
- *
- * Used by: AddressInput (Geo module), CreateTicketWizardWidget (Fixcity module)
- * Namespace: geo::address.* (fallback) or fixcity::create_ticket_wizard.fields.address.*
- */
 return [
     'fields' => [
         'use_my_location' => [
@@ -31,5 +25,10 @@ return [
     'validation' => [
         'required' => 'The address is required.',
         'max' => 'The address may not be greater than :max characters.',
+    ],
+    'model' => [
+        'singular' => 'address',
+        'plural' => 'Addresses',
+        'create' => 'New address',
     ],
 ];

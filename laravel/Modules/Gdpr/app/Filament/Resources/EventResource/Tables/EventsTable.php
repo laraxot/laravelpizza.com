@@ -20,28 +20,23 @@ use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 class EventsTable extends XotBaseResourceTable
 {
     /**
+     * Eventi privacy: azione (badge), trattamento, soggetto, quando; consenso e IP dal selettore delle colonne.
+     *
      * @return array<int|string, Column>
      *
-     * @see Modules/Gdpr/docs/manuals/manuale-utente.md
+     * @see Modules/Gdpr/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
         return [
-            'id' => IDColumn::make('id')->searchable()->sortable(),
-            'treatment_id' => TextColumn::make('treatment_id')
-                ->label(__('gdpr::events.fields.treatment_id.label'))
-                ->searchable(),
-            'consent.id' => TextColumn::make('consent.id')
-                ->label(__('gdpr::events.fields.consent_id.label'))
-                ->searchable(),
-            'subject_id' => TextColumn::make('subject_id')
-                ->label(__('gdpr::events.fields.subject_id.label'))
-                ->searchable(),
-            'action' => TextColumn::make('action')
-                ->label(__('gdpr::events.fields.action.label'))
-                ->searchable(),
-            'created_at' => TextColumn::make('created_at')->dateTime(),
-            'updated_at' => TextColumn::make('updated_at')->dateTime(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->searchable()->sortable(),
+            'action' => TextColumn::make('action')->badge()->color('gray')->searchable()->sortable(),
+            'treatment_id' => TextColumn::make('treatment_id')->limit(13)->toggleable(),
+            'subject_id' => TextColumn::make('subject_id')->limit(13)->copyable()->searchable(),
+            'consent_id' => TextColumn::make('consent_id')->limit(13)->toggleable(isToggledHiddenByDefault: true),
+            'ip' => TextColumn::make('ip')->toggleable(isToggledHiddenByDefault: true),
+            'created_at' => TextColumn::make('created_at')->dateTime()->sortable()->toggleable(),
+            'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];
     }
 }

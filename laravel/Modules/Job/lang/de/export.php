@@ -171,4 +171,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'singular' => 'Export',
+        'plural' => 'Exporte',
+        'create' => 'Neuer Export',
+    ],
 ];

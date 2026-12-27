@@ -125,6 +125,9 @@ return [
     ],
     'model' => [
         'label' => 'page content.model',
+        'singular' => 'Inhalt',
+        'plural' => 'Seiteninhalte',
+        'create' => 'Neuer Inhalt',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

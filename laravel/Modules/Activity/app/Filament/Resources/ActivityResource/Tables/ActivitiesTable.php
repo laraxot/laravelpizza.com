@@ -49,7 +49,7 @@ class ActivitiesTable extends XotBaseResourceTable
                 ->state(static fn (Activity $record): ?string => self::morphLabel($record->causer_type, $record->causer_id))
                 ->placeholder('—'),
             'log_name' => TextColumn::make('log_name')->badge()->color('gray')->searchable()->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'subject_type' => TextColumn::make('subject_type')->searchable()->toggleable(isToggledHiddenByDefault: true),
             'subject_id' => TextColumn::make('subject_id')->searchable()->toggleable(isToggledHiddenByDefault: true),
             'causer_type' => TextColumn::make('causer_type')->searchable()->toggleable(isToggledHiddenByDefault: true),

@@ -78,4 +78,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'singular' => 'processing activity',
+        'plural' => 'Processing register',
+        'create' => 'New processing activity',
+    ],
 ];

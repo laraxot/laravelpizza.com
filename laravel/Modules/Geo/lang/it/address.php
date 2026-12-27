@@ -50,4 +50,9 @@ return [
         ],
     ],
     'label' => 'address',
+    'model' => [
+        'singular' => 'indirizzo',
+        'plural' => 'Indirizzi',
+        'create' => 'Nuovo indirizzo',
+    ],
 ];

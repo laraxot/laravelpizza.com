@@ -23,4 +23,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'singular' => 'Konvertierung',
+        'plural' => 'Videokonvertierungen',
+        'create' => 'Neue Konvertierung',
+    ],
 ];

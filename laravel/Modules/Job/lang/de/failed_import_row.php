@@ -18,9 +18,9 @@ return [
     ],
     'model' => [
         'label' => 'Job Fallito',
-        'plural' => [
-            'label' => 'Jobs Falliti',
-        ],
+        'plural' => 'Fehlgeschlagene Importzeilen',
+        'singular' => 'fehlgeschlagene Importzeile',
+        'create' => 'Neue Zeile',
     ],
     'fields' => [
         'id' => [

@@ -34,7 +34,7 @@ class SnapshotsTable extends XotBaseResourceTable
                 ->limit(100)
                 ->wrap()
                 ->toggleable(isToggledHiddenByDefault: true),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->searchable()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];

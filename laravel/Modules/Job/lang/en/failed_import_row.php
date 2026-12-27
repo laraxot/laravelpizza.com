@@ -18,9 +18,9 @@ return [
     ],
     'model' => [
         'label' => 'Failed Job',
-        'plural' => [
-            'label' => 'Failed Jobs',
-        ],
+        'plural' => 'Failed import rows',
+        'singular' => 'failed import row',
+        'create' => 'New row',
     ],
     'fields' => [
         'id' => [

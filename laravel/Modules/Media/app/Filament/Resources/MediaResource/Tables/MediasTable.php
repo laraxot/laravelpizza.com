@@ -17,12 +17,12 @@ class MediasTable extends XotBaseResourceTable
     public function getTableColumns(): array
     {
         return [
-            'id' => IDColumn::make('id')->searchable()->sortable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->searchable()->sortable(),
             'name' => TextColumn::make('name')->searchable()->sortable(),
             'file_name' => TextColumn::make('file_name')->searchable(),
             'mime_type' => TextColumn::make('mime_type')->searchable(),
             'size' => TextColumn::make('size')->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 }

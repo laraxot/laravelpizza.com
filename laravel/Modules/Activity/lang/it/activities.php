@@ -67,6 +67,39 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'description' => [
+            'label' => 'Descrizione',
+        ],
+        'event' => [
+            'label' => 'Evento',
+        ],
+        'subject' => [
+            'label' => 'Record',
+        ],
+        'causer' => [
+            'label' => 'Autore',
+        ],
+        'log_name' => [
+            'label' => 'Registro',
+        ],
+        'subject_type' => [
+            'label' => 'Tipo di record',
+        ],
+        'subject_id' => [
+            'label' => 'ID record',
+        ],
+        'causer_type' => [
+            'label' => 'Tipo di autore',
+        ],
+        'causer_id' => [
+            'label' => 'ID autore',
+        ],
+        'properties' => [
+            'label' => 'Valori registrati',
+        ],
+        'batch_uuid' => [
+            'label' => 'Lotto',
+        ],
     ],
     'actions' => [
         'create' => [

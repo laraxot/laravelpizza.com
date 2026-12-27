@@ -263,6 +263,9 @@ return [
     ],
     'model' => [
         'label' => 'schedule.model',
+        'singular' => 'attività pianificata',
+        'plural' => 'Attività pianificate',
+        'create' => 'Nuova attività pianificata',
     ],
     'label' => 'Schedule',
     'plural_label' => 'Schedule (Plurale)',

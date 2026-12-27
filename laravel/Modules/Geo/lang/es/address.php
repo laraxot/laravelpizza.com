@@ -2,13 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * Traducciones del componente de dirección (es).
- *
- * Usado por: AddressInput (módulo Geo), CreateTicketWizardWidget y dc-place-autocomplete (módulo Fixcity).
- * Espacio de nombres: geo::address.*
- * Sin este archivo el español caía en italiano ("Usa la tua posizione"), DCP-129.
- */
 return [
     'fields' => [
         'use_my_location' => [
@@ -32,5 +25,10 @@ return [
     'validation' => [
         'required' => 'La dirección es obligatoria.',
         'max' => 'La dirección no puede superar los :max caracteres.',
+    ],
+    'model' => [
+        'singular' => 'dirección',
+        'plural' => 'Direcciones',
+        'create' => 'Nueva dirección',
     ],
 ];

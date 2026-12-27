@@ -174,6 +174,9 @@ return [
     ],
     'model' => [
         'label' => 'media.model',
+        'singular' => 'media',
+        'plural' => 'Media',
+        'create' => 'Nuovo media',
     ],
     'label' => 'Media',
     'plural_label' => 'Media',

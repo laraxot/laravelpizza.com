@@ -50,4 +50,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'singular' => 'conversion',
+        'plural' => 'Video conversions',
+        'create' => 'New conversion',
+    ],
 ];

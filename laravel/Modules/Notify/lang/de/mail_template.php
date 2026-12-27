@@ -200,6 +200,9 @@ return [
     ],
     'model' => [
         'label' => 'mail template.model',
+        'singular' => 'E-Mail-Vorlage',
+        'plural' => 'E-Mail-Vorlagen',
+        'create' => 'Neue E-Mail-Vorlage',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

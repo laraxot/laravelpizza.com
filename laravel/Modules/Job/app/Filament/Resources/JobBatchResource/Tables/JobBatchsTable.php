@@ -17,9 +17,9 @@ class JobBatchsTable extends XotBaseResourceTable
     public function getTableColumns(): array
     {
         return [
-            'id' => IDColumn::make('id')->sortable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->sortable(),
             'name' => TextColumn::make('name')->searchable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 }

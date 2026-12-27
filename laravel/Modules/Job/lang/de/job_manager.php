@@ -271,4 +271,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'singular' => 'Job-Lauf',
+        'plural' => 'Job-Läufe',
+        'create' => 'Neuer Lauf',
+    ],
 ];

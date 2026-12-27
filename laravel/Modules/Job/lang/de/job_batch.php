@@ -202,6 +202,9 @@ return [
     ],
     'model' => [
         'label' => 'job batch.model',
+        'singular' => 'Job-Stapel',
+        'plural' => 'Job-Stapel',
+        'create' => 'Neuer Stapel',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

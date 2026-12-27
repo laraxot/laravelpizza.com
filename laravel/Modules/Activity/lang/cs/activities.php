@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Dávka',
+        ],
+        'causer' => [
+            'label' => 'Provedl',
+        ],
+        'causer_id' => [
+            'label' => 'ID provádějícího',
+        ],
+        'causer_type' => [
+            'label' => 'Typ provádějícího',
+        ],
+        'description' => [
+            'label' => 'Popis',
+        ],
+        'event' => [
+            'label' => 'Událost',
+        ],
+        'log_name' => [
+            'label' => 'Protokol',
+        ],
+        'properties' => [
+            'label' => 'Zaznamenané hodnoty',
+        ],
+        'subject' => [
+            'label' => 'Záznam',
+        ],
+        'subject_id' => [
+            'label' => 'ID záznamu',
+        ],
+        'subject_type' => [
+            'label' => 'Typ záznamu',
+        ],
+    ],
 ];

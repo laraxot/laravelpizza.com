@@ -171,4 +171,9 @@ return [
     ],
     'label' => 'Export',
     'plural_label' => 'Export (Plurale)',
+    'model' => [
+        'singular' => 'esportazione',
+        'plural' => 'Esportazioni',
+        'create' => 'Nuova esportazione',
+    ],
 ];

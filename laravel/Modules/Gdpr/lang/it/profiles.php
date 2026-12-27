@@ -32,7 +32,7 @@ return [
             'label' => 'Tipo',
         ],
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
     ],
     'actions' => [

@@ -411,6 +411,8 @@ return [
     'model' => [
         'label' => 'Sezione',
         'plural' => 'Sezioni',
+        'singular' => 'sezione',
+        'create' => 'Nuova sezione',
     ],
     'actions' => [
         'create' => [

@@ -5,13 +5,28 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'name' => [
             'label' => 'name',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
+        ],
+        'file_name' => [
+            'label' => 'File',
+        ],
+        'exporter' => [
+            'label' => 'Esportatore',
+        ],
+        'processed_rows' => [
+            'label' => 'Righe elaborate',
+        ],
+        'successful_rows' => [
+            'label' => 'Righe riuscite',
+        ],
+        'completed_at' => [
+            'label' => 'Completato il',
         ],
     ],
 ];

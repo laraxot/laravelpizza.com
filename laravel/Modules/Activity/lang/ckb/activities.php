@@ -28,4 +28,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'کۆمەڵە',
+        ],
+        'causer' => [
+            'label' => 'ئەنجامدەر',
+        ],
+        'causer_id' => [
+            'label' => 'ناسنامەی ئەنجامدەر',
+        ],
+        'causer_type' => [
+            'label' => 'جۆری ئەنجامدەر',
+        ],
+        'description' => [
+            'label' => 'وەسف',
+        ],
+        'event' => [
+            'label' => 'ڕووداو',
+        ],
+        'log_name' => [
+            'label' => 'تۆمارگە',
+        ],
+        'properties' => [
+            'label' => 'بەهای تۆمارکراو',
+        ],
+        'subject' => [
+            'label' => 'تۆمار',
+        ],
+        'subject_id' => [
+            'label' => 'ناسنامەی تۆمار',
+        ],
+        'subject_type' => [
+            'label' => 'جۆری تۆمار',
+        ],
+    ],
 ];

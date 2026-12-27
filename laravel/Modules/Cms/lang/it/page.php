@@ -224,6 +224,9 @@ return [
     ],
     'model' => [
         'label' => 'page.model',
+        'singular' => 'pagina',
+        'plural' => 'Pagine',
+        'create' => 'Nuova pagina',
     ],
     'sections' => [
         'Content' => [

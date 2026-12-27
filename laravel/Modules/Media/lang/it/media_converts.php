@@ -22,6 +22,15 @@ return [
         'codec_audio' => [
             'label' => 'Codec audio',
         ],
+        'media_id' => [
+            'label' => 'Media',
+        ],
+        'resolution' => [
+            'label' => 'Risoluzione',
+        ],
+        'percentage' => [
+            'label' => 'Avanzamento',
+        ],
     ],
     'actions' => [
         'create' => [

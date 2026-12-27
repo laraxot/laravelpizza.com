@@ -129,6 +129,9 @@ return [
     ],
     'model' => [
         'label' => 'menu.model',
+        'singular' => 'menu',
+        'plural' => 'Menus',
+        'create' => 'New menu',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

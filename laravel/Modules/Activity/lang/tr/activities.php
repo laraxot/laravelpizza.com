@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Toplu işlem',
+        ],
+        'causer' => [
+            'label' => 'Yapan',
+        ],
+        'causer_id' => [
+            'label' => 'Yapan kimliği',
+        ],
+        'causer_type' => [
+            'label' => 'Yapan türü',
+        ],
+        'description' => [
+            'label' => 'Açıklama',
+        ],
+        'event' => [
+            'label' => 'Olay',
+        ],
+        'log_name' => [
+            'label' => 'Günlük',
+        ],
+        'properties' => [
+            'label' => 'Kaydedilen değerler',
+        ],
+        'subject' => [
+            'label' => 'Kayıt',
+        ],
+        'subject_id' => [
+            'label' => 'Kayıt kimliği',
+        ],
+        'subject_type' => [
+            'label' => 'Kayıt türü',
+        ],
+    ],
 ];

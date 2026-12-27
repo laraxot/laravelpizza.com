@@ -8,10 +8,10 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
+use Illuminate\Support\Number;
 use Modules\Media\Filament\Resources\MediaResource;
 use Modules\Media\Models\Media;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
@@ -24,22 +24,25 @@ use function is_string;
 class MediaTable extends XotBaseResourceTable
 {
     /**
-     * @return array<string, Column>
+     * Media: nome, tipo, collezione, dimensione leggibile («1,1 MB»), a chi appartiene; disco, ordine, id del modello
+     * dal selettore delle colonne (prima 11 colonne a vista e la dimensione in byte).
+     *
+     * @see Modules/Media/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
         return [
-            'id' => IDColumn::make('id')->sortable(),
-            'name' => TextColumn::make('name')->searchable()->sortable(),
-            'file_name' => TextColumn::make('file_name')->searchable()->sortable(),
-            'mime_type' => TextColumn::make('mime_type')->searchable()->sortable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->sortable(),
+            'name' => TextColumn::make('name')->searchable()->sortable()->weight('medium'),
+            'file_name' => TextColumn::make('file_name')->searchable()->sortable()->toggleable(),
+            'mime_type' => TextColumn::make('mime_type')->badge()->color('gray')->searchable()->sortable(),
             'collection_name' => TextColumn::make('collection_name')->searchable()->sortable(),
-            'disk' => TextColumn::make('disk')->sortable(),
-            'size' => TextColumn::make('size')->sortable(),
-            'order_column' => TextColumn::make('order_column')->sortable(),
-            'model_type' => TextColumn::make('model_type')->searchable()->sortable(),
-            'model_id' => TextColumn::make('model_id')->searchable()->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'disk' => TextColumn::make('disk')->sortable()->toggleable(isToggledHiddenByDefault: true),
+            'size' => TextColumn::make('size')->formatStateUsing(static fn (mixed $state): string => is_numeric($state) ? Number::fileSize((int) $state, precision: 1) : '—')->sortable(),
+            'order_column' => TextColumn::make('order_column')->sortable()->toggleable(isToggledHiddenByDefault: true),
+            'model_type' => TextColumn::make('model_type')->formatStateUsing(static fn (?string $state): string => class_basename((string) $state))->tooltip(static fn (?string $state): ?string => $state)->searchable()->sortable(),
+            'model_id' => TextColumn::make('model_id')->searchable()->sortable()->toggleable(isToggledHiddenByDefault: true),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];
     }

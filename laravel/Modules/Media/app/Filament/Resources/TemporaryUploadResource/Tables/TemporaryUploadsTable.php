@@ -23,12 +23,12 @@ class TemporaryUploadsTable extends XotBaseResourceTable
     public function getTableColumns(): array
     {
         return [
-            'id' => IDColumn::make('id')->searchable()->sortable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true)->searchable()->sortable(),
             'file_name' => TextColumn::make('file_name')->searchable()->placeholder('—'),
             'mime_type' => TextColumn::make('mime_type')->placeholder('—')->toggleable(),
             'file_size' => TextColumn::make('file_size')->numeric()->placeholder('—')->toggleable(),
             'status' => TextColumn::make('status')->badge(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->toggleable(isToggledHiddenByDefault: true),
         ];
     }

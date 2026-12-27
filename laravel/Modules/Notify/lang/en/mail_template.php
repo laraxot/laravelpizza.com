@@ -284,6 +284,9 @@ return [
     ],
     'model' => [
         'label' => 'mail template.model',
+        'singular' => 'email template',
+        'plural' => 'Email templates',
+        'create' => 'New email template',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

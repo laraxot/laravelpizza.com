@@ -18,9 +18,9 @@ return [
     ],
     'model' => [
         'label' => 'Failed Job',
-        'plural' => [
-            'label' => 'Failed Jobs',
-        ],
+        'plural' => 'Failed jobs',
+        'singular' => 'failed job',
+        'create' => 'New job',
     ],
     'fields' => [
         'id' => [

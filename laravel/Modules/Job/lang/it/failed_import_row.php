@@ -18,9 +18,9 @@ return [
     ],
     'model' => [
         'label' => 'Job Fallito',
-        'plural' => [
-            'label' => 'Jobs Falliti',
-        ],
+        'plural' => 'Righe d\'importazione scartate',
+        'singular' => 'riga scartata',
+        'create' => 'Nuova riga',
     ],
     'fields' => [
         'id' => [

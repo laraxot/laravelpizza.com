@@ -414,7 +414,9 @@ return [
     ],
     'model' => [
         'label' => 'Sezione',
-        'plural' => 'Sezioni',
+        'plural' => 'Abschnitte',
+        'singular' => 'Abschnitt',
+        'create' => 'Neuer Abschnitt',
     ],
     'actions' => [
         'create' => [

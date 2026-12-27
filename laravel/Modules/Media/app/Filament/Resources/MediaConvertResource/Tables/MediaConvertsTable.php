@@ -55,7 +55,7 @@ class MediaConvertsTable extends XotBaseResourceTable
                 ->suffix(' %')
                 ->placeholder('—')
                 ->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];
     }

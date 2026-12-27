@@ -7,6 +7,9 @@ return [
         'label' => 'translation file.model',
         'placeholder' => 'Seleziona file traduzione',
         'helper_text' => 'File di traduzione per la gestione delle lingue',
+        'singular' => 'translation file',
+        'plural' => 'Translation files',
+        'create' => 'New translation file',
     ],
     'navigation' => [
         'label' => 'Navigation Label',

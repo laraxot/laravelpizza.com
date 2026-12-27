@@ -19,6 +19,9 @@ return [
         'path' => [
             'label' => 'Percorso',
         ],
+        'module' => [
+            'label' => 'Modulo',
+        ],
     ],
     'actions' => [
         'delete' => [

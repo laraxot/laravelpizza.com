@@ -188,6 +188,9 @@ return [
     ],
     'model' => [
         'label' => 'attachment.model',
+        'singular' => 'allegato',
+        'plural' => 'Allegati',
+        'create' => 'Nuovo allegato',
     ],
     'label' => 'Allegato',
     'plural_label' => 'Allegati',

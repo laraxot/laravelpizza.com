@@ -276,6 +276,9 @@ return [
     ],
     'model' => [
         'label' => 'email шаблон',
+        'singular' => 'шаблон письма',
+        'plural' => 'Шаблоны писем',
+        'create' => 'Новый шаблон письма',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

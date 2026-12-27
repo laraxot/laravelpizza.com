@@ -251,4 +251,9 @@ return [
         'start_stop' => 'Start/Stop',
         'time' => 'Time',
     ],
+    'model' => [
+        'singular' => 'job',
+        'plural' => 'Queued jobs',
+        'create' => 'New job',
+    ],
 ];

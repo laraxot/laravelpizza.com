@@ -142,4 +142,9 @@ return [
             'label' => 'cancel',
         ],
     ],
+    'model' => [
+        'singular' => 'trattamento',
+        'plural' => 'Registro dei trattamenti',
+        'create' => 'Nuovo trattamento',
+    ],
 ];

@@ -200,6 +200,9 @@ return [
     ],
     'model' => [
         'label' => 'page.model',
+        'singular' => 'page',
+        'plural' => 'Pages',
+        'create' => 'New page',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

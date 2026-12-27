@@ -76,4 +76,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'singular' => 'Datenschutzereignis',
+        'plural' => 'Datenschutzereignisse',
+        'create' => 'Neues Datenschutzereignis',
+    ],
 ];

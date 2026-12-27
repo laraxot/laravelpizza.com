@@ -121,4 +121,8 @@ return [
     ],
     'label' => 'Activity',
     'plural_label' => 'Activity (Plurale)',
+    'model' => [
+        'singular' => 'attività',
+        'plural' => 'Registro attività',
+    ],
 ];

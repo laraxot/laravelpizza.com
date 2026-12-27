@@ -49,7 +49,7 @@ class StoredEventsTable extends XotBaseResourceTable
                 ->limit(80)
                 ->wrap()
                 ->toggleable(isToggledHiddenByDefault: true),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 }

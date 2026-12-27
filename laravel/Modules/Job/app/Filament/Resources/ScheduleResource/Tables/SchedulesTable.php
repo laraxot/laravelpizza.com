@@ -51,11 +51,11 @@ class SchedulesTable extends XotBaseResourceTable
                 ->toggleable(isToggledHiddenByDefault: true),
             'environments' => TextColumn::make('environments')
                 ->toggleable(isToggledHiddenByDefault: true),
-            'updated_at' => TextColumn::make('updated_at')
+            'updated_at' => TextColumn::make('updated_at')->toggleable(isToggledHiddenByDefault: true)
                 ->dateTime()
                 ->sortable()
                 ->toggleable(),
-            'created_at' => TextColumn::make('created_at')
+            'created_at' => TextColumn::make('created_at')->toggleable()
                 ->dateTime()
                 ->sortable()
                 ->toggleable(isToggledHiddenByDefault: true),

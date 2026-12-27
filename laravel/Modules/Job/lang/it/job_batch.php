@@ -211,6 +211,9 @@ return [
     ],
     'model' => [
         'label' => 'job batch.model',
+        'singular' => 'lotto di job',
+        'plural' => 'Lotti di job',
+        'create' => 'Nuovo lotto',
     ],
     'label' => 'Job Batch',
     'plural_label' => 'Job Batch (Plurale)',

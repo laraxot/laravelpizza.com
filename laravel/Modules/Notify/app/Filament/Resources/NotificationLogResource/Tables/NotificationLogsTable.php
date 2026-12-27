@@ -28,7 +28,7 @@ class NotificationLogsTable extends XotBaseResourceTable
             'notifiable_id' => TextColumn::make('notifiable_id')->searchable()->sortable(),
             'status_message' => TextColumn::make('status_message')->searchable()->wrap()->limit(100),
             'sent_at' => TextColumn::make('sent_at')->dateTime()->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 }
