@@ -42,10 +42,33 @@ class EnvWidget extends XotBaseSchemaWidget
         'Mail' => ['mail_mailer', 'mail_host', 'mail_port', 'mail_encryption', 'mail_username', 'mail_password', 'mail_from_address', 'mail_from_name'],
     ];
 
+    /**
+     * Campi segreti: il valore salvato non arriva mai al browser (ne' nel modulo ne' nello stato Livewire).
+     * Il campo resta vuoto e indica solo se un valore e' impostato; lasciato vuoto non cambia nulla.
+     */
+    private const array SECRET_FIELDS = ['google_maps_api_key', 'telegram_bot_token', 'netfun_token', 'mail_password'];
+
+    /** @var list<string> segreti gia' impostati, per il segnaposto */
+    public array $configuredSecrets = [];
+
+    /**
+     * Riempie il modulo senza i valori dei segreti: prima token e password SMTP finivano in chiaro nell'HTML e nello
+     * stato Livewire inviato al browser.
+     *
+     * @see Modules/Xot/docs/env-page-secrets.md
+     */
     public function mount(): void
     {
         /** @var array<string, mixed> */
         $data = EnvData::make()->toArray();
+
+        foreach (self::SECRET_FIELDS as $field) {
+            if (filled($data[$field] ?? null)) {
+                $this->configuredSecrets[] = $field;
+            }
+            $data[$field] = '';
+        }
+
         $this->data = $data;
 
         $this->form->fill($this->data);
@@ -62,7 +85,14 @@ class EnvWidget extends XotBaseSchemaWidget
 
         try {
             // getState(), non $this->data: lo stato Livewire è modificabile dal client, il form no.
-            EnvData::make()->update($this->form->getState());
+            $state = $this->form->getState();
+            // Segreto lasciato vuoto = invariato: il modulo non riceve mai il valore salvato.
+            foreach (self::SECRET_FIELDS as $field) {
+                if (! filled($state[$field] ?? null)) {
+                    unset($state[$field]);
+                }
+            }
+            EnvData::make()->update($state);
         } catch (\InvalidArgumentException $e) {
             Notification::make()
                 ->title($e->getMessage())
@@ -99,6 +129,20 @@ class EnvWidget extends XotBaseSchemaWidget
          * // 'data1' => $this->form->getState(),
          * ]);
          */
+    }
+
+    /**
+     * Campo per un segreto: tipo password, mai precompilato, segnaposto se un valore e' gia' impostato.
+     *
+     * @see Modules/Xot/docs/env-page-secrets.md
+     */
+    private function secretInput(string $name): TextInput
+    {
+        return TextInput::make($name)
+            ->password()
+            ->revealable()
+            ->autocomplete('new-password')
+            ->placeholder(in_array($name, $this->configuredSecrets, true) ? '••••••••' : null);
     }
 
     /**
@@ -146,8 +190,8 @@ class EnvWidget extends XotBaseSchemaWidget
         $all = [
             'app_url' => TextInput::make('app_url')->required(),
             'debugbar_enabled' => Toggle::make('debugbar_enabled'),
-            'google_maps_api_key' => TextInput::make('google_maps_api_key'),
-            'telegram_bot_token' => TextInput::make('telegram_bot_token'),
+            'google_maps_api_key' => $this->secretInput('google_maps_api_key'),
+            'telegram_bot_token' => $this->secretInput('telegram_bot_token'),
             'sms_driver' => Select::make('sms_driver')
                 ->options([
                     'smsfactor' => 'SMSFactor',
@@ -158,7 +202,7 @@ class EnvWidget extends XotBaseSchemaWidget
                     'gammu' => 'Gammu',
                     'agiletelecom' => 'Agile Telecom',
                 ]),
-            'netfun_token' => TextInput::make('netfun_token'),
+            'netfun_token' => $this->secretInput('netfun_token'),
             'mail_mailer' => Select::make('mail_mailer')
                 ->options(self::mailerOptions()),
             'mail_host' => TextInput::make('mail_host'),
@@ -170,7 +214,7 @@ class EnvWidget extends XotBaseSchemaWidget
                     'ssl' => 'SSL',
                 ]),
             'mail_username' => TextInput::make('mail_username'),
-            'mail_password' => TextInput::make('mail_password'),
+            'mail_password' => $this->secretInput('mail_password'),
             'mail_from_address' => TextInput::make('mail_from_address'),
             'mail_from_name' => TextInput::make('mail_from_name'),
         ];

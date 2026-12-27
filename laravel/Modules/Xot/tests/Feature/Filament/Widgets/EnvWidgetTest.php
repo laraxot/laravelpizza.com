@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Mockery;
 use Mockery\MockInterface;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Datas\EnvData;
 use Modules\Xot\Filament\Widgets\EnvWidget;
 use Modules\Xot\Tests\TestCase;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -86,6 +87,9 @@ afterEach(function (): void {
     if (is_string($this->envPath) && File::exists($this->envPath)) {
         File::delete($this->envPath);
     }
+    // i test sui segreti impostano $_ENV e il singleton di EnvData: niente residui per gli altri test
+    unset($_ENV['MAIL_PASSWORD']);
+    (new \ReflectionProperty(EnvData::class, 'instance'))->setValue(null, null);
 });
 
 it('persists a changed field to the env file when the form is submitted', function (): void {
@@ -251,4 +255,44 @@ it('clears the config cache after writing, otherwise a cached config keeps the o
     $widget->submit();
 
     $artisan->shouldHaveReceived('call')->with('config:clear')->once();
+});
+
+/**
+ * Segreti mai inviati al browser (Modules/Xot/docs/env-page-secrets.md): EnvData legge $_ENV una volta sola
+ * (singleton), quindi il test imposta $_ENV e azzera l'istanza prima di mount().
+ */
+function envWidgetWithSecret(string $value): EnvWidget
+{
+    $_ENV['MAIL_PASSWORD'] = $value;
+    (new \ReflectionProperty(EnvData::class, 'instance'))->setValue(null, null);
+
+    $widget = new EnvWidget;
+    $widget->mount();
+
+    return $widget;
+}
+
+it('never puts a saved secret in the form state sent to the browser', function (): void {
+    $widget = envWidgetWithSecret('smtp-secret-'.uniqid('', true));
+
+    expect($widget->data['mail_password'])->toBe('')
+        ->and($widget->configuredSecrets)->toContain('mail_password');
+});
+
+it('keeps the saved secret when the field is left empty on submit', function (): void {
+    File::append($this->envPath, "MAIL_PASSWORD=\"kept-secret\"\n");
+    $widget = envWidgetWithSecret('kept-secret');
+    $widget->data['mail_host'] = 'smtp.example.test';
+    $widget->submit();
+
+    expect(File::get($this->envPath))->toContain('MAIL_PASSWORD="kept-secret"')
+        ->and(File::get($this->envPath))->toContain('MAIL_HOST="smtp.example.test"');
+});
+
+it('writes a new secret when one is typed', function (): void {
+    $widget = envWidgetWithSecret('old-secret');
+    $widget->data['mail_password'] = 'new-secret';
+    $widget->submit();
+
+    expect(File::get($this->envPath))->toContain('MAIL_PASSWORD="new-secret"');
 });
