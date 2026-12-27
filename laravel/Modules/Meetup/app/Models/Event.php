@@ -294,6 +294,28 @@ class Event extends BaseModel
         return $this->attendees_count >= $this->max_attendees;
     }
 
+    /**
+     * Posti ancora liberi (mai negativi): la stessa cifra in card, hero della home, dettaglio e barra mobile.
+     *
+     * @see Modules/Meetup/docs/event-presentation-data.md
+     */
+    public function spotsLeft(): int
+    {
+        return max(0, $this->max_attendees - $this->attendees_count);
+    }
+
+    /**
+     * "Ultimi posti": sotto il 15% della capienza o sotto i 5 posti. Solo allora il sito mostra un messaggio di urgenza.
+     *
+     * @see Modules/Meetup/docs/event-presentation-data.md
+     */
+    public function hasFewSpotsLeft(): bool
+    {
+        $left = $this->spotsLeft();
+
+        return $left > 0 && $left <= max(5, (int) ceil($this->max_attendees * 0.15));
+    }
+
     public function isUserRegistered(string|int $userId): bool
     {
         // Interroga direttamente la pivot: la relazione attendees() fa join con la tabella users,
@@ -421,9 +443,13 @@ class Event extends BaseModel
      * Transform the event model into an array compatible with CMS blocks.
      * Includes slug for SEO-friendly URL construction in templates.
      *
+     * Oltre ai campi storici, le parti della data gia' localizzate (giorno, mese, giorno della settimana) per la
+     * copertina generata, i posti liberi e i flag "gratis"/"esaurito"/"ultimi posti" delle card.
+     *
      * @return array<string, mixed>
      *
      * @see Modules/Meetup/docs/event-timing-status.md
+     * @see Modules/Meetup/docs/event-presentation-data.md
      */
     public function toBlockArray(): array
     {
@@ -452,6 +478,20 @@ class Event extends BaseModel
             'attendees_max' => $this->max_attendees,
             'image' => $this->coverImageUrl(),
             'url' => LaravelLocalization::localizeUrl('/events/'.$this->slug),
+            // Parti della data per copertina e card: "7", "gen", "gennaio", "gio", "giovedì 7 gennaio", "19:00"
+            'has_date' => $this->start_date !== null,
+            'day' => $localStart->isoFormat('D'),
+            // Mese preso da "D MMMM": le lingue con i casi (russo) lo vogliono al genitivo dopo il giorno ("7 января")
+            'month_short' => rtrim(Str::after($localStart->isoFormat('D MMM'), ' '), '.'),
+            'month' => Str::after($localStart->isoFormat('D MMMM'), ' '),
+            'weekday_short' => rtrim($localStart->isoFormat('ddd'), '.'),
+            'date_label' => $localStart->isoFormat('dddd D MMMM'),
+            'start_time' => $localStart->isoFormat('LT'),
+            'spots_left' => $this->spotsLeft(),
+            'few_spots_left' => $this->hasFewSpotsLeft(),
+            'is_full' => $this->isFull(),
+            'is_free' => (bool) $this->is_accessible_for_free,
+            'venue_name' => $this->venue?->name,
         ];
     }
 

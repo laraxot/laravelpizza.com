@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'actions' => [
-        'register' => 'Iscriviti all\'evento',
+        'register' => 'Prenota il posto',
         'login_to_register' => 'Accedi per iscriverti',
         'unregister' => 'Annulla iscrizione',
         'loading' => 'Un attimo…',

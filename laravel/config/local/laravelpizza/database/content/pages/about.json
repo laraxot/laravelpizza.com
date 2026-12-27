@@ -13,21 +13,9 @@
                 "type": "hero",
                 "slug": "hero",
                 "data": {
-                    "view": "pub_theme::components.blocks.hero.main",
-                    "title": "Chi siamo",
-                    "subtitle": "Una community di sviluppatori Laravel, con la pizza al centro",
-                    "description": "Organizziamo incontri dal vivo su Laravel, Filament e Livewire: talk tecnici, domande e tempo per conoscersi davanti a una pizza.",
-                    "background_image": null,
-                    "cta_primary": {
-                        "label": "Registrati",
-                        "url": "/auth/register",
-                        "style": "primary"
-                    },
-                    "cta_secondary": {
-                        "label": "Vedi gli eventi",
-                        "url": "/events",
-                        "style": "secondary"
-                    }
+                    "view": "pub_theme::components.blocks.hero.page",
+                    "title": "{{ trans('pub_theme::site.about.hero_title') }}",
+                    "lead": "{{ trans('pub_theme::site.about.hero_lead') }}"
                 }
             },
             {
@@ -35,8 +23,8 @@
                 "slug": "our-story",
                 "data": {
                     "view": "pub_theme::components.blocks.about.story",
-                    "title": "La nostra idea",
-                    "content": "Laravel Pizza Meetups nasce da un'idea semplice: si impara meglio parlando con altre persone che usano gli stessi strumenti.\n\nOgni incontro ha uno o più talk tecnici, spazio per le domande e tempo per conoscersi. Ci si iscrive gratis dal sito, si riceve la conferma via email e si può liberare il posto quando si vuole.\n\nChe tu stia iniziando con Laravel o lo usi da anni, sei il benvenuto."
+                    "title": "{{ trans('pub_theme::site.about.story_title') }}",
+                    "content": "{{ trans('pub_theme::site.about.story') }}"
                 }
             },
             {
@@ -44,26 +32,19 @@
                 "slug": "our-values",
                 "data": {
                     "view": "pub_theme::components.blocks.about.values",
-                    "title": "I nostri valori",
-                    "description": "Quello che guida ogni incontro",
+                    "title": "{{ trans('pub_theme::site.about.values_title') }}",
                     "values": [
                         {
-                            "icon": "heroicon-o-users",
-                            "title": "Prima la community",
-                            "description": "Un ambiente accogliente per tutti: principianti ed esperti allo stesso tavolo.",
-                            "color": "red"
+                            "title": "{{ trans('pub_theme::site.about.values.community.title') }}",
+                            "description": "{{ trans('pub_theme::site.about.values.community.text') }}"
                         },
                         {
-                            "icon": "heroicon-o-academic-cap",
-                            "title": "Imparare insieme",
-                            "description": "Talk pratici, codice vero e domande senza imbarazzo.",
-                            "color": "red"
+                            "title": "{{ trans('pub_theme::site.about.values.learning.title') }}",
+                            "description": "{{ trans('pub_theme::site.about.values.learning.text') }}"
                         },
                         {
-                            "icon": "heroicon-o-code-bracket",
-                            "title": "Open source",
-                            "description": "Usiamo e sosteniamo l'ecosistema open source di Laravel, Filament e Livewire.",
-                            "color": "red"
+                            "title": "{{ trans('pub_theme::site.about.values.open_source.title') }}",
+                            "description": "{{ trans('pub_theme::site.about.values.open_source.text') }}"
                         }
                     ]
                 }
@@ -72,16 +53,7 @@
                 "type": "cta",
                 "slug": "cta",
                 "data": {
-                    "view": "pub_theme::components.blocks.cta.banner",
-                    "title": "Vuoi partecipare?",
-                    "description": "Crea il tuo account gratuito e prenota il posto al prossimo meetup.",
-                    "background_color": "bg-red-600",
-                    "text_color": "text-white",
-                    "cta_primary": {
-                        "label": "Crea il tuo account",
-                        "url": "/auth/register",
-                        "style": "white"
-                    }
+                    "view": "pub_theme::components.blocks.cta.next-event"
                 }
             }
         ],
@@ -90,21 +62,9 @@
                 "type": "hero",
                 "slug": "hero",
                 "data": {
-                    "view": "pub_theme::components.blocks.hero.main",
-                    "title": "About us",
-                    "subtitle": "A community of Laravel developers, with pizza at its heart",
-                    "description": "We organise in-person meetups about Laravel, Filament and Livewire: technical talks, questions and time to get to know each other over pizza.",
-                    "background_image": null,
-                    "cta_primary": {
-                        "label": "Sign up",
-                        "url": "/auth/register",
-                        "style": "primary"
-                    },
-                    "cta_secondary": {
-                        "label": "View events",
-                        "url": "/events",
-                        "style": "secondary"
-                    }
+                    "view": "pub_theme::components.blocks.hero.page",
+                    "title": "{{ trans('pub_theme::site.about.hero_title') }}",
+                    "lead": "{{ trans('pub_theme::site.about.hero_lead') }}"
                 }
             },
             {
@@ -112,8 +72,8 @@
                 "slug": "our-story",
                 "data": {
                     "view": "pub_theme::components.blocks.about.story",
-                    "title": "Our idea",
-                    "content": "Laravel Pizza Meetups started from a simple idea: you learn better by talking with other people who use the same tools.\n\nEvery meetup has one or more technical talks, room for questions and time to get to know each other. You sign up for free on the website, get an email confirmation and can free your seat whenever you need to.\n\nWhether you are just starting with Laravel or have used it for years, you are welcome."
+                    "title": "{{ trans('pub_theme::site.about.story_title') }}",
+                    "content": "{{ trans('pub_theme::site.about.story') }}"
                 }
             },
             {
@@ -121,26 +81,19 @@
                 "slug": "our-values",
                 "data": {
                     "view": "pub_theme::components.blocks.about.values",
-                    "title": "Our values",
-                    "description": "What guides every meetup",
+                    "title": "{{ trans('pub_theme::site.about.values_title') }}",
                     "values": [
                         {
-                            "icon": "heroicon-o-users",
-                            "title": "Community first",
-                            "description": "A welcoming place for everyone: beginners and experts at the same table.",
-                            "color": "red"
+                            "title": "{{ trans('pub_theme::site.about.values.community.title') }}",
+                            "description": "{{ trans('pub_theme::site.about.values.community.text') }}"
                         },
                         {
-                            "icon": "heroicon-o-academic-cap",
-                            "title": "Learning together",
-                            "description": "Practical talks, real code and questions without embarrassment.",
-                            "color": "red"
+                            "title": "{{ trans('pub_theme::site.about.values.learning.title') }}",
+                            "description": "{{ trans('pub_theme::site.about.values.learning.text') }}"
                         },
                         {
-                            "icon": "heroicon-o-code-bracket",
-                            "title": "Open source",
-                            "description": "We use and support the open source ecosystem of Laravel, Filament and Livewire.",
-                            "color": "red"
+                            "title": "{{ trans('pub_theme::site.about.values.open_source.title') }}",
+                            "description": "{{ trans('pub_theme::site.about.values.open_source.text') }}"
                         }
                     ]
                 }
@@ -149,16 +102,7 @@
                 "type": "cta",
                 "slug": "cta",
                 "data": {
-                    "view": "pub_theme::components.blocks.cta.banner",
-                    "title": "Want to join?",
-                    "description": "Create your free account and save your seat at the next meetup.",
-                    "background_color": "bg-red-600",
-                    "text_color": "text-white",
-                    "cta_primary": {
-                        "label": "Create your account",
-                        "url": "/auth/register",
-                        "style": "white"
-                    }
+                    "view": "pub_theme::components.blocks.cta.next-event"
                 }
             }
         ]

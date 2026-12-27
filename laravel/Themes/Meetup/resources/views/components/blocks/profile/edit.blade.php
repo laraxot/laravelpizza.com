@@ -5,13 +5,12 @@
 @php($title ??= null)
 @php($description ??= null)
 
-<section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-4 py-12 sm:py-16">
-    <div class="pointer-events-none absolute -top-32 right-0 h-72 w-72 rounded-full bg-red-500/10 blur-3xl" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-3xl">
+<section class="bg-bg px-5 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl">
         <header class="mb-8">
-            <h1 class="text-3xl font-extrabold text-white sm:text-4xl">{{ $title }}</h1>
+            <h1 class="font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">{{ $title }}</h1>
             @if($description)
-                <p class="mt-2 text-slate-300">{{ $description }}</p>
+                <p class="mt-2 text-muted">{{ $description }}</p>
             @endif
         </header>
 

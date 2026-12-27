@@ -358,9 +358,8 @@ style="display: flex; align-items: center; justify-content: center; gap: 16px;"
 - [ ] Keyboard navigation
 
 ## Related Documentation
-- [Color Palette](./color-palette.md)
 - [Typography System](./typography.md)
-- [Animations](./animations.md)
+- [Design system (colori, font, motion)](./design-system.md)
 - WCAG Accessibility
 
 ## Credits

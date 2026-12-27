@@ -1,6 +1,6 @@
 {{--
 /**
- * Enhanced Language Switcher Component
+ * Language Switcher Component (stili del design system: Themes/Meetup/docs/design-system.md)
  * 
  * Professional language dropdown with:
  * - Country flags for visual identification
@@ -35,16 +35,16 @@
             :aria-expanded="open"
             {{-- WCAG 2.5.3: il nome accessibile contiene il testo visibile (la lingua corrente) --}}
             aria-label="{{ ($locales[$currentLocale]['native'] ?? strtoupper($currentLocale)).' – '.__('pub_theme::navigation.select_language') }}"
-            class="{{ $isMobile ? 'flex w-full items-center gap-3 px-3 py-3' : 'hidden sm:flex items-center gap-2 px-3 py-2' }} rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 bg-gray-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-red-500/50 dark:hover:border-red-500/50 hover:bg-red-50 dark:hover:bg-red-950/20 focus:outline-none focus:ring-2 focus:ring-red-500/20 transition-all duration-200 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
+            class="{{ $isMobile ? 'flex h-12 w-full items-center gap-3 px-3' : 'hidden sm:flex h-11 items-center gap-2 px-3' }} rounded-[var(--radius-control)] border border-line text-sm font-medium text-ink hover:bg-surface-2 transition-colors duration-150">
         
         @if($isMobile)
             {{-- Mobile: nel menu a tutta larghezza c'è spazio per il nome della lingua (prima solo il globo, poco chiaro) --}}
-            <x-filament::icon icon="heroicon-o-globe-alt" class="h-5 w-5 text-red-500/70" />
+            <x-filament::icon icon="heroicon-o-globe-alt" class="h-5 w-5 text-muted" />
             <span>{{ $locales[$currentLocale]['native'] ?? strtoupper($currentLocale) }}</span>
             <x-filament::icon icon="meetup-icon-arrow-down" class="ml-auto w-4 h-4 transition-transform duration-200" ::class="{ 'rotate-180': open }" />
         @else
             {{-- Desktop: Globe + Current Language Name (Autonym) --}}
-            <x-filament::icon icon="heroicon-o-globe-alt" class="h-5 w-5 text-red-500/70" />
+            <x-filament::icon icon="heroicon-o-globe-alt" class="h-5 w-5 text-muted" />
             <span class="hidden md:block">{{ $locales[$currentLocale]['native'] ?? strtoupper($currentLocale) }}</span>
             <x-filament::icon icon="meetup-icon-arrow-down" class="w-4 h-4 transition-transform duration-200" ::class="{ 'rotate-180': open }" />
         @endif
@@ -52,14 +52,9 @@
     
     {{-- Dropdown Menu --}}
     <div x-show="open" 
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 translate-y-1"
-         x-transition:enter-end="opacity-100 translate-y-0"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 translate-y-0"
-         x-transition:leave-end="opacity-0 translate-y-1"
+         x-transition.opacity.duration.150ms
          aria-label="{{ __('pub_theme::navigation.select_language') }}"
-         class="{{ $isMobile ? 'left-0' : 'right-0' }} absolute mt-2 w-52 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl dark:shadow-black/20 z-50 lang-dropdown">
+         class="{{ $isMobile ? 'left-0' : 'right-0' }} absolute mt-2 w-52 py-1.5 rounded-[var(--radius-card)] bg-surface border border-line shadow-[var(--shadow-float)] z-50">
         {{-- url(getRequestUri()) e non request()->fullUrl(): dietro un proxy https la richiesta arriva in http e i link
              uscivano http://; url() rispetta APP_URL https (forceScheme, issue #606). Query string conservata. --}}
         @php $currentUrl = url(request()->getRequestUri()); @endphp
@@ -67,11 +62,7 @@
             <a href="{{ LaravelLocalization::getLocalizedURL($code, $currentUrl, [], true) }}" 
                hreflang="{{ $code }}" lang="{{ $code }}"
                @if($code === $currentLocale) aria-current="true" @endif
-               class="flex items-center gap-3 px-4 py-2.5 text-sm {{ 
-                   $code === $currentLocale 
-                       ? 'bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-400 font-medium' 
-                       : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800' 
-               }} transition-colors mx-1 rounded-lg outline-none focus-visible:bg-slate-50 dark:focus-visible:bg-slate-800">
+               class="mx-1.5 flex min-h-11 items-center gap-3 rounded-[var(--radius-control)] px-3 text-sm {{ $code === $currentLocale ? 'bg-surface-2 font-semibold text-ink' : 'text-ink hover:bg-surface-2' }}">
                 {{-- Bandiere come <img> lazy, non SVG inline: quella spagnola da sola pesava 50 KB per ogni copia del
                      selettore (Themes/Meetup/docs/seo.md). Si scaricano solo quando il menu si apre. --}}
                 @php $flagCode = $code === 'en' ? 'gb' : $code; @endphp
@@ -79,7 +70,7 @@
                 <span class="truncate">{{ $locale['native'] ?? $code }}</span>
                 
                 @if($code === $currentLocale)
-                    <x-filament::icon icon="meetup-icon-check" class="w-4 h-4 ml-auto text-red-600 shrink-0" />
+                    <x-filament::icon icon="meetup-icon-check" class="ml-auto h-4 w-4 shrink-0 text-brand-ink" />
                 @endif
             </a>
         @endforeach

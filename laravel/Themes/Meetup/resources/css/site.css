@@ -7,5 +7,7 @@
 
 /* Inter servito dal sito stesso (niente Google Fonts: nessuna richiesta a terzi prima del consenso, R-10) */
 @import '@fontsource-variable/inter/wght.css';
+/* Font dei titoli, servito dal sito (variabile, OFL): Themes/Meetup/docs/design-system.md */
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
 
 @import './custom.css';

@@ -69,10 +69,11 @@ test('mobile menu button starts collapsed and has no stray Alpine state', functi
         ->not->toContain('mobileMenuOpen');
 });
 
-test('hero title of a single sentence page has no isolated red dot', function (string $uri, string $title): void {
+// Story 7-10: le pagine interne hanno una testata con solo titolo e riga (blocks.hero.page), niente titolo spezzato
+test('inner page hero shows the whole title in the h1', function (string $uri, string $title): void {
     $html = frontOfficeHtml($uri);
 
-    expect($html)->toContain('>'.$title.'</span>')
+    expect($html)->toMatch('#<h1[^>]*>'.preg_quote($title, '#').'</h1>#')
         ->not->toContain('<span class="text-red-500">.</span>');
 })->with([
     ['/it/about', 'Chi siamo'],
@@ -81,8 +82,9 @@ test('hero title of a single sentence page has no isolated red dot', function (s
     ['/en/contact', 'Contact'],
 ]);
 
-test('home hero still splits a two sentence title on two lines', function (): void {
-    expect(frontOfficeHtml('/it'))->toContain('<span class="text-red-500">Pizza. Comunità.</span>');
+test('home hero title is the concrete offer, not the old slogan', function (): void {
+    expect(frontOfficeHtml('/it'))->toContain('Meetup Laravel gratuiti, con la pizza.')
+        ->not->toContain('Pizza. Comunità.');
 });
 
 test('event attendees count uses the correct plural and no invented avatars', function (int $count, string $text): void {

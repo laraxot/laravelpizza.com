@@ -28,7 +28,6 @@ Linee guida visive, palette, animazioni, layout, header/footer/logo, WCAG.
 | [CORREZIONE - Struttura Layout Corretta](layout-structure-correction.md) | Ho creato una struttura sbagliata con "smart delegation" che non rispetta le convenzioni Laraxot. |
 | [Layout System Analysis - Problema Namespace pub_theme](layout-system-analysis.md) | Unable to locate a class or view for component [pub_theme::components.layouts.main] |
 | [Logo e Branding Guidelines - Laravel Pizza Meetups](logo-branding-guidelines.md) | Questo documento definisce le linee guida per l'uso del logo e degli elementi di branding per Laravel Pizza Meetups. |
-| [Particle System - Zero Gravity Background Animation](particle-system.md) | The LaravelPizza Meetup theme includes an interactive particle system that creates a zero-gravity background effect with mouse interaction,… |
 | [Task: Design System e Animazioni - Tema Meetup](task-design-system.md) | Creare un design system coerente e moderne animazioni per rendere il sito WOW. |
 | [Typography Standards - Meetup Theme](typography-standards.md) |  |
 | [UI/UX Design Guidelines](ui-ux-guidelines.md) | This document outlines the UI/UX standards for LaravelPizza Meetups frontend development. |

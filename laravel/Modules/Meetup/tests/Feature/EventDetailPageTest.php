@@ -53,14 +53,15 @@ test(
             ->assertSee('Laravel Pizza Detail Test')
             ->assertSee('Organizer Test')
             ->assertSee('Ingresso gratuito')
-            ->assertSee('Vedi sulla mappa')
+            ->assertSee('Apri nella mappa')
             ->assertSee('Nessun partecipante confermato per ora')
             // Evento pubblicato senza registration_url: iscrizione sulla piattaforma (FR-9)
             // FR-9: il visitatore si iscrive qui con email e password
             ->assertSee('Bastano email e password')
-            ->assertSee('Iscriviti all\'evento')
+            ->assertSee('Prenota il posto')
             ->assertDontSee('Iscrizione online in arrivo')
-            ->assertSee('Ci sono ancora molti posti disponibili')
+            // Story 7-10: i posti si dicono una volta sola, nessun messaggio di urgenza se ce ne sono tanti
+            ->assertDontSee('Ci sono ancora molti posti disponibili')
             ->assertDontSee('Undefined variable $pageSlug')
             ->assertDontSee('Nessun evento trovato')
             ->assertDontSee('Conferma prenotazione')

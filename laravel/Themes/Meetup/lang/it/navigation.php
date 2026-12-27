@@ -6,7 +6,7 @@ return [
     'main' => 'Navigazione principale',
     'site_title' => 'Laravel Pizza Meetups',
     'home' => 'Home',
-    'about' => 'Chi Siamo',
+    'about' => 'Chi siamo',
     'contact' => 'Contatti',
     'sections' => [
         'events' => [

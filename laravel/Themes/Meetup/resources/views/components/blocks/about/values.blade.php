@@ -1,66 +1,24 @@
 {{--
-/**
- * About Values Block - Laravel Pizza Theme
- *
- * Sezione valori della community con cards.
- * Riusa il pattern di features/grid ma con styling specifico per About page.
- *
- * @var string $title Titolo della sezione
- * @var string $description Descrizione della sezione
- * @var array $values Array di valori
- *
- * @see Themes/Meetup/docs/front-office-audit-fixes.md (palette scura come il resto del sito)
- */
+    Valori (pagina Chi siamo): lista semplice divisa da linee, niente card icona+titolo+testo.
+    @var string $title
+    @var array<int, array{title: string, description: string}> $values
+    @see Themes/Meetup/docs/design-system.md
 --}}
-
-<section class="py-16 bg-slate-950">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {{-- Header Section --}}
-        <div class="text-center mb-16">
-            @if(isset($title) && $title)
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-                    {{ $title }}
-                </h2>
-            @endif
-            
-            @if(isset($description) && $description)
-                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
-                    {{ $description }}
-                </p>
-            @endif
-        </div>
-
-        {{-- Values Grid --}}
-        @if(isset($values) && is_array($values))
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+@php($plain = static fn (mixed $value): string => html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5))
+<section class="border-t border-line bg-surface-2/60 py-16 md:py-20">
+    <div class="container-site grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+        @if(! empty($title))
+            <h2 class="max-w-[16ch] font-display text-3xl font-bold tracking-[-0.025em] text-ink md:text-4xl">{{ $plain($title) }}</h2>
+        @endif
+        @if(! empty($values) && is_array($values))
+            <ul class="divide-y divide-line border-y border-line" role="list">
                 @foreach($values as $value)
-                    <div class="group bg-slate-800/50 rounded-xl transition-all duration-300 p-8 border border-slate-700 hover:border-red-500 hover:shadow-xl">
-                        {{-- Icon --}}
-                        @if(isset($value['icon']))
-                            <div class="w-16 h-16 bg-red-600/10 rounded-lg flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-red-600/20">
-                                <x-dynamic-component 
-                                    :component="$value['icon']" 
-                                    class="w-8 h-8 text-red-400" 
-                                />
-                            </div>
-                        @endif
-
-                        {{-- Title --}}
-                        @if(isset($value['title']))
-                            <h3 class="text-xl font-semibold text-white mb-4 group-hover:text-red-400 transition-colors">
-                                {{ $value['title'] }}
-                            </h3>
-                        @endif
-
-                        {{-- Description --}}
-                        @if(isset($value['description']))
-                            <p class="text-slate-300 leading-relaxed">
-                                {{ $value['description'] }}
-                            </p>
-                        @endif
-                    </div>
+                    <li class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                        <h3 class="font-display text-lg font-semibold text-ink">{{ $plain($value['title'] ?? '') }}</h3>
+                        <p class="text-muted">{{ $plain($value['description'] ?? '') }}</p>
+                    </li>
                 @endforeach
-            </div>
+            </ul>
         @endif
     </div>
 </section>

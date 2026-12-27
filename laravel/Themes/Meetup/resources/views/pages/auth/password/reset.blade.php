@@ -62,14 +62,14 @@ new class extends Component
         @volt('auth.password.reset')
             <div>
                 @if ($emailSentMessage)
-                    <div class="flex items-start gap-3 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-200" role="status">
-                        <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-green-400" aria-hidden="true" />
+                    <div class="flex items-start gap-3 rounded-[var(--radius-control)] border border-ok p-4 text-sm text-ok" role="status">
+                        <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-ok" aria-hidden="true" />
                         <p>{{ $emailSentMessage }}</p>
                     </div>
                 @else
                     <form wire:submit="sendResetPasswordLink" class="space-y-6" novalidate>
                         <x-ui.auth-field :label="__('pub_theme::auth.password.request.email')" id="email" type="email" autocomplete="email" autofocus wire:model="email" />
-                        <button type="submit" wire:loading.attr="disabled" class="flex w-full items-center justify-center rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 disabled:opacity-60">
+                        <button type="submit" wire:loading.attr="disabled" class="btn-primary h-12 w-full text-base">
                             {{ __('pub_theme::auth.password.request.submit') }}
                         </button>
                     </form>
@@ -77,8 +77,8 @@ new class extends Component
             </div>
         @endvolt
 
-        <p class="mt-8 border-t border-slate-700 pt-6 text-center text-sm">
-            <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/auth/login') }}" class="font-semibold text-red-400 transition-colors hover:text-red-300">
+        <p class="mt-8 border-t border-line pt-6 text-center text-sm">
+            <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/auth/login') }}" class="link">
                 &larr; {{ __('pub_theme::auth.password.request.back_to_login') }}
             </a>
         </p>

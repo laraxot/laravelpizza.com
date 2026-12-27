@@ -35,8 +35,12 @@
 
     if ($source === 'public') {
         $search = app(SearchPublicEventsAction::class);
-        $eventsData = $search->execute($timing, $filters, (int) ($data['limit'] ?? 50))
+        // `skip`: in home il primo evento e' gia' nella prima schermata (hero.next-event), qui gli altri
+        $skip = max(0, (int) ($data['skip'] ?? 0));
+        $eventsData = $search->execute($timing, $filters, (int) ($data['limit'] ?? 50) + $skip)
+            ->skip($skip)
             ->map(fn ($item) => $item->toBlockArray())
+            ->values()
             ->all();
         $cities = $showSearch ? $search->cities($timing) : [];
     } elseif ($source === 'user_subscribed') {
@@ -56,7 +60,7 @@
     $title = $title ?? ($data['title'] ?? null);
     $description = $description ?? ($data['description'] ?? null);
     // Ogni card con le stesse chiavi: i dati possono venire anche dal JSON del CMS, con chiavi mancanti
-    $events = array_map(static fn (array $event): array => [
+    $events = array_map(static fn (array $event): array => array_merge($event, [
         'url' => (string) ($event['url'] ?? '#'),
         // upcoming | ongoing | past: Modules/Meetup/docs/event-timing-status.md
         'timing_status' => in_array($event['timing_status'] ?? null, ['upcoming', 'ongoing'], true) ? $event['timing_status'] : 'past',
@@ -66,7 +70,13 @@
         'date' => (string) ($event['date'] ?? ''),
         'time' => (string) ($event['time'] ?? ''),
         'location' => (string) ($event['location'] ?? ''),
-    ], array_values(array_filter($eventsData, 'is_array')));
+        // Card con dati per decidere (Event::toBlockArray): assenti se i dati arrivano dal JSON del CMS
+        'date_label' => (string) ($event['date_label'] ?? ($event['date'] ?? '')),
+        'spots_left' => is_int($event['spots_left'] ?? null) ? $event['spots_left'] : null,
+        'few_spots_left' => (bool) ($event['few_spots_left'] ?? false),
+        'is_full' => (bool) ($event['is_full'] ?? false),
+        'is_free' => (bool) ($event['is_free'] ?? false),
+    ]), array_values(array_filter($eventsData, 'is_array')));
     $counts = [
         'all' => count($events),
         'upcoming' => count(array_filter($events, static fn (array $event): bool => $event['timing_status'] === 'upcoming')),
@@ -77,31 +87,34 @@
     $showTimingFilter = $source === null && (bool) ($data['show_filters'] ?? true);
     // Titoli delle card un livello sotto quello del blocco (h1 -> h2, h2 -> h3): ordine dei titoli valido
     $cardHeading = $title && ($data['heading_level'] ?? 'h1') === 'h2' ? 'h3' : 'h2';
+    // In home la sezione sparisce se non ci sono altri eventi oltre a quello della prima schermata
+    $hideWhenEmpty = (bool) ($data['hide_when_empty'] ?? false);
 @endphp
 
-<section class="py-12 md:py-16 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white transition-colors"
-         x-data="{ filter: 'all', counts: {{ Js::from($counts) }} }">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
+@if(! ($hideWhenEmpty && $counts['all'] === 0))
+{{-- Stili: design system del tema (Themes/Meetup/docs/design-system.md). Card con copertina generata dai dati reali. --}}
+<section class="bg-bg py-14 md:py-20" x-data="{ filter: 'all', counts: {{ Js::from($counts) }} }">
+    <div class="container-site">
+        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
                 @if($title)
                     {{-- In home il titolo della pagina e' gia' nel hero: qui un h2 (un solo h1 per pagina) --}}
                     @if(($data['heading_level'] ?? 'h1') === 'h2')
-                        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900 dark:text-white">{{ $title }}</h2>
+                        <h2 class="font-display text-3xl leading-tight font-bold tracking-[-0.025em] text-ink md:text-4xl">{{ $title }}</h2>
                     @else
-                        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">{{ $title }}</h1>
+                        <h1 class="font-display text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink">{{ $title }}</h1>
                     @endif
                 @endif
                 @if($description)
-                    <p class="text-xl text-slate-600 dark:text-gray-400">{{ $description }}</p>
+                    <p class="mt-3 max-w-[60ch] text-lg text-muted">{{ $description }}</p>
                 @endif
             </div>
             @if($source === 'public' && ! $showSearch)
-                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="inline-flex h-fit shrink-0 items-center gap-2 self-start rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 md:self-end dark:text-red-400 dark:hover:bg-red-950/20">
+                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="btn-secondary self-start md:self-end">
                     {{ __('pub_theme::events.search.see_all') }}
                 </a>
             @elseif($source === 'public')
-                <a href="{{ $otherUrl }}" class="inline-flex h-fit shrink-0 items-center gap-2 self-start md:self-end rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20">
+                <a href="{{ $otherUrl }}" class="btn-secondary self-start md:self-end">
                     {{ __('pub_theme::events.search.'.($timing === SearchPublicEventsAction::PAST ? 'show_upcoming' : 'show_past')) }}
                 </a>
             @endif
@@ -109,30 +122,30 @@
 
         {{-- Filtri lato server (FR-8): GET, URL condivisibile, funziona anche senza JavaScript --}}
         @if($showSearch)
-            <form method="GET" action="{{ $baseUrl }}" class="mb-8 grid gap-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800 sm:grid-cols-2 lg:grid-cols-4" role="search" aria-label="{{ __('pub_theme::events.search.label') }}">
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-200">
-                    {{ __('pub_theme::events.search.city') }}
-                    <select name="city" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+            <form method="GET" action="{{ $baseUrl }}" class="card mb-10 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4" role="search" aria-label="{{ __('pub_theme::events.search.label') }}">
+                <label class="block">
+                    <span class="field-label">{{ __('pub_theme::events.search.city') }}</span>
+                    <select name="city" class="field">
                         <option value="">{{ __('pub_theme::events.search.all_cities') }}</option>
                         @foreach($cities as $city)
                             <option value="{{ $city }}" @selected($filters['city'] === $city)>{{ $city }}</option>
                         @endforeach
                     </select>
                 </label>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-200">
-                    {{ __('pub_theme::events.search.from') }}
-                    <input type="date" name="from" value="{{ $filters['from'] }}" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                <label class="block">
+                    <span class="field-label">{{ __('pub_theme::events.search.from') }}</span>
+                    <input type="date" name="from" value="{{ $filters['from'] }}" class="field">
                 </label>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-200">
-                    {{ __('pub_theme::events.search.until') }}
-                    <input type="date" name="until" value="{{ $filters['until'] }}" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                <label class="block">
+                    <span class="field-label">{{ __('pub_theme::events.search.until') }}</span>
+                    <input type="date" name="until" value="{{ $filters['until'] }}" class="field">
                 </label>
                 <div class="flex items-end gap-2">
-                    <button type="submit" class="flex-1 rounded-lg bg-red-600 px-4 py-2.5 font-semibold text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                    <button type="submit" class="btn-primary flex-1">
                         {{ __('pub_theme::events.search.apply') }}
                     </button>
                     @if($hasActiveFilters)
-                        <a href="{{ $baseUrl }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700">
+                        <a href="{{ $baseUrl }}" class="btn-secondary">
                             {{ __('pub_theme::events.search.reset') }}
                         </a>
                     @endif
@@ -142,12 +155,13 @@
 
         {{-- Filtro in pagina (solo per elenchi che mescolano futuri e passati) --}}
         @if($showTimingFilter)
-            <div class="flex flex-wrap gap-4 pb-8">
+            <div class="flex flex-wrap gap-3 pb-8">
                 @foreach(['all', 'upcoming', 'past'] as $option)
                     <button type="button"
                         @click="filter = '{{ $option }}'"
-                        :class="filter === '{{ $option }}' ? 'bg-red-600 text-white hover:bg-red-700' : 'border border-red-500 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20'"
-                        class="px-6 py-2 rounded-lg font-medium transition-colors">
+                        :aria-pressed="(filter === '{{ $option }}').toString()"
+                        :class="filter === '{{ $option }}' ? 'btn-primary' : 'btn-secondary'"
+                        class="btn-secondary">
                         {{ __('pub_theme::events.status.'.$option.'.label') }}
                     </button>
                 @endforeach
@@ -156,65 +170,71 @@
 
         {{-- Card generate dal server: link e titoli sono nell'HTML che Google legge subito, senza eseguire JavaScript
              (Themes/Meetup/docs/seo.md). Alpine filtra solo con x-show. --}}
-        <div class="grid md:grid-cols-3 gap-8">
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
             @foreach($events as $index => $event)
-                <a href="{{ $event['url'] }}"
-                    @if($showTimingFilter) x-show="filter === 'all' || filter === '{{ $event['timing_status'] }}'" @endif
-                    class="block bg-white dark:bg-slate-800 border border-slate-200 dark:border-red-900/20 rounded-lg overflow-hidden hover:border-red-500/50 hover:shadow-lg transition-all group h-full">
-                    <div class="relative">
-                        <div class="aspect-video bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
-                            @if($event['image'])
-                                <img src="{{ $event['image'] }}" alt="" class="h-full w-full object-cover" width="640" height="360" @if($index >= 3) loading="lazy" @endif decoding="async">
-                            @else
-                                <x-filament::icon icon="meetup-icon-calendar" class="w-16 h-16 text-slate-500 dark:text-gray-400" />
+                <li @if($showTimingFilter) x-show="filter === 'all' || filter === '{{ $event['timing_status'] }}'" @endif>
+                    <article class="card group relative flex h-full flex-col overflow-hidden transition-colors duration-150 hover:border-brand" data-event-card>
+                        <div class="relative">
+                            <x-event-cover :event="$event" :eager="$index < 3" />
+                            @if($event['timing_status'] === 'ongoing')
+                                <span class="badge absolute top-3 right-3 bg-ok text-on-ok">{{ __('pub_theme::event.status.ongoing.label') }}</span>
+                            @elseif($event['timing_status'] === 'upcoming' && $event['is_full'])
+                                <span class="badge absolute top-3 right-3 bg-ink text-bg">{{ __('pub_theme::site.next.full') }}</span>
+                            @elseif($event['timing_status'] === 'past' && $source !== 'public')
+                                <span class="badge absolute top-3 right-3 bg-surface text-ink">{{ __('pub_theme::event.status.past.label') }}</span>
                             @endif
                         </div>
-                        @php($badgeClass = match ($event['timing_status']) { 'upcoming' => 'bg-green-700', 'ongoing' => 'bg-amber-700', default => 'bg-slate-600' })
-                        <span class="absolute top-4 right-4 {{ $badgeClass }} text-white px-3 py-1 rounded-full text-xs font-semibold">{{ __('pub_theme::event.status.'.$event['timing_status'].'.label') }}</span>
-                    </div>
-                    <div class="p-6">
-                        <{{ $cardHeading }} class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">{{ $event['title'] }}</{{ $cardHeading }}>
-                        @if($event['description'])
-                            <p class="text-slate-600 dark:text-gray-400 mb-4 line-clamp-3">{{ $event['description'] }}</p>
-                        @endif
-                        <div class="space-y-2 text-sm text-slate-500 dark:text-gray-400">
-                            @if($event['date'])
-                                <div class="flex items-center">
-                                    <x-filament::icon icon="meetup-icon-calendar" class="w-5 h-5 mr-2 shrink-0" />
-                                    <span>{{ $event['date'] }}</span>
-                                </div>
+                        <div class="flex flex-1 flex-col p-5">
+                            <p class="text-sm font-semibold text-brand-ink first-letter:uppercase tabular-nums">{{ $event['date_label'] }}</p>
+                            <{{ $cardHeading }} class="mt-1 font-display text-xl leading-snug font-semibold tracking-[-0.01em] text-ink">
+                                <a href="{{ $event['url'] }}" class="decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{{ $event['title'] }}</a>
+                            </{{ $cardHeading }}>
+                            <p class="mt-2 text-sm text-muted tabular-nums">
+                                {{ collect([$event['location'], $event['time']])->filter()->implode(' · ') }}
+                            </p>
+                            @if($event['description'])
+                                <p class="mt-3 line-clamp-2 text-[0.9375rem] text-muted">{{ $event['description'] }}</p>
                             @endif
-                            @if($event['time'])
-                                <div class="flex items-center">
-                                    <x-filament::icon icon="heroicon-o-clock" class="w-5 h-5 mr-2 shrink-0" />
-                                    <span>{{ $event['time'] }}</span>
-                                </div>
-                            @endif
-                            @if($event['location'])
-                                <div class="flex items-center">
-                                    <x-filament::icon icon="heroicon-o-map-pin" class="w-5 h-5 mr-2 shrink-0" />
-                                    <span>{{ $event['location'] }}</span>
-                                </div>
-                            @endif
+                            <div class="mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
+                                <span class="flex flex-wrap items-center gap-2 text-ink tabular-nums">
+                                    @if($event['timing_status'] !== 'past' && $event['spots_left'] !== null && ! $event['is_full'])
+                                        @if($event['few_spots_left'])
+                                            <span class="badge bg-accent-fill text-on-accent">{{ trans_choice('pub_theme::site.next.few_left', $event['spots_left'], ['count' => $event['spots_left']]) }}</span>
+                                        @else
+                                            <span>{{ trans_choice('pub_theme::site.next.spots_short', $event['spots_left'], ['count' => $event['spots_left']]) }}</span>
+                                        @endif
+                                    @endif
+                                    @if($event['is_free'] && $event['timing_status'] !== 'past')
+                                        <span class="text-muted">· {{ __('pub_theme::site.next.free') }}</span>
+                                    @endif
+                                </span>
+                                <span class="inline-flex items-center gap-1 font-semibold text-brand-ink" aria-hidden="true">
+                                    {{ __('pub_theme::site.card.details') }}
+                                    <x-heroicon-m-arrow-right class="h-4 w-4" />
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                </a>
+                    </article>
+                </li>
             @endforeach
-        </div>
+        </ul>
 
-        <div x-show="counts[filter] === 0" @if($counts['all'] > 0) style="display: none" @endif class="text-center py-12">
-            <x-filament::icon icon="meetup-icon-calendar" class="mx-auto h-12 w-12 text-gray-400" />
+        <div x-show="counts[filter] === 0" @if($counts['all'] > 0) style="display: none" @endif class="card mx-auto max-w-xl px-6 py-12 text-center">
             @if($hasActiveFilters)
-                <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::events.search.no_results') }}</{{ $cardHeading }}>
-                <a href="{{ $baseUrl }}" class="mt-2 inline-block text-sm font-medium text-red-600 hover:underline dark:text-red-400">{{ __('pub_theme::events.search.reset') }}</a>
+                <{{ $cardHeading }} class="font-display text-xl font-semibold text-ink">{{ __('pub_theme::events.search.no_results') }}</{{ $cardHeading }}>
+                <a href="{{ $baseUrl }}" class="link mt-3 inline-block">{{ __('pub_theme::events.search.reset') }}</a>
             @elseif($source === 'user_subscribed')
                 {{-- "I miei eventi" vuoto: messaggio specifico e via verso gli eventi --}}
-                <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::event.messages.no_registrations.label') }}</{{ $cardHeading }}>
-                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="mt-4 inline-flex rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">{{ __('pub_theme::event.actions.browse_events.label') }}</a>
+                <{{ $cardHeading }} class="font-display text-xl font-semibold text-ink">{{ __('pub_theme::event.messages.no_registrations.label') }}</{{ $cardHeading }}>
+                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="btn-primary mt-5">{{ __('pub_theme::event.actions.browse_events.label') }}</a>
             @else
-                <{{ $cardHeading }} class="mt-2 text-sm font-medium text-gray-900 dark:text-white">{{ __('pub_theme::event.messages.no_events_found.label') }}</{{ $cardHeading }}>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('pub_theme::event.messages.check_back_later.label') }}</p>
+                <{{ $cardHeading }} class="font-display text-xl font-semibold text-ink">{{ __('pub_theme::event.messages.no_events_found.label') }}</{{ $cardHeading }}>
+                <p class="mt-2 text-muted">{{ __('pub_theme::event.messages.check_back_later.label') }}</p>
+                @if($timing === SearchPublicEventsAction::UPCOMING && $source === 'public')
+                    <a href="{{ LaravelLocalization::localizeUrl('/events/past') }}" class="btn-secondary mt-5">{{ __('pub_theme::site.empty.past_events') }}</a>
+                @endif
             @endif
         </div>
     </div>
 </section>
+@endif

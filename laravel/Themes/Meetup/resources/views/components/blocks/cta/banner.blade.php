@@ -1,82 +1,37 @@
 {{--
-/**
- * CTA Banner Block - Laravel Pizza Theme
- *
- * Banner call-to-action per conversioni.
- *
- * @var string $title Titolo del CTA
- * @var string $description Descrizione
- * @var string $background_color Colore di sfondo
- * @var string $text_color Colore del testo
- * @var array $cta_primary Pulsante CTA primario
- * @var array $cta_secondary Pulsante CTA secondario (opzionale)
- */
+    Fascia call-to-action generica (titolo, testo, pulsanti), per tenant che la usano ancora.
+    Pomodoro pieno a tutta larghezza, senza gradiente ne' raggio. LaravelPizza usa blocks.cta.next-event (dati veri).
+    @var string $title
+    @var string|null $description
+    @var array{label?: string, url?: string}|null $cta_primary
+    @var array{label?: string, url?: string}|null $cta_secondary
+    @see Themes/Meetup/docs/design-system.md
 --}}
-
-<section class="py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-r from-red-600 to-red-700 rounded-2xl p-8 md:p-12 text-center {{ $text_color ?? 'text-white' }}">
-            {{-- Title --}}
-            @if(isset($title) && $title)
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    {{ $title }}
-                </h2>
+<section class="bg-brand text-on-brand">
+    <div class="container-site grid gap-8 py-14 md:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+            @if(! empty($title))
+                <h2 class="font-display text-3xl font-bold tracking-[-0.025em] md:text-4xl">{{ $title }}</h2>
             @endif
-
-            {{-- Description --}}
-            @if(isset($description) && $description)
-                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-white">
-                    {{ $description }}
-                </p>
+            @if(! empty($description))
+                <p class="mt-3 max-w-[60ch] text-lg">{{ $description }}</p>
             @endif
-
-            {{-- CTA Buttons --}}
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                @guest
-                    @if(isset($cta_primary) && is_array($cta_primary))
-                        @php
-                            $primaryClasses = match($cta_primary['style'] ?? 'primary') {
-                                'white' => 'bg-white text-red-600 hover:bg-gray-100',
-                                'outline-white' => 'border-2 border-white text-white hover:bg-white hover:text-red-600',
-                                default => 'bg-white text-red-600 hover:bg-gray-100'
-                            };
-                        @endphp
-                        <a
-                            href="{{ LaravelLocalization::localizeUrl($cta_primary['url'] ?? '/auth/register') }}"
-                            class="{{ $primaryClasses }} px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 shadow-lg inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
-                        >
-                            {{ $cta_primary['label'] ?? __('pub_theme::navigation.auth.register.label') }}
-                            @if(isset($cta_primary['style']) && $cta_primary['style'] === 'white')
-                                <x-heroicon-o-arrow-right class="w-5 h-5 ml-2" aria-hidden="true" />
-                            @endif
-                        </a>
-                    @endif
-                @else
-                    <a
-                        href="{{ LaravelLocalization::localizeUrl('/events') }}"
-                        class="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 shadow-lg inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
-                    >
-                        {{ __('pub_theme::common.actions.discover_events.label') }}
-                        <x-heroicon-o-arrow-right class="w-5 h-5 ml-2" aria-hidden="true" />
-                    </a>
-                @endguest
-
-                @if(isset($cta_secondary) && is_array($cta_secondary))
-                    @php
-                        $secondaryClasses = match($cta_secondary['style'] ?? 'secondary') {
-                            'outline-white' => 'border-2 border-white text-white hover:bg-white hover:text-red-600',
-                            'white' => 'bg-white text-red-600 hover:bg-gray-100',
-                            default => 'border-2 border-white text-white hover:bg-white hover:text-red-600'
-                        };
-                    @endphp
-                    <a
-                        href="{{ LaravelLocalization::localizeUrl($cta_secondary['url'] ?? '/events') }}"
-                        class="{{ $secondaryClasses }} px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
-                    >
-                        {{ $cta_secondary['label'] ?? __('pub_theme::common.actions.view_events.label') }}
+        </div>
+        <div class="flex flex-wrap gap-3">
+            @guest
+                @if(isset($cta_primary) && is_array($cta_primary))
+                    <a href="{{ LaravelLocalization::localizeUrl($cta_primary['url'] ?? '/auth/register') }}" class="btn-on-brand h-12 px-6 text-base">
+                        {{ $cta_primary['label'] ?? __('pub_theme::navigation.auth.register.label') }}
                     </a>
                 @endif
-            </div>
+            @else
+                <a href="{{ LaravelLocalization::localizeUrl('/events') }}" class="btn-on-brand h-12 px-6 text-base">{{ __('pub_theme::common.actions.discover_events.label') }}</a>
+            @endguest
+            @if(isset($cta_secondary) && is_array($cta_secondary))
+                <a href="{{ LaravelLocalization::localizeUrl($cta_secondary['url'] ?? '/events') }}" class="btn h-12 border border-white/70 px-6 text-base text-white hover:bg-white/10">
+                    {{ $cta_secondary['label'] ?? __('pub_theme::common.actions.view_events.label') }}
+                </a>
+            @endif
         </div>
     </div>
 </section>
