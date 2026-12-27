@@ -11,12 +11,10 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Seo\Actions\IndexNow\ServeIndexNowKeyAction;
 use Modules\Seo\Actions\IndexNow\SubmitIndexNowAction;
 use Modules\Seo\Console\Commands\SubmitIndexNowCommand;
-use Modules\Seo\Contracts\SitemapLastModifiedContract;
 use Modules\Seo\Contracts\SitemapPathsContract;
 use Modules\Seo\Tests\Support\FakeTenantSeoConfig;
 use Modules\Seo\Tests\TestCase;
 use PHPUnit\Framework\Assert;
-use Safe\DateTimeImmutable;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 use function Safe\json_encode;
@@ -27,7 +25,7 @@ uses(TestCase::class);
 /*
  * IndexNow: file di verifica e invio delle URL. Contratto: Modules/Seo/docs/contracts/submit-index-now-action.md
  *
- * @see Modules/Seo/docs/adr/search-engine-presence.md
+ * @see Modules/Seo/docs/adr/0002-search-engine-presence.md
  */
 
 const INDEXNOW_TEST_KEY = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
@@ -133,7 +131,7 @@ it('resends a sitemap url only when its lastmod is newer than its last submissio
     $before = $pending('2026-02-01T00:00:00+00:00');
     $after = $pending('2026-04-01T00:00:00+00:00');
     Assert::assertSame(4, $before - $after);
-});
+})->group('SEO-SITEMAP-INV-4');
 
 it('does nothing when IndexNow is off', function (): void {
     FakeTenantSeoConfig::bind([]);
@@ -143,19 +141,3 @@ it('does nothing when IndexNow is off', function (): void {
     Assert::assertStringContainsString('IndexNow spento', Artisan::output());
     Http::assertNothingSent();
 });
-
-/** Fonte di prova: una pagina con data di modifica nota. */
-final class IndexNowProbeSource implements SitemapLastModifiedContract, SitemapPathsContract
-{
-    /** @return list<string> */
-    public function execute(): array
-    {
-        return ['zz-probe/1'];
-    }
-
-    /** @return array<string, \DateTimeInterface> */
-    public function lastModified(): array
-    {
-        return ['zz-probe/1' => new DateTimeImmutable('2026-03-01T00:00:00+00:00')];
-    }
-}

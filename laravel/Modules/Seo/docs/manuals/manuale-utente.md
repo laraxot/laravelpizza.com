@@ -4,7 +4,7 @@ type: user-manual
 status: active
 module: Seo
 screenshot: assets/seo-admin-dashboard.webp
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente seo pannello admin sitemap impostazioni alias indexnow"
 ---
 
@@ -96,3 +96,16 @@ Il pulsante **Salva** non è stato premuto in cattura.
 - `lang/it/setting.php`, `lang/it/generate_sitemap_widget.php`, `config/local/laravelpizza/seo.php`
 - `Modules/Xot/app/Filament/Pages/BaseSettingPage.php`, `Modules/Xot/app/Filament/Traits/SuperAdminOnlyTrait.php`
 - Rotte: `php artisan route:list --path=seo/admin --json` (7 rotte: dashboard, login, logout, reset password x2, setting)
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/Seo/app/Providers/Filament/AdminPanelProvider.php
+@see laravel/Modules/Seo/app/Filament/Pages/Dashboard.php
+@see laravel/Modules/Seo/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/Seo/app/Filament/Widgets/GenerateSitemapWidget.php
+@see laravel/Modules/Seo/app/Filament/Widgets/SocialShareWidget.php
+@see laravel/Modules/Seo/resources/views/filament/widgets/generate-sitemap.blade.php
+@see laravel/Modules/Seo/lang/it/setting.php
+@see laravel/Modules/Seo/lang/it/generate_sitemap_widget.php
+@see laravel/Modules/Seo/docs/manuals/screenshots.json
+@see laravel/Modules/Xot/app/Filament/Traits/SuperAdminOnlyTrait.php

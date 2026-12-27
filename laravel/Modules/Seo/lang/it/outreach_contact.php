@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'navigation' => ['label' => 'Outreach', 'plural_label' => 'Outreach', 'group' => 'Promozione', 'icon' => 'heroicon-o-envelope-open', 'sort' => 20],
+    'label' => 'Contatto',
+    'plural_label' => 'Outreach',
+    'fields' => [
+        'name' => ['label' => 'Nome o testata'],
+        'email' => ['label' => 'Email'],
+        'website' => ['label' => 'Sito'],
+        'topic' => ['label' => 'Argomento', 'helper_text' => 'Di cosa scrive (es. calcio, politica, finanza)'],
+        'notes' => ['label' => 'Note', 'helper_text' => 'Cosa ha scritto di recente, come lo conosci: l\'AI le usa per personalizzare l\'email'],
+        'status' => ['label' => 'Stato'],
+        'draft_subject' => ['label' => 'Oggetto'],
+        'draft_body' => ['label' => 'Testo dell\'email'],
+        'pitch_url' => ['label' => 'Contenuto proposto'],
+        'earned_link' => ['label' => 'Link ottenuto'],
+        'contacted_at' => ['label' => 'Contattato il'],
+        'pitch' => ['label' => 'Contenuto da proporre'],
+        'sender' => ['label' => 'Firma'],
+        'value' => ['label' => 'Valore'],
+    ],
+    'actions' => [
+        'draft' => ['label' => 'Prepara email', 'modal_heading' => 'Bozza dell\'email con l\'AI'],
+        'mail' => ['label' => 'Apri email'],
+        'sent' => ['label' => 'Segna inviata'],
+        'linked' => ['label' => 'Link ottenuto'],
+        'edit' => ['label' => 'Modifica'],
+        'create' => ['label' => 'Nuovo contatto'],
+        'more' => ['label' => 'Altro'],
+        'applyFilters' => ['label' => 'Applica filtri'],
+        'resetFilters' => ['label' => 'Reimposta'],
+        'openFilters' => ['label' => 'Filtri'],
+        'applyTableColumnManager' => ['label' => 'Applica'],
+        'openColumnManager' => ['label' => 'Colonne'],
+        'resetColumnManager' => ['label' => 'Reimposta colonne'],
+        'reorderRecords' => ['label' => 'Riordina'],
+        'profile' => ['label' => 'Profilo'],
+        'logout' => ['label' => 'Esci'],
+        'layout' => ['label' => 'Cambia vista'],
+    ],
+    'filters' => ['status' => ['label' => 'Stato']],
+];

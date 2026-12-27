@@ -1,8 +1,21 @@
 {
     "name": "Seo",
     "alias": "seo",
-    "description": "Modulo SEO: meta tag, robots, sitemap e link di condivisione social",
-    "keywords": [],
+    "description": "Modulo SEO per Laraxot: sitemap e robots.txt dinamici, canonical, metatag, Open Graph e IndexNow automatici. Laravel 13, Filament 5.",
+    "keywords": [
+        "seo",
+        "sitemap",
+        "robots-txt",
+        "metatags",
+        "open-graph",
+        "indexnow",
+        "canonical",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "active": 1,
     "order": 10,
@@ -12,6 +25,9 @@
     ],
     "aliases": {},
     "files": [],
-    "requires": ["Xot", "Cms"],
+    "requires": [
+        "Xot",
+        "Cms"
+    ],
     "phpVersion": "^8.3"
 }

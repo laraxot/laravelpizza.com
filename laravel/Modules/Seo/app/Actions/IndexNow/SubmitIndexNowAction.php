@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Seo\Actions\IndexNow;
 
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Modules\Seo\Datas\SeoConfigData;
@@ -21,7 +22,7 @@ use function Safe\parse_url;
  *
  * @contract docs/contracts/submit-index-now-action.md
  *
- * @see Modules/Seo/docs/adr/search-engine-presence.md
+ * @see Modules/Seo/docs/adr/0002-search-engine-presence.md
  */
 final class SubmitIndexNowAction
 {
@@ -38,9 +39,9 @@ final class SubmitIndexNowAction
      */
     public function execute(array $urls): array
     {
-        $key = SeoConfigData::make()->indexNowKey();
+        $key = self::key();
         $host = $this->siteHost();
-        if ($key === null || $host === null) {
+        if ($key === null || in_array($host, [null, 'localhost', '127.0.0.1'], true)) {
             return ['submitted' => 0, 'skipped' => count($urls), 'statuses' => []];
         }
 
@@ -80,7 +81,7 @@ final class SubmitIndexNowAction
                     'host' => $host,
                     'key' => $key,
                     // Stesso schema e host delle URL inviate: dietro un proxy `url()` puo' restituire http.
-                    'keyLocation' => $this->schemeOf($urls[0]).'://'.$host.'/'.$key.'.txt',
+                    'keyLocation' => $this->schemeOf($urls[0]).'://'.$host.(SeoConfigData::make()->indexnow_key === null ? '/indexnow.txt' : '/'.$key.'.txt'),
                     'urlList' => $urls,
                 ]);
         } catch (ConnectionException $exception) {
@@ -115,6 +116,22 @@ final class SubmitIndexNowAction
 
     private function endpoint(): string
     {
-        return self::DEFAULT_ENDPOINT;
+        $endpoint = config('seo.config.indexnow.endpoint');
+
+        return is_string($endpoint) && $endpoint !== '' ? $endpoint : self::DEFAULT_ENDPOINT;
+    }
+
+    public static function key(): ?string
+    {
+        return SeoConfigData::make()->indexNowKey();
+    }
+
+    /** Risposta di /indexnow.txt: il file che dimostra che la chiave e' di questo sito. */
+    public function __invoke(): Response
+    {
+        $key = self::key();
+        abort_if($key === null, 404);
+
+        return response($key, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 }

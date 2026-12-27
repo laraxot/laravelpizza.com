@@ -13,6 +13,7 @@ use Modules\Cms\Actions\Head\ResolveRobotsPolicyAction;
 use Modules\Cms\Actions\Head\ResolveWrittenLocalesAction;
 use Modules\Cms\Models\Page;
 use Modules\Seo\Contracts\SitemapLastModifiedContract;
+use Modules\Seo\Contracts\SitemapLocalizedPathsContract;
 use Modules\Seo\Contracts\SitemapPathsContract;
 use Modules\Seo\Datas\SeoConfigData;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
@@ -26,7 +27,11 @@ use function Safe\strtotime;
  *
  * Le pagine vengono dal CMS (JSON del tenant). Restano fuori: le pagine di prova (`tests.`), quelle dietro `auth`
  * (non indicizzabili) e quelle che hanno senso solo con un parametro (`tickets.confirmation` usa `?code`, un dato personale;
- * `segnalazione-dettaglio` e' uno schema). Niente `lastmod`: non c'e' una data affidabile per pagina (DCP-167).
+ * `segnalazione-dettaglio` e' uno schema). `lastmod` solo dove c'e' una data vera: per una pagina CMS l'`updated_at`
+ * scritto nel suo JSON (mai la data del file, che cambia a ogni checkout: DCP-167), per le pagine dei moduli la data di
+ * `SitemapLastModifiedContract` (es. mercati, articoli, eventi). Senza data, niente `<lastmod>`.
+ *
+ * @see Modules/Seo/docs/adr/0003-sitemap-built-in-seo-fed-by-tagged-sources.md
  *
  * Le pagine di dettaglio (un articolo, un evento, una segnalazione) non sono pagine del CMS: le elencano i moduli che le possiedono
  * tramite `SitemapPathsContract` (DCP-273), registrati sotto il tag `SitemapPathsContract::TAG`. Seo non conosce i loro modelli.
@@ -61,10 +66,8 @@ final class BuildSitemapAction
             ));
             foreach ($pageLocales as $locale) {
                 $xml .= "  <url>\n    <loc>".$this->url($locale, $entry['path'])."</loc>\n";
-                // Data dell'ultima modifica (pagina CMS: stringa Y-m-d; fonte taggata: DateTimeInterface): Google la usa per decidere quando ripassare.
-                $lastmod = $entry['lastmod'];
-                if ($lastmod !== null) {
-                    $xml .= '    <lastmod>'.($lastmod instanceof DateTimeInterface ? $lastmod->format(DateTimeInterface::ATOM) : $lastmod)."</lastmod>\n";
+                if ($entry['lastmod'] !== null) {
+                    $xml .= '    <lastmod>'.htmlspecialchars($entry['lastmod'], ENT_XML1 | ENT_QUOTES, 'UTF-8')."</lastmod>\n";
                 }
                 if (count($pageLocales) > 1) {
                     foreach ($pageLocales as $alternate) {
@@ -85,7 +88,9 @@ final class BuildSitemapAction
      * `path`: percorso senza lingua ('' per la home, 'privacy', 'tickets/track', 'blog/{slug}', 'tickets/{id}').
      * `written`: lingue in cui la pagina CMS e' scritta (titolo e contenuto); `null` = nessuna restrizione (URL di dettaglio dei moduli).
      *
-     * @return list<array{path: string, written: list<string>|null, lastmod: DateTimeInterface|string|null}>
+     * `lastmod`: data dell'ultima modifica, solo se la fonte la conosce.
+     *
+     * @return list<array{path: string, written: list<string>|null, lastmod: string|null}>
      */
     private function indexableEntries(): array
     {
@@ -112,12 +117,13 @@ final class BuildSitemapAction
 
         foreach (app()->tagged(SitemapPathsContract::TAG) as $source) {
             if ($source instanceof SitemapPathsContract) {
-                // Date vere di ultima modifica, se la fonte le ha (SitemapLastModifiedContract); mai inventate.
-                $lastModified = $source instanceof SitemapLastModifiedContract ? $source->lastModified() : [];
+                // lingue per percorso, se la fonte le conosce (mercato tradotto solo in alcune lingue)
+                $written = $source instanceof SitemapLocalizedPathsContract ? $source->writtenLocales() : [];
+                $modified = $source instanceof SitemapLastModifiedContract ? $source->lastModified() : [];
                 foreach ($source->execute() as $path) {
                     if (! str_starts_with(trim($path, '/'), 'tests/') && trim($path, '/') !== 'tests') {
                         // Una pagina CMS gia' vista conserva le sue lingue: il modulo che la elenca non ne sa nulla.
-                        $entries['/'.$path] ??= ['path' => $path, 'written' => null, 'lastmod' => $lastModified[$path] ?? null];
+                        $entries['/'.$path] ??= ['path' => $path, 'written' => $written[$path] ?? null, 'lastmod' => $modified[$path] ?? null];
                     }
                 }
             }
@@ -139,7 +145,11 @@ final class BuildSitemapAction
         return $query->get();
     }
 
-    /** Data W3C (`AAAA-MM-GG`) dell'ultima modifica, o null se la pagina non la dichiara. */
+    /**
+     * Data W3C (`AAAA-MM-GG`) dell'ultima modifica scritta nel JSON della pagina (`updated_at`), o null se non c'e'.
+     *
+     * @see Modules/Seo/docs/adr/0003-sitemap-built-in-seo-fed-by-tagged-sources.md
+     */
     private function lastModified(Page $page): ?string
     {
         $updatedAt = $page->getAttribute('updated_at');

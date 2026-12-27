@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'navigation' => ['label' => 'Outreach', 'plural_label' => 'Outreach', 'group' => 'Promotion', 'icon' => 'heroicon-o-envelope-open', 'sort' => 20],
+    'label' => 'Contact',
+    'plural_label' => 'Outreach',
+    'fields' => [
+        'name' => ['label' => 'Name or outlet'],
+        'email' => ['label' => 'Email'],
+        'website' => ['label' => 'Website'],
+        'topic' => ['label' => 'Topic', 'helper_text' => 'What they write about (e.g. football, politics, finance)'],
+        'notes' => ['label' => 'Notes', 'helper_text' => 'What they wrote recently, how you know them: the AI uses this to personalise the email'],
+        'status' => ['label' => 'Status'],
+        'draft_subject' => ['label' => 'Subject'],
+        'draft_body' => ['label' => 'Email text'],
+        'pitch_url' => ['label' => 'Pitched content'],
+        'earned_link' => ['label' => 'Earned link'],
+        'contacted_at' => ['label' => 'Contacted on'],
+        'pitch' => ['label' => 'Content to pitch'],
+        'sender' => ['label' => 'Signature'],
+        'value' => ['label' => 'Value'],
+    ],
+    'actions' => [
+        'draft' => ['label' => 'Draft email', 'modal_heading' => 'Email draft with AI'],
+        'mail' => ['label' => 'Open email'],
+        'sent' => ['label' => 'Mark as sent'],
+        'linked' => ['label' => 'Link earned'],
+        'edit' => ['label' => 'Edit'],
+        'create' => ['label' => 'New contact'],
+        'more' => ['label' => 'More'],
+        'applyFilters' => ['label' => 'Apply filters'],
+        'resetFilters' => ['label' => 'Reset'],
+        'openFilters' => ['label' => 'Filters'],
+        'applyTableColumnManager' => ['label' => 'Apply'],
+        'openColumnManager' => ['label' => 'Columns'],
+        'resetColumnManager' => ['label' => 'Reset columns'],
+        'reorderRecords' => ['label' => 'Reorder'],
+        'profile' => ['label' => 'Profile'],
+        'logout' => ['label' => 'Log out'],
+        'layout' => ['label' => 'Change view'],
+    ],
+    'filters' => ['status' => ['label' => 'Status']],
+];
