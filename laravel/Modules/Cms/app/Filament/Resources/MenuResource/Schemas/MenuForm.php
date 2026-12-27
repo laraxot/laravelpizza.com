@@ -9,13 +9,14 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Filament\Schemas\Components\Grid;
+use Modules\UI\Filament\Forms\Components\IconPicker;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class MenuForm extends XotBaseResourceForm
 {
     /**
-     * Niente caricamento dell'icona: `Menu` e' un modello Sushi su file JSON, non `HasMedia`, e il campo
-     * `SpatieMediaLibraryFileUpload` mandava in 500 la modifica di ogni menu.
+     * Icona come nome (`IconPicker`, come nel modulo condiviso): `Menu` e' un modello Sushi su file JSON, non `HasMedia`,
+     * e il `SpatieMediaLibraryFileUpload` di prima mandava in 500 la modifica di ogni menu.
      *
      * @return array<int|string, SchemaComponent>
      *
@@ -40,6 +41,8 @@ class MenuForm extends XotBaseResourceForm
                     '_blank' => 'New window',
                 ])
                 ->default('_self'),
+            // Menu non ha media (e' un file JSON del tenant): il caricamento file dava 500 su Modifica. Icona = nome.
+            IconPicker::make('icon'),
         ];
     }
 }

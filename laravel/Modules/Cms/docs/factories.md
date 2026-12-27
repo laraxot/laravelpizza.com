@@ -20,7 +20,7 @@ Test di guardia: `tests/Feature/Factories/MenuFactoryTest.php`.
   il file), come fa il test.
 - **Effetto collaterale corretto**: con la factory funzionante il test dei pannelli tecnici (LaravelPizza) apre anche
   la modifica di un menu, che andava in 500: `MenuForm` aveva un `SpatieMediaLibraryFileUpload` (icona) su un modello
-  che non e' `HasMedia`. Tolto il campo: un menu Sushi non puo' avere media collegati.
+  che non e' `HasMedia`. Ora l'icona e' un nome scelto con `IconPicker`, come nel modulo condiviso.
 - **Aperto**: `items` e' fillable, castato ad array e modificato dal form del pannello (`Repeater::make('items')`), ma
   non e' in `Menu::$schema`: alla creazione non viene salvato e `ThemeComposer::getMenu()` lo legge sempre vuoto.
 
