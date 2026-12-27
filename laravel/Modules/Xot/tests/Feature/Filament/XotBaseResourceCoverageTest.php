@@ -131,6 +131,18 @@ it('covers navigation badge success and fallback', function (): void {
     });
 
     Assert::assertSame('42', ProbeResource::getNavigationBadge());
+    Assert::assertSame('gray', ProbeResource::getNavigationBadgeColor());
+
+    // Nessun badge a zero: un "0" non segnala niente.
+    app()->instance(CountAction::class, new class
+    {
+        public function execute(string $class): int
+        {
+            return 0;
+        }
+    });
+    Assert::assertNull(ProbeResource::getNavigationBadge());
+
     app()->instance(CountAction::class, new class
     {
         public function execute(string $class): int

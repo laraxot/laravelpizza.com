@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Authentication Logs',
+        'label' => 'Registro accessi',
         'group' => 'Authentication',
         'icon' => 'heroicon-o-shield-check',
         'sort' => 5,

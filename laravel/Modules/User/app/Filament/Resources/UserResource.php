@@ -12,6 +12,7 @@ use Filament\Resources\RelationManagers\RelationGroup;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Resources\RelationManagers\RelationManagerConfiguration;
 use Illuminate\Database\Eloquent\Model;
+use Modules\User\Enums\UserNavigationGroup;
 use Modules\User\Filament\Resources\UserResource\RelationManagers\AuthenticationLogsRelationManager;
 use Modules\User\Filament\Resources\UserResource\RelationManagers\ClientsRelationManager;
 use Modules\User\Filament\Resources\UserResource\RelationManagers\DevicesRelationManager;
@@ -27,6 +28,14 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 
 class UserResource extends XotBaseResource
 {
+    /**
+     * @see Modules/User/docs/admin-panel-navigation.md
+     */
+    public static function getNavigationGroup(): UserNavigationGroup
+    {
+        return UserNavigationGroup::People;
+    }
+
     /**
      * Raggruppa i 9 RelationManager in 4 tab invece di 9, usando il meccanismo
      * nativo Filament v4 `RelationGroup` (piu' manager renderizzati in sequenza

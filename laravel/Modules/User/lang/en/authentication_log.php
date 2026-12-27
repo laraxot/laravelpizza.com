@@ -6,7 +6,7 @@ return [
     'navigation' => [
         'group' => 'Authentication',
         'icon' => 'heroicon-o-shield-exclamation',
-        'label' => 'Authentication Logs',
+        'label' => 'Sign-in log',
         'sort' => 5,
     ],
     'actions' => [

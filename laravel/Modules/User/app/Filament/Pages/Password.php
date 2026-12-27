@@ -13,6 +13,7 @@ use Filament\Support\Exceptions\Halt;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Tenant\Actions\Config\SaveTenantConfigAction;
 use Modules\User\Datas\PasswordData;
+use Modules\User\Enums\UserNavigationGroup;
 use Modules\Xot\Filament\Pages\XotBasePage;
 
 /**
@@ -22,6 +23,14 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  */
 class Password extends XotBasePage
 {
+    /**
+     * @see Modules/User/docs/admin-panel-navigation.md
+     */
+    public static function getNavigationGroup(): UserNavigationGroup
+    {
+        return UserNavigationGroup::Access;
+    }
+
     /**
      * Dati del form per la gestione delle password.
      *

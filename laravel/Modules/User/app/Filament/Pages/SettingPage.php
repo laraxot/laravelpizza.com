@@ -6,6 +6,7 @@ namespace Modules\User\Filament\Pages;
 
 use Filament\Forms\Components\Toggle;
 use Modules\User\Datas\UserConfigData;
+use Modules\User\Enums\UserNavigationGroup;
 use Modules\Xot\Filament\Pages\BaseSettingPage;
 
 /**
@@ -16,6 +17,14 @@ use Modules\Xot\Filament\Pages\BaseSettingPage;
  */
 class SettingPage extends BaseSettingPage
 {
+    /**
+     * @see Modules/User/docs/admin-panel-navigation.md
+     */
+    public static function getNavigationGroup(): UserNavigationGroup
+    {
+        return UserNavigationGroup::Settings;
+    }
+
     /**
      * @return array<string, Toggle>
      */

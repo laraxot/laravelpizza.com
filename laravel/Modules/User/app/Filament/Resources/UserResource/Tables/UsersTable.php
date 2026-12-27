@@ -21,18 +21,21 @@ class UsersTable extends BaseUsersTable
     /**
      * Azioni condivise: la verifica email viene dalla base, quelle di gestione
      * password/disattivazione appartengono alla tabella utenti concreta.
+     * Sulla riga resta la matita; vedi, verifica email, password e disattiva vanno nel menu "⋮" (prima erano cinque
+     * icone, con "Disattiva" come pulsante rosso pieno con l'icona del cestino).
      *
      * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/User/docs/admin-panel-navigation.md
      */
     public function getTableActions(): array
     {
-        return [
+        return static::groupSecondaryRecordActions([
             ...parent::getTableActions(),
-            'change_password' => ChangePasswordAction::make()
-                ->iconButton(),
+            'change_password' => ChangePasswordAction::make(),
             'deactivate' => Action::make('deactivate')
                 ->color('danger')
-                ->icon('heroicon-o-trash')
+                ->icon('heroicon-o-no-symbol')
                 ->authorize('delete')
                 ->requiresConfirmation()
                 ->action(static function (UserContract $record): void {
@@ -41,7 +44,7 @@ class UsersTable extends BaseUsersTable
 
                     $record->delete();
                 }),
-        ];
+        ]);
     }
 
     /**

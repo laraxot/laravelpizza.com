@@ -81,6 +81,16 @@ fondo alla sidebar compare solo a chi vede più di un pannello ed è reso come l
 - `CoolModulesServiceProvider`: gli hook della sidebar si registrano per istanza di pannello, non per id (con
   un'applicazione ricreata, come nei test, i pannelli nuovi restavano senza titolo).
 
+## Badge, azioni di riga ed export
+
+- `XotBaseResource::getNavigationBadge()`: il conteggio solo se ce n'è almeno un record (un "0" non segnala niente);
+  `getNavigationBadgeColor()` grigio di default (il primario, rosso in molti marchi, sembrava un errore). Una resource
+  che deve segnalare qualcosa da fare lo sovrascrive.
+- `HasXotTable::groupSecondaryRecordActions($actions, ['edit'])`: opt-in per le tabelle. Le azioni indicate restano
+  sulla riga (grigie), le altre vanno in un menu "⋮" (`xot::actions.more`) e tornano alla vista di voce di menu anche se
+  erano `iconButton()`.
+- `ExportXlsAction`: grigia, perché il colore primario spetta all'azione principale ("Nuovo").
+
 ## Test
 
 - `Modules/Xot/tests/Feature/Panel/XotPanelHiddenComponentsTest.php` (pattern, filtro, default del provider).
