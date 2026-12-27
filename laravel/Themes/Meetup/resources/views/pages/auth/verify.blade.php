@@ -72,23 +72,23 @@ new class extends Component
         @volt('meetup.auth.verify')
             <div class="space-y-6">
                 @if ($resent)
-                    <div class="flex items-start gap-3 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-200" role="status">
-                        <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-green-400" aria-hidden="true" />
+                    <div class="flex items-start gap-3 rounded-[var(--radius-control)] border border-ok p-4 text-sm text-ok" role="status">
+                        <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-ok" aria-hidden="true" />
                         <p>{{ __('pub_theme::auth.verify.resent') }}</p>
                     </div>
                 @endif
                 @error('resend')
-                    <p class="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200" role="alert">{{ $message }}</p>
+                    <p class="rounded-[var(--radius-control)] border border-brand p-4 text-sm text-brand-ink" role="alert">{{ $message }}</p>
                 @enderror
-                <button type="button" wire:click="resend" wire:loading.attr="disabled" class="flex w-full items-center justify-center rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 disabled:opacity-60">
+                <button type="button" wire:click="resend" wire:loading.attr="disabled" class="btn-primary h-12 w-full text-base">
                     {{ __('pub_theme::auth.verify.resend') }}
                 </button>
             </div>
         @endvolt
 
-        <form method="POST" action="{{ route('logout') }}" class="mt-8 border-t border-slate-700 pt-6 text-center">
+        <form method="POST" action="{{ route('logout') }}" class="mt-8 border-t border-line pt-6 text-center">
             @csrf
-            <button type="submit" class="text-sm font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline">{{ __('pub_theme::auth.verify.logout') }}</button>
+            <button type="submit" class="text-sm font-semibold text-muted underline-offset-4 hover:text-ink hover:underline">{{ __('pub_theme::auth.verify.logout') }}</button>
         </form>
     </x-ui.auth-card>
 </x-layouts.app>

@@ -13,13 +13,9 @@
                 "type": "hero",
                 "slug": "hero",
                 "data": {
-                    "view": "pub_theme::components.blocks.hero.main",
-                    "title": "Contatti",
-                    "subtitle": "Hai una domanda, vuoi proporre un talk o ospitare un meetup?",
-                    "description": "",
-                    "background_image": null,
-                    "cta_primary": null,
-                    "cta_secondary": null
+                    "view": "pub_theme::components.blocks.hero.page",
+                    "title": "{{ trans('pub_theme::site.contact.hero_title') }}",
+                    "lead": "{{ trans('pub_theme::site.contact.hero_lead') }}"
                 }
             },
             {
@@ -27,30 +23,18 @@
                 "slug": "contact-info-form",
                 "data": {
                     "view": "pub_theme::components.blocks.contact.main",
-                    "title": "Come contattarci",
-                    "description": "Domande sugli eventi, proposte di talk o di sponsorizzazione: scrivici.",
-                    "form_title": "Scrivici un messaggio",
+                    "form_title": "{{ trans('pub_theme::site.contact.form_title') }}",
                     "contact_info": [
                         {
-                            "icon": "heroicon-o-envelope",
-                            "title": "Email",
+                            "title": "{{ trans('pub_theme::site.contact.general_label') }}",
                             "value": "hello@laravelpizza.com",
-                            "link": "mailto:hello@laravelpizza.com",
-                            "description": "Per qualsiasi domanda"
+                            "link": "mailto:hello@laravelpizza.com"
                         },
                         {
-                            "icon": "heroicon-o-calendar",
-                            "title": "Eventi",
-                            "value": "Vedi i prossimi eventi",
-                            "link": "/events",
-                            "description": "Iscrizione gratuita dal sito"
-                        },
-                        {
-                            "icon": "heroicon-o-building-office",
-                            "title": "Sponsor e sedi",
+                            "title": "{{ trans('pub_theme::site.contact.partners_label') }}",
                             "value": "partners@laravelpizza.com",
                             "link": "mailto:partners@laravelpizza.com",
-                            "description": "Vuoi ospitare o sostenere un meetup?"
+                            "description": "{{ trans('pub_theme::site.propose.title') }}"
                         }
                     ]
                 }
@@ -61,13 +45,9 @@
                 "type": "hero",
                 "slug": "hero",
                 "data": {
-                    "view": "pub_theme::components.blocks.hero.main",
-                    "title": "Contact",
-                    "subtitle": "Got a question, want to give a talk or host a meetup?",
-                    "description": "",
-                    "background_image": null,
-                    "cta_primary": null,
-                    "cta_secondary": null
+                    "view": "pub_theme::components.blocks.hero.page",
+                    "title": "{{ trans('pub_theme::site.contact.hero_title') }}",
+                    "lead": "{{ trans('pub_theme::site.contact.hero_lead') }}"
                 }
             },
             {
@@ -75,30 +55,18 @@
                 "slug": "contact-info-form",
                 "data": {
                     "view": "pub_theme::components.blocks.contact.main",
-                    "title": "How to reach us",
-                    "description": "Questions about events, talk or sponsorship proposals: write to us.",
-                    "form_title": "Send us a message",
+                    "form_title": "{{ trans('pub_theme::site.contact.form_title') }}",
                     "contact_info": [
                         {
-                            "icon": "heroicon-o-envelope",
-                            "title": "Email",
+                            "title": "{{ trans('pub_theme::site.contact.general_label') }}",
                             "value": "hello@laravelpizza.com",
-                            "link": "mailto:hello@laravelpizza.com",
-                            "description": "For any question"
+                            "link": "mailto:hello@laravelpizza.com"
                         },
                         {
-                            "icon": "heroicon-o-calendar",
-                            "title": "Events",
-                            "value": "See upcoming events",
-                            "link": "/events",
-                            "description": "Free registration on the website"
-                        },
-                        {
-                            "icon": "heroicon-o-building-office",
-                            "title": "Sponsors and venues",
+                            "title": "{{ trans('pub_theme::site.contact.partners_label') }}",
                             "value": "partners@laravelpizza.com",
                             "link": "mailto:partners@laravelpizza.com",
-                            "description": "Want to host or support a meetup?"
+                            "description": "{{ trans('pub_theme::site.propose.title') }}"
                         }
                     ]
                 }

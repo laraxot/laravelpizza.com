@@ -1,61 +1,28 @@
 {{--
-/**
- * Features Grid Block - Laravel Pizza Theme
- *
- * Griglia di funzionalità con icone e descrizioni per Laravel Pizza Meetups.
- *
- * @var string $title Titolo della sezione
- * @var string $description Descrizione della sezione
- * @var array $features Array di funzionalità
- */
+    Elenco di caratteristiche (titolo + testo), per tenant che lo usano ancora. Lista divisa da linee e numerata,
+    non una griglia di card icona+titolo+testo; le icone del JSON non si mostrano piu' (decorazione).
+    La home di LaravelPizza usa blocks.home.evening.
+    @var string $title
+    @var string|null $description
+    @var array<int, array{title?: string, description?: string}> $features
+    @see Themes/Meetup/docs/design-system.md
 --}}
-
-<section class="py-16 bg-slate-900" id="features" aria-labelledby="features-heading">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {{-- Header Section --}}
-        <div class="text-center mb-16">
-            @if(isset($title) && $title)
-                <h2 id="features-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">
-                    {{ $title }}
-                </h2>
+<section class="border-b border-line bg-surface-2/60 py-16 md:py-20" id="features" aria-labelledby="features-heading">
+    <div class="container-site grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+        <div>
+            @if(! empty($title))
+                <h2 id="features-heading" class="max-w-[18ch] font-display text-3xl font-bold tracking-[-0.025em] text-ink md:text-4xl">{{ $title }}</h2>
             @endif
-
-            @if(isset($description) && $description)
-                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
-                    {{ $description }}
-                </p>
+            @if(! empty($description))
+                <p class="mt-3 max-w-[40ch] text-muted">{{ $description }}</p>
             @endif
         </div>
-
-        {{-- Features Grid --}}
         @if(isset($features) && is_array($features))
-            {{-- Lista vera (ul/li): role="listitem" non e' ammesso su <article> (axe aria-allowed-role) --}}
-            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
+            <ul class="divide-y divide-line border-y border-line" role="list">
                 @foreach($features as $feature)
-                    <li class="group bg-slate-800/50 backdrop-blur-sm rounded-xl transition-all duration-300 p-8 border border-slate-700 hover:border-red-500">
-                        {{-- Icon --}}
-                        @if(isset($feature['icon']))
-                            <div class="w-16 h-16 bg-red-600/20 rounded-lg flex items-center justify-center mb-6 transition-colors duration-300" aria-hidden="true">
-                                <x-dynamic-component
-                                    :component="$feature['icon']"
-                                    class="w-8 h-8 text-red-500"
-                                />
-                            </div>
-                        @endif
-
-                        {{-- Title --}}
-                        @if(isset($feature['title']))
-                            <h3 class="text-xl font-semibold text-white mb-4">
-                                {{ $feature['title'] }}
-                            </h3>
-                        @endif
-
-                        {{-- Description --}}
-                        @if(isset($feature['description']))
-                            <p class="text-slate-300 mb-6 leading-relaxed">
-                                {{ $feature['description'] }}
-                            </p>
-                        @endif
+                    <li class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                        <h3 class="font-display text-lg font-semibold text-ink">{{ $feature['title'] ?? '' }}</h3>
+                        <p class="text-muted">{{ $feature['description'] ?? '' }}</p>
                     </li>
                 @endforeach
             </ul>

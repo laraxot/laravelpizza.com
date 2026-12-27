@@ -11,23 +11,9 @@
         "it": [
             {
                 "type": "hero",
-                "slug": "hero-section",
+                "slug": "hero-next-event",
                 "data": {
-                    "view": "pub_theme::components.blocks.hero.main",
-                    "title": "{{ trans('pub_theme::home.title') }}",
-                    "subtitle": "{{ trans('pub_theme::home.hero.subtitle') }}",
-                    "description": "{{ trans('pub_theme::home.hero.description') }}",
-                    "background_image": null,
-                    "cta_primary": {
-                        "label": "{{ trans('pub_theme::home.hero.cta_primary_label') }}",
-                        "url": "/auth/register",
-                        "style": "primary"
-                    },
-                    "cta_secondary": {
-                        "label": "{{ trans('pub_theme::home.hero.cta_secondary_label') }}",
-                        "url": "/events",
-                        "style": "secondary"
-                    }
+                    "view": "pub_theme::components.blocks.hero.next-event"
                 }
             },
             {
@@ -35,86 +21,44 @@
                 "slug": "home-upcoming-events",
                 "data": {
                     "view": "pub_theme::components.blocks.events.list",
-                    "title": "{{ trans('pub_theme::events.search.show_upcoming') }}",
+                    "title": "{{ trans('pub_theme::site.upcoming.title') }}",
                     "events_source": "public",
                     "timing": "upcoming",
                     "show_search": false,
                     "limit": 3,
+                    "skip": 1,
+                    "hide_when_empty": true,
                     "heading_level": "h2"
                 }
             },
             {
-                "type": "features",
-                "slug": "features-grid",
+                "type": "evening",
+                "slug": "home-evening",
                 "data": {
-                    "view": "pub_theme::components.blocks.features.grid",
-                    "title": "{{ trans('pub_theme::home.features.title') }}",
-                    "description": "{{ trans('pub_theme::home.features.description') }}",
-                    "features": [
-                        {
-                            "icon": "heroicon-o-calendar",
-                            "title": "{{ trans('pub_theme::home.features.regular_meetups_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.regular_meetups_description') }}",
-                            "color": "red"
-                        },
-                        {
-                            "icon": "heroicon-o-users",
-                            "title": "{{ trans('pub_theme::home.features.growing_community_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.growing_community_description') }}",
-                            "color": "red"
-                        },
-                        {
-                            "icon": "heroicon-o-map-pin",
-                            "title": "{{ trans('pub_theme::home.features.multiple_locations_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.multiple_locations_description') }}",
-                            "color": "red"
-                        },
-                        {
-                            "icon": "heroicon-o-ticket",
-                            "title": "{{ trans('pub_theme::home.features.easy_registration_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.easy_registration_description') }}",
-                            "color": "red"
-                        }
-                    ]
+                    "view": "pub_theme::components.blocks.home.evening"
+                }
+            },
+            {
+                "type": "community",
+                "slug": "home-community",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.community"
                 }
             },
             {
                 "type": "cta",
                 "slug": "final-cta",
                 "data": {
-                    "view": "pub_theme::components.blocks.cta.banner",
-                    "title": "{{ trans('pub_theme::home.cta.title') }}",
-                    "description": "{{ trans('pub_theme::home.cta.description') }}",
-                    "background_color": "bg-red-600",
-                    "text_color": "text-white",
-                    "cta_primary": {
-                        "label": "{{ trans('pub_theme::home.cta.cta_primary_label') }}",
-                        "url": "/auth/register",
-                        "style": "white"
-                    }
+                    "view": "pub_theme::components.blocks.cta.next-event"
                 }
             }
         ],
         "en": [
             {
                 "type": "hero",
-                "slug": "hero-section",
+                "slug": "hero-next-event",
                 "data": {
-                    "view": "pub_theme::components.blocks.hero.main",
-                    "title": "{{ trans('pub_theme::home.title') }}",
-                    "subtitle": "{{ trans('pub_theme::home.hero.subtitle') }}",
-                    "description": "{{ trans('pub_theme::home.hero.description') }}",
-                    "background_image": null,
-                    "cta_primary": {
-                        "label": "{{ trans('pub_theme::home.hero.cta_primary_label') }}",
-                        "url": "/auth/register",
-                        "style": "primary"
-                    },
-                    "cta_secondary": {
-                        "label": "{{ trans('pub_theme::home.hero.cta_secondary_label') }}",
-                        "url": "/events",
-                        "style": "secondary"
-                    }
+                    "view": "pub_theme::components.blocks.hero.next-event"
                 }
             },
             {
@@ -122,63 +66,35 @@
                 "slug": "home-upcoming-events",
                 "data": {
                     "view": "pub_theme::components.blocks.events.list",
-                    "title": "{{ trans('pub_theme::events.search.show_upcoming') }}",
+                    "title": "{{ trans('pub_theme::site.upcoming.title') }}",
                     "events_source": "public",
                     "timing": "upcoming",
                     "show_search": false,
                     "limit": 3,
+                    "skip": 1,
+                    "hide_when_empty": true,
                     "heading_level": "h2"
                 }
             },
             {
-                "type": "features",
-                "slug": "features-grid",
+                "type": "evening",
+                "slug": "home-evening",
                 "data": {
-                    "view": "pub_theme::components.blocks.features.grid",
-                    "title": "{{ trans('pub_theme::home.features.title') }}",
-                    "description": "{{ trans('pub_theme::home.features.description') }}",
-                    "features": [
-                        {
-                            "icon": "heroicon-o-calendar",
-                            "title": "{{ trans('pub_theme::home.features.regular_meetups_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.regular_meetups_description') }}",
-                            "color": "red"
-                        },
-                        {
-                            "icon": "heroicon-o-users",
-                            "title": "{{ trans('pub_theme::home.features.growing_community_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.growing_community_description') }}",
-                            "color": "red"
-                        },
-                        {
-                            "icon": "heroicon-o-map-pin",
-                            "title": "{{ trans('pub_theme::home.features.multiple_locations_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.multiple_locations_description') }}",
-                            "color": "red"
-                        },
-                        {
-                            "icon": "heroicon-o-ticket",
-                            "title": "{{ trans('pub_theme::home.features.easy_registration_title') }}",
-                            "description": "{{ trans('pub_theme::home.features.easy_registration_description') }}",
-                            "color": "red"
-                        }
-                    ]
+                    "view": "pub_theme::components.blocks.home.evening"
+                }
+            },
+            {
+                "type": "community",
+                "slug": "home-community",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.community"
                 }
             },
             {
                 "type": "cta",
                 "slug": "final-cta",
                 "data": {
-                    "view": "pub_theme::components.blocks.cta.banner",
-                    "title": "{{ trans('pub_theme::home.cta.title') }}",
-                    "description": "{{ trans('pub_theme::home.cta.description') }}",
-                    "background_color": "bg-red-600",
-                    "text_color": "text-white",
-                    "cta_primary": {
-                        "label": "{{ trans('pub_theme::home.cta.cta_primary_label') }}",
-                        "url": "/auth/register",
-                        "style": "white"
-                    }
+                    "view": "pub_theme::components.blocks.cta.next-event"
                 }
             }
         ]

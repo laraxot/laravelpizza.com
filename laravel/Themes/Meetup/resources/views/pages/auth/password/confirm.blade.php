@@ -34,9 +34,9 @@ new class extends Component
             <form wire:submit="confirm" class="space-y-6" novalidate>
                 <x-ui.auth-field :label="__('pub_theme::auth.password.confirm.password')" id="password" type="password" autocomplete="current-password" autofocus wire:model="password" />
                 <div class="text-right text-sm">
-                    <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/auth/password/reset') }}" class="font-semibold text-red-400 hover:text-red-300">{{ __('pub_theme::auth.password.confirm.forgot') }}</a>
+                    <a href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/auth/password/reset') }}" class="link">{{ __('pub_theme::auth.password.confirm.forgot') }}</a>
                 </div>
-                <button type="submit" wire:loading.attr="disabled" class="flex w-full items-center justify-center rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 disabled:opacity-60">
+                <button type="submit" wire:loading.attr="disabled" class="btn-primary h-12 w-full text-base">
                     {{ __('pub_theme::auth.password.confirm.submit') }}
                 </button>
             </form>

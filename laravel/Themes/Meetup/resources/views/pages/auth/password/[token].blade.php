@@ -102,7 +102,7 @@ new class extends Component
                 <x-ui.auth-field :label="__('pub_theme::auth.password.reset.email')" id="email" type="email" autocomplete="email" wire:model="email" />
                 <x-ui.auth-field :label="__('pub_theme::auth.password.reset.password')" id="password" type="password" autocomplete="new-password" autofocus wire:model="password" />
                 <x-ui.auth-field :label="__('pub_theme::auth.password.reset.password_confirmation')" id="password_confirmation" type="password" autocomplete="new-password" wire:model="passwordConfirmation" />
-                <button type="submit" wire:loading.attr="disabled" class="flex w-full items-center justify-center rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800 disabled:opacity-60">
+                <button type="submit" wire:loading.attr="disabled" class="btn-primary h-12 w-full text-base">
                     {{ __('pub_theme::auth.password.reset.submit') }}
                 </button>
             </form>
