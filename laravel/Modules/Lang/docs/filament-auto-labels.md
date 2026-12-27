@@ -68,6 +68,8 @@ File: `Modules/<Modulo>/lang/<locale>/<classe_snake>.php`; formato completo dell
   Un testo ausiliare vuoto, o uguale al nome del campo, non viene applicato.
 - I segnaposto gia' finiti nei file si tolgono con `php artisan lang:clean-placeholders [Modulo...] [--dry-run]` (`CleanPlaceholderTranslationsAction`).
 - Un'`Action` la cui etichetta e' ancora il suo nome (`edit`, `delete`) tiene la traduzione di Filament.
+- Lo stesso per colonne, campi e filtri: un'etichetta uguale al nome grezzo (`contact_type`, `created_at`) non si applica e resta quella leggibile
+  di Filament («Contact type»), finche' il file di lingua non ha la traduzione vera (issue laravelpizza.com#620).
 - `icon`: se il valore tradotto e' un SVG esistente (`SvgExistsAction`) diventa icona (e `iconButton()` se disponibile).
 - `helper_text` con HTML e' avvolto in `HtmlString`.
 - Se `trans()` non restituisce una stringa, la label diventa `FIX:<chiave>` (segnale visibile nell'interfaccia).

@@ -23,9 +23,17 @@ trait EnumTrait
         return $this->transClass(static::class, 'values.'.$this->value.'.color');
     }
 
-    public function getIcon(): string
+    /**
+     * Icona del caso dal file di lingua; `null` se non è tradotta. Prima tornava il segnaposto
+     * `fix:<chiave>`, che Filament cercava come SVG: un badge di un valore senza icona mandava la pagina in 500.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    public function getIcon(): ?string
     {
-        return $this->transClass(static::class, 'values.'.$this->value.'.icon');
+        $icon = $this->transClass(static::class, 'values.'.$this->value.'.icon');
+
+        return $icon === '' || str_starts_with($icon, 'fix:') ? null : $icon;
     }
 
     public function getDescription(): string
