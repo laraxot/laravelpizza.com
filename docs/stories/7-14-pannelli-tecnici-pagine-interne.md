@@ -29,9 +29,9 @@ Issue: laraxot/laravelpizza.com#620 (seguito di #617). Audit e prima/dopo: [`doc
 - [x] AC5: `Modules/Xot/docs/back-office-internal-pages.md` + `admin-panel-pages.md` nei moduli
 - [x] AC6: `Modules/Meetup/tests/Feature/Admin/TechnicalPanelsSmokeTest.php`
 - [x] AC7: audit con voti e immagini in `docs/audit/img/bo-int-*`
-- [ ] Pagine custom di Job (Job Monitor, Job Status) e LogViewer da riprogettare
-- [ ] Colonne di lotti di job, esecuzioni dei job e caricamenti temporanei
-- [ ] Factory dei moduli rotte (vedi audit, P3-4)
+- [x] Pagine custom di Job (Job Monitor, Job Status) e LogViewer da riprogettare → story [7-16](7-16-factory-e-pagine-job.md)
+- [x] Colonne di lotti di job, esecuzioni dei job e caricamenti temporanei → story 7-16
+- [x] Factory dei moduli rotte (vedi audit, P3-4) → story 7-16
 
 ## Dev Agent Record
 
