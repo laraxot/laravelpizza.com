@@ -99,7 +99,7 @@ test('the end of an event must come after its start', function (): void {
 });
 
 test('the organizer sees who registered and can cancel a registration', function (): void {
-    $this->actingAs(organizer());
+    $this->actingAs($user = organizer());
     $attendee = User::factory()->create();
     $event = Event::query()->create([
         'title' => 'Con iscritti '.uniqid(),
@@ -109,6 +109,7 @@ test('the organizer sees who registered and can cancel a registration', function
         'status' => 'published',
         'max_attendees' => 10,
         'attendees_count' => 1,
+        'organizer_id' => (string) $user->getKey(),
     ]);
     $registration = EventUser::query()->create(['event_id' => $event->getKey(), 'user_id' => (string) $attendee->getKey(), 'status' => 'attending']);
 

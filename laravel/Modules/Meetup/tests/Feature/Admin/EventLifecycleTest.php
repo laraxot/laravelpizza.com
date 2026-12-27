@@ -46,6 +46,8 @@ function lifecycle_event(array $overrides = []): Event
         'start_date' => now()->addDays(7)->setTime(19, 0),
         'end_date' => now()->addDays(7)->setTime(22, 0),
         'status' => 'published',
+        // Dell'utente autenticato: un organizzatore vede solo i suoi eventi (back-office-authorization.md).
+        'organizer_id' => auth()->id() === null ? null : (string) auth()->id(),
         'max_attendees' => 20,
     ], $overrides));
 }

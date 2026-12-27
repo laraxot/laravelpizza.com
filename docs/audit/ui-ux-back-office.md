@@ -3,7 +3,11 @@ title: "Audit UI/UX del back office (Filament 5): problemi, correzioni, prima/do
 type: audit
 updated: 2026-12-27
 issue: 617
+issues: [617, 618]
 story: ../stories/7-11-filament-back-office.md
+stories:
+  - ../stories/7-11-filament-back-office.md
+  - ../stories/7-12-back-office-relatori-sponsor-sedi.md
 ---
 # Audit UI/UX del back office (Filament 5)
 
@@ -42,7 +46,9 @@ Correzioni nella story [7-11](../stories/7-11-filament-back-office.md); dettagli
 | P2-5 | Sidebar "Meetup · Amministrazione" | `<modulo>::panel.sidebar_title` → "Area organizzatori"; titoli leggibili per tutti i pannelli | corretto |
 | P2-6 | Badge rossi | Grigi di default, bozze in arancio | corretto |
 | P2-8 | Stato "Iscritto" rosso, nessun filtro | Verde/grigio con icona, filtro per stato | corretto |
-| P2-7, P2-9, P2-10, P3 | Moduli relatori/sponsor/sedi piatti; stati vuoti generici negli altri pannelli; pagina Ambiente con segreti in chiaro; rifiniture | vedi "Cosa resta" nella story | aperto |
+| P2-7 | Moduli relatori/sponsor/sedi piatti (colonna unica, logo da incollare come URL, nessun aiuto), liste senza filtri né stato vuoto, cestino accanto alla matita | Story [7-12](../stories/7-12-back-office-relatori-sponsor-sedi.md): tre colonne con sezioni, foto e logo caricati (2 MB, solo JPEG/PNG/WebP), validazione e testi d'aiuto, liste con segnaposto, filtri a tendina, "Usato in eventi", stato vuoto, "⋮"; sei lingue ([Meetup: catalogo](../../laravel/Modules/Meetup/docs/back-office-catalog.md)) | corretto |
+| P1-9 | Ogni organizzatore vedeva, modificava ed eliminava gli eventi di tutti (nessuna policy; `meetup::admin` saltava i controlli di Xot); badge e dashboard contavano tutto il sito | Story 7-12: `EventPolicy` + `Event::scopeManagedBy()` in `EventResource::getEloquentQuery()`; badge, tab, dashboard, iscritti e azioni multiple filtrati; super-admin su tutto e sceglie l'organizzatore; catalogo condiviso con eliminazione protetta ([Meetup: autorizzazione](../../laravel/Modules/Meetup/docs/back-office-authorization.md)) | corretto |
+| P2-9, P2-10, P3 | Stati vuoti generici negli altri pannelli; pagina Ambiente con segreti in chiaro; rifiniture | vedi "Cosa resta" nella story 7-11 | aperto |
 
 ## Prima / dopo
 
@@ -54,12 +60,18 @@ Correzioni nella story [7-11](../stories/7-11-filament-back-office.md); dettagli
 | Modifica evento | colonna singola, `cover_image`, date americane, iscritti in fondo | ![Modifica evento a due colonne](img/bo-org-evento-modifica-1440-chiaro.jpg) |
 | Lista eventi a 390 px | primo evento a ~1.700 px | ![Lista eventi su telefono](img/bo-org-eventi-lista-390-chiaro.jpg) |
 | Utenti | 13 gruppi, 5 icone per riga, tabella tagliata | ![Utenti](img/bo-user-utenti-1440-chiaro.jpg) |
+| Modifica relatore (7-12) | colonna unica, `photo` senza upload, social come testo libero | ![Modifica relatore](img/bo-org-relatore-modifica-1440-chiaro.jpg) |
+| Nuovo sponsor (7-12) | logo come URL da incollare, livello e ordine senza spiegazione | ![Nuovo sponsor](img/bo-org-sponsor-nuovo-1440-chiaro.jpg) |
+| Modifica sede, scuro (7-12) | coordinate senza aiuto né controllo di coppia | ![Modifica sede scura](img/bo-org-sede-modifica-1440-scuro.jpg) |
+| Relatori, scuro (7-12) | nome, ruolo rosso, cestino accanto alla matita | ![Lista relatori](img/bo-org-relatori-lista-1440-scuro.jpg) |
+| Sponsor a 390 px (7-12) | nessun logo, nessun filtro | ![Sponsor su telefono](img/bo-org-sponsor-lista-390-chiaro.jpg) |
 
 ## Conoscenza e confidenza
 
 | Area | Conoscenza | Confidenza | Criterio |
 |---|---|---|---|
-| `/meetup/admin` | 95% | 90% | tutte le pagine riviste a 1440/390, chiaro/scuro; test Pest su tab, filtri, azioni, campi condizionali, duplica, notifiche, dashboard |
+| `/meetup/admin` | 95% | 92% | tutte le pagine riviste a 1440/390, chiaro/scuro (relatori, sponsor e sedi con 7-12); test Pest su tab, filtri, azioni, campi condizionali, duplica, notifiche, dashboard, moduli e liste del catalogo, upload |
+| Autorizzazione back office (eventi, catalogo) | 95% | 92% | `BackOfficeAuthorizationTest` (lista, badge, URL 404, policy, azioni multiple, iscritti, dashboard, super-admin) e regola del catalogo in `CatalogBackOfficeTest`; verificata a mano con due organizzatori e il super-admin |
 | Hub e pannelli per tenant | 90% | 90% | test su pannelli disattivati, componenti nascosti (anche 404), hub, redirect |
 | Pannelli tecnici (Cms, Notify, Job, Xot, Activity, Gdpr, Lang, Media) | 65% | 75% | dashboard viste in SPA senza errori JS; contenuti interni non rivisti |
 

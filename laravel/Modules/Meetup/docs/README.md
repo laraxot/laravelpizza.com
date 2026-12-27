@@ -11,6 +11,7 @@ Dominio di LaravelPizza: eventi, sedi, relatori, sponsor, iscrizioni, pannello a
 ## Da dove partire
 
 - Manuale del pannello admin: [`manuals/manuale-utente.md`](manuals/manuale-utente.md)
+- Back office: [`back-office-panels.md`](back-office-panels.md) (pannelli ed eventi), [`back-office-catalog.md`](back-office-catalog.md) (relatori, sponsor, sedi), [`back-office-authorization.md`](back-office-authorization.md) (chi vede e modifica cosa)
 - Assistente AI in chat: [`assistant.md`](assistant.md); server MCP: [`mcp-server.md`](mcp-server.md)
 - Stato temporale degli eventi: [`event-timing-status.md`](event-timing-status.md); cancellazione account: [`account-deletion.md`](account-deletion.md)
 - Indice storico dettagliato: [`documentation-index.md`](documentation-index.md)
@@ -35,6 +36,9 @@ Le pagine che prima stavano concatenate nel digest `digests/overflow-history.md`
 | [🏗️ Laravel Pizza Meetups - Architecture Reference](architecture-reference.md) | ├── pages/              # Folio routes (become URLs automatically) |
 | [Architectural Rules & Guidelines (LaraXot)](architecture-rules.md) | This project follows a strict architectural approach designed for scalability, maintainability, and developer velocity. |
 | [Assistente AI nel sito](assistant.md) | Un utente loggato apre "Chiedi all'assistente" (in basso a destra in tutte le pagine pubbliche) e scrive, per esempio, |
+| [Back office: chi vede e modifica cosa](back-office-authorization.md) | Organizzatori solo sui propri eventi, super-admin su tutto, catalogo di relatori/sponsor/sedi condiviso: policy, query e test. |
+| [Back office: relatori, sponsor e sedi](back-office-catalog.md) | Moduli a due colonne con foto e logo, liste con filtri e stato vuoto, traduzioni in sei lingue. |
+| [Back office di LaravelPizza](back-office-panels.md) | Pannelli, area organizzatori, lista e modulo evento, dashboard, notifiche, marchio. |
 | [Logica di Business e Funzionalità del Progetto Laravel Pizza](business-logic.md) | 1. Ricerca Pizze: Cliente naviga nel menu |
 | [Piano Completo 2025 - Laravel Pizza Meetups](complete-roadmap.md) | 1. Stato Attuale |
 | [Laravel Pizza Meetups - Project Completion Plan](completion-plan.md) | The Laravel Pizza Meetups project is a comprehensive Laravel-based community platform for Laravel developers to connect, share knowledge, and… |

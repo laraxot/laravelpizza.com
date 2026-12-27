@@ -2,85 +2,53 @@
 
 declare(strict_types=1);
 
-// Etichette del form (VenueResource/Schemas/VenueForm, usato anche dal form evento).
+// Modulo sede (VenueResource/Schemas/VenueForm), usato anche dal form evento.
 return [
+    'sections' => [
+        'details' => [
+            'heading' => 'Venue',
+        ],
+        'address' => [
+            'heading' => 'Address',
+        ],
+        'map' => [
+            'heading' => 'Map',
+            'description' => 'Coordinates for the map and search engines: both or neither.',
+        ],
+    ],
     'fields' => [
         'name' => [
             'label' => 'Name',
-            'placeholder' => 'E.g. Talent Garden Calabiana',
-            'helper_text' => 'The name of the venue or room.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'address' => [
-            'label' => 'Address',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'city' => [
-            'label' => 'City',
-            'placeholder' => 'E.g. Milan',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'country' => [
-            'label' => 'Country',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'The name of the place or room.',
         ],
         'capacity' => [
             'label' => 'Capacity',
-            'placeholder' => '',
-            'helper_text' => 'Maximum number of people.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'website' => [
-            'label' => 'Website',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'The maximum number of people.',
         ],
         'phone' => [
             'label' => 'Phone',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+        ],
+        'description' => [
+            'label' => 'How to get there',
+            'helper_text' => 'Floor, buzzer, parking, public transport…',
+        ],
+        'address' => [
+            'label' => 'Street and number',
+            'placeholder' => '1 Main Street',
+        ],
+        'city' => [
+            'label' => 'City',
+        ],
+        'country' => [
+            'label' => 'Country',
         ],
         'latitude' => [
             'label' => 'Latitude',
-            'placeholder' => '',
-            'helper_text' => 'Optional: used for the map.',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'From Google Maps: right-click the spot, then click the coordinates.',
         ],
         'longitude' => [
             'label' => 'Longitude',
-            'placeholder' => '',
-            'helper_text' => 'Optional: used for the map.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'description' => [
-            'label' => 'Notes',
-            'placeholder' => '',
-            'helper_text' => 'How to get there, which floor, parking…',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'events_count' => [
-            'label' => 'Events',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
+            'helper_text' => 'E.g. 9.1900',
         ],
     ],
 ];

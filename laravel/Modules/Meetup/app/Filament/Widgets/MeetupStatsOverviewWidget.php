@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Meetup\Filament\Widgets;
 
+use Filament\Facades\Filament;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Modules\Meetup\Actions\Dashboard\GetOrganizerDashboardStatsAction;
 use Modules\Meetup\Filament\Resources\EventResource;
+use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Widgets\XotBaseStatsOverviewWidget;
 
 /**
@@ -25,10 +27,13 @@ class MeetupStatsOverviewWidget extends XotBaseStatsOverviewWidget
      * @return array<int, Stat>
      *
      * @see Modules/Meetup/docs/back-office-panels.md
+     * @see Modules/Meetup/docs/back-office-authorization.md
      */
     protected function getStats(): array
     {
-        $data = app(GetOrganizerDashboardStatsAction::class)->execute();
+        $user = Filament::auth()->user();
+        // Solo gli eventi dell'utente (tutti per il super-admin).
+        $data = app(GetOrganizerDashboardStatsAction::class)->execute(user: $user instanceof UserContract ? $user : null);
         $delta = $data['registrations'] - $data['registrations_previous'];
         $next = $data['next_event'];
 

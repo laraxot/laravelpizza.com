@@ -141,6 +141,7 @@ class ImportEventsFromJsonAction
      * @param  array<string, mixed>  $item
      *
      * @see Modules/Meetup/docs/event-seeding.md
+     * @see Modules/Meetup/docs/back-office-authorization.md
      */
     protected function processSingleEvent(array $item, string $locale): Event
     {
@@ -187,6 +188,11 @@ class ImportEventsFromJsonAction
                 'status' => in_array($status, ['draft', 'pending'], true) ? $status : 'published',
                 'attendees_count' => $this->integerValue($item['attendees_count'] ?? $item['attendees_current'] ?? 0),
             ]);
+            // Importato dal pannello: l'evento e' di chi lo importa, altrimenti non lo vedrebbe nella sua lista.
+            $userId = app('auth')->id();
+            if (\is_string($userId) || \is_int($userId)) {
+                $event->organizer_id = (string) $userId;
+            }
         }
 
         $event->save();

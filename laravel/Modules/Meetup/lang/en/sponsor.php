@@ -2,87 +2,30 @@
 
 declare(strict_types=1);
 
+// Resource sponsor: menu, titoli, stato vuoto, conferma di eliminazione (Modules/Meetup/docs/back-office-catalog.md).
 return [
     'navigation' => [
         'label' => 'Sponsors',
-        'group' => '', // niente gruppo: il pannello ha quattro voci (story 7-11)
+        'group' => '',
         'icon' => 'heroicon-o-building-office',
         'sort' => 14,
     ],
     'label' => 'Sponsor',
     'plural_label' => 'Sponsors',
-    'fields' => [
-        'name' => [
-            'label' => 'Name',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'level' => [
-            'label' => 'Level',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-            'options' => [
-                'platinum' => 'Platinum',
-                'gold' => 'Gold',
-                'silver' => 'Silver',
-                'bronze' => 'Bronze',
-                'community' => 'Community',
-            ],
-        ],
-        'website' => [
-            'label' => 'Website',
-            'placeholder' => 'https://',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'logo' => [
-            'label' => 'Logo (URL)',
-            'placeholder' => 'https://',
-            'helper_text' => 'Address of the logo image.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_name' => [
-            'label' => 'Contact person',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'contact_email' => [
-            'label' => 'Contact email',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'order' => [
-            'label' => 'Order',
-            'placeholder' => '',
-            'helper_text' => 'Lower numbers are shown first.',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'description' => [
-            'label' => 'Description',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-        'events_count' => [
-            'label' => 'Events',
-            'placeholder' => '',
-            'helper_text' => '',
-            'description' => '',
-            'tooltip' => '',
-        ],
-    ],
     'create_title' => 'New sponsor',
     'edit_title' => 'Edit sponsor',
+    'empty_state' => [
+        'heading' => 'No sponsors yet',
+        'description' => 'Add the companies that support your meetups: logo and tier appear on the event page.',
+    ],
+    'delete_confirmation' => '{0} The sponsor is not linked to any event.|{1} The sponsor will be removed from 1 event.|[2,*] The sponsor will be removed from :count events.',
+    'actions' => [
+        'create' => [
+            'label' => 'New sponsor',
+            'tooltip' => 'New sponsor',
+        ],
+        'delete' => [
+            'label' => 'Delete',
+        ],
+    ],
 ];
