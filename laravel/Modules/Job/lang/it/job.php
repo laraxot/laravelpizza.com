@@ -550,9 +550,10 @@ return [
         ],
     ],
     'model' => [
-        'label' => 'Job',
-        'plural' => 'Jobs',
+        'label' => 'job',
+        'plural' => 'Job in coda',
         'description' => 'Gestione dei processi in background',
+        'create' => 'Nuovo job',
     ],
     'search_placeholder' => 'Cerca per nome, tipo o stato...',
     'label' => 'Job',

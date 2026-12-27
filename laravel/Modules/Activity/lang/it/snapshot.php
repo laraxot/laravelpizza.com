@@ -64,4 +64,8 @@ return [
             'label' => 'reorder',
         ],
     ],
+    'model' => [
+        'label' => 'snapshot',
+        'plural' => 'Snapshot',
+    ],
 ];

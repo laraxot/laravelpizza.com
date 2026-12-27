@@ -201,7 +201,9 @@ return [
         'xml' => 'XML',
     ],
     'model' => [
-        'label' => 'job batch.model',
+        'label' => 'job batch',
+        'plural' => 'Job batches',
+        'create' => 'New batch',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

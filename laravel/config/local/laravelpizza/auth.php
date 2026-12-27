@@ -110,4 +110,8 @@ return [
     // auth.post_login_path; senza, il modulo usa /area-personale, che qui non esiste: 404 dopo ogni accesso).
     // Tenere uguale a xra.post_login_path, usato da reset password e verifica email.
     'post_login_path' => '/events/my',
+
+    // Dopo la registrazione (GetPostLoginUrlAction::forRegistration): il modulo corto chiede solo email e password,
+    // il nome si completa nel profilo. Chi si registrava da una pagina protetta torna comunque li' (redirectIntended).
+    'post_register_path' => '/profile/edit',
 ];

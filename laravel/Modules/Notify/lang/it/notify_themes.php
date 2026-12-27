@@ -160,34 +160,37 @@ return [
             'description' => '',
         ],
         'lang' => [
-            'label' => 'lang',
+            'label' => 'Lingua',
         ],
         'type' => [
-            'label' => 'type',
+            'label' => 'Tipo',
         ],
         'post_type' => [
-            'label' => 'post_type',
+            'label' => 'Tipo di contenuto',
         ],
         'post_id' => [
-            'label' => 'post_id',
+            'label' => 'ID contenuto',
         ],
         'logo_src' => [
-            'label' => 'logo_src',
+            'label' => 'Logo',
         ],
         'subject' => [
-            'label' => 'subject',
+            'label' => 'Oggetto',
         ],
         'theme' => [
-            'label' => 'theme',
+            'label' => 'Tema',
         ],
         'from_email' => [
-            'label' => 'from_email',
+            'label' => 'Mittente',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
     'actions' => [

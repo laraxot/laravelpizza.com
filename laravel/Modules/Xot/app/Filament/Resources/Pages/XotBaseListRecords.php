@@ -101,16 +101,16 @@ abstract class XotBaseListRecords extends FilamentListRecords
         return ['create' => $create];
     }
 
+    /**
+     * «Nuova pagina», «Nuovo contatto»: vedi XotBaseResource::getCreateLabel(); `null` = testo di Filament.
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
     protected static function createActionLabel(): ?string
     {
         $resource = static::getResource();
-        if (! is_subclass_of($resource, XotBaseResource::class)) {
-            return null;
-        }
-        $label = $resource::trans('actions.create.label');
 
-        // Chiave mancante: trans() restituisce la chiave stessa (contiene "::") o un segnaposto "fix:".
-        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') ? null : $label;
+        return is_subclass_of($resource, XotBaseResource::class) ? $resource::getCreateLabel() : null;
     }
 
     /**

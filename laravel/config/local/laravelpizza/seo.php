@@ -23,5 +23,9 @@ return [
         // Indirizzi "a orecchio": le pagine di accesso stanno sotto /auth.
         ['alias' => 'login', 'target' => 'auth/login'],
         ['alias' => 'register', 'target' => 'auth/register'],
+        // Area personale "a orecchio" e vecchi link (#619): le pagine vere sono sotto i contenitori events/ e profile/.
+        // Le pagine di arrivo hanno middleware auth nel JSON: l'ospite va al login e poi torna qui (URL intended).
+        ['alias' => 'my-events', 'target' => 'events/my'],
+        ['alias' => 'profile', 'target' => 'profile/edit'],
     ],
 ];

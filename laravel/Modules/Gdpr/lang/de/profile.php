@@ -69,4 +69,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'model' => [
+        'label' => 'Datenschutzprofil',
+        'plural' => 'Datenschutzprofile',
+        'create' => 'Neues Datenschutzprofil',
+    ],
 ];

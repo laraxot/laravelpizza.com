@@ -9,6 +9,9 @@ use Filament\Tables\Columns\TextColumn;
 use Modules\Notify\Models\NotificationLog;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Notify/docs/admin-panel-pages.md
+ */
 class NotificationLogsTable extends XotBaseResourceTable
 {
     /**
@@ -18,6 +21,8 @@ class NotificationLogsTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Notify/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
@@ -28,7 +33,7 @@ class NotificationLogsTable extends XotBaseResourceTable
             'notifiable_id' => TextColumn::make('notifiable_id')->searchable()->sortable(),
             'status_message' => TextColumn::make('status_message')->searchable()->wrap()->limit(100),
             'sent_at' => TextColumn::make('sent_at')->dateTime()->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 }

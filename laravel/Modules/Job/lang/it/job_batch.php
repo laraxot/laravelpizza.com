@@ -210,7 +210,9 @@ return [
         'xml' => 'XML',
     ],
     'model' => [
-        'label' => 'job batch.model',
+        'label' => 'lotto di job',
+        'plural' => 'Lotti di job',
+        'create' => 'Nuovo lotto',
     ],
     'label' => 'Job Batch',
     'plural_label' => 'Job Batch (Plurale)',

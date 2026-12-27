@@ -6,13 +6,18 @@ namespace Modules\Activity\Filament\Resources\StoredEventResource\Tables;
 
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ViewColumn;
+use Modules\Activity\Filament\Support\JsonPreview;
 use Modules\Activity\Models\StoredEvent;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
 /**
- * Colonne StoredEvent: aggregate + ViewColumn dedicata per event_properties.
+ * Eventi archiviati: nome breve dell'evento (classe completa nel tooltip), aggregato, versione e data; i dati
+ * dell'evento in JSON compatto si attivano dal selettore delle colonne e si leggono per intero nella scheda.
+ *
+ * Prima i dati passavano da una vista `chiave=valore` che andava in 500 con un valore annidato.
+ *
+ * @see Modules/Activity/docs/admin-panel-pages.md
  */
 class StoredEventsTable extends XotBaseResourceTable
 {
@@ -23,20 +28,28 @@ class StoredEventsTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
-        $eventPropertiesView = 'activity::filament.tables.columns.event-properties';
-
         return [
-            'id' => IDColumn::make('id')->searchable()->sortable(),
-            'event_class' => TextColumn::make('event_class')->searchable()->sortable()->wrap(),
-            'aggregate_uuid' => TextColumn::make('aggregate_uuid')->searchable()->sortable()->copyable(),
+            'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true),
+            'event_class' => TextColumn::make('event_class')
+                ->formatStateUsing(static fn (?string $state): string => class_basename((string) $state))
+                ->tooltip(static fn (?string $state): ?string => $state)
+                ->weight('medium')
+                ->searchable()
+                ->sortable(),
+            'aggregate_uuid' => TextColumn::make('aggregate_uuid')->limit(13)->copyable()->searchable()->placeholder('—'),
             'aggregate_version' => TextColumn::make('aggregate_version')->numeric()->sortable(),
-            'event_version' => TextColumn::make('event_version')->numeric()->sortable(),
-            'event_properties' => ViewColumn::make('event_properties')->view($eventPropertiesView),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
-            'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
+            'event_version' => TextColumn::make('event_version')->numeric()->sortable()->toggleable(isToggledHiddenByDefault: true),
+            'event_properties' => TextColumn::make('event_properties')
+                ->state(static fn (StoredEvent $record): string => JsonPreview::inline($record->getAttribute('event_properties')))
+                ->limit(80)
+                ->wrap()
+                ->toggleable(isToggledHiddenByDefault: true),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
         ];
     }
 }

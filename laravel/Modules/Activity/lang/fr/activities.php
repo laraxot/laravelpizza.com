@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Lot',
+        ],
+        'causer' => [
+            'label' => 'Auteur',
+        ],
+        'causer_id' => [
+            'label' => 'ID de l’auteur',
+        ],
+        'causer_type' => [
+            'label' => 'Type d’auteur',
+        ],
+        'description' => [
+            'label' => 'Description',
+        ],
+        'event' => [
+            'label' => 'Événement',
+        ],
+        'log_name' => [
+            'label' => 'Journal',
+        ],
+        'properties' => [
+            'label' => 'Valeurs enregistrées',
+        ],
+        'subject' => [
+            'label' => 'Enregistrement',
+        ],
+        'subject_id' => [
+            'label' => 'ID d’enregistrement',
+        ],
+        'subject_type' => [
+            'label' => 'Type d’enregistrement',
+        ],
+    ],
 ];

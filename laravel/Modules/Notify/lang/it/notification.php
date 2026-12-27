@@ -291,4 +291,9 @@ return [
     ],
     'label' => 'Notification',
     'plural_label' => 'Notification (Plurale)',
+    'model' => [
+        'label' => 'notifica',
+        'plural' => 'Notifiche',
+        'create' => 'Nuova notifica',
+    ],
 ];

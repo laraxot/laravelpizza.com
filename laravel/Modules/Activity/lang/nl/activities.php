@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Batch',
+        ],
+        'causer' => [
+            'label' => 'Uitgevoerd door',
+        ],
+        'causer_id' => [
+            'label' => 'ID uitvoerder',
+        ],
+        'causer_type' => [
+            'label' => 'Type uitvoerder',
+        ],
+        'description' => [
+            'label' => 'Beschrijving',
+        ],
+        'event' => [
+            'label' => 'Gebeurtenis',
+        ],
+        'log_name' => [
+            'label' => 'Logboek',
+        ],
+        'properties' => [
+            'label' => 'Gelogde waarden',
+        ],
+        'subject' => [
+            'label' => 'Record',
+        ],
+        'subject_id' => [
+            'label' => 'Record-ID',
+        ],
+        'subject_type' => [
+            'label' => 'Recordtype',
+        ],
+    ],
 ];

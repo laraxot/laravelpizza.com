@@ -29,4 +29,39 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'fields' => [
+        'batch_uuid' => [
+            'label' => 'Batch',
+        ],
+        'causer' => [
+            'label' => 'Pelaku',
+        ],
+        'causer_id' => [
+            'label' => 'ID pelaku',
+        ],
+        'causer_type' => [
+            'label' => 'Jenis pelaku',
+        ],
+        'description' => [
+            'label' => 'Deskripsi',
+        ],
+        'event' => [
+            'label' => 'Peristiwa',
+        ],
+        'log_name' => [
+            'label' => 'Log',
+        ],
+        'properties' => [
+            'label' => 'Nilai tercatat',
+        ],
+        'subject' => [
+            'label' => 'Rekaman',
+        ],
+        'subject_id' => [
+            'label' => 'ID rekaman',
+        ],
+        'subject_type' => [
+            'label' => 'Jenis rekaman',
+        ],
+    ],
 ];

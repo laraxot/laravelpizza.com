@@ -72,7 +72,9 @@ return [
         'group' => 'Lang',
     ],
     'model' => [
-        'label' => 'translation file.model',
+        'label' => 'Übersetzungsdatei',
+        'plural' => 'Übersetzungsdateien',
+        'create' => 'Neue Übersetzungsdatei',
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',

@@ -17,10 +17,9 @@ return [
         'icon' => 'job-failed-job',
     ],
     'model' => [
-        'label' => 'Failed Job',
-        'plural' => [
-            'label' => 'Failed Jobs',
-        ],
+        'label' => 'failed import row',
+        'plural' => 'Failed import rows',
+        'create' => 'New row',
     ],
     'fields' => [
         'id' => [

@@ -223,7 +223,9 @@ return [
         'content_required' => 'Il contenuto è obbligatorio',
     ],
     'model' => [
-        'label' => 'page.model',
+        'label' => 'pagina',
+        'plural' => 'Pagine',
+        'create' => 'Nuova pagina',
     ],
     'sections' => [
         'Content' => [

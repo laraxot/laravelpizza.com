@@ -3,11 +3,12 @@ title: "RegisterWidget: cosa possiede il modulo e cosa il tema"
 type: note
 tags: [registrazione, traduzioni, test, project-agnostic]
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-27
 qmd: "register widget copy ownership"
 related:
   - "register-widget.md"
   - "stories/register-copy-project-agnostic.story.md"
+  - "registration-short-form.md"
 ---
 
 # RegisterWidget: cosa possiede il modulo e cosa il tema
@@ -35,11 +36,14 @@ Tema o modulo, la vista del widget deve rendere:
 | Elemento | Valore |
 |---|---|
 | form | `wire:submit="submit"` |
-| campi | `wire:model` su `first_name`, `last_name`, `email`, `password`, `password_confirmation` |
+| campi | `wire:model` (anche con modificatori: `.blur`, `.live`) su `first_name`, `last_name`, `email`, `password`, `password_confirmation`, quando il tenant li chiede |
 | etichette dei campi | `gdpr::register.fields.<campo>.label` — le stesse di `RegisterWidget::validationAttributes()` |
 | consensi | `wire:model` su `privacy_accepted`, `terms_accepted`, `marketing_consent` |
 | testi dei consensi | `gdpr::register.consents.privacy_policy_label` / `terms_label` / `marketing_label` |
 | link ai documenti | `consents.privacy_policy_link`, `consents.terms_link`, con `consents.opens_new_tab` per i lettori di schermo |
+
+Quali campi rendere lo dicono i dati della vista (`askName`, `confirmPassword`, `singleConsent`, `passwordRules`):
+[registration-short-form.md](registration-short-form.md). Il contratto sopra vale per il modulo completo (default).
 
 Il pulsante di invio non fa parte del contratto: la vista del modulo usa `gdpr::register.form.submit`, il tema puo'
 usare la propria chiave (Sixteen usa `user::registration.actions.register.label`).
@@ -63,4 +67,5 @@ Rimosse il 2026-11-19 perche' descrivevano un altro prodotto e nessun codice le 
 - Traduzioni: stesse chiavi in it/en/de/es, ogni chiave letterale usata dal codice del modulo esiste in ogni lingua,
   nessuna parola di un progetto nei file di lingua.
 
-Guardia: `Modules/Gdpr/tests/Feature/RegisterWidgetContractTest.php`.
+Guardia: `Modules/Gdpr/tests/Feature/RegisterWidgetContractTest.php` (modulo completo, config fissata con
+`tests/Support/FakeTenantGdprConfig.php`); modulo corto: `tests/Feature/RegisterShortFormTest.php`.

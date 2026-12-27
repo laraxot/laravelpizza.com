@@ -5,22 +5,22 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'total_jobs' => [
-            'label' => 'total_jobs',
+            'label' => 'Job totali',
         ],
         'pending_jobs' => [
-            'label' => 'pending_jobs',
+            'label' => 'In attesa',
         ],
         'failed_jobs' => [
-            'label' => 'failed_jobs',
+            'label' => 'Falliti',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
     ],
     'actions' => [

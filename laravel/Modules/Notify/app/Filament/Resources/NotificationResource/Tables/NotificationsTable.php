@@ -13,6 +13,9 @@ use Modules\Notify\Models\Notification;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
+/**
+ * @see Modules/Notify/docs/admin-panel-pages.md
+ */
 class NotificationsTable extends XotBaseResourceTable
 {
     /**
@@ -40,6 +43,8 @@ class NotificationsTable extends XotBaseResourceTable
 
     /**
      * @return array<string, Column>
+     *
+     * @see Modules/Notify/docs/admin-panel-pages.md
      */
     public function getTableColumns(): array
     {
@@ -50,7 +55,7 @@ class NotificationsTable extends XotBaseResourceTable
             'notifiable' => TextColumn::make('notifiable.name')->toggleable(isToggledHiddenByDefault: true),
             'data' => TextColumn::make('data')->toggleable(isToggledHiddenByDefault: true),
             'read_at' => TextColumn::make('read_at')->dateTime()->sortable(),
-            'created_at' => TextColumn::make('created_at')->dateTime()->sortable(),
+            'created_at' => TextColumn::make('created_at')->toggleable()->dateTime()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->searchable()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];

@@ -11,10 +11,11 @@ API endpoints exist only for:
 
 ## Authentication (Laravel Passport)
 
-### Login
-- **POST** `/oauth/token`
-  - **Description**: OAuth2 token generation
-  - **Body**: `grant_type`, `client_id`, `client_secret`, `username`, `password`
+### Token
+- **Password grant spento** (#619): `POST /oauth/token` con `grant_type=password` risponde 400 `unsupported_grant_type`.
+  Il login del sito e' il form `/{lingua}/auth/login`; gli agenti AI usano il server MCP `/api/mcp` con un token
+  personale creato dall'utente in `/{lingua}/profile/assistants` (vedi `mcp-server.md`).
+  Decisione e come riaccenderlo: `Modules/User/docs/passport-password-grant.md`.
 
 ### Social Login
 - **GET** `/auth/{provider}/redirect` (e.g., `/auth/github/redirect`)

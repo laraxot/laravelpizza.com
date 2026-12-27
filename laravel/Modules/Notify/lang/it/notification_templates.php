@@ -25,28 +25,31 @@ return [
     ],
     'fields' => [
         'name' => [
-            'label' => 'name',
+            'label' => 'Nome',
         ],
         'code' => [
-            'label' => 'code',
+            'label' => 'Codice',
         ],
         'type' => [
-            'label' => 'type',
+            'label' => 'Tipo',
         ],
         'category' => [
-            'label' => 'category',
+            'label' => 'Categoria',
         ],
         'is_active' => [
-            'label' => 'is_active',
+            'label' => 'Attivo',
         ],
         'version' => [
-            'label' => 'version',
+            'label' => 'Versione',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Creato il',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Modificato il',
+        ],
+        'id' => [
+            'label' => 'ID',
         ],
     ],
 ];
