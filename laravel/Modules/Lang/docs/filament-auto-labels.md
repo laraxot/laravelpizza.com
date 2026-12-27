@@ -28,7 +28,7 @@ lingue. Decisioni: [ADR 0003](adr/0003-filament-labels-are-autoconfigured-by-lan
 | `Section` | solo `heading` (in Filament 5 la `label` si disegna sopra il riquadro: il titolo comparirebbe due volte) |
 | `BaseFilter`, `Step` | `label` |
 | `Column` | `label`, poi `wrapHeader()->verticallyAlignStart()->grow()` |
-| `Action` | `label`, `icon`, `tooltip`; senza record diventa `button()` |
+| `Action` | `label`, `icon`, `tooltip`; nessuno stile (dal 2026-12-26 non forza più `button()`: la vista la sceglie Filament secondo il contesto) |
 | `Select` | `placeholder` da `filament-forms::components.select.placeholder` |
 
 `registerTranslator()` (sostituzione del `translator` con `TranslatorAdapter`) esiste ma la chiamata in `boot()` e' commentata: di default Laravel usa il suo
