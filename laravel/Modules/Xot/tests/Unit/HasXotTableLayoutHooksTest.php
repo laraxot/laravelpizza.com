@@ -31,7 +31,8 @@ test('getTableFiltersLayout default e override', function (): void {
         }
     };
 
-    Assert::assertSame(FiltersLayout::AboveContent, invokeProtectedTableHook($default, 'getTableFiltersLayout'));
+    // Default delle pagine interne dei pannelli (#620, Modules/Xot/docs/back-office-internal-pages.md): filtri a tendina
+    Assert::assertSame(FiltersLayout::Dropdown, invokeProtectedTableHook($default, 'getTableFiltersLayout'));
 
     $custom = new class
     {
@@ -47,11 +48,11 @@ test('getTableFiltersLayout default e override', function (): void {
 
         protected function getTableFiltersLayout(): FiltersLayout
         {
-            return FiltersLayout::Dropdown;
+            return FiltersLayout::AboveContent;
         }
     };
 
-    Assert::assertSame(FiltersLayout::Dropdown, invokeProtectedTableHook($custom, 'getTableFiltersLayout'));
+    Assert::assertSame(FiltersLayout::AboveContent, invokeProtectedTableHook($custom, 'getTableFiltersLayout'));
 });
 
 test('getTableRecordActionsPosition default e override', function (): void {
@@ -68,7 +69,8 @@ test('getTableRecordActionsPosition default e override', function (): void {
         }
     };
 
-    Assert::assertSame(RecordActionsPosition::BeforeColumns, invokeProtectedTableHook($default, 'getTableRecordActionsPosition'));
+    // Default (#620): azioni di riga dopo le colonne, lo standard di Filament
+    Assert::assertSame(RecordActionsPosition::AfterColumns, invokeProtectedTableHook($default, 'getTableRecordActionsPosition'));
 
     $custom = new class
     {
@@ -84,9 +86,9 @@ test('getTableRecordActionsPosition default e override', function (): void {
 
         protected function getTableRecordActionsPosition(): RecordActionsPosition
         {
-            return RecordActionsPosition::AfterColumns;
+            return RecordActionsPosition::BeforeColumns;
         }
     };
 
-    Assert::assertSame(RecordActionsPosition::AfterColumns, invokeProtectedTableHook($custom, 'getTableRecordActionsPosition'));
+    Assert::assertSame(RecordActionsPosition::BeforeColumns, invokeProtectedTableHook($custom, 'getTableRecordActionsPosition'));
 });

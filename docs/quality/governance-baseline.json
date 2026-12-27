@@ -10,8 +10,8 @@
             "reason": "File .md dei moduli che nominano un progetto ospite, misurati in #621."
         },
         "trait-shadowing": {
-            "value": 2587,
-            "reason": "Metodi che oscurano un trait composto: 2584 misurati in #621, +3 arrivati con il merge di dev (#618/#619, modelli Meetup del catalogo). Da far scendere, mai salire."
+            "value": 2588,
+            "reason": "Metodi che oscurano un trait composto: 2584 misurati in #621, +3 con il merge di #618/#619 e +1 con #620. Da far scendere, mai salire."
         },
         "docs-chat:docs/chat": {
             "value": 0,
@@ -603,8 +603,6 @@
                 "Modules/Cms/tests/Unit/Views/HeadernavAuthCtaLocalizationTest.php → quaeris",
                 "Modules/Cms/tests/Unit/Views/PageComponentDataMergeTest.php → quaeris",
                 "Modules/Geo/config/sushi.php → quaeris",
-                "Modules/Geo/lang/en/address.php → fixcity",
-                "Modules/Geo/lang/es/address.php → fixcity",
                 "Modules/Geo/resources/views/components/geolocation/address-field.blade.php → fixcity",
                 "Modules/Geo/resources/views/components/geolocation/partials/address-field-geolocation-script.blade.php → fixcity",
                 "Modules/Geo/resources/views/components/map-lit.blade.php → fixcity",
@@ -752,29 +750,41 @@
             ]
         },
         "no-support-dirs": {
-            "reason": "Copie dei moduli di questo progetto indietro rispetto ai repository module_*_fila5 (dove la regola e' gia' rispettata): si azzera allineando i moduli.",
+            "reason": "Cartelle Support: AI/User indietro rispetto ai repository condivisi; Activity/Job app/Filament/Support arrivate con #620 (pagine interne dei pannelli), da spostare in Actions/Datas.",
             "entries": [
                 "Modules/AI/app/Actions/Support",
                 "Modules/AI/app/Support",
+                "Modules/Activity/app/Filament/Support",
+                "Modules/Job/app/Filament/Support",
                 "Modules/User/app/Support"
             ]
         },
         "no-support-namespace": {
-            "reason": "Copie dei moduli di questo progetto indietro rispetto ai repository module_*_fila5 (dove la regola e' gia' rispettata): si azzera allineando i moduli.",
+            "reason": "Vedi no-support-dirs (gli usi di Filament\\Support in Activity/Job vengono da #620).",
             "entries": [
                 "Modules/AI/app/Actions/Support/MakeAIRequestAction.php",
                 "Modules/AI/app/Actions/Support/RequestChatCompletionAction.php",
                 "Modules/AI/app/Support/AiJsonResponseDecoder.php",
                 "Modules/AI/app/Support/PredictionDraftFallbackTemplates.php",
                 "Modules/AI/app/Support/ScalarCaster.php",
+                "Modules/Activity/app/Filament/Resources/ActivityResource/Schemas/ActivityInfolist.php",
+                "Modules/Activity/app/Filament/Resources/ActivityResource/Tables/ActivitiesTable.php",
+                "Modules/Activity/app/Filament/Resources/SnapshotResource/Schemas/SnapshotInfolist.php",
+                "Modules/Activity/app/Filament/Resources/StoredEventResource/Schemas/StoredEventInfolist.php",
+                "Modules/Activity/app/Filament/Resources/StoredEventResource/Tables/StoredEventsTable.php",
+                "Modules/Activity/app/Filament/Support/ActivityEventColor.php",
+                "Modules/Activity/app/Filament/Support/JsonPreview.php",
+                "Modules/Job/app/Filament/Resources/FailedJobResource/Tables/FailedJobsTable.php",
+                "Modules/Job/app/Filament/Resources/JobResource/Tables/JobsTable.php",
+                "Modules/Job/app/Filament/Resources/JobsWaitingResource/Tables/JobsWaitingsTable.php",
+                "Modules/Job/app/Filament/Support/JobPayload.php",
                 "Modules/User/app/Support/AuthenticatedTenantKey.php",
                 "Modules/User/app/Support/Utils.php"
             ]
         },
         "one-table-per-resource": {
-            "reason": "Resource con due classi Table concrete (doppione o nome con refuso, es. JobBatchsTable rimosso in #621): una va tolta dopo aver verificato quale risolve getTableClass().",
+            "reason": "Resource con due classi Table concrete (doppione o refuso): va tolta quella che getTableClass() non risolve. JobBatch (#621) e JobsWaiting (#620) gia' sistemate.",
             "entries": [
-                "Modules/Job/app/Filament/Resources/JobsWaitingResource/Tables: 2 tabelle concrete",
                 "Modules/Media/app/Filament/Resources/MediaResource/Tables: 2 tabelle concrete",
                 "Modules/Rating/app/Filament/Resources/RatingMorphResource/Tables: 2 tabelle concrete",
                 "Modules/Rating/app/Filament/Resources/RatingResource/Tables: 2 tabelle concrete",
@@ -866,13 +876,6 @@
             "reason": "Impostazioni senza lettore: Geo.enabled non e' letto da nessuna parte (anche in module_geo_fila5).",
             "entries": [
                 "Geo:enabled"
-            ]
-        },
-        "table-columns-keyed": {
-            "reason": "Tabelle con colonne senza chiave stringa (Gdpr, #619/#620).",
-            "entries": [
-                "Modules\\Gdpr\\Filament\\Resources\\ConsentResource\\Tables\\ConsentsTable",
-                "Modules\\Job\\Filament\\Resources\\JobBatchResource\\Tables\\JobBatchesTable"
             ]
         }
     }

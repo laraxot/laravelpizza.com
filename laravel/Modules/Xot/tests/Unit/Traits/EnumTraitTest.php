@@ -25,9 +25,10 @@ it('gets color via translation', function (): void {
     Assert::assertSame('string', gettype($color));
 });
 
-it('gets icon via translation', function (): void {
+it('gets no icon when the case has no translated icon', function (): void {
+    // Senza traduzione getIcon() da' null (#620): prima il segnaposto `fix:<chiave>` mandava in 500 i badge Filament
     $icon = TestEnum::ALPHA->getIcon();
-    Assert::assertSame('string', gettype($icon));
+    Assert::assertTrue($icon === null || ($icon !== '' && ! str_starts_with($icon, 'fix:')));
 });
 
 it('gets description via translation', function (): void {
