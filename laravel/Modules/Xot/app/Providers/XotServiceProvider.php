@@ -79,6 +79,7 @@ class XotServiceProvider extends XotBaseServiceProvider
     #[\Override]
     public function register(): void
     {
+        $this->hardenTcpdfRemoteFetch();
         $this->registerRuntimePsr4Autoload();
         parent::register();
         $this->registerConfig();
@@ -110,6 +111,28 @@ class XotServiceProvider extends XotBaseServiceProvider
             CannotUpdateLockedPropertyException::class,
             static fn (CannotUpdateLockedPropertyException $e): AccessDeniedHttpException => new AccessDeniedHttpException($e->getMessage(), $e),
         );
+    }
+
+    /**
+     * TCPDF 6 (motore di spipu/html2pdf, l'unico motore PDF di Xot) scarica le risorse remote dell'HTML (immagini,
+     * CSS) con cURL e segue i redirect verso qualsiasi host: SSRF (GHSA-w76r-cf73-c2vx, corretto solo in TCPDF 7,
+     * che html2pdf non supporta). `K_CURLOPTS` e' il punto di estensione previsto da TCPDF: senza redirect un URL
+     * esterno non puo' rimbalzare su un indirizzo interno; solo HTTP/HTTPS. Va definita prima che `tcpdf.php` venga
+     * caricato (lo carica la prima `new Html2Pdf`), quindi in register().
+     *
+     * @see Modules/Xot/docs/tcpdf-security.md
+     */
+    private function hardenTcpdfRemoteFetch(): void
+    {
+        if (defined('K_CURLOPTS')) {
+            return;
+        }
+
+        define('K_CURLOPTS', [
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_MAXREDIRS => 0,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
+        ]);
     }
 
     /**
