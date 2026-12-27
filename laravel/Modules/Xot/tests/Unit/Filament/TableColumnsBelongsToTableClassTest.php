@@ -34,7 +34,6 @@ uses(TestCase::class)->group('no-db');
  * ha reso morti 90 hook di pagina in un istante e nessuno se n'e' accorto per giorni.
  *
  * @see docs/wiki/rules/xot-table-method-names.md
- * @see laravel/Modules/Xot/docs/stories/18.23.list-page-hook-tabella-morti-dopo-hasxottable.story.md
  */
 
 /**
@@ -228,6 +227,6 @@ test('XotBaseListRecords::getTableColumns() e\' final', function (): void {
 test('la guardia vede davvero delle List page', function (): void {
     // Senza questa asserzione un errore nella risoluzione della catena renderebbe
     // la lista vuota e il test sopra verde per il motivo sbagliato.
-    // La soglia dipende dal progetto (quante List page ha): default 100, dichiarabile nella baseline
-    expect(count(listPageFiles()))->toBeGreaterThan(GovernanceBaseline::number('list-pages-min', 100));
+    // La soglia dipende dal progetto (quante List page ha, Predict 89): default 50, dichiarabile nella baseline
+    expect(count(listPageFiles()))->toBeGreaterThan(GovernanceBaseline::number('list-pages-min', 50));
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Filament;
 
+use Filament\Resources\Resource;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
@@ -16,7 +17,7 @@ use function Safe\preg_match;
 uses(TestCase::class);
 
 /**
- * @return list<array{0: string, 1: string}>
+ * @return list<array{0: class-string<resource>, 1: string}>
  */
 function filamentConcreteResourceClasses(): array
 {
@@ -41,7 +42,8 @@ function filamentConcreteResourceClasses(): array
         $moduleName = basename(dirname(dirname(dirname(dirname($file)))));
         $class = "Modules\\{$moduleName}\\Filament\\Resources\\{$resourceName}";
 
-        if (! class_exists($class)) {
+        // is_subclass_of carica la classe: false anche se non esiste
+        if (! is_subclass_of($class, Resource::class)) {
             continue;
         }
 
@@ -92,7 +94,7 @@ function filamentSchemaIsPopulated(string $path, string $method): bool
         return $body !== '' && $body !== 'return [];' && $body !== "return [\n        ];";
     }
 
-    // `class RatingMorphForm extends BaseRatingMorphForm {}`: lo schema e' quello della classe genitore del modulo
+    // `class BannerForm extends BlogBannerForm {}`: lo schema e' quello della classe genitore
     if (preg_match('/^namespace\s+([^;]+);/m', $content, $ns) && preg_match('/^(?:final\s+)?class\s+(\w+)\s+extends\s+\w+/m', $content, $cls)) {
         $class = $ns[1].'\\'.$cls[1];
         $parent = class_exists($class) ? get_parent_class($class) : false;
@@ -118,14 +120,16 @@ test('every concrete filament resource has populated schemas and table classes',
         $infolistPath = $baseDir.'/Schemas/'.$modelBasename.'Infolist.php';
         $tablesDir = $baseDir.'/Tables';
 
-        Assert::assertTrue(
-            filamentSchemaIsPopulated($formPath, 'getFormSchema'),
-            "Missing or empty form schema: {$formPath}",
-        );
+        // Il form serve se la Resource crea o modifica record, l'infolist se ha la pagina di dettaglio
+        $pages = array_keys($resourceClass::getPages());
+        if (array_intersect(['create', 'edit'], $pages) !== []) {
+            Assert::assertTrue(
+                filamentSchemaIsPopulated($formPath, 'getFormSchema'),
+                "Missing or empty form schema: {$formPath}",
+            );
+        }
 
-        // L'infolist la mostra solo la pagina View: una Resource senza View* (es. AiKnowledgeEntry: lista e modifica)
-        // non ne ha bisogno, e crearla vuota per il test sarebbe codice morto.
-        if (glob(dirname($resourceFile).'/'.$resourceName.'/Pages/View*.php') !== []) {
+        if (in_array('view', $pages, true)) {
             Assert::assertTrue(
                 filamentSchemaIsPopulated($infolistPath, 'getInfolistSchema'),
                 "Missing or empty infolist schema: {$infolistPath}",

@@ -53,7 +53,9 @@ describe('Xot security handlers deep', function (): void {
         // cade nel gruppo `default` (300 al minuto). Prima il test riempiva la vecchia chiave `rate_limit:ip:*`,
         // che il middleware non legge piu', e la richiesta passava.
         $ip = '203.0.113.99';
-        RateLimiter::increment("security:rate_limit:default:{$ip}", 60, 300);
+        $limit = (new \ReflectionClassConstant(SecurityMiddleware::class, 'DEFAULT_LIMIT'))->getValue();
+        Assert::assertIsInt($limit);
+        RateLimiter::increment("security:rate_limit:default:{$ip}", 60, $limit);
         $request = Request::create('/api/flood', 'GET', [], [], [], ['REMOTE_ADDR' => $ip]);
 
         try {

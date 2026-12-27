@@ -204,7 +204,17 @@ it('introduces no new module dependency cycles and drops the fixed ones from the
     $found = array_values($cycles);
     sort($found);
 
-    GovernanceBaseline::assertWithin('module-cycles', $found, 'nuovi cicli tra moduli', archKnownModuleCycles());
+    // Default (progetto senza baseline): i cicli noti tra moduli presenti qui; con la baseline vale il file del progetto
+    $presentKnownCycles = array_values(array_filter(
+        archKnownModuleCycles(),
+        static fn (string $cycle): bool => array_reduce(
+            explode('<->', $cycle),
+            static fn (bool $all, string $module): bool => $all && is_dir(dirname(__DIR__, 3).'/'.$module),
+            true,
+        ),
+    ));
+
+    GovernanceBaseline::assertWithin('module-cycles', $found, 'nuovi cicli tra moduli', $presentKnownCycles);
 });
 
 it('has no PHP classes under app/Console (commands live in Modules/*/app/Console/Commands)', function (): void {

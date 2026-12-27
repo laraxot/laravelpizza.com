@@ -12,10 +12,10 @@ contenuti JSON di Sushi (`database/content/`). Un test non deve mai riscriverli:
 `config/local/<tenant>/metatag.php` modificato in git (con `logo_height => NULL`, che poi rompeva `MetatagData` nei
 test successivi).
 
-Lo stesso valeva per `config/local/<tenant>/password.php`: la suite del modulo User (sweep di copertura che invocano
+Lo stesso valeva per `config/<tenant>/password.php`: la suite del modulo User (sweep di copertura che invocano
 `Modules\User\Filament\Pages\Password::save()`) lo riscriveva. Passa da `SaveTenantConfigAction`, quindi ora finisce
 nella copia isolata: verificato con `vendor/bin/pest Modules/User/tests` (albero git pulito, la copia e' in
-`storage/framework/testing/tenant-config/local/laravelpizza/password.php`).
+`storage/framework/testing/tenant-config/<tenant>/password.php`).
 
 ## Come funziona
 

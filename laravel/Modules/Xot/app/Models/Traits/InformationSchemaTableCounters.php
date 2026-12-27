@@ -23,9 +23,6 @@ use Webmozart\Assert\Assert;
  */
 trait InformationSchemaTableCounters
 {
-    /** Secondi di validita' del conteggio: un badge puo' essere indietro al massimo di tanto. */
-    public const int COUNT_TTL_SECONDS = 300;
-
     /**
      * Memorizza il numero di record di un modello (es. dopo un'operazione di massa che lo conosce gia').
      *
@@ -35,7 +32,7 @@ trait InformationSchemaTableCounters
      */
     public static function updateModelCount(string $modelClass, int $total): void
     {
-        Cache::put(self::countCacheKey(self::resolveModelInstance($modelClass)), $total, self::COUNT_TTL_SECONDS);
+        Cache::put(self::countCacheKey(self::resolveModelInstance($modelClass)), $total, self::countTtl());
     }
 
     /**
@@ -49,11 +46,27 @@ trait InformationSchemaTableCounters
     {
         $model = self::resolveModelInstance($modelClass);
 
-        $count = Cache::remember(self::countCacheKey($model), self::COUNT_TTL_SECONDS, static fn (): int => $model->newQuery()->count());
+        $ttl = self::countTtl();
+        if ($ttl <= 0) {
+            return $model->newQuery()->count();
+        }
+
+        $count = Cache::remember(self::countCacheKey($model), $ttl, static fn (): int => $model->newQuery()->count());
 
         Assert::integer($count);
 
         return $count;
+    }
+
+    /**
+     * Secondi di validita' del conteggio (`xra.navigation_count_ttl`, 300 per difetto): un badge puo' essere indietro
+     * al massimo di tanto; 0 riconta sempre.
+     */
+    private static function countTtl(): int
+    {
+        $ttl = config('xra.navigation_count_ttl', 300);
+
+        return is_numeric($ttl) ? (int) $ttl : 300;
     }
 
     private static function countCacheKey(Model $model): string

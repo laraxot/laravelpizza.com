@@ -62,3 +62,13 @@ test('counting never writes the tenant json file', function (): void {
 
     Assert::assertSame($before, is_file($json) ? md5_file($json) : null);
 });
+
+test('a zero ttl recounts every time', function (): void {
+    config(['xra.navigation_count_ttl' => 0]);
+    $modelClass = TestConcreteXotBaseModel::class;
+
+    Assert::assertSame(0, app(CountAction::class)->execute($modelClass));
+    DB::table('test_xot_table')->insert([['id' => 1]]);
+
+    Assert::assertSame(1, app(CountAction::class)->execute($modelClass));
+});

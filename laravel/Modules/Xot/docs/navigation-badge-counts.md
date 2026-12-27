@@ -21,12 +21,13 @@ non veniva più aggiornato (nessuno chiamava `UpdateCountAction`): il badge rest
 
 ## Ora (#621)
 
-- `getModelCount()` = `Cache::remember('xot:model-count:<connessione>:<database>:<tabella>', 300 s, COUNT(*))`;
-  `updateModelCount()` = `Cache::put` sulla stessa chiave. Il badge è indietro al massimo di 5 minuti
-  (`COUNT_TTL_SECONDS`) e ogni render del menu non fa una `COUNT(*)` per voce.
-- Nessuna scrittura nel file del tenant. Nel progetto `information_schema_tables.json` è stato tolto dal repository e
-  messo in `config/local/laravelpizza/database/content/.gitignore`: il seeder demo di `InformationSchemaTable`
-  (regola "un seeder per modello") può ancora crearlo, ma non entra in git.
+- `getModelCount()` = `Cache::remember('xot:model-count:<connessione>:<database>:<tabella>', ttl, COUNT(*))`;
+  `updateModelCount()` = `Cache::put` sulla stessa chiave. `ttl` = `xra.navigation_count_ttl` (300 secondi per
+  difetto, 0 riconta sempre, come nel repository condiviso): il badge è indietro al massimo di tanto e ogni render del
+  menu non fa una `COUNT(*)` per voce.
+- Nessuna scrittura nel file del tenant. Nei progetti `information_schema_tables.json` va tolto dal repository e messo
+  nel `.gitignore` di `config/<tenant>/database/content/`: il seeder demo di `InformationSchemaTable` (regola "un
+  seeder per modello") può ancora crearlo, ma non entra in git.
 - API invariata (`CountAction`, `UpdateCountAction`, `InformationSchemaTable::getModelCount/updateModelCount`).
 
 Guardia: `Modules/Xot/tests/Unit/Actions/ModelClass/CountActionsTest.php`.

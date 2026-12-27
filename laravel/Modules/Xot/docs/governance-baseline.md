@@ -13,7 +13,7 @@ del progetto in cui girano. I moduli sono repository condivisi (`module_*_fila5`
 indietro, le violazioni sono debito di quel progetto, non del modulo Xot.
 
 Prima i test contenevano liste e soglie misurate in un progetto (cicli tra moduli, `TRAIT_SHADOWING_BASELINE`,
-`DOCS_CHAT_MARKDOWN_CEILING`...) e fallivano negli altri: in laravelpizza 110 fallimenti, quasi tutti per questo.
+`DOCS_CHAT_MARKDOWN_CEILING`...) e fallivano negli altri: in un progetto ospite 110 fallimenti, quasi tutti per questo.
 
 ## Decisione
 
