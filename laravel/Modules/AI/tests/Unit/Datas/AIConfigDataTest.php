@@ -22,11 +22,9 @@ describe('AIConfigData defaults', function (): void {
 
         $data = AIConfigData::make();
 
-        Assert::assertSame('gpt-3.5-turbo-instruct', $data->model);
+        // model/temperature/max_tokens erano del generatore di previsioni, spostato in Predict (#242)
         Assert::assertSame('gpt-4o-mini', $data->chat_model);
-        Assert::assertSame(0.7, $data->temperature);
-        Assert::assertSame(0.6, $data->chat_temperature);
-        Assert::assertSame(1500, $data->max_tokens);
+        Assert::assertSame(0.3, $data->chat_temperature);
         Assert::assertSame(30, $data->timeout);
         Assert::assertSame(3, $data->retry_attempts);
         Assert::assertSame('https://api.openai.com/v1', $data->openai_base_url);
@@ -34,11 +32,8 @@ describe('AIConfigData defaults', function (): void {
 
     test('_a_tenant_array_overrides_the_defaults', function (): void {
         FakeTenantAiConfig::bind([
-            'model' => 'gpt-4o-instruct',
             'chat_model' => 'gpt-4o',
-            'temperature' => 0.2,
             'chat_temperature' => 0.9,
-            'max_tokens' => 800,
             'timeout' => 90,
             'retry_attempts' => 5,
             'openai_base_url' => 'https://llm.example.test/v1',
@@ -46,11 +41,8 @@ describe('AIConfigData defaults', function (): void {
 
         $data = AIConfigData::make();
 
-        Assert::assertSame('gpt-4o-instruct', $data->model);
         Assert::assertSame('gpt-4o', $data->chat_model);
-        Assert::assertSame(0.2, $data->temperature);
         Assert::assertSame(0.9, $data->chat_temperature);
-        Assert::assertSame(800, $data->max_tokens);
         Assert::assertSame(90, $data->timeout);
         Assert::assertSame(5, $data->retry_attempts);
         Assert::assertSame('https://llm.example.test/v1', $data->openai_base_url);
@@ -63,19 +55,17 @@ describe('AIConfigData defaults', function (): void {
 
         Assert::assertSame(45, $data->timeout);
         Assert::assertSame(3, $data->retry_attempts);
-        Assert::assertSame('gpt-3.5-turbo-instruct', $data->model);
+        Assert::assertSame('gpt-4o-mini', $data->chat_model);
     });
 
     test('_a_form_state_with_numeric_strings_is_normalized_to_the_property_types', function (): void {
         $data = AIConfigData::from([
-            'temperature' => '0.4',
-            'max_tokens' => '900',
+            'chat_temperature' => '0.4',
             'timeout' => '60',
             'retry_attempts' => '2',
         ]);
 
-        Assert::assertSame(0.4, $data->temperature);
-        Assert::assertSame(900, $data->max_tokens);
+        Assert::assertSame(0.4, $data->chat_temperature);
         Assert::assertSame(60, $data->timeout);
         Assert::assertSame(2, $data->retry_attempts);
     });

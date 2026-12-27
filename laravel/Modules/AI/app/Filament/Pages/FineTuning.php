@@ -9,6 +9,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Component;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
@@ -34,10 +35,6 @@ class FineTuning extends XotBasePage
     public string $dataset = 'dataset1';
 
     public ?TemporaryUploadedFile $datasetFile = null;
-
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog';
-
-    protected string $view = 'ai::filament.pages.fine-tuning';
 
     /**
      * Avvia il processo di fine-tuning.
@@ -82,6 +79,8 @@ class FineTuning extends XotBasePage
 
     /**
      * Schema del form: etichette e aiuti dalle chiavi `ai::fine_tuning.*`.
+     *
+     * @return array<int|string, Component>
      *
      * @see Modules/AI/docs/manuals/manuale-utente.md
      */

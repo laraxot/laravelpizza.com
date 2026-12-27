@@ -16,10 +16,10 @@ return [
             'description' => 'Proposta in attesa di conferma umana',
         ],
         'cancelled' => [
-            'label' => 'Annullata',
+            'label' => 'Rifiutata',
             'color' => 'gray',
             'icon' => 'heroicon-o-x-circle',
-            'description' => 'Proposta annullata da un utente',
+            'description' => 'Proposta rifiutata da un utente: non verrà eseguita',
         ],
         'confirmed' => [
             'label' => 'Confermata',

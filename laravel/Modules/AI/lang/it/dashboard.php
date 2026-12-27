@@ -7,11 +7,5 @@ return [
         'label' => 'Dashboard',
     ],
     'actions' => [
-        'profile' => [
-            'label' => 'profile',
-        ],
-        'logout' => [
-            'label' => 'logout',
-        ],
     ],
 ];

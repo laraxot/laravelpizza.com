@@ -1,38 +1,59 @@
-# Prototype: laravel/Modules/* e laravel/Themes/*
-# Canon: docs/wiki/rules/no-git-lfs.md
+# Prototipo: laravel/Modules/* e laravel/Themes/*
+# Canon: bashscripts/ai/wiki/rules/git-workflow.md
 # Sync: bash bashscripts/templates/sync-gitattributes-modules.sh
 #
 # Git LFS VIETATO. Binari = blob git normali.
 # Mai: filter=lfs / diff=lfs / merge=lfs
+#
+# Sui binari solo `binary !filter`. Non aggiungere !merge, !diff o !text:
+# !merge riattiva il merge testuale e Git scrive i marker di conflitto negli SVG.
 
 * text=auto
 *.css linguist-vendored
 *.scss linguist-vendored
 *.js linguist-vendored
 CHANGELOG.md export-ignore
-# Binary files (regular git blobs — NO git-lfs)
-# `binary` + `!filter` azzera eventuali filtri LFS ereditati
-*.png binary !filter
-*.jpg binary !filter
-*.jpeg binary !filter
-*.gif binary !filter
-*.webp binary !filter
-*.ico binary !filter
-*.svg binary !filter
-*.psd binary !filter
-*.pdf binary !filter
-*.zip binary !filter
-*.woff binary !filter
-*.woff2 binary !filter
-*.ttf binary !filter
-*.eot binary !filter
-*.otf binary !filter
-*.phar binary !filter
-*.db binary !filter
-*.sqlite binary !filter
-*.png !text !filter !merge !diff
-*.svg !text !filter !merge !diff
-*.jpg !text !filter !merge !diff
-*.jpeg !text !filter !merge !diff
-*.gif !text !filter !merge !diff
-*.webp !text !filter !merge !diff
+
+# Binari Git senza filtri ereditati né conversioni di fine riga.
+*.png binary !eol !filter
+*.jpg binary !eol !filter
+*.jpeg binary !eol !filter
+*.gif binary !eol !filter
+*.webp binary !eol !filter
+*.bmp binary !eol !filter
+*.tif binary !eol !filter
+*.tiff binary !eol !filter
+*.ico binary !eol !filter
+*.svg binary !eol !filter
+*.psd binary !eol !filter
+*.pdf binary !eol !filter
+*.doc binary !eol !filter
+*.docx binary !eol !filter
+*.xls binary !eol !filter
+*.xlsx binary !eol !filter
+*.ppt binary !eol !filter
+*.pptx binary !eol !filter
+*.zip binary !eol !filter
+*.tar binary !eol !filter
+*.gz binary !eol !filter
+*.bz2 binary !eol !filter
+*.xz binary !eol !filter
+*.7z binary !eol !filter
+*.rar binary !eol !filter
+*.woff binary !eol !filter
+*.woff2 binary !eol !filter
+*.ttf binary !eol !filter
+*.eot binary !eol !filter
+*.otf binary !eol !filter
+*.mp4 binary !eol !filter
+*.mov binary !eol !filter
+*.webm binary !eol !filter
+*.mp3 binary !eol !filter
+*.wav binary !eol !filter
+*.ogg binary !eol !filter
+*.phar binary !eol !filter
+*.db binary !eol !filter
+*.sqlite binary !eol !filter
+*.pyc binary !eol !filter
+*.avif binary !eol !filter
+*.sqlite3 binary !eol !filter

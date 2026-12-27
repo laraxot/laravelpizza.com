@@ -6,7 +6,6 @@ namespace Modules\AI\Filament\Pages;
 
 use Filament\Forms\Components\Field;
 use Filament\Forms\Components\KeyValue;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -29,52 +28,17 @@ class SettingPage extends BaseSettingPage
      */
     protected function getFormSchema(): array
     {
-        $completionModels = [
-            'gpt-3.5-turbo-instruct' => 'GPT-3.5 Turbo Instruct',
-            'gpt-4o' => 'GPT-4o',
-            'gpt-4o-mini' => 'GPT-4o Mini',
-            'gpt-4-turbo' => 'GPT-4 Turbo',
-            'gpt-4' => 'GPT-4',
-        ];
-
-        $chatModels = [
-            'gpt-4o-mini' => 'GPT-4o Mini',
-            'gpt-4o' => 'GPT-4o',
-            'gpt-4-turbo' => 'GPT-4 Turbo',
-            'gpt-4' => 'GPT-4',
-            'gpt-3.5-turbo' => 'GPT-3.5 Turbo',
-        ];
-
         return [
-            'model' => Select::make('model')
-                ->options($completionModels)
-                ->searchable()
-                ->required(),
-
-            'chat_model' => Select::make('chat_model')
-                ->options($chatModels)
-                ->searchable()
-                ->required(),
-
-            'temperature' => TextInput::make('temperature')
-                ->numeric()
-                ->minValue(0.0)
-                ->maxValue(2.0)
-                ->step(0.1)
-                ->required(),
+            // nome libero: dipende dall'endpoint configurato in openai_base_url (OpenAI, OpenRouter, Groq...)
+            'chat_model' => TextInput::make('chat_model')
+                ->required()
+                ->maxLength(120),
 
             'chat_temperature' => TextInput::make('chat_temperature')
                 ->numeric()
                 ->minValue(0.0)
                 ->maxValue(2.0)
                 ->step(0.1)
-                ->required(),
-
-            'max_tokens' => TextInput::make('max_tokens')
-                ->numeric()
-                ->integer()
-                ->minValue(1)
-                ->maxValue(32000)
                 ->required(),
 
             'timeout' => TextInput::make('timeout')

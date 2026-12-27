@@ -165,8 +165,6 @@ La guida numerata `mcp/NN-topic.md` e' la versione canonica di ciascun argomento
 
 | Doc | Contenuto |
 |---|---|
-| [chat.md](./chat.md) | Link di riferimento (Perplexity, HuggingFace playground) |
-| [tools.md](./tools.md) | Link di riferimento su tool Copilot/Ollama |
 | [repositories.md](./repositories.md) | Elenco repository PHP/AI di riferimento |
 | [video-tutorial.md](./video-tutorial.md) | Link a video tutorial Ollama + Llama 3 + Laravel |
 
@@ -239,7 +237,7 @@ Le sottocartelle `raw/articles/`, `raw/comparisons/`, `raw/concepts/`, `raw/enti
 
 | Doc | Contenuto |
 |---|---|
-| [root-md-files/changelog.md](./root-md-files/changelog.md) | Nota di rimando: il changelog canonico e' `../../UI/docs/changelog.md` nella root del modulo |
+| [root-md-files/changelog.md](./root-md-files/changelog.md) | Nota di rimando: il changelog canonico e' `../../CHANGELOG.md` nella root del modulo |
 
 ## Storico / da consolidare
 
@@ -285,8 +283,6 @@ Cinque file condividono lo stesso template generico (`**Module:** AI`, `**Versio
 ### Altri superati o ridondanti
 
 - [structure.md](./structure.md) - versione del 2025-04-23, superata da [project-structure.md](./project-structure.md) (2026-05-11).
-- [metodi-duplicati-analisi-3.md](./metodi-duplicati-analisi-3.md) - stessa analisi di [duplicate-methods-analysis.md](./duplicate-methods-analysis.md), stessa data (2025-10-15), rigenerata con formato diverso ("Super Mucca Edition").
-- [phpstan-remediation-2.md](./phpstan-remediation-2.md) - identico byte per byte a [phpstan-remediation.md](./phpstan-remediation.md) (diff vuoto).
-- [redundancy-analysis-3.md](./redundancy-analysis-3.md) - stub di una riga che rimanda a `../../Notify/docs/bugs/summary-2.md` fuori dal modulo.
+- [Storico PHPStan](./phpstan-remediation-storico.md) — evidenze storiche, da confrontare con il gate corrente.
 - [merge-conflict-files-list.md](./merge-conflict-files-list.md) e [merge-conflicts-list.md](./merge-conflicts-list.md) - due elenchi di file con marker di conflitto da una sessione di merge passata (vedi memoria `project_notify-conflict-remediation-2026-09-03`); presumibilmente risolti, da verificare prima di rimuovere.
 - [wiki/agents.md](./wiki/agents.md) - copia del template non compilato (placeholder `{{TYPE^}}`, `YYYY-MM-DD`), superata dalla versione reale in [llm-wiki/agents.md](./llm-wiki/agents.md).

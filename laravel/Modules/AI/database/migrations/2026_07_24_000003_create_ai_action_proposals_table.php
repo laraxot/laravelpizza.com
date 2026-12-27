@@ -10,7 +10,6 @@ return new class extends XotBaseMigration
     /**
      * Table name following Laraxot philosophy.
      */
-    protected ?string $table_name = 'ai_action_proposals';
 
     /**
      * Run the migration following AI module naming standards.
@@ -25,7 +24,7 @@ return new class extends XotBaseMigration
 
             $table->uuid('public_id')->unique();
 
-            $table->foreignId('ai_thread_id')->constrained('ai_threads')->cascadeOnDelete();
+            $table->foreignId('ai_thread_id')->nullable()->constrained('ai_threads')->cascadeOnDelete();
 
             $table->string('proposed_by_user_id', 36)->nullable()->index();
 

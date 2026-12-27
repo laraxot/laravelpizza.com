@@ -22,8 +22,8 @@ use Modules\Xot\Models\XotBaseModel;
  *
  * @property int $id
  * @property string $public_id
- * @property int $ai_thread_id
- * @property string|null $proposed_by_user_id
+ * @property int|null $ai_thread_id null = proposta di sistema
+ * @property string|null $proposed_by_user_id id numerico o UUID; null = sistema
  * @property string $type
  * @property array<string, mixed> $payload
  * @property string|null $preview

@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\AI\Providers;
 
-// ---- bases --
+use Modules\AI\Actions\Prospecting\Network\CurlHttpTransport;
+use Modules\AI\Actions\Prospecting\Network\DnsHostResolver;
 use Modules\AI\Adapters\AiActionHandlerRegistry;
 use Modules\AI\Adapters\AssistantHandoffHandler;
+use Modules\AI\Adapters\Handlers\McpToolProposalHandler;
+use Modules\AI\Contracts\HostResolverContract;
+use Modules\AI\Contracts\HttpTransportContract;
 use Modules\AI\Models\AiAgentMessage;
 use Modules\AI\Models\AiAgentRun;
 use Modules\Xot\Providers\XotBaseServiceProvider;
@@ -19,9 +23,17 @@ class AIServiceProvider extends XotBaseServiceProvider
 {
     public string $name = 'AI'; // lower del nome
 
+    // Senza, module_dir restava la cartella di Xot: il modulo cercava comandi e migrazioni di Xot col proprio
+    // namespace (classi inesistenti, migrazioni caricate due volte). Audit di rilascio 17/11/2026.
+    protected string $module_dir = __DIR__;
+
     public function register(): void
     {
         parent::register();
+
+        // Rete del prospecting: DNS e trasporto separati dalla policy, cosi' i test girano senza rete.
+        $this->app->bind(HostResolverContract::class, DnsHostResolver::class);
+        $this->app->bind(HttpTransportContract::class, CurlHttpTransport::class);
 
         // Agenti neuron-ai: conversazioni e run in pausa nel database del modulo, cosi' un'approvazione
         // riprende il run in una richiesta successiva (XotBaseAgent).
@@ -33,7 +45,8 @@ class AIServiceProvider extends XotBaseServiceProvider
         $this->app->singleton(
             AiActionHandlerRegistry::class,
             static fn (): AiActionHandlerRegistry => (new AiActionHandlerRegistry)
-                ->register(new AssistantHandoffHandler),
+                ->register(new AssistantHandoffHandler)
+                ->register(new McpToolProposalHandler),
         );
     }
 }

@@ -11,12 +11,12 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 
 /**
  * Base di conoscenza dell'assistente: qui si scrivono e si correggono le risposte ufficiali.
+ *
+ * @see Modules/AI/docs/contracts/save-knowledge-entry-action.md
  */
 class AiKnowledgeEntryResource extends XotBaseResource
 {
     protected static ?string $model = AiKnowledgeEntry::class;
-
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
 
     /**
      * @return array<class-string<Widget>>

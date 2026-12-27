@@ -13,7 +13,7 @@ Il pattern viene dalla demo [datomatic/laravelday-2026](https://github.com/datom
 | Pezzo | Classe | Cosa fa |
 |---|---|---|
 | Agente base | `Modules\AI\Neuron\Agents\XotBaseAgent` | fornitore, memoria, run in pausa, errori dei tool |
-| Fornitore | `Actions\Agent\ResolveAgentProviderAction` | primo fornitore con chiave fra `assistant_providers` (Groq, poi OpenRouter), via `OpenAILike` |
+| Fornitore | `Actions\Agent\GetAgentProviderAction` | primo fornitore con chiave fra `assistant_providers` (Groq, poi OpenRouter), via `OpenAILike` |
 | Endpoint AG-UI | `Actions\Agent\StreamAgentRunAction` | valida il RunAgentInput, controlla il thread, risponde in SSE |
 | Tool MCP come tool dell'agente | `Neuron\Tools\McpToolAdapter` | avvolge un `Laravel\Mcp\Server\Tool`: stessa logica e stessi permessi del server MCP |
 | Conversazioni | `Models\AiAgentMessage` (`ai_agent_messages`) | cronologia per thread, letta da `EloquentMessageStore` |

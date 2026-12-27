@@ -5,16 +5,16 @@ declare(strict_types=1);
 return [
     'fields' => [
         'title' => [
-            'label' => 'title',
-            'description' => 'title',
-            'helper_text' => 'title',
-            'placeholder' => 'title',
+            'label' => 'Titolo',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
         'layout' => [
-            'label' => 'layout',
-            'description' => 'layout',
-            'helper_text' => 'layout',
-            'placeholder' => 'layout',
+            'label' => 'Layout',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
     ],
 ];

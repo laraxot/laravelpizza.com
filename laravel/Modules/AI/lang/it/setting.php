@@ -77,7 +77,7 @@ return [
         'chat_model' => [
             'label' => 'Modello chat',
             'placeholder' => 'gpt-4o-mini',
-            'helper_text' => 'Modello usato per le bozze di previsione (GeneratePredictionDraftsAction).',
+            'helper_text' => 'Modello supportato dal provider per bozze di previsione, classificazione e suggerimenti.',
             'tooltip' => '',
             'description' => '',
         ],

@@ -5,16 +5,16 @@ declare(strict_types=1);
 return [
     'actions' => [
         'activeLocale' => [
-            'label' => 'activeLocale',
+            'label' => 'Lingua',
         ],
         'delete' => [
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'translate' => [
-            'label' => 'translate',
+            'label' => 'Translate',
         ],
         'cancel' => [
-            'label' => 'cancel',
+            'label' => 'Annulla',
         ],
     ],
     'fields' => [
@@ -34,22 +34,22 @@ return [
             'help' => 'Lo stato determina la visibilità dell\'articolo',
         ],
         'content_blocks' => [
-            'label' => 'content_blocks',
-            'description' => 'content_blocks',
-            'helper_text' => 'content_blocks',
-            'placeholder' => 'content_blocks',
+            'label' => 'Blocchi del contenuto',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
         'sidebar_blocks' => [
-            'label' => 'sidebar_blocks',
-            'description' => 'sidebar_blocks',
-            'helper_text' => 'sidebar_blocks',
-            'placeholder' => 'sidebar_blocks',
+            'label' => 'Blocchi della barra laterale',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
         'footer_blocks' => [
-            'label' => 'footer_blocks',
-            'description' => 'footer_blocks',
-            'helper_text' => 'footer_blocks',
-            'placeholder' => 'footer_blocks',
+            'label' => 'Blocchi del piè di pagina',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
     ],
 ];

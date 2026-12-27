@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'title' => [
-            'label' => 'title',
+            'label' => 'Titolo',
         ],
         'pivot' => [
             'user' => [
@@ -18,40 +18,40 @@ return [
             ],
         ],
         'value' => [
-            'label' => 'value',
+            'label' => 'Valore',
         ],
         'is_winner' => [
-            'label' => 'is_winner',
+            'label' => 'Vincente',
         ],
         'reward' => [
-            'label' => 'reward',
+            'label' => 'Premio',
         ],
         'updated_at' => [
-            'label' => 'updated_at',
+            'label' => 'Aggiornato il',
         ],
         'create' => [
-            'label' => 'create',
+            'label' => 'Crea',
         ],
         'edit' => [
-            'label' => 'edit',
+            'label' => 'Modifica',
         ],
         'delete' => [
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'openFilters' => [
-            'label' => 'openFilters',
+            'label' => 'Filtri',
         ],
         'applyFilters' => [
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'ToggleColumns',
         ],
     ],
 ];

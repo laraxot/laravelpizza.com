@@ -21,10 +21,10 @@ test('ai action proposal casts attributes', function (): void {
     Assert::assertSame(AiActionProposalStatusEnum::class, $casts['status']);
 });
 
-test('ai action proposal status enum values are correct', function (): void {
-    Assert::assertSame('pending', AiActionProposalStatusEnum::PENDING->value);
-    Assert::assertSame('cancelled', AiActionProposalStatusEnum::CANCELLED->value);
-    Assert::assertSame('confirmed', AiActionProposalStatusEnum::CONFIRMED->value);
-    Assert::assertSame('executed', AiActionProposalStatusEnum::EXECUTED->value);
-    Assert::assertSame('failed', AiActionProposalStatusEnum::FAILED->value);
+test('ai action proposal status values stored in the database never change', function (): void {
+    // I valori sono salvati in ai_action_proposals.status: aggiungerne si puo', cambiarli rompe i dati.
+    Assert::assertSame(
+        ['pending', 'cancelled', 'confirmed', 'executed', 'failed'],
+        array_map(static fn (AiActionProposalStatusEnum $status): string => $status->value, AiActionProposalStatusEnum::cases()),
+    );
 });
