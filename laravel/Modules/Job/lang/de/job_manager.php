@@ -16,14 +16,14 @@ return [
     ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
             'tooltip' => 'Identificativo unico del Job Manager',
             'placeholder' => 'ID del Manager',
             'helper_text' => '',
             'description' => '',
         ],
         'name' => [
-            'label' => 'Nome',
+            'label' => 'Job',
             'tooltip' => 'Nome del Job Manager',
             'placeholder' => 'Inserisci nome',
             'helper_text' => '',
@@ -37,7 +37,7 @@ return [
             'description' => '',
         ],
         'status' => [
-            'label' => 'Stato',
+            'label' => 'Ergebnis',
             'tooltip' => 'Stato corrente del Job Manager',
             'placeholder' => 'Seleziona stato',
             'helper_text' => '',
@@ -168,6 +168,30 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'queue' => [
+            'label' => 'Warteschlange',
+        ],
+        'started_at' => [
+            'label' => 'Gestartet am',
+        ],
+        'finished_at' => [
+            'label' => 'Beendet am',
+        ],
+        'duration' => [
+            'label' => 'Dauer',
+        ],
+        'exception_message' => [
+            'label' => 'Fehler',
+        ],
+        'attempt' => [
+            'label' => 'Versuch',
+        ],
+        'progress' => [
+            'label' => 'Fortschritt',
+        ],
+        'job_id' => [
+            'label' => 'Job-Id',
+        ],
     ],
     'actions' => [
         'import' => [
@@ -275,5 +299,14 @@ return [
         'label' => 'Job-Lauf',
         'plural' => 'Job-Läufe',
         'create' => 'Neuer Lauf',
+    ],
+    'status_values' => [
+        'running' => 'Läuft',
+        'succeeded' => 'Erfolgreich',
+        'failed' => 'Fehlgeschlagen',
+    ],
+    'empty_state' => [
+        'heading' => 'Keine Ausführungen erfasst',
+        'description' => 'Ausführungen erscheinen hier, wenn ein Worker die Jobs der Warteschlange verarbeitet.',
     ],
 ];

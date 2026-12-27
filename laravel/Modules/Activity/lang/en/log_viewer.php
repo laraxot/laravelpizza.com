@@ -31,6 +31,9 @@ return [
         'download' => [
             'label' => 'Download file',
         ],
+        'show_more' => [
+            'label' => 'Show :count more entries',
+        ],
     ],
     'messages' => [
         'no_files' => 'No log files found in storage/logs.',
@@ -42,5 +45,6 @@ return [
         'partial_read' => 'Only the last :read of :size were read. Search and filters apply to this part: use "Download file" for the complete file or widen "Part to read".',
         'entry_omitted' => '... :count characters omitted in the middle: use "Download file" for the full text ...',
         'sensitive' => 'Warning: logs may contain personal data (emails, phone numbers) and other confidential information.',
+        'levels_summary' => 'In the part read:',
     ],
 ];

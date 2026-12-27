@@ -152,6 +152,22 @@ class JobBatch extends BaseModel
         return $this->cancelled_at !== null;
     }
 
+    /**
+     * Stato del lotto per badge e filtri: `cancelled`, `running` (non finito), `with_failures`, `completed`.
+     * Le stesse regole, in SQL, stanno nel filtro per stato di `JobBatchesTable`.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
+    public function getStatus(): string
+    {
+        return match (true) {
+            $this->cancelled() => 'cancelled',
+            ! $this->finished() => 'running',
+            $this->hasFailures() => 'with_failures',
+            default => 'completed',
+        };
+    }
+
     private function integerAttribute(string $attribute): int
     {
         $value = $this->getAttribute($attribute);

@@ -15,6 +15,7 @@ use Modules\Activity\Datas\LogFileData;
 use Modules\Activity\Datas\LogViewerStateData;
 use Modules\Activity\Exceptions\InvalidLogFileException;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 
 /**
  * Pagina per consultare dal pannello i file di log in storage/logs (comprese le sottocartelle), utile dove non
@@ -31,9 +32,23 @@ use Modules\Xot\Filament\Pages\XotBasePage;
  * Download: Action Filament + {@see DownloadLogFileAction} (BinaryFileResponse).
  * Nei progetti FO con Cms resta anche la pagina Folio `pages/api/log-download` (FolioVolt);
  * in PTVX Cms e' assente: non si monta Folio da Activity ne' da App FolioServiceProvider.
+ *
+ * Riepilogo per livello in cima (badge cliccabili che filtrano), voci a blocchi di {@see self::PAGE_SIZE} con
+ * "Mostra altre", date nel formato del tenant; titolo e menu dal file di lingua (prima «Log Viewer»).
+ *
+ * @see Modules/Activity/docs/admin-panel-pages.md
  */
 class LogViewer extends XotBasePage
 {
+    // Titolo, etichetta, gruppo, icona e ordine nel menu dal file di lingua della pagina (log_viewer.php).
+    use NavigationLabelTrait;
+
+    /** Voci mostrate per volta: 200 voci aperte tutte insieme facevano una pagina di 20 000 px. */
+    public const int PAGE_SIZE = 50;
+
+    /** Quante voci mostrare (cresce con "Mostra altre", torna a PAGE_SIZE quando cambiano file o filtri). */
+    public int $visible = self::PAGE_SIZE;
+
     protected string $view = 'activity::filament.pages.log-viewer';
 
     /** Percorso relativo a storage/logs del file scelto. */
@@ -80,6 +95,40 @@ class LogViewer extends XotBasePage
     public function selectFile(string $path): void
     {
         $this->file = $path;
+        $this->visible = self::PAGE_SIZE;
+    }
+
+    /**
+     * "Mostra altre": il blocco successivo di voci gia' lette.
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
+     */
+    public function showMore(): void
+    {
+        $this->visible += self::PAGE_SIZE;
+    }
+
+    /**
+     * Click su un badge del riepilogo: filtra per quel livello (di nuovo click = tutti i livelli).
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
+     */
+    public function filterLevel(string $level): void
+    {
+        $this->level = $this->level === $level ? '' : $level;
+        $this->visible = self::PAGE_SIZE;
+    }
+
+    /**
+     * Cambiando livello, ricerca o finestra si riparte dal primo blocco di voci.
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
+     */
+    public function updated(string $property): void
+    {
+        if (in_array($property, ['level', 'search', 'window'], true)) {
+            $this->visible = self::PAGE_SIZE;
+        }
     }
 
     /**

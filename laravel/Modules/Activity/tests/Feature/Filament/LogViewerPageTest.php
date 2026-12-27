@@ -203,3 +203,43 @@ it('escapes file names in the tree and passes paths with quotes to wire:click sa
     // L'apice nel percorso non rompe l'attributo wire:click.
     expect($html)->toContain("selectFile('it\\u0027s.log')");
 });
+
+/*
+ * Riepilogo per livello, "Mostra altre" e filtro dal badge (issue laraxot/laravelpizza.com#625).
+ * Doc: Modules/Activity/docs/admin-panel-pages.md
+ */
+it('counts the entries per level of the part read, before filters, most severe first', function (): void {
+    $page = new LogViewer;
+    $page->mount();
+    $page->level = 'INFO';
+
+    expect($page->getLogState()->levelCounts)->toBe(['ERROR' => 1, 'INFO' => 1]);
+});
+
+it('filters by level from the summary badge and clears the filter on the second click', function (): void {
+    $page = new LogViewer;
+    $page->mount();
+    $page->visible = 150;
+
+    $page->filterLevel('ERROR');
+    expect($page->level)->toBe('ERROR')
+        ->and($page->visible)->toBe(LogViewer::PAGE_SIZE)
+        ->and($page->getLogState()->total)->toBe(1);
+
+    $page->filterLevel('ERROR');
+    expect($page->level)->toBe('');
+});
+
+it('shows more entries in blocks and starts again from the first block when the search changes', function (): void {
+    $page = new LogViewer;
+    $page->showMore();
+    expect($page->visible)->toBe(LogViewer::PAGE_SIZE * 2);
+
+    $page->updated('search');
+    expect($page->visible)->toBe(LogViewer::PAGE_SIZE);
+});
+
+it('takes title and menu label from the language file instead of the class name', function (): void {
+    expect((new LogViewer)->getTitle())->toBe(__('activity::log_viewer.title'))
+        ->and(LogViewer::getNavigationLabel())->toBe(__('activity::log_viewer.navigation.label'));
+});

@@ -19,19 +19,26 @@ class ListJobBatches extends XotBaseListRecords
     protected static string $resource = JobBatchResource::class;
 
     /**
+     * "Elimina lotti vecchi" (`queue:prune-batches`: i lotti finiti da piu' di 24 ore), con conferma e messaggio tradotti.
+     *
      * @return array<Action>
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     #[Override]
     protected function getHeaderActions(): array
     {
         return [
             Action::make('prune_batches')
+                ->label((string) __('job::job_batch.actions.prune_batches.label'))
+                ->modalDescription((string) __('job::job_batch.actions.prune_batches.description'))
+                ->icon('heroicon-o-trash')
                 ->requiresConfirmation()
                 ->color('danger')
                 ->action(static function (): void {
                     Artisan::call('queue:prune-batches');
                     Notification::make()
-                        ->title('All batches have been pruned.')
+                        ->title((string) __('job::job_batch.actions.prune_batches.success'))
                         ->success()
                         ->send();
                 }),

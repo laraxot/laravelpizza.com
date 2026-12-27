@@ -22,3 +22,17 @@ modificano dal pannello (un registro modificabile non prova più cosa è success
 - Colori degli eventi: `Modules\Activity\Filament\Support\ActivityEventColor`.
 
 Default generali (azioni, filtri, date, etichette): `Modules/Xot/docs/back-office-internal-pages.md`.
+
+## Log di sistema (`Filament/Pages/LogViewer`, laraxot/laravelpizza.com#625)
+
+- Titolo e voce di menu dal file di lingua (`NavigationLabelTrait`: «Log di sistema», «Log»); prima «Log Viewer» dal
+  nome della classe. «Scarica il file» tradotto anche in italiano.
+- Riepilogo per livello della parte letta (`LogViewerStateData::$levelCounts`, calcolato da
+  `BuildLogViewerStateAction` prima di filtro e ricerca): badge colorati cliccabili che filtrano per quel livello
+  (secondo click = tutti).
+- Voci a blocchi di 50 (`LogViewer::PAGE_SIZE`) con "Mostra altre"; si riparte dal primo blocco cambiando file, livello,
+  ricerca o finestra. Prima 200 voci tutte in pagina: oltre 20 000 px di altezza.
+- Data delle voci nel formato del tenant (`app.date_format` + ora), livello con l'etichetta dell'enum, anteprima del
+  messaggio a 200 caratteri (il testo intero resta nel dettaglio).
+
+Test: `tests/Feature/Filament/LogViewerPageTest.php`.

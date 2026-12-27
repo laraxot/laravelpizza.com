@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
         ],
         'name' => [
             'label' => 'Nome',
@@ -20,7 +20,22 @@ return [
             'label' => 'Falliti',
         ],
         'created_at' => [
-            'label' => 'Creato il',
+            'label' => 'Partito il',
+        ],
+        'status' => [
+            'label' => 'Stato',
+        ],
+        'progress' => [
+            'label' => 'Avanzamento',
+        ],
+        'finished_at' => [
+            'label' => 'Finito il',
+        ],
+        'cancelled_at' => [
+            'label' => 'Annullato il',
+        ],
+        'failed_job_ids' => [
+            'label' => 'Id dei job falliti',
         ],
     ],
     'actions' => [

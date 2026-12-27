@@ -16,14 +16,14 @@ return [
     ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
             'tooltip' => 'Unique Job Manager identifier',
             'placeholder' => 'Manager ID',
             'helper_text' => '',
             'description' => '',
         ],
         'name' => [
-            'label' => 'Name',
+            'label' => 'Job',
             'tooltip' => 'Name of the Job Manager',
             'placeholder' => 'Enter name',
             'helper_text' => '',
@@ -37,7 +37,7 @@ return [
             'description' => '',
         ],
         'status' => [
-            'label' => 'Status',
+            'label' => 'Result',
             'tooltip' => 'Current status of the Job Manager',
             'placeholder' => 'Select status',
             'helper_text' => '',
@@ -168,6 +168,30 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'queue' => [
+            'label' => 'Queue',
+        ],
+        'started_at' => [
+            'label' => 'Started at',
+        ],
+        'finished_at' => [
+            'label' => 'Finished at',
+        ],
+        'duration' => [
+            'label' => 'Duration',
+        ],
+        'exception_message' => [
+            'label' => 'Error',
+        ],
+        'attempt' => [
+            'label' => 'Attempt',
+        ],
+        'progress' => [
+            'label' => 'Progress',
+        ],
+        'job_id' => [
+            'label' => 'Job id',
+        ],
     ],
     'actions' => [
         'import' => [
@@ -275,5 +299,14 @@ return [
         'label' => 'job run',
         'plural' => 'Job runs',
         'create' => 'New run',
+    ],
+    'status_values' => [
+        'running' => 'Running',
+        'succeeded' => 'Succeeded',
+        'failed' => 'Failed',
+    ],
+    'empty_state' => [
+        'heading' => 'No runs recorded',
+        'description' => 'Runs appear here when a worker processes the queued jobs.',
     ],
 ];

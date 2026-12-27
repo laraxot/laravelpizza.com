@@ -16,14 +16,14 @@ return [
     ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
             'tooltip' => 'Identificativo unico del Job Manager',
             'placeholder' => 'ID del Manager',
             'helper_text' => '',
             'description' => '',
         ],
         'name' => [
-            'label' => 'Nome',
+            'label' => 'Job',
             'tooltip' => 'Nome del Job Manager',
             'placeholder' => 'Inserisci nome',
             'helper_text' => '',
@@ -37,7 +37,7 @@ return [
             'description' => '',
         ],
         'status' => [
-            'label' => 'Stato',
+            'label' => 'Esito',
             'tooltip' => 'Stato corrente del Job Manager',
             'placeholder' => 'Seleziona stato',
             'helper_text' => '',
@@ -173,6 +173,30 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'queue' => [
+            'label' => 'Coda',
+        ],
+        'started_at' => [
+            'label' => 'Partito il',
+        ],
+        'finished_at' => [
+            'label' => 'Finito il',
+        ],
+        'duration' => [
+            'label' => 'Durata',
+        ],
+        'exception_message' => [
+            'label' => 'Errore',
+        ],
+        'attempt' => [
+            'label' => 'Tentativo',
+        ],
+        'progress' => [
+            'label' => 'Avanzamento',
+        ],
+        'job_id' => [
+            'label' => 'Id del job',
+        ],
     ],
     'actions' => [
         'import' => [
@@ -289,5 +313,14 @@ return [
         'label' => 'esecuzione',
         'plural' => 'Esecuzioni dei job',
         'create' => 'Nuova esecuzione',
+    ],
+    'status_values' => [
+        'running' => 'In corso',
+        'succeeded' => 'Riuscito',
+        'failed' => 'Fallito',
+    ],
+    'empty_state' => [
+        'heading' => 'Nessuna esecuzione registrata',
+        'description' => 'Le esecuzioni compaiono qui quando un worker elabora i job della coda.',
     ],
 ];

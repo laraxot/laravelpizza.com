@@ -16,42 +16,42 @@ return [
     ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
             'tooltip' => 'Identificativo unico del job batch',
             'placeholder' => 'ID del Batch',
             'helper_text' => '',
             'description' => '',
         ],
         'name' => [
-            'label' => 'Nome',
+            'label' => 'Name',
             'tooltip' => 'Nome del batch di job',
             'placeholder' => 'Inserisci nome batch',
             'helper_text' => '',
             'description' => '',
         ],
         'total_jobs' => [
-            'label' => 'Jobs Totali',
+            'label' => 'Jobs gesamt',
             'tooltip' => 'Numero totale di jobs nel batch',
             'placeholder' => 'Numero di jobs totali',
             'helper_text' => '',
             'description' => '',
         ],
         'pending_jobs' => [
-            'label' => 'Jobs in Attesa',
+            'label' => 'Ausstehend',
             'tooltip' => 'Numero di jobs ancora in attesa di elaborazione',
             'placeholder' => 'Jobs in attesa',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_jobs' => [
-            'label' => 'Jobs Falliti',
+            'label' => 'Fehlgeschlagen',
             'tooltip' => 'Numero di jobs che hanno fallito',
             'placeholder' => 'Jobs falliti',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_job_ids' => [
-            'label' => 'ID Jobs Falliti',
+            'label' => 'Ids der fehlgeschlagenen Jobs',
             'tooltip' => 'Identificativo dei jobs che hanno fallito',
             'placeholder' => 'ID dei jobs falliti',
             'helper_text' => '',
@@ -65,21 +65,21 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Creato il',
+            'label' => 'Gestartet am',
             'tooltip' => 'Data di creazione del job batch',
             'placeholder' => 'Data creazione',
             'helper_text' => '',
             'description' => '',
         ],
         'cancelled_at' => [
-            'label' => 'Cancellato il',
+            'label' => 'Abgebrochen am',
             'tooltip' => 'Data di cancellazione del batch',
             'placeholder' => 'Data cancellazione',
             'helper_text' => '',
             'description' => '',
         ],
         'finished_at' => [
-            'label' => 'Terminato il',
+            'label' => 'Beendet am',
             'tooltip' => 'Data di terminazione del batch',
             'placeholder' => 'Data di terminazione',
             'helper_text' => '',
@@ -129,6 +129,12 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+        ],
+        'status' => [
+            'label' => 'Status',
+        ],
+        'progress' => [
+            'label' => 'Fortschritt',
         ],
     ],
     'actions' => [
@@ -180,6 +186,11 @@ return [
             'icon' => 'trash',
             'color' => 'danger',
         ],
+        'prune_batches' => [
+            'label' => 'Alte Batches löschen',
+            'description' => 'Löscht Batches, die vor mehr als 24 Stunden beendet wurden. Nicht rückgängig zu machen.',
+            'success' => 'Alte Batches gelöscht.',
+        ],
     ],
     'messages' => [
         'no_failed_jobs' => 'Nessun job fallito',
@@ -207,4 +218,14 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'status_values' => [
+        'running' => 'Läuft',
+        'with_failures' => 'Mit Fehlern',
+        'completed' => 'Abgeschlossen',
+        'cancelled' => 'Abgebrochen',
+    ],
+    'empty_state' => [
+        'heading' => 'Keine Job-Batches',
+        'description' => 'Batches entstehen, wenn die Anwendung mehrere Jobs zusammen einreiht (Bus::batch).',
+    ],
 ];

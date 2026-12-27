@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
         ],
         'created_at' => [
-            'label' => 'Creato il',
+            'label' => 'Caricato il',
         ],
         'updated_at' => [
             'label' => 'Aggiornato il',
@@ -17,16 +17,22 @@ return [
             'label' => 'Cartella',
         ],
         'file_name' => [
-            'label' => 'Nome file',
+            'label' => 'File',
         ],
         'mime_type' => [
-            'label' => 'Tipo MIME',
+            'label' => 'Tipo',
         ],
         'file_size' => [
-            'label' => 'Dimensione file',
+            'label' => 'Dimensione',
         ],
         'status' => [
             'label' => 'Stato',
+        ],
+        'session_id' => [
+            'label' => 'Sessione',
+        ],
+        'user_id' => [
+            'label' => 'Utente',
         ],
     ],
     'actions' => [

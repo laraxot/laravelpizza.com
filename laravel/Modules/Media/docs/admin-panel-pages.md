@@ -22,3 +22,11 @@ Default generali: `Modules/Xot/docs/back-office-internal-pages.md`.
 - **Aperto**: `TemporaryUpload::createForFile()` crea il record con la sola `session_id` (come il pacchetto Spatie
   originale, che non ha quelle colonne): con `file_name` NOT NULL fallirebbe allo stesso modo. Da decidere se rendere
   `file_name` nullable con una migrazione `update` o valorizzarlo in `createForFile()`.
+
+## Elenco dei caricamenti temporanei (laraxot/laravelpizza.com#625)
+
+`TemporaryUploadsTable`: file con il tipo sotto il nome, dimensione leggibile (`Number::fileSize`, prima byte grezzi),
+stato come badge tradotto (`status_values`: in caricamento, completato, fallito), caricato il (con «x minuti fa");
+tipo, sessione, utente e id nel selettore delle colonne. Azioni di riga con i default di XotBase (prima tre link
+testuali «Vedi Modifica Elimina»), stato vuoto che spiega da dove arrivano. Etichette in `lang/*/temporary_upload.php` e
+`lang/it/temporary_uploads.php`.

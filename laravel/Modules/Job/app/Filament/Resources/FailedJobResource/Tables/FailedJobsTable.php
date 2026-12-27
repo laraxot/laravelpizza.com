@@ -10,7 +10,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
-use Illuminate\Support\Facades\Artisan;
+use Modules\Job\Actions\Queue\RetryFailedJobsAction;
 use Modules\Job\Filament\Support\JobPayload;
 use Modules\Job\Models\FailedJob;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
@@ -69,7 +69,7 @@ class FailedJobsTable extends XotBaseResourceTable
                 ->iconButton()
                 ->requiresConfirmation()
                 ->action(static function (FailedJob $record): void {
-                    Artisan::call('queue:retry', ['id' => [$record->uuid]]);
+                    app(RetryFailedJobsAction::class)->execute($record->uuid);
                     Notification::make()->title((string) __('job::failed_jobs.messages.retried'))->success()->send();
                 }),
             'delete' => DeleteAction::make(),
@@ -77,7 +77,11 @@ class FailedJobsTable extends XotBaseResourceTable
     }
 
     /**
+     * "Riprova tutti" ed "Elimina tutti", con i messaggi tradotti.
+     *
      * @return array<string, Action>
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function getTableHeaderActions(): array
     {
@@ -87,9 +91,9 @@ class FailedJobsTable extends XotBaseResourceTable
                 ->color('gray')
                 ->requiresConfirmation()
                 ->action(static function (): void {
-                    Artisan::call('queue:retry all');
+                    app(RetryFailedJobsAction::class)->execute();
                     Notification::make()
-                        ->title('All failed jobs have been pushed back onto the queue.')
+                        ->title((string) __('job::failed_jobs.messages.retried_all'))
                         ->success()
                         ->send();
                 }),
@@ -100,7 +104,7 @@ class FailedJobsTable extends XotBaseResourceTable
                 ->action(static function (): void {
                     FailedJob::truncate();
                     Notification::make()
-                        ->title('All failed jobs have been removed.')
+                        ->title((string) __('job::failed_jobs.messages.deleted_all'))
                         ->success()
                         ->send();
                 }),
