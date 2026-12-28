@@ -1,0 +1,53 @@
+# Analisi statica di sicurezza (SAST). CodeQL non supporta PHP: qui copre il JavaScript del tema e dei moduli e i
+# workflow stessi; il PHP è coperto da PHPStan livello 10 in ci.yml. Doc: docs/quality/supply-chain-security.md
+name: CodeQL
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@107d1bed955603d0450c957e04541fd3660ec063 # v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          # Fuori: librerie minificate di terzi e asset compilati, non è codice che si corregge qui.
+          config: |
+            paths-ignore:
+              - '**/*.min.js'
+              - '**/public/**'
+              - _bmad
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@107d1bed955603d0450c957e04541fd3660ec063 # v3
+        with:
+          category: "/language:${{ matrix.language }}"

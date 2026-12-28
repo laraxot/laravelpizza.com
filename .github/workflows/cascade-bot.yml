@@ -18,15 +18,17 @@ on:
         default: '🌊 Cascade AI Assistant'
 
 permissions:
-  discussions: write
   contents: read
 
 jobs:
   post-comment:
+    permissions:
+      discussions: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Post comment to discussion
-        uses: wesleyscholl/create-discussion-comment@v1.0.18
+        uses: wesleyscholl/create-discussion-comment@94f6aa44559d87efcd2dbe357555fa1711920640 # v1.0.18
         with:
           discussion-id: ${{ github.event.inputs.discussion_id }}
           body: |

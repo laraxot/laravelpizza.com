@@ -5,20 +5,22 @@ on:
     types: [published]
 
 permissions:
-  id-token: write
-  attestations: write
   contents: read
 
 jobs:
   attest:
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Create release artifact
         run: |
           zip -r ${{ github.event.repository.name }}.zip . -x ".git/*" ".github/*"
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
         with:
           subject-path: ${{ github.event.repository.name }}.zip

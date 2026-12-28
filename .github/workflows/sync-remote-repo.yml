@@ -11,17 +11,19 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   sync:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     env:
       CI: true
 
     steps:
       - name: Checkout main repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           token: ${{ secrets.BASHSCRIPTS_TOKEN }}
@@ -37,7 +39,7 @@ jobs:
           git config --global url."https://x-access-token:${{ secrets.BASHSCRIPTS_TOKEN }}@github.com/".insteadOf "https://github.com/"
 
       - name: Checkout bashscripts (private repo, develop)
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: laraxot/bashscripts_fila5
           ref: develop

@@ -27,8 +27,7 @@ on:
       - 'laravel/Modules/**'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: "${{ github.ref }}-${{ github.workflow }}-${{ inputs.module-name }}"
@@ -43,7 +42,7 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -72,6 +71,9 @@ jobs:
           fi
 
   release-module:
+    permissions:
+      contents: write
+      pull-requests: write
     needs: detect-changes
     if: needs.detect-changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
@@ -82,20 +84,20 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           fetch-tags: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
 
       - name: Calculate module version
         id: calculate-version
-        uses: bitshifted/git-auto-semver@v2
+        uses: bitshifted/git-auto-semver@c4e8f005e839f822325356f141939cf6c76b5701 # v2
         with:
           main_branch: ${{ github.ref_name }}
           create_tag: true
@@ -159,7 +161,7 @@ jobs:
           echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Create module release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: "${{ inputs.tag-prefix }}${{ matrix.module }}-${{ steps.calculate-version.outputs.version-string }}"
           name: "${{ matrix.module }} v${{ steps.calculate-version.outputs.version-string }}"
@@ -252,13 +254,15 @@ jobs:
           git push
 
   update-global-changelog:
+    permissions:
+      contents: write
     needs: [detect-changes, release-module]
     if: needs.detect-changes.outputs.changed == 'true' && github.event_name == 'push'
     runs-on: ubuntu-latest
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           fetch-tags: true

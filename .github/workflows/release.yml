@@ -7,24 +7,26 @@ on:
       - master
 
 permissions:
-  contents: write # to push tags/releases
-  issues: write # to comment on released issues
-  pull-requests: write # to comment on released PRs
+  contents: read
 
 jobs:
   release:
+    permissions:
+      contents: write # tag e release
+      issues: write # commenti sulle issue rilasciate
+      pull-requests: write # commenti sulle PR rilasciate
     name: Semantic Release
     runs-on: ubuntu-latest
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           token: ${{ secrets.GH_TOKEN }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
 
