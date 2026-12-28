@@ -117,25 +117,29 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
-        'user' => [
-            'driver' => 'mysql',
-            'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
-            'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE_USER', 'laravelpizza_user'),
-            'username' => env('DB_USERNAME_USER', env('DB_USERNAME', 'marco')),
-            'password' => env('DB_PASSWORD_USER', env('DB_PASSWORD', 'marco')),
-            'unix_socket' => env('DB_SOCKET', ''),
-            'charset' => env('DB_CHARSET', 'utf8mb4'),
-            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
-            'prefix' => '',
-            'prefix_indexes' => true,
-            'strict' => true,
-            'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
-        ],
+        // Con SQLite (setup di sviluppo) niente `user` fissa su MySQL: `TenantServiceProvider::registerDB()` la ricava da
+        // `user_sqlite` del tenant. Doc: Modules/Tenant/docs/database-config-standard.md
+        ...(env('DB_CONNECTION') === 'sqlite' ? [] : [
+            'user' => [
+                'driver' => 'mysql',
+                'url' => env('DB_URL'),
+                'host' => env('DB_HOST', '127.0.0.1'),
+                'port' => env('DB_PORT', '3306'),
+                'database' => env('DB_DATABASE_USER', 'laravelpizza_user'),
+                'username' => env('DB_USERNAME_USER', env('DB_USERNAME', 'marco')),
+                'password' => env('DB_PASSWORD_USER', env('DB_PASSWORD', 'marco')),
+                'unix_socket' => env('DB_SOCKET', ''),
+                'charset' => env('DB_CHARSET', 'utf8mb4'),
+                'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+                'prefix' => '',
+                'prefix_indexes' => true,
+                'strict' => true,
+                'engine' => null,
+                'options' => extension_loaded('pdo_mysql') ? array_filter([
+                    (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+                ]) : [],
+            ],
+        ]),
 
     ],
 

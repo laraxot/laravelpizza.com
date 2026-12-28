@@ -27,12 +27,14 @@
     },
     "scripts": {
         "setup": [
-            "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php -r \"array_map('touch', ['database/db_data.sqlite', 'database/db_user.sqlite']);\"",
+            "composer install",
             "@php artisan key:generate",
             "@php artisan migrate --force",
             "npm install",
-            "npm run build"
+            "npm --prefix Themes/Meetup ci",
+            "npm --prefix Themes/Meetup run build"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

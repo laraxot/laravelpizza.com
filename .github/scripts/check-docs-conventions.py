@@ -3,7 +3,8 @@
 
 Regole, sui file tracciati da git in docs/, laravel/Modules/*/docs, laravel/Themes/*/docs e _bmad-output:
   1. nomi .md minuscolo-con-trattini (a-z, 0-9, '-'; suffisso '.story' ammesso per le story BMAD),
-     eccezioni: README.md e changelog.md; estensione sempre '.md' minuscola;
+     eccezioni: README.md, changelog.md e _template.md (modello dei contratti, letto per nome da
+     Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php); estensione sempre '.md' minuscola;
   2. nessuna data (AAAA-MM-GG, AAAAMMGG, AAAA_MM_GG) nei nomi di file o cartelle: la data va nel frontmatter;
   3. al massimo 100 file .md in ogni singola cartella (le sottocartelle contano a parte);
   4. nessuna coppia di nomi che differiscono solo per le maiuscole (es. README.md e readme.md).
@@ -21,7 +22,7 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 MAX_MD = 100
 ROOTS = re.compile(r'^(docs/|_bmad-output/|laravel/Modules/[^/]+/docs/|laravel/Themes/[^/]+/docs/)')
 NAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*(\.story)?\.md$')
-ALLOWED = {'README.md', 'changelog.md'}
+ALLOWED = {'README.md', 'changelog.md', '_template.md'}
 DATE = re.compile(r'(19|20)\d{2}[-_]?(0[1-9]|1[0-2])[-_]?(0[1-9]|[12]\d|3[01])(?!\d)')
 
 out = subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, check=True).stdout
