@@ -71,6 +71,7 @@ Strategia di test, PHPStan, copertura, GitHub Actions, playbook di recupero ed e
 | [Security and Error Handling Implementation](security-error-handling-implementation.md) |  |
 | [Server Startup Fix Plan: "Target class [env] does not exist" Error](server-startup-fix-plan.md) | To successfully start the Laravel development server using php artisan serve and resolve the critical "Target class [env] does not exist" error… |
 | [🚨 CRITICAL: SVG HARDCODED IN HEADER COMPONENT](svg-hardcoded-header-critical-issue.md) | Ho identificato il problema che hai segnato! Il file header/v1.blade.php contiene MOLTI SVG hardcoded violando tutte le regole del progetto: |
+| [Sicurezza della filiera](supply-chain-security.md) | Permessi e action dei workflow, CodeQL, vulnerabilità delle dipendenze, punti Scorecard aperti. |
 | [Tailwind Error: Cannot apply unknown utility class px-6](tailwind-error-unknown-utility-px6.md) | In console Vite, durante npm run dev: |
 | [Tailwind CSS v4 - Errore Primary Colors](tailwind-v4-primary-colors-error.md) | [plugin:@tailwindcss/vite:generate:serve] Cannot apply unknown utility class focus:ring-primary-500 |
 | [Test Corrections Complete - 2026-01-09](test-corrections-complete.md) | Questo documento riassume TUTTE le correzioni applicate ai test del progetto LaravelPizza, seguendo rigorosamente le indicazioni dell'utente:… |

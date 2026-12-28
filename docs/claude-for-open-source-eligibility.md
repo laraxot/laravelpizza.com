@@ -1,271 +1,82 @@
-# Claude for Open Source — eligibility playbook
+---
+title: "Claude for Open Source: requisiti, stato e candidatura"
+type: guide
+created: 2026-11-24
+updated: 2026-12-28
+---
 
-## Perché esiste questo documento
+# Claude for Open Source: requisiti, stato e candidatura
 
-Anthropic offre **6 mesi di Claude Ultra** (piano top, include Claude Code) ai
-maintainer/contributor open-source che superano **una** delle soglie ufficiali,
-oppure via track discrezionale "ecosystem impact".
+Il bando a cui puntiamo è [Claude for Open Source](https://claude.com/contact-sales/claude-for-oss) di Anthropic: 6 mesi di Claude Ultra a chi mantiene o contribuisce a progetti open source. Questa pagina dice cosa chiede, dove siamo e cosa manca. Fonte delle regole: [regolamento ufficiale](https://www.anthropic.com/claude-for-oss-terms), letto il 28/12/2026. Lavoro fatto: story [8.1](stories/8-1-candidatura-claude-for-open-source.md).
 
-Fonte ufficiale: [Claude for Open Source](https://claude.com/contact-sales/claude-for-oss).
+**In breve.** Nessuna delle soglie numeriche è raggiunta. La strada percorribile oggi è la candidatura discrezionale per impatto sull'ecosistema (*Ecosystem Impact Track*). La soglia più vicina è quella dei contributor esterni: 5 su 20.
 
-Questo playbook serve a:
+## Regole che contano
 
-1. misurare onestamente dove siamo;
-2. scegliere la pista più realistica;
-3. rendere **questa** repo una prova credibile di impatto OSS (non gaming).
+- La candidatura è **personale**: maggiorenne, account GitHub da almeno 2 anni, attività open source pubblica negli ultimi 90 giorni, residenza in un paese servito da Claude.ai. Una sola per persona; le doppie vengono ignorate.
+- **Non c'è una scadenza**: le domande si esaminano man mano, ma Anthropic può chiudere il programma quando vuole. Le decisioni non hanno appello.
+- Superare una soglia non garantisce l'ammissione. Si valutano natura, sostanza e qualità dei contributi, e **come** l'attività è stata generata.
+- Attività banale, duplicata o automatica può essere scontata. Bot, metriche gonfiate e contributi di riempimento portano a esclusione o revoca.
+- Dopo l'approvazione il codice va attivato entro 90 giorni. L'abbonamento è personale e non si condivide; il consumo oltre il piano si paga.
 
-## Requisiti di base (tutti)
+## Dove siamo (28/12/2026)
 
-- persona fisica, maggiorenne, paese supportato da Claude.ai;
-- account GitHub **≥ 2 anni**, in buona fede;
-- attività OSS pubblica negli ultimi **90 giorni**;
-- almeno un progetto con licenza **OSI-approved** (qui: **MIT**);
-- una sola subscription programma per persona.
+| Strada | Soglia | Oggi | Esito |
+|---|---|---|---|
+| Dipendenti | 500 repository o 100 pacchetti | 28 pacchetti dipendenti su Packagist, sommati e quasi tutti Laraxot | lontana |
+| Download | 200 000 al mese | circa 18 al mese (6 208 in totale) | lontana |
+| Committer di una fondazione | ruolo formale (Apache, CNCF, Rails…) | nessuno noto | non applicabile |
+| Contributor attivo | 100 PR unite in 12 mesi in repository non propri | 0 pubbliche | lontana |
+| **Community** | **20 contributor esterni unici con PR unita in 12 mesi** | **5** | **la più vicina** |
+| Infrastruttura critica | criticità OpenSSF ≥ 0,4 | non misurata; pesa molto i dipendenti | improbabile |
+| **Impatto sull'ecosistema** | spiegazione scritta, a discrezione di Anthropic | bozza qui sotto | **percorribile ora** |
 
-`laraxot/laravelpizza.com` è pubblica, MIT, con attività recente: i requisiti
-di base del progetto sono OK. La candidatura è **personale** (ogni maintainer
-applica per sé).
+Si rimisura con `bash .github/scripts/claude-oss-eligibility-check.sh laraxot/laravelpizza.com <login>`, che scarta da solo bot e membri dell'organizzazione.
 
-## Soglie maintainer track (ne basta una)
+### Punti deboli da conoscere prima di candidarsi
 
-| Pista | Soglia | Stato tipico di questa repo |
-| --- | --- | --- |
-| Dependents / packages | 500 repo dipendenti **o** 100 pacchetti | Non ancora (app starter, non libreria virale) |
-| Downloads | 200k+/mese aggregati su registry | Non ancora (Packagist Laraxot << 200k) |
-| Foundation committer | ruolo formale su progetto riconosciuto | Solo se il candidato lo ha altrove |
-| Active contributor | **100+ PR merged** in repo **non** tuoi (12 mesi) | Misura sul profilo GitHub del candidato |
-| Community builder | **20+ contributor esterni unici** con PR merged (12 mesi) | Gap principale da chiudere |
-| OpenSSF criticality | score ≥ **0.4** | Improbabile a breve per un meetup starter |
-| Ecosystem impact | narrativa + evidenze (discrezionale) | **Pista immediata** se spieghi bene Laraxot |
+- Le 5 PR esterne sono quasi tutte piccole modifiche al README o alla guida: possono essere scontate.
+- Negli ultimi 90 giorni circa tre commit su quattro hanno come autore Claude. Non è vietato, ma il regolamento guarda a come nasce l'attività: nella domanda va detto con chiarezza chi decide, verifica e risponde del codice.
+- Mancano prove di uso reale: meetup organizzati con la piattaforma, altre installazioni, organizzatori che la usano. È l'argomento che pesa di più per l'impatto e può fornirlo solo chi si candida.
 
-## Strategia business (DRY + KISS)
+## Cosa è pronto nel repository
 
-**Scopo del prodotto:** starter riusabile per meetup Laravel (Folio + Volt +
-Filament + moduli Laraxot), non un e-commerce pizza.
+- [x] Licenza MIT, codice di condotta, politica di sicurezza, guida per contribuire, modelli per issue e PR
+- [x] Installazione da zero funzionante con un comando e senza MySQL (prima si fermava alla migrazione)
+- [x] README con introduzione in inglese e stato reale della CI
+- [x] Workflow con permessi minimi, action fissate per hash, CodeQL e OpenSSF Scorecard ([dettagli](quality/supply-chain-security.md))
+- [x] Nessuna vulnerabilità nota nelle dipendenze npm; una sola in Composer (`tecnickcom/tcpdf`, media)
+- [ ] Protezione del ramo `dev` da force push e cancellazione (impostazione GitHub, compatibile con i push diretti)
+- [ ] Segnalazione privata delle vulnerabilità attiva su GitHub
+- [ ] Descrizione del repository aggiornata: dice ancora Laravel 12
 
-**Politica OSS:** qualità e contribution reali battono vanity metrics. Anthropic
-può scontare attività banale/automatizzata.
+## Come arrivare a 20 contributor esterni
 
-**Tre piste in parallelo:**
+Contano persone diverse, esterne all'organizzazione, con almeno una PR unita e utile.
 
-1. **Ora — Ecosystem impact**  
-   Candidati con narrativa: piattaforma meetup chiavi-in-mano, 14 moduli
-   PHPStan 10, tema Meetup, MIT, usato come base multi-tenant Laraxot.
-2. **90 giorni — Community builder**  
-   Obiettivo: ≥ 20 contributor esterni unici con **PR merged**.  
-   Regola operativa: niente solo-push del maintainer per lavoro community;
-   si accettano e mergiano PR da fork.
-3. **Continuativo — Active contributor (personale)**  
-   100+ PR merged su repo altrui (Laravel, Filament, upstream).  
-   Indipendente da questa repo, ma vale per la stessa persona.
+1. Tenere sempre aperte 8-10 issue `good first issue` piccole e vere, ciascuna con file coinvolti e criterio di accettazione.
+2. Una serata di contribuzione durante un meetup: installazione guidata, un'issue a testa, revisione sul posto.
+3. Rispondere alle PR esterne entro pochi giorni.
+4. Invitare chi ha già fatto un fork o una prima PR a prenderne una seconda più sostanziosa.
 
-## Checklist repo (cosa deve essere vero prima di applicare)
+I maintainer lavorano direttamente su `dev`; chi è esterno passa sempre da fork e PR, ed è quella PR unita a contare. Da evitare perché portano alla revoca: account di comodo, scambi di PR, bot o agenti AI contati come persone, serie di correzioni di refusi, download generati da script.
 
-- [x] LICENSE MIT in root
-- [x] `CODE_OF_CONDUCT.md` in root
-- [x] `SECURITY.md` con canale privato
-- [x] `CONTRIBUTING.md` che spinge fork + PR
-- [x] Issue templates + label `good first issue` / `help wanted`
-- [x] Workflow OpenSSF Scorecard (`.github/workflows/openssf-scorecard.yml`)
-- [x] Discussioni GitHub abilitate sul repo
-- [x] Issue etichettate `good first issue` (parti da #585–#587 + label su #560/#574/#576)
-- [ ] PR merged da contributor esterni (target: 20 unici in 12 mesi)
-- [x] Attività pubblica recente sul repo (commit negli ultimi 90 giorni)
+## Bozza della candidatura (impatto sull'ecosistema)
 
-Misura lo stato con:
+Meno di 500 parole. Le parti tra parentesi quadre vanno completate con fatti veri o tolte.
 
-```bash
-bash .github/scripts/claude-oss-eligibility-check.sh
-# opzionale: passa login GitHub per la pista 100+ PR esterne
-# bash .github/scripts/claude-oss-eligibility-check.sh laraxot/laravelpizza.com marco76tv
-```
-
-## Draft candidatura (max ~500 parole) — Ecosystem impact
-
-Usa questo testo come base (personalizza numeri aggiornati dallo script):
-
-> I maintain `laraxot/laravelpizza.com` (MIT), an open-source Laravel 12 starter
-> for running real Laravel meetups: modular Laraxot architecture (14 modules),
-> Filament 5 admin, Folio+Volt front office, PHPStan level 10, and a production
-> Meetup theme. The goal is a replicable “meetup-in-a-box” for local PHP
-> communities, not a toy demo.
+> I maintain `laraxot/laravelpizza.com` (MIT), an open-source platform for running Laravel meetups: events with limited seats and registrations, speakers, venues and sponsors, a multilingual public site, organiser and admin panels, email reminders and calendar files, and an MCP server so AI agents can find events and register people who authorised them.
 >
-> Why ecosystem impact: organizers and community builders need a opinionated,
-> quality-gated Laravel stack that already encodes hard lessons (tenant theme
-> resolution, localization, CMS blocks, XotBase Filament patterns). This repo
-> packages those rules as runnable software + living docs in every module.
+> It is built on Laravel 13, Filament 5, Livewire 4 and Folio + Volt, and split into 16 modules. Most of them (users, CMS, notifications, media, localisation, multi-tenancy, GDPR tools) are published as separate repositories in the Laraxot organisation, so other Laravel projects can use them without the meetup part. The repository is meant as a complete, tested application that small communities can run and learn from, rather than a demo.
 >
-> How I will use Claude Ultra / Claude Code: triage community PRs faster, keep
-> PHPStan 10 green across modules, write acceptance tests for Folio pages, and
-> turn meetup organizer feedback into small merged contributions from newcomers
-> (`good first issue` track).
+> [Real use: which meetups run on it, since when, how many events and attendees. Other projects that use the Laraxot modules, with links.]
 >
-> Evidence: public MIT repo, Code of Conduct, Security policy, Contributing
-> guide that requires fork+PR, OpenSSF Scorecard workflow, and an active issue
-> backlog labeled for external contributors.
+> Quality is public and checked on every push: PHPStan level 10 with no errors, 669 project tests, CodeQL and OpenSSF Scorecard. A newcomer can install it with one command on SQLite, and the contribution guide, user manual and issue labels are written for first-time contributors. Five external contributors had a pull request merged in the last year; I am working to grow that number through contribution nights at meetups.
+>
+> My role: I [created and maintain] the project and the Laraxot modules, decide the architecture, review and merge contributions, and answer issues. I use Claude Code heavily and openly: many recent commits carry its name. I set the goals, review the results and I am responsible for what is merged.
+>
+> With Claude Ultra I would review community pull requests faster, bring fixes made here back to the shared modules, extend test coverage of those modules, and turn organisers' feedback into small issues that newcomers can take.
+>
+> Links: repository, contribution guide, good first issues, CI, user manual [, meetup page].
 
-Aggiungi link a: repo, CONTRIBUTING, 2–3 good first issue, Scorecard badge quando
-disponibile, Packagist se rilevante.
-
-## Cosa non fare
-
-- Non inventare contributor o PR fake.
-- Non contare bot/`claude` come contributor esterni umani.
-- Non puntare solo alle stars: le soglie attuali non le usano.
-- Non applicare due volte per “accelerare”: non aiuta.
-
-## Deep dive: soluzioni (legittime → borderline → auto-disqualifica)
-
-Snapshot empirico (2026-11-24) su `laraxot/laravelpizza.com`:
-
-- umani con PR merged: `avaldivieso-meraki` (+ org members se aprono PR da fork);
-- bot merged: `dependabot[bot]` (non conta per Anthropic);
-- commit author `Claude <noreply@anthropic.com>`: **54** (già in history);
-- AI apps già installate sull’org: `claude`, `cursor`, `google-labs-jules`,
-  `devin-ai-integration`, `chatgpt-codex-connector`, `grok-by-xai`;
-- forks: ~22, molti owner con pattern da account usa-e-getta (`*-bot`,
-  `*-lab`, nomi generati) → **non** usarli come “community”;
-- Packagist Laraxot: download mensili ~0 rilevanti (totali storici bassi);
-- A3 (`marco76tv` PR merged fuori dal proprio user): ~0–1.
-
-I termini Anthropic (riassunti da guide che citano i T&C ufficiali) dicono
-esplicitamente che:
-
-- attività **trivial / duplicativa / automated** può essere **scontata**;
-- **inflating** dependents, downloads, contributions o contributor counts
-  tramite **bots, exchanges o contribution-graph padding** è motivo di
-  **refuse o revoke**.
-
-Quindi “mettere fra i contributor tutti gli agenti AI” come *identità*
-è la strategia che Anthropic è meglio attrezzata a smascherare (hanno
-Claude[bot], vedono `noreply@anthropic.com`, filtrano `type=Bot`).
-
-### Matrice strategie
-
-| Tier | Idea | Serve A4 (20 contributor)? | Serve A3 (100 PR)? | Rischio revoke | Verdetto |
-| --- | --- | --- | --- | --- | --- |
-| L0 | Ecosystem impact **ora** con narrativa Laraxot + link | no | no | basso | **fai subito** |
-| L1 | Meetup night: 20 umani, 1 PR merged a testa (anche docs) | sì | no | basso | **miglior path A4** |
-| L1 | Org members (`Malebestia`, `dade1987`) aprono PR da **fork personale** | aiuta (+2) | no | basso/medio* | utile |
-| L1 | Outreach ai fork **umani** veri (non account spam) | aiuta | no | basso | utile |
-| L1 | A3 grind: 100 PR piccole ma utili su Laravel/Filament/nwidart/docs | no | sì | medio se typo-farm | forte se qualità |
-| L2 | AI (Claude/Jules/Devin/Cursor) **scrive**, umano **firma** la PR | sì | sì | basso se PR sostanziale | **borderline utile** |
-| L2 | Copilot/Jules/Claude aprono PR come `[bot]` e le mergi | no (scontati) | no | alto se li dichiari “20 contributor” | **non conta** |
-| L2 | Dependabot/Renovate come “contributor” | no | no | alto in candidatura | **non conta** |
-| L2 | `Co-Authored-By: Claude` su ogni commit | no (author=tu) | no | basso | irrilevante per A4 |
-| L3 | 20 account sockpuppet / farm fork spam | finto sì | no | **revoke** | vietato |
-| L3 | Download bombing Packagist / CI che fa `composer update` a loop | finto A1 | no | **revoke** | vietato |
-| L3 | Contribution exchange (“tu 1 PR a me, io 1 PR a te”) | finto sì | finto sì | **revoke** | vietato |
-| L3 | Dichiarare i bot AI come “unique external contributors” | finto sì | no | **revoke** + ironico | vietato |
-
-\*Co-maintainer con `write` sull’org possono essere visti come “non external”.
-Per massimizzare la lettura “external”, devono usare **fork + PR**, non push
-diretto, e meglio se non sono admin della repo candidata.
-
-### Perché “tutti gli AI come contributor” non chiude A4
-
-1. **Tipo GitHub**: `dependabot`, `claude[bot]`, `devin-ai-integration[bot]`,
-   Jules, Copilot coding agent → `Bot` o app identity. Filtrabili in 1 query.
-2. **Anthropic è giudice e parte**: l’org ha già l’app `claude` installata;
-   54 commit sono già firmati `Claude <noreply@anthropic.com>`. Contarli come
-   “community umana” è autodichiarazione di padding.
-3. **A4 chiede unique external con merged PR**, non “commit authors” né
-   “Co-Authored-By”. Un agent che committa sul branch del maintainer **non**
-   crea un nuovo login esterno.
-4. Anche se il raw count salisse a 20 bot, i T&C autorizzano lo sconto e il
-   revoke per inflation via bots.
-
-### Borderline che funziona davvero (AI come moltiplicatore, non come persona)
-
-Obiettivo: **20 login umani distinti** con ≥1 PR merged sostanziale.
-
-Protocollo “AI-amplified humans” (grigio chiaro, difendibile):
-
-1. Lista 25 umani reali: meetup Laravel, studenti, colleghi, contributor
-   Filament, chi ha già forkatо per lavoro (non i fork spam).
-2. Per ciascuno: issue `good first issue` assegnata + branch hint.
-3. L’umano (o tu con il suo OK) fa girare Claude/Cursor/Jules **sul suo
-   account / sul suo fork**.
-4. La PR è **authored by human login**; opzionale
-   `Co-Authored-By: Claude <noreply@anthropic.com>`.
-5. Review umana (tu) + merge. Niente merge automatico di spazzatura.
-6. Criterio qualità minimo: cambia comportamento osservabile o docs utili;
-   no “fix typo in README” × 20.
-
-Questo è borderline perché l’AI fa il grosso del lavoro, ma **non viola**
-il divieto “bots as contributors”: il contributor legale resta una persona.
-
-### A3 borderline (100 PR fuori dai tuoi repo)
-
-- Usa Claude Code per aprire PR **piccole e utili** su upstream
-  (docs Filament, nwidart/laravel-modules, Laravel localization, Pest).
-- Ritmo sostenibile: ~2–3 PR/giorno buone → ~6–8 settimane.
-- Evita typo-farm su 100 repo random: è il caso da manuale di “trivial
-  activity may be discounted”.
-- Conta solo `author:YOU` + `is:merged` + repo **non** tuoi / non org tua.
-  Verifica con:
-  `is:pr is:merged author:LOGIN -org:laraxot created:>YYYY-MM-DD`
-
-### A1 / Packagist (lento, quasi mai gaming-safe)
-
-- Pubblicare i moduli Filament/Laraxot come pacchetti Composer veri
-  (`type: laravel-module`) può alzare dependents **solo** con adozione reale.
-- Loop CI / mirror / self-require tra 100 meta-pacchetti = inflation → revoke.
-- Oggi i download mensili Laraxot non sono vicini a 200k.
-
-### Criticality ≥ 0.4 (quasi fuori portata a breve)
-
-Pesi alti: `contributor_count` e `dependents_count`. Serve scala da progetto
-ecosistemico, non da meetup starter. Non è la leva primaria.
-
-### Piano operativo 30/60/90 (massima probabilità × minimo revoke)
-
-**Giorno 0**
-
-- Candidatura **Ecosystem Impact** (ogni maintainer umano separatamente:
-  `marco76tv`, eventualmente `Malebestia` / `dade1987` se qualificano).
-- Non menzionare bot/AI come prova di community.
-
-**0–30 giorni — A4 sprint**
-
-- 1 “LaravelPizza contribute night” (meetup o online): target 15–25 PR merged
-  da login distinti.
-- Pipeline AI-amplified humans sui `good first issue` (#585–#587 e seguenti).
-- Org members: solo fork+PR, zero push diretto per queste contribution.
-- Ignora i fork spam; non invitarli.
-
-**30–90 giorni — A3 parallelo**
-
-- Campagna PR upstream per il candidato principale fino a ≥100 merged
-  fuori da `laraxot` / user proprio.
-- Tieni un foglio con link pubblici a ogni PR (evidenza per il form).
-
-**Sempre**
-
-- Scorecard verde, SECURITY, CoC, niente download bombing.
-- Se Anthropic chiede chiarezza: “usiamo AI tools; i contributor sono umani
-  responsabili delle PR” — allineato ai T&C e a come Anthropic stessa
-  promuove Claude Code.
-
-### Anti-pattern da non confondere con “astuzia”
-
-- Contare `Claude` (54 commit) + Dependabot + Jules + Devin + Cursor + Grok
-  come “ecco i 20”.
-- Mergiare 20 PR vuote generate da agent sullo stesso account.
-- Usare i fork `*-bot` / account usa-e-getta già presenti nella network.
-- Contribution exchange tra repo amiche solo per gonfiare A3/A4.
-
-## Dopo l’approvazione
-
-- Attiva il codice entro **90 giorni**.
-- I 6 mesi partono dall’attivazione.
-- Gli overage oltre Ultra possono essere a pagamento.
-- A fine periodo la subscription non rinnova da sola.
-
-## Collegamenti
-
-- [Contributing (root)](../CONTRIBUTING.md)
-- [Contributing (docs)](contributing.md)
-- [Code of Conduct](../CODE_OF_CONDUCT.md)
-- [Security](../SECURITY.md)
-- MCP / Claude Code config
+Prima dell'invio: aggiornare i numeri con lo script, controllare ogni affermazione e far leggere il testo a chi si candida. La domanda la invia solo la persona, dal proprio account.

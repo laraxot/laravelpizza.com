@@ -1,45 +1,21 @@
 # Contributing
 
-Grazie per voler contribuire a **LaravelPizza** / Laraxot.
+Thank you for helping **LaravelPizza**! Issues and pull requests are welcome in English or Italian.
 
-1. Leggi il [Code of Conduct](CODE_OF_CONDUCT.md).
-2. Segui la guida completa: [docs/contributing.md](docs/contributing.md).
-3. Preferisci **pull request da fork** (non push diretti): le PR merged da
-   contributor esterni sono la prova di community reale per il programma
-   open-source.
-4. Segnala vulnerabilità come descritto in [SECURITY.md](SECURITY.md).
+1. Read the [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Follow the full guide: [docs/contributing.md](docs/contributing.md). The site runs on SQLite with one command, `composer setup`.
+3. Pick an issue labelled [`good first issue`](https://github.com/laraxot/laravelpizza.com/labels/good%20first%20issue) or [`help wanted`](https://github.com/laraxot/laravelpizza.com/labels/help%20wanted).
+4. Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
-## Quick path (good first issue)
+## Checklist for your first pull request
 
-1. Scegli un issue con label `good first issue` o `help wanted`.
-2. Fork → branch `fix/...` o `docs/...`.
-3. Rispetta PHPStan level 10, Pint, Folio+Volt per il frontoffice.
-4. Apri la PR con il template e collega l'issue.
-
-## Checklist per la prima PR
-
-Sei nuovo qui? Segui questa breve checklist per la tua prima pull request:
-
-- [ ] Fai un fork del repository e clona il tuo fork; non fare mai push diretto sul branch predefinito.
-- [ ] Crea un branch tematico (`docs/...`, `fix/...` o `feature/...`).
-- [ ] Se hai modificato file PHP, esegui `vendor/bin/pint` e PHPStan livello 10 sui
-      file modificati (vedi [Code Standards](docs/contributing.md#code-standards)).
-- [ ] Compila il [template della pull request](.github/pull_request_template.md), collega
-      l'issue (`Closes #...`) e apri la PR dal tuo fork.
-
-## Perché le PR contano
-
-Questo progetto vuole essere un starter riusabile per meetup Laravel.
-Le contribution esterne merged sono la metrica più utile (e onesta) per
-dimostrare impatto open-source: mira a contributor unici con PR merged,
-non a push monolitici del solo maintainer.
+- [ ] Fork the repository and create a branch from `dev` (`docs/...`, `fix/...` or `feature/...`).
+- [ ] If you changed PHP files, run `vendor/bin/pint` and PHPStan level 10 on them (see [Code standards](docs/contributing.md#code-standards)).
+- [ ] Fill in the [pull request template](.github/pull_request_template.md) and link the issue (`Closes #...`).
+- [ ] Open the pull request from your fork towards `dev`.
 
 ## AI agent contributions
 
-Se usi Claude Code / altri agent:
-
-- non riscrivere la history (`reset` / force-push vietati sui branch condivisi);
-- nei commit generati da agent, preferisci trailer `Co-Authored-By:` con
-  identità reali (bot solo se è un account bot vero);
-- le PR da umani esterni restano la metrica community: gli agent aiutano, non
-  sostituiscono contributor unici.
+- Do not rewrite history (`reset`, force-push) on shared branches.
+- Commits written by an agent carry a `Co-Authored-By:` trailer; use a bot identity only for a real bot account.
+- The person who opens the pull request is its author: they understand it, test it and answer the review.

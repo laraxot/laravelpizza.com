@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report an Issue or Bug with the Package
+description: Report something that does not work in LaravelPizza
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -12,7 +12,7 @@ body:
       attributes:
           label: What happened?
           description: What did you expect to happen?
-          placeholder: I cannot currently do X thing because when I do, it breaks X thing.
+          placeholder: I expected the event to appear in the list, but the page is empty.
       validations:
           required: true
     - type: textarea
@@ -24,33 +24,31 @@ body:
       validations:
           required: true
     - type: input
-      id: package-version
+      id: page
       attributes:
-          label: Package Version
-          description: What version of our Package are you running? Please be as specific as possible
-          placeholder: 2.0.0
+          label: Page or command
+          description: The address of the page, or the command you ran
+          placeholder: /it/events, or php artisan migrate
       validations:
           required: true
     - type: input
-      id: php-version
+      id: version
       attributes:
-          label: PHP Version
-          description: What version of PHP are you running? Please be as specific as possible
-          placeholder: 8.2.0
+          label: Commit or tag
+          description: Output of `git log -1 --format=%h`. Leave empty if you saw the problem on laravelpizza.com
       validations:
-          required: true
+          required: false
     - type: input
-      id: laravel-version
+      id: environment
       attributes:
-        label: Laravel Version
-        description: What version of Laravel are you running? Please be as specific as possible
-        placeholder: 9.0.0
+          label: PHP version, database and browser
+          placeholder: PHP 8.4, SQLite, Firefox 140
       validations:
-        required: true
+          required: false
     - type: dropdown
       id: operating-systems
       attributes:
-        label: Which operating systems does with happen with?
+        label: Which operating systems does this happen on?
         description: You may select more than one.
         multiple: true
         options:

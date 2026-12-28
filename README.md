@@ -3,10 +3,22 @@
 ![Laravel 13.x](https://img.shields.io/badge/Laravel-13.x-red.svg)
 ![Filament 5.x](https://img.shields.io/badge/Filament-5.x-blue.svg)
 ![Livewire 4.x](https://img.shields.io/badge/Livewire-4.x-orange.svg)
+[![CI](https://github.com/laraxot/laravelpizza.com/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/laraxot/laravelpizza.com/actions/workflows/ci.yml)
 ![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Good first issues](https://img.shields.io/github/issues/laraxot/laravelpizza.com/good%20first%20issue)](https://github.com/laraxot/laravelpizza.com/labels/good%20first%20issue)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/laraxot/laravelpizza.com/badge)](https://securityscorecards.dev/viewer/?uri=github.com/laraxot/laravelpizza.com)
+
+> **In English.** LaravelPizza is an open-source (MIT) platform for running Laravel meetups: events with seats and registrations, speakers, venues and sponsors, a multilingual public site, organiser and admin panels, email reminders, an MCP server for AI agents. It is built on Laravel 13, Filament 5, Livewire 4 and Folio + Volt, in 16 reusable modules checked with PHPStan level 10. It is not a pizza shop.
+>
+> **Run it locally** (PHP 8.4, Composer, Node 22, no database server):
+>
+> ```bash
+> git clone https://github.com/laraxot/laravelpizza.com.git && cd laravelpizza.com/laravel
+> composer setup && php artisan module:seed Meetup && php artisan serve   # http://127.0.0.1:8000/en
+> ```
+>
+> **Contribute:** [guide](docs/contributing.md) · [good first issues](https://github.com/laraxot/laravelpizza.com/labels/good%20first%20issue) · [discussions](https://github.com/laraxot/laravelpizza.com/discussions) · [user guide with screenshots](laravel/Themes/Meetup/docs/manuale-utente/en/)
 
 ## 🎯 Missione del Progetto
 
@@ -52,7 +64,7 @@ Benvenuto nella base ufficiale di **LaravelPizza.com**: qui costruiamo un ecosis
 - **Build**: Vite
 
 ### Quality Tools
-- **Static Analysis**: PHPStan Level 10 (0 errors su tutti i 14 moduli)
+- **Static Analysis**: PHPStan Level 10 (0 errors su tutti i 16 moduli)
 - **Code Formatting**: Laravel Pint
 - **Quality Metrics**: PHP Insights
 - **Type Safety**: Strict types, generics, PHPDoc
@@ -69,7 +81,7 @@ Benvenuto nella base ufficiale di **LaravelPizza.com**: qui costruiamo un ecosis
   - Temi separati (`Themes/*`)
   - Regole rigide su migrazioni, layout, traduzioni, docs.
 - **Qualità maniacale**:
-  - PHPStan livello **10** obbligatorio (0 errori su tutti i 14 moduli)
+  - PHPStan livello **10** obbligatorio (0 errori su tutti i 16 moduli)
   - Niente controller/routing classico per il frontoffice (solo Folio + Volt)
   - Docs curate dentro ogni modulo/tema, niente conoscenza "nascosta".
 - **Obiettivo reale**: questo codice non è un "esempio giocattolo", ma la base per meetup veri,
@@ -96,7 +108,7 @@ regole, bugfix, decisioni architetturali, analisi delle pagine, tutto passa da l
 
 ---
 
-## 📦 Moduli del Progetto (14 Moduli - Tutti PHPStan Level 10 Compliant ✅)
+## 📦 Moduli del Progetto (16 Moduli - Tutti PHPStan Level 10 Compliant ✅)
 
 ### 🎯 Core Framework
 - **Xot** - Fondazione e cuore architetturale di Laraxot (0 errori)
@@ -119,8 +131,10 @@ regole, bugfix, decisioni architetturali, analisi delle pagine, tutto passa da l
 - **Tenant** - Supporto multi-tenancy e isolamento dati (0 errori)
 - **Gdpr** - Compliance GDPR e privacy dati (0 errori)
 - **Seo** - SEO optimization e gestione metadata (0 errori)
+- **AI** - Assistente AI del sito e integrazione con i modelli (0 errori)
+- **Rating** - Valutazioni e feedback (0 errori)
 
-**Totale**: 14 moduli, 0 errori PHPStan Level 10 ✅
+**Totale**: 16 moduli, 0 errori PHPStan Level 10 ✅
 
 ---
 
@@ -150,12 +164,10 @@ Se ti riconosci in questa filosofia, ti troverai a casa.
   - `laravel/Modules/Xot/docs/`
   - [Regole del modulo Meetup](laravel/Modules/Meetup/docs/rules-index.md)
   - [Regole del tema Meetup](laravel/Themes/Meetup/docs/theme-rules.md)
-- **2. Avvia l'ambiente**
-  - setup Laravel classico (database, `.env`, ecc.)
-  - dal tema Meetup:
-    - `cd laravel/Themes/Meetup`
-    - `npm install`
-    - `npm run build` (OBBLIGATORIO dopo ogni cambio CSS/JS)
+- **2. Avvia l'ambiente** (PHP 8.4, Composer, Node 22; SQLite, nessun server di database)
+  - `cd laravel && composer setup`
+  - `php artisan module:seed Meetup` per gli eventi di esempio, poi `php artisan serve`
+  - dopo ogni modifica a CSS o JS: `npm --prefix Themes/Meetup run build`
 - **3. Visita il frontoffice**
   - `http://127.0.0.1:8000/it`
   - `http://127.0.0.1:8000/it/events`

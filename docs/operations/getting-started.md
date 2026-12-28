@@ -9,12 +9,11 @@
 ## 📋 Prerequisiti
 
 ### Software Richiesto
-- **PHP**: 8.3+
+- **PHP**: 8.4 con `pdo_sqlite`, `intl`, `gd`, `zip`, `bcmath`, `redis`
 - **Composer**: 2.x
-- **Node.js**: 18.x+
-- **NPM**: 9.x+
-- **MySQL**: 8.0+ oppure **SQLite** (per development)
+- **Node.js**: 22
 - **Git**: 2.x+
+- **MySQL** 8.0+ solo per i test e la produzione: in sviluppo basta SQLite
 
 ### Conoscenze Richieste
 - Laravel intermediario/avanzato
@@ -29,39 +28,14 @@
 ## 🎯 1. Clone e Setup Iniziale
 
 ```bash
-# Clona il repository
-git clone git@github.com:laraxot/laravelpizza.com.git base_laravelpizza
-cd base_laravelpizza
-
-# Installa dipendenze PHP
-cd laravel
-composer install
-
-# Installa dipendenze Node
-npm install
-
-# Copia .env
-cp .env.example .env
-
-# Genera application key
-php artisan key:generate
-
-# Configura il database (modifica .env)
-# Per development usa SQLite:
-touch database/database.sqlite
-
-# Configura .env per SQLite:
-# DB_CONNECTION=sqlite
-# DB_DATABASE={PROJECT_ROOT}/laravel/database/database.sqlite
-
-# Esegui migrations
-php artisan migrate
-
-# Build assets frontend
-npm run dev  # Per development
-# oppure
-npm run build  # Per production
+git clone https://github.com/laraxot/laravelpizza.com.git
+cd laravelpizza.com/laravel
+composer setup                   # .env, file SQLite, dipendenze, migrazioni, build del tema
+php artisan module:seed Meetup   # eventi, sedi, relatori e sponsor di esempio
+php artisan serve                # http://127.0.0.1:8000/it
 ```
+
+`APP_URL` resta `http://laravelpizza.local`: il dominio sceglie la configurazione (`config/local/laravelpizza`); con `http://localhost` le pagine rispondono 404. Dati e utenti stanno in due file, `database/db_data.sqlite` e `database/db_user.sqlite` (perché: [`Modules/Tenant/docs/database-config-standard.md`](../../laravel/Modules/Tenant/docs/database-config-standard.md)).
 
 ---
 
@@ -70,7 +44,7 @@ npm run build  # Per production
 ```bash
 base_laravelpizza/
 ├── laravel/              # Applicazione Laravel
-│   ├── Modules/          # Moduli business logic (14 moduli)
+│   ├── Modules/          # Moduli business logic (16 moduli)
 │   │   ├── Xot/          # Framework Laraxot (core)
 │   │   ├── User/         # Autenticazione & Autorizzazione
 │   │   ├── Meetup/       # Business logic meetup
@@ -152,26 +126,12 @@ php artisan serve
 
 ## 🔑 5. Credenziali Admin
 
-### Utente Admin di Default
-Dopo le migrations, crea un utente admin:
+### Primo amministratore
+
+Registrati dal sito (`/it/auth/register`), poi:
 
 ```bash
-php artisan tinker
-
-# Esegui in tinker:
-use Modules\User\Models\User;
-use Illuminate\Support\Facades\Hash;
-
-User::create([
-    'email' => 'admin@{PROJECT_DOMAIN}',
-    'name' => 'Admin User',
-    'password' => Hash::make('<PASSWORD>'),
-])->assignRole('super_admin');
-```
-
-Oppure usa i seeders se disponibili:
-```bash
-php artisan db:seed --class=AdminUserSeeder
+php artisan user:super-admin la-tua@email.it
 ```
 
 ---

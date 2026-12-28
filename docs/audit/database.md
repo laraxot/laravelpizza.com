@@ -15,7 +15,7 @@ Ambito: moduli Meetup, User, Gdpr, Activity, Notify, Cms, Seo, Xot, Tenant, AI. 
 
 | ID | Gravità | Problema | Stato |
 |---|---|---|---|
-| P-01 | Alta | `config/database.php` definisce la connessione `user` fissa su MySQL con default `laravelpizza_user`: con il setup documentato (`DB_CONNECTION=sqlite`) tutto va su SQLite tranne gli utenti, che falliscono su MySQL | aperto |
+| P-01 | Alta | `config/database.php` definisce la connessione `user` fissa su MySQL con default `laravelpizza_user`: con il setup documentato (`DB_CONNECTION=sqlite`) tutto va su SQLite tranne gli utenti, che falliscono su MySQL | corretto (story 8-1): con SQLite `user` si ricava da `user_sqlite` del tenant; test `SqliteSetupTest` |
 | P-02 | Alta (SQLite) | `create_ai_agent_runs_table` usa `charset('ascii')->collation('ascii_bin')`: su SQLite `migrate` si ferma (221/222) | corretto in `ce6aafa44` |
 | P-03 | Alta (GDPR) | Due percorsi di cancellazione account: la rotta Gdpr `/{lingua}/account/delete` faceva solo soft delete (PII, iscrizioni e promemoria restavano) | corretto in `ba11dd957` (contratto `DeletesOwnAccountContract` legato a `DeleteOwnAccountAction`) |
 | P-04 | Alta (GDPR) | Anonimizzazione parziale: restano `fiscal_code`, social, `two_factor_secret`, `socialite_users` (token OAuth), IP in `authentication_logs`; non atomica, nessun purge differito | aperto |

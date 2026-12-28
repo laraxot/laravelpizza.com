@@ -10,5 +10,5 @@ contact_links:
     url: https://github.com/laraxot/laravelpizza.com/security/policy
     about: Learn how to notify us for sensitive bugs
   - name: Contributing guide
-    url: https://github.com/laraxot/laravelpizza.com/blob/main/CONTRIBUTING.md
+    url: https://github.com/laraxot/laravelpizza.com/blob/dev/CONTRIBUTING.md
     about: How to open a useful pull request

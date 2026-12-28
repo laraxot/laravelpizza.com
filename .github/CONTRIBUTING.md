@@ -7,5 +7,4 @@ Canonical guides:
 - Code of Conduct: [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md)
 - Security: [SECURITY.md](../SECURITY.md)
 
-Prefer **fork + pull request**. Merged PRs from unique external contributors are
-how this project proves real open-source community impact.
+External contributions: **fork + pull request** towards `dev`.

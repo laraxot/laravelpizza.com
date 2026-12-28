@@ -15,8 +15,10 @@ per modulo non si scrivono a mano: le aggiunge `TenantServiceProvider::registerD
 
 - Connessioni **driver**: `sqlite`, `mysql`, `mariadb`, `pgsql`, `sqlsrv`, con i parametri letti da `.env`.
 - Le connessioni utenti `user_sqlite`, `user_mysql`, `user_mariadb` (database separato per gli utenti, `DB_DATABASE_USER`,
-  `DB_USERNAME_USER`, `DB_PASSWORD_USER`). Nel repository e' presente anche una `user` esplicita in entrambi i file; quando
-  manca, `registerDB()` la ricava da `connections.user_<default>`.
+  `DB_USERNAME_USER`, `DB_PASSWORD_USER`). `config/database.php` dichiara anche una `user` su MySQL, ma non quando
+  `DB_CONNECTION=sqlite`: in quel caso `registerDB()` la ricava da `connections.user_sqlite` del tenant, cosi' chi installa il
+  progetto non ha bisogno di un server MySQL. Dati e utenti restano in due file (`db_data.sqlite`, `db_user.sqlite`), come i
+  due database MySQL: transazioni su due connessioni verso lo stesso file SQLite si bloccherebbero a vicenda.
 - Nessuna connessione chiamata come un modulo (`notify`, `geo`, `media`, `job`, `xot`, `activity`, `cms`, `gdpr`, `lang`,
   `meetup`, `seo`, `tenant`...): sarebbe una copia che diverge dalla default senza che nessuno se ne accorga.
 - Unica modifica ammessa allo scheletro: compatibilita' di versione PHP (una costante `Pdo\Mysql::ATTR_SSL_CA` che non esiste

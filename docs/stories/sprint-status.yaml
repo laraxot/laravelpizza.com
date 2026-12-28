@@ -106,6 +106,11 @@ development_status:
   7-16-factory-e-pagine-job: review
   epic-7-retrospective: optional
 
+  # Epic 8: candidatura a Claude for Open Source (docs/claude-for-open-source-eligibility.md)
+  epic-8: in-progress
+  8-1-candidatura-claude-for-open-source: review
+  epic-8-retrospective: optional
+
 # Note 2026-11-11 (Claude, sessione di completamento):
 # - Tutte le storie FR-1..FR-21 sono implementate e coperte dalla suite Project (395 test); passano a `review`
 #   per la code review BMAD con un agente diverso, come da workflow.
@@ -147,3 +152,5 @@ development_status:
 # Note 2026-12-27 (Claude): story 7-16 (#623, #625). Factory dei moduli funzionanti (colonne mancanti con migrazioni
 # additive, modelli Job allineati alle tabelle di Laravel), test per factory, dati demo del pannello Job; Job Monitor a
 # widget senza comandi all'apertura, Job Status con comandi descritti, lotti/esecuzioni/caricamenti e log rivisti.
+# Note 2026-12-28 (Claude): story 8-1, candidatura a Claude for Open Source (#608). Installazione da zero su SQLite,
+# workflow con permessi minimi e CodeQL, lockfile npm senza vulnerabilità, guida per contribuire e playbook riscritti.
