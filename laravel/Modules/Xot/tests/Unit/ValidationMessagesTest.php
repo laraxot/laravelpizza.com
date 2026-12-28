@@ -77,7 +77,8 @@ it('translates the failed upload message in every locale', function (string $loc
 
     Assert::assertNotSame('validation.uploaded', $message, "Chiave non tradotta in '{$locale}'");
     Assert::assertStringNotContainsString(':attribute', $message);
-    Assert::assertStringNotContainsString('data.images', $message, "Il nome interno del campo trapela in '{$locale}'");
+    // Senza distinguere maiuscole: ':Attribute' diventava 'Data.images.f1' e passava inosservato in it e de
+    Assert::assertStringNotContainsStringIgnoringCase('data.images', $message, "Il nome interno del campo trapela in '{$locale}'");
 })->with(['it', 'en', 'de', 'es']);
 
 it('speaks the language of the page in the User module validation messages', function (string $locale, string $key) use ($replace): void {

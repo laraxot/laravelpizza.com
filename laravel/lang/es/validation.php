@@ -149,7 +149,8 @@ return [
     'string' => 'El campo :attribute debe ser una cadena de caracteres.',
     'timezone' => 'El campo :attribute debe ser una zona horaria válida.',
     'unique' => 'El campo :attribute ya ha sido registrado.',
-    'uploaded' => 'Subir :attribute ha fallado.',
+    // Livewire passa il nome interno del campo (data.images.f…): il messaggio non lo nomina (#621)
+    'uploaded' => 'No se pudo subir el archivo: puede que sea demasiado grande. Inténtalo con un archivo más pequeño.',
     'uppercase' => 'El campo :attribute debe estar en mayúscula.',
     'url' => 'El campo :attribute debe ser una URL válida.',
     'ulid' => 'El campo :attribute debe ser un ULID válido.',

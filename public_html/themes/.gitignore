@@ -1,0 +1,4 @@
+# Ogni public_html/themes/<Tema> e' un symlink (tracciato) a ../../laravel/Themes/<Tema>/public.
+# Il nome con la barra finale ignora solo una CARTELLA reale con quel nome: una copia della build al posto
+# del link (vecchio npm run copy, checkout senza symlink) non finisce nel repository. Come public_html/assets.
+Meetup/

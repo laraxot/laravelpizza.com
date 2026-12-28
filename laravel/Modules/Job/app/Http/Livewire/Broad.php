@@ -35,11 +35,14 @@ class Broad extends Component
         PublicEvent::dispatch();
     }
 
+    /**
+     * Ascolta `PublicEvent` sul canale pubblico e lo segnala con un messaggio flash. Prima terminava con `dd('fine')`,
+     * che interrompeva la risposta Livewire: il messaggio non arrivava mai alla pagina.
+     *
+     * @see Modules/Xot/docs/no-debug-calls-in-app-code.md
+     */
     public function notifyEvent(): void
     {
         session()->flash('message', 'notifyEvent ['.now().']');
-        dd('fine');
-
-        // $this->showNewOrderNotification = true;
     }
 }

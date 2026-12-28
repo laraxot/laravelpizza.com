@@ -37,7 +37,7 @@ Issue: laraxot/laravelpizza.com#617. Audit e prima/dopo: [`docs/audit/ui-ux-back
 - [x] AC11: screenshot (`docs/audit/img/bo-*`), test, controlli
 - [x] Moduli relatori, sponsor e sedi in sezioni con foto/logo (audit P2-7): fatto nella story [7-12](7-12-back-office-relatori-sponsor-sedi.md)
 - [ ] Stati vuoti tradotti negli altri pannelli (P2-9) e pagina Ambiente senza segreti in chiaro (P2-10)
-- [ ] `information_schema_tables.json` scritto dai contatori dei badge: spostarlo fuori dal repository
+- [x] `information_schema_tables.json` scritto dai contatori dei badge: conteggi in cache e file fuori dal repository nella story [7-15](7-15-qualita-test-e-dipendenze.md)
 - [ ] `->databaseTransactions()`, MFA, global search, export Filament (piano dell'audit, voci 13-18)
 
 ## Dev Agent Record

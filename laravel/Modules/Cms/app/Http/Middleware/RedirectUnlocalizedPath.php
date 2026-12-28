@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Modules\Cms\Actions\RedirectUnlocalizedPathAction;
 use Symfony\Component\HttpFoundation\Response;
+use Webmozart\Assert\Assert;
 
 /**
  * Middleware globale: un URL pubblico senza prefisso di lingua (/events) va alla pagina localizzata (/it/events).
@@ -23,6 +24,12 @@ class RedirectUnlocalizedPath
         private readonly Router $router,
     ) {}
 
+    /**
+     * Il `$next` del middleware globale restituisce sempre una Response: si verifica con Webmozart\Assert, non con
+     * `assert()` (spento in produzione con zend.assertions=-1 e vietato dal preset php dei test di architettura).
+     *
+     * @see Modules/Cms/docs/architecture.md
+     */
     public function handle(Request $request, \Closure $next): Response
     {
         if ($this->fallsBackToFolio($request)) {
@@ -33,7 +40,7 @@ class RedirectUnlocalizedPath
         }
 
         $response = $next($request);
-        \assert($response instanceof Response);
+        Assert::isInstanceOf($response, Response::class);
 
         return $response;
     }

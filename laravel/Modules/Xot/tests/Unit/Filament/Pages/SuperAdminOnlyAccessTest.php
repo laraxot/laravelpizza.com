@@ -26,8 +26,11 @@ dataset('super admin only classes', [
     'env widget' => [EnvWidget::class, fn (): bool => EnvWidget::canAccess()],
 ]);
 
-test('operational class uses the super-admin trait', function (string $class): void {
-    expect(class_uses_recursive($class))->toContain(SuperAdminOnlyTrait::class);
+// Pest legge il tipo di ogni parametro per decidere se invocare una Closure del dataset: con il solo `$class` il
+// secondo valore (la Closure) non aveva un parametro a cui legarsi e Pest si fermava con "Undefined array key 1".
+test('operational class uses the super-admin trait', function (string $class, Closure $canAccess): void {
+    expect(class_uses_recursive($class))->toContain(SuperAdminOnlyTrait::class)
+        ->and($canAccess)->toBeInstanceOf(Closure::class);
 })->with('super admin only classes');
 
 test('only super-admin can access an operational class', function (string $class, Closure $canAccess, bool $isSuperAdmin): void {

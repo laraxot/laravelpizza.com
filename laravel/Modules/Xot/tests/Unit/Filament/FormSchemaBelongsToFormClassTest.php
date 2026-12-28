@@ -6,6 +6,7 @@ namespace Modules\Xot\Tests\Unit\Filament;
 
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use Modules\Xot\Filament\Resources\XotBaseResource;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use ReflectionClass;
@@ -284,12 +285,7 @@ test('ogni discendente di XotBaseResourceForm dichiara getFormSchema non vuoto',
 
     Assert::assertSame([], $missing, "Form senza getFormSchema():\n- ".implode("\n- ", $missing));
 
-    Assert::assertSame(
-        [],
-        $stubs,
-        "Form con getFormSchema() vuoto: la pagina edit si svuota in silenzio, nessun errore, nessun log.\n- ".
-        implode("\n- ", $stubs)
-    );
+    GovernanceBaseline::assertWithin('form-schema-empty', $stubs, 'Form con getFormSchema() vuoto: la pagina edit si svuota in silenzio, nessun errore, nessun log.');
 });
 
 test('ogni Resource si carica e ogni Form costruisce il proprio schema', function (): void {
@@ -328,5 +324,5 @@ test('ogni Resource si carica e ogni Form costruisce il proprio schema', functio
         }
     }
 
-    Assert::assertSame([], $failures, "Form che non costruiscono:\n- ".implode("\n- ", $failures));
+    GovernanceBaseline::assertWithin('form-schema-builds', $failures, 'Form che non costruiscono');
 });

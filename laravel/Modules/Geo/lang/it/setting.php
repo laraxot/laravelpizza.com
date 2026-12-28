@@ -49,7 +49,7 @@ return [
             'description' => '',
         ],
         'enabled' => [
-            'label' => 'enabled',
+            'label' => 'Funzioni geografiche attive',
         ],
     ],
     'providers' => [

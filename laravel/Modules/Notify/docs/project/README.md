@@ -176,7 +176,7 @@ echo "127.0.0.1 laraxot.local" | sudo tee -a /etc/hosts
 1. Create markdown file in this directory
 2. Add to this index under appropriate category
 3. Update main index: [`../index.md`](../index.md)
-4. Update modules index: [`../../Modules/docs/documentation-index.md`](../../../../Modules/docs/documentation-index.md)
+4. Update modules index: [`docs/architecture/modules/documentation-index.md`](../../../../../docs/architecture/modules/documentation-index.md)
 5. Update themes index: [`../../../docs/documentation-index.md`](../../../../../docs/README.md)
 
 ### Review Schedule

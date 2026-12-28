@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 
 use function Safe\preg_match;
@@ -82,7 +83,7 @@ test('nessuna story nuova riusa un numero gia preso', function (): void {
     $collisions = storyNumberCollisions();
 
     expect(count($collisions))->toBeLessThanOrEqual(
-        STORY_NUMBER_COLLISION_BASELINE,
+        GovernanceBaseline::number('story-number-collisions', STORY_NUMBER_COLLISION_BASELINE),
         "Due story con lo stesso numero: il numero è l'indirizzo con cui le altre story ".
         "la citano.\nPrendi il primo numero libero del modulo.\nCollisioni:\n".
         implode("\n", array_map(
@@ -95,8 +96,8 @@ test('nessuna story nuova riusa un numero gia preso', function (): void {
 
 test('il tetto resta allineato, cosi la guardia continua a misurare', function (): void {
     expect(count(storyNumberCollisions()))->toBeGreaterThan(
-        STORY_NUMBER_COLLISION_BASELINE - 10,
-        'Sono state rinumerate più di 10 story: abbassa STORY_NUMBER_COLLISION_BASELINE '
+        GovernanceBaseline::number('story-number-collisions', STORY_NUMBER_COLLISION_BASELINE) - 10,
+        'Sono state rinumerate più di 10 story: abbassa STORY_NUMBER_COLLISION_BASELINE (o la soglia story-number-collisions in docs/quality/governance-baseline.json) '
         .'al numero attuale ('.count(storyNumberCollisions()).').'
     );
 });

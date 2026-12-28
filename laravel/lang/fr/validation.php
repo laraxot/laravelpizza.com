@@ -149,7 +149,8 @@ return [
     'string' => 'Le champ :attribute doit être une chaîne de caractères.',
     'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
     'unique' => 'La valeur du champ :attribute est déjà utilisée.',
-    'uploaded' => 'Le fichier du champ :attribute n\'a pu être téléversé.',
+    // Livewire passa il nome interno del campo (data.images.f…): il messaggio non lo nomina (#621)
+    'uploaded' => 'Le téléversement n\'a pas abouti : le fichier est peut-être trop volumineux. Réessayez avec un fichier plus petit.',
     'uppercase' => 'Le champ :attribute doit être en majuscules.',
     'url' => 'Le format de l\'URL de :attribute n\'est pas valide.',
     'ulid' => 'Le champ :attribute doit être un ULID valide.',

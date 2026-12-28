@@ -25,3 +25,5 @@ Default generali: `Modules/Xot/docs/back-office-internal-pages.md`.
   "Riprova tutti" ed "Elimina tutti" con messaggi tradotti.
 - Esportazioni e importazioni: file, classe, righe elaborate / totali, riuscite, completato il.
 - Righe d'importazione scartate: importazione, errore di validazione, dati.
+
+Batch (`JobBatchResource`): una sola tabella, `JobBatchesTable`, con colonne con chiave e id/data nascondibili. Il doppione con refuso `JobBatchsTable` (mai risolto da `getTableClass()`) e' stato tolto in #621.

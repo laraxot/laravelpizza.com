@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Models;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use ReflectionClass;
 
@@ -156,7 +157,7 @@ test('nessun metodo nuovo oscura un trait composto', function (): void {
     }
 
     expect($total)->toBeLessThanOrEqual(
-        TRAIT_SHADOWING_BASELINE,
+        GovernanceBaseline::number('trait-shadowing', TRAIT_SHADOWING_BASELINE),
         'In PHP il metodo della classe vince su quello del trait, e vince in silenzio: '.
         "chi legge `use X` crede di avere il comportamento del trait e sta usando la copia.\n".
         "Togli il metodo, oppure aggiungilo a shadowingAllowlist() se e' un punto di ".
@@ -168,8 +169,8 @@ test('il tetto resta allineato al debito, cosi la guardia continua a misurare', 
     $total = array_sum(array_map('count', methodsShadowingTraits()));
 
     expect($total)->toBeGreaterThan(
-        TRAIT_SHADOWING_BASELINE - 200,
-        'Sono stati rimossi piu\' di 200 override: abbassa TRAIT_SHADOWING_BASELINE '
+        GovernanceBaseline::number('trait-shadowing', TRAIT_SHADOWING_BASELINE) - 200,
+        'Sono stati rimossi piu\' di 200 override: abbassa TRAIT_SHADOWING_BASELINE (o la soglia trait-shadowing in docs/quality/governance-baseline.json) '
         .'al numero attuale ('.$total.').'
     );
 });

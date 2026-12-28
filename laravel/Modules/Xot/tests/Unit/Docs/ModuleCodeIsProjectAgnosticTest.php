@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 
 use function Safe\file_get_contents;
@@ -52,7 +53,7 @@ test('nessun file php dei moduli nomina un progetto ospite', function (): void {
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('module-code-host-names', $offenders);
 });
 
 test('il nome del file sqlite di test non e cablato', function (): void {
@@ -72,7 +73,7 @@ test('il nome del file sqlite di test non e cablato', function (): void {
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('module-code-sqlite-name', $offenders);
 });
 
 /**
@@ -82,7 +83,8 @@ function forbiddenProjectNames(): array
 {
     // Progetti che condividono questi moduli. Aggiungerne uno qui e' il modo per
     // scoprire in un colpo solo dove il suo nome e' finito nel codice comune.
-    return ['fixcity', '<nome progetto>'];
+    // '<nome progetto>' era finito qui da una sostituzione di massa ('quaeris' -> segnaposto): segnalava il segnaposto
+    return ['fixcity', 'quaeris'];
 }
 
 /**

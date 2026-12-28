@@ -123,6 +123,10 @@ Punto di design aperto (letto sul codice, non verificato a schermo): anche `HasX
 tutti i moduli (candidata: la barra della tabella, dove stanno anche associate/attach/layout): non si toglie uno dei due senza decidere l'altro. Guardia esistente:
 `tests/Unit/Filament/HeaderCreateActionFollowsCreatePageTest.php`.
 
+La Resource da interrogare per la pagina `create` la dice `HasXotTable::getCreatePageResource()` (privato): ListRecords o classe Table con
+`getResource()` statico, mai i RelationManager. Si chiamava `resolveCreatePageResource()`: in #621 rinominato perche' `HasXotTable` non dichiara
+metodi `resolve*` (regola dei nomi dei metodi di tabella, guardia `tests/Unit/Filament/HasXotTableNoResolveHooksTest.php`).
+
 ### `RecordAnchor`: tornare all'elenco sulla riga giusta
 
 Aperto un record dall'elenco, modificato e salvato, l'utente deve ritrovare l'elenco sulla riga appena toccata, non in cima. `Modules\Xot\Filament\Links\RecordAnchor` e' l'unico

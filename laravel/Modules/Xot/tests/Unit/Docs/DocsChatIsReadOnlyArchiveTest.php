@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 
 use function Safe\glob;
@@ -93,7 +94,7 @@ test('nessun file nuovo nelle cartelle docs/chat', function (): void {
     $grown = [];
 
     foreach (docsChatMarkdownCounts() as $dir => $count) {
-        $ceiling = DOCS_CHAT_MARKDOWN_CEILING[$dir] ?? 0;
+        $ceiling = GovernanceBaseline::number('docs-chat:'.$dir, DOCS_CHAT_MARKDOWN_CEILING[$dir] ?? 0);
 
         if ($count > $ceiling) {
             $grown[] = "{$dir}: {$count} file, tetto {$ceiling}";
@@ -110,10 +111,12 @@ test('nessun file nuovo nelle cartelle docs/chat', function (): void {
 test('il tetto resta allineato, cosi la guardia continua a misurare', function (): void {
     $counts = docsChatMarkdownCounts();
 
-    foreach (DOCS_CHAT_MARKDOWN_CEILING as $dir => $ceiling) {
+    foreach (DOCS_CHAT_MARKDOWN_CEILING as $dir => $default) {
+        // Il tetto misurato dipende dal progetto ospite (qui docs/chat puo' non esistere): dichiarabile nella baseline
+        $ceiling = GovernanceBaseline::number('docs-chat:'.$dir, $default);
         expect($counts[$dir] ?? 0)->toBeGreaterThan(
             $ceiling - 10,
-            "In {$dir} mancano piu' di 10 file: abbassa DOCS_CHAT_MARKDOWN_CEILING['{$dir}'] "
+            "In {$dir} mancano piu' di 10 file: abbassa DOCS_CHAT_MARKDOWN_CEILING['{$dir}'] o la soglia docs-chat:{$dir} della baseline "
             .'al numero attuale ('.($counts[$dir] ?? 0).').'
         );
     }

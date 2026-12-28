@@ -19,6 +19,13 @@ Ambito: suite `Project` (`laravel/Modules/Meetup/tests`, quella che blocca la CI
 | Stessa suite con MySQL 8 migrato da vuoto | 482 passati (1 614 asserzioni), anche in ordine casuale |
 | CI del 23/12 su `dev` | Tests, PHPStan, build del tema verdi; **Pint rosso** da un mese (file dei moduli condivisi) |
 
+## Suite Xot (#621, 27/12/2026)
+
+Da 110 fallimenti a 0, nessun test che scrive file versionati (metatag.php, password.php, laravel/Xot). Cause e
+decisioni: [`docs/quality/test-xot-cause.md`](../quality/test-xot-cause.md). Il debito delle copie dei moduli e'
+dichiarato in [`docs/quality/governance-baseline.json`](../quality/governance-baseline.json) e puo' solo scendere.
+Ancora rosse (preesistenti, fuori da #621): suite Tenant (176) e User (78).
+
 ## Problemi e stato
 
 | # | Impatto | Problema | Stato |

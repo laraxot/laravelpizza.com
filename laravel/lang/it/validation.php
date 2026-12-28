@@ -149,7 +149,8 @@ return [
     'string' => ':Attribute deve essere una stringa.',
     'timezone' => ':Attribute deve essere una zona valida.',
     'unique' => ':Attribute è stato già utilizzato.',
-    'uploaded' => ':Attribute non è stato caricato.',
+    // Livewire passa il nome interno del campo (data.images.f…): il messaggio non lo nomina (#621)
+    'uploaded' => 'Caricamento non riuscito: il file potrebbe essere troppo grande. Riprova con un file più piccolo.',
     'uppercase' => ':Attribute deve contenere solo caratteri maiuscoli.',
     'url' => 'Il formato del campo :attribute non è valido.',
     'ulid' => ':Attribute deve essere un ULID valido.',

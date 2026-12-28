@@ -56,9 +56,9 @@ afterEach(function (): void {
     Mockery::close();
 });
 
+// table() non controlla piu' l'esistenza della tabella (blocco commentato in HasXotTable): il vecchio mock `overload:` di
+// TableExistsByModelClassActions non serviva e falliva appena la classe vera era gia' caricata ("class already exists").
 it('tests table method with all methods implemented', function (): void {
-    Mockery::mock('overload:Modules\\Xot\\Actions\\Model\\TableExistsByModelClassActions')
-        ->allows(['execute' => true]);
 
     /** @var HasTableWithXotTestClass&MockInterface $mock */
     $mock = Mockery::mock(HasTableWithXotTestClass::class)
@@ -89,8 +89,6 @@ it('tests table method with all methods implemented', function (): void {
 });
 
 it('tests table method with no optional methods implemented', function (): void {
-    Mockery::mock('overload:Modules\\Xot\\Actions\\Model\\TableExistsByModelClassActions')
-        ->allows(['execute' => true]);
 
     /** @var HasTableWithoutOptionalMethodsTestClass&MockInterface $mock */
     $mock = Mockery::mock(HasTableWithoutOptionalMethodsTestClass::class)

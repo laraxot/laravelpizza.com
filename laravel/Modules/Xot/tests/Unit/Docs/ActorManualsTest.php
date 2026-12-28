@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
-use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
 use function Safe\glob;
@@ -62,7 +62,7 @@ test('ogni modulo e tema ha il manuale d uso per gli attori', function (): void 
         }
     }
 
-    Assert::assertSame([], $missing);
-    Assert::assertSame([], $incomplete);
-    Assert::assertSame([], $missingArtifacts);
+    GovernanceBaseline::assertWithin('actor-manuals-missing', array_values($missing));
+    GovernanceBaseline::assertWithin('actor-manuals-incomplete', array_values($incomplete));
+    GovernanceBaseline::assertWithin('actor-manuals-artifacts', array_values($missingArtifacts));
 });

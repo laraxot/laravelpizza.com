@@ -36,3 +36,6 @@ docs/visual-comparison/
 # Backup files - never commit
 *.backup
 *.backup*
+
+# lock dei pacchetti: il modulo e' una libreria, il lock lo tiene il progetto
+*.lock

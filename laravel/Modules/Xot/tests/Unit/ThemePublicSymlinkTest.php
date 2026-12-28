@@ -9,6 +9,7 @@ use Symfony\Component\Process\Process;
 
 use function Safe\file_get_contents;
 use function Safe\glob;
+use function Safe\json_decode;
 use function Safe\readlink;
 
 uses(TestCase::class);
@@ -17,8 +18,10 @@ uses(TestCase::class);
  * Asset di temi e moduli nella document root, solo tramite symlink RELATIVI (mai copie):
  *   public_html/themes/<Tema>   -> ../../laravel/Themes/<Tema>/public    (php artisan xot:theme-link)
  *   public_html/assets/<modulo> -> ../../laravel/Modules/<Modulo>/public (php artisan xot:module-link)
- * I link si creano in ogni installazione e non si committano: li elencano public_html/themes/.gitignore e
- * public_html/assets/.gitignore, con due righe per nome (`<nome>/` cartella reale, `<nome>` symlink).
+ * Due politiche ammesse, una per progetto: link creati in ogni installazione e ignorati (riga `<nome>` o `/<nome>` nel
+ * .gitignore), oppure link versionati (nessuna riga per il link). In entrambe la riga `<nome>/` ignora la CARTELLA reale:
+ * una copia al posto del link non finisce mai nel repository. Prima il test imponeva la prima politica anche ai progetti
+ * che versionano i link per scelta (CLAUDE.md di laravelpizza, guardie in Modules/Meetup/tests), e falliva.
  * Un link non ancora creato (checkout nuovo, CI) fa saltare il test, non fallire.
  * SSoT: laravel/Modules/Xot/docs/wiki/rules/theme-public-symlink.md
  */
@@ -73,7 +76,7 @@ it('ogni modulo con public/ ha il symlink relativo in public_html/assets', funct
         ->and(readlink($path))->toBe('../../laravel/Modules/'.$module.'/public');
 })->with(publicAssetLinks('assets', 'Modules/*/public', true));
 
-it('i .gitignore del docroot escludono cartella reale e symlink di ogni link', function (string $docrootDir, string $sourceGlob, bool $lowercase): void {
+it('i .gitignore del docroot escludono la cartella reale di ogni link', function (string $docrootDir, string $sourceGlob, bool $lowercase): void {
     $gitignore = themePublicSymlinkRepoRoot().'/public_html/'.$docrootDir.'/.gitignore';
     if (! is_file($gitignore)) {
         $this->markTestSkipped('public_html/'.$docrootDir.'/.gitignore assente (layout diverso dal repo base)');
@@ -84,8 +87,7 @@ it('i .gitignore del docroot escludono cartella reale e symlink di ogni link', f
         if ($link === null) {
             continue;
         }
-        expect($lines)->toContain($link.'/')
-            ->and($lines)->toContain($link);
+        expect($lines)->toContain($link.'/');
     }
 })->with([
     'temi' => ['themes', 'Themes/*/public', false],
@@ -99,7 +101,7 @@ it('public_html non contiene file di sviluppo o diagnostica', function (string $
     'phpinfo esposto' => ['info.php'],
 ]);
 
-it('nessun tema conserva lo script npm copy', function (?string $link, ?string $theme): void {
+it('nessun tema conserva uno script npm copy che copia', function (?string $link, ?string $theme): void {
     if ($theme === null) {
         $this->markTestSkipped('Nessun tema con public/ sotto laravel/Themes.');
     }
@@ -108,10 +110,16 @@ it('nessun tema conserva lo script npm copy', function (?string $link, ?string $
         $this->markTestSkipped('Il tema '.$theme.' non ha package.json.');
     }
 
-    expect(file_get_contents($packageJson))->not->toContain('"copy"');
+    /** @var array{scripts?: array<string, string>} $package */
+    $package = json_decode(file_get_contents($packageJson), true, flags: JSON_THROW_ON_ERROR);
+    $copy = $package['scripts']['copy'] ?? null;
+
+    // Ammesso solo come promemoria che non fa nulla (`echo ...`): chi digita `npm run copy` per abitudine legge che
+    // non serve, invece di un errore. Qualsiasi altra cosa copierebbe la build al posto del symlink.
+    expect($copy === null || str_starts_with(trim($copy), 'echo '))->toBeTrue('lo script copy del tema '.$theme.' copia: '.$copy);
 })->with(publicAssetLinks('themes', 'Themes/*/public', false));
 
-it('il repo base non versiona copie ne link in public_html/assets e public_html/themes', function (): void {
+it('il repo base non versiona copie in public_html/assets e public_html/themes', function (): void {
     $repoRoot = themePublicSymlinkRepoRoot();
     if (! is_dir($repoRoot.'/.git') && ! is_file($repoRoot.'/.git')) {
         $this->markTestSkipped('Repository git non disponibile in questo ambiente.');
@@ -125,9 +133,12 @@ it('il repo base non versiona copie ne link in public_html/assets e public_html/
 
     $tracked = array_values(array_filter(explode("\n", trim($process->getOutput()))));
 
-    // Issue #264: gli asset si versionano nel repo del modulo/tema; nel base solo i .gitignore che elencano i link.
-    expect($tracked)->toBe([
-        'public_html/assets/.gitignore',
-        'public_html/themes/.gitignore',
-    ]);
+    // Issue #264: mai copie versionate. Nel repo base solo i .gitignore e, se il progetto li versiona, i symlink.
+    foreach ($tracked as $path) {
+        if (basename($path) === '.gitignore') {
+            continue;
+        }
+        expect(is_link($repoRoot.'/'.$path))->toBeTrue($path.' e\' versionato ma non e\' un symlink (copia o file nel docroot)')
+            ->and(substr_count($path, '/'))->toBe(2, $path.': nel docroot si versiona solo il link di primo livello');
+    }
 });

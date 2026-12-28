@@ -16,6 +16,8 @@ test('MetatagData puo essere istanziata', function () {
 });
 
 test('getFilamentColors restituisce i colori Filament corretti', function (): void {
+    // Senza il colore del marchio del progetto (questo tenant ha `filament_primary => 'red'`): la palette e' quella PA.
+    config(['metatag.filament_primary' => null]);
     $metatagData = new MetatagData;
     $colors = $metatagData->getFilamentColors();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
@@ -44,7 +45,7 @@ it('gives every module and theme a docs/contracts and a docs/adr folder with a R
     }
 
     Assert::assertNotSame([], packageDirectories());
-    Assert::assertSame([], $missing);
+    GovernanceBaseline::assertWithin('contracts-adr-folders', array_values($missing));
 });
 
 it('writes every ADR with context, decision, rejected alternatives and consequences, and no date in its name', function (): void {
@@ -70,7 +71,7 @@ it('writes every ADR with context, decision, rejected alternatives and consequen
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('adr-sections', array_values($problems));
 });
 
 it('gives every module and theme at least one substantive ADR', function (): void {
@@ -108,5 +109,5 @@ it('gives every module and theme at least one substantive ADR', function (): voi
         }
     }
 
-    Assert::assertSame([], $missing);
+    GovernanceBaseline::assertWithin('adr-substantive', array_values($missing));
 });

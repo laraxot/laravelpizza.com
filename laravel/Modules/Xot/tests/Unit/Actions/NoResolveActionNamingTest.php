@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Actions;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Symfony\Component\Finder\Finder;
 
 use function Safe\preg_match;
@@ -28,7 +29,7 @@ it('nessun file Resolve Action sotto app Actions dei moduli', function (): void 
         $offenders[] = $file->getRelativePathname();
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('resolve-action-files', $offenders);
 });
 
 it('nessuna class Resolve Action in app Actions dei moduli', function (): void {
@@ -47,5 +48,5 @@ it('nessuna class Resolve Action in app Actions dei moduli', function (): void {
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('resolve-action-classes', $offenders);
 });

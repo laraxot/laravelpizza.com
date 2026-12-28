@@ -149,7 +149,8 @@ return [
     'string' => ':Attribute muss ein String sein.',
     'timezone' => ':Attribute muss eine gültige Zeitzone sein.',
     'unique' => ':Attribute ist bereits vergeben.',
-    'uploaded' => ':Attribute konnte nicht hochgeladen werden.',
+    // Livewire passa il nome interno del campo (data.images.f…): il messaggio non lo nomina (#621)
+    'uploaded' => 'Hochladen nicht gelungen: Die Datei ist vielleicht zu groß. Bitte eine kleinere Datei wählen.',
     'uppercase' => ':Attribute muss in Großbuchstaben sein.',
     'url' => ':Attribute muss eine URL sein.',
     'ulid' => 'Die :attribute muss eine gültige ULID sein.',

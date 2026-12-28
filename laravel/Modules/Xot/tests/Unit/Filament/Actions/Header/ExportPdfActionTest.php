@@ -19,8 +19,9 @@ describe('ExportPdfAction — PDF header UX', function (): void {
         $action = ExportPdfAction::make('export_pdf');
 
         Assert::assertSame('xot-files.pdf', $action->getIcon());
-        Assert::assertTrue($action->isIconButton());
-        Assert::assertSame('', $action->getLabel());
+        // Bottone con etichetta solo per i lettori di schermo (non piu' iconButton: non sembrava un comando)
+        Assert::assertFalse($action->isIconButton());
+        Assert::assertTrue($action->isLabelHidden());
         Assert::assertFileExists(module_path('Xot', 'resources/svg/files/pdf.svg'));
     });
 });

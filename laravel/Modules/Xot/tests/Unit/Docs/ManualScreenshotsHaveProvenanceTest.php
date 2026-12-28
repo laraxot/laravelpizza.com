@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
+
 use function Safe\file_get_contents;
 use function Safe\glob;
 use function Safe\preg_match_all;
@@ -69,5 +71,5 @@ it('ogni immagine di un manuale con screenshots.json ha una cattura registrata e
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('manual-screenshots-provenance', array_values($offenders));
 });

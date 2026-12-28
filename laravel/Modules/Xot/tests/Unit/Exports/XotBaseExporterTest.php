@@ -158,14 +158,21 @@ describe('XotBaseExporter — celle xlsx tipizzate come PhpSpreadsheet (export_x
 });
 
 describe('XotBaseExporter — review 5.165: overflow, testo lungo, UTF-8, CRLF', function (): void {
-    test('intero oltre int64 e\' float come 0 + $value in PhpSpreadsheet, non saturato a PHP_INT_MAX', function (): void {
+    // PhpSpreadsheet (DefaultValueBinder::FIFTEEN_NINES) tiene stringa ogni intero oltre 15 cifre: Excel ne ha 15
+    // significative. XlsxCellFactory delega al binder per restare identico al canale PhpSpreadsheet, quindi segue.
+    test('intero oltre 15 nove resta stringa come in PhpSpreadsheet, ne\' saturato a PHP_INT_MAX ne\' arrotondato da float', function (): void {
         $over = XotBaseExporterStub::xlsxCell('9223372036854775808');
         $negOver = XotBaseExporterStub::xlsxCell('-99999999999999999999');
 
-        Assert::assertInstanceOf(NumericCell::class, $over);
-        Assert::assertSame(0 + '9223372036854775808', $over->getValue());
-        Assert::assertInstanceOf(NumericCell::class, $negOver);
-        Assert::assertSame(-1.0E+20, $negOver->getValue());
+        Assert::assertInstanceOf(StringCell::class, $over);
+        Assert::assertSame('9223372036854775808', $over->getValue());
+        Assert::assertInstanceOf(StringCell::class, $negOver);
+        Assert::assertSame('-99999999999999999999', $negOver->getValue());
+    });
+
+    test('il confine e\' 999999999999999: sotto numero, sopra stringa (DefaultValueBinder::FIFTEEN_NINES)', function (): void {
+        Assert::assertInstanceOf(NumericCell::class, XotBaseExporterStub::xlsxCell('999999999999999'));
+        Assert::assertInstanceOf(StringCell::class, XotBaseExporterStub::xlsxCell('1000000000000000'));
     });
 
     test('testo oltre 32767 caratteri troncato come DataType::checkString (OpenSpout lancerebbe)', function (): void {

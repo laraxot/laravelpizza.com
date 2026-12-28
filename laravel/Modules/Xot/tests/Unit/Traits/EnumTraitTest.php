@@ -25,9 +25,10 @@ it('gets color via translation', function (): void {
     Assert::assertSame('string', gettype($color));
 });
 
-it('gets icon via translation', function (): void {
+it('gets no icon when the case has no translated icon', function (): void {
+    // Senza traduzione getIcon() da' null (#620): prima il segnaposto `fix:<chiave>` mandava in 500 i badge Filament
     $icon = TestEnum::ALPHA->getIcon();
-    Assert::assertSame('string', gettype($icon));
+    Assert::assertTrue($icon === null || ($icon !== '' && ! str_starts_with($icon, 'fix:')));
 });
 
 it('gets description via translation', function (): void {
@@ -64,9 +65,13 @@ it('adds columns to blueprint in update context with hasColumn check', function 
 
     /** @var Blueprint&MockInterface $table */
     $table = Mockery::mock(Blueprint::class);
-    $table->shouldReceive('string')->with('beta')->andReturn($columnBeta);
+    $table->shouldReceive('string')->with('beta')->once()->andReturn($columnBeta);
+    $table->shouldNotReceive('string')->with('alpha');
 
     TestEnum::columns($table, $migration);
+
+    // Le aspettative Mockery (beta aggiunta, alpha gia' presente saltata) sono le asserzioni del test
+    $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
 });
 
 it('updates columns calls columns', function (): void {
@@ -76,21 +81,26 @@ it('updates columns calls columns', function (): void {
 
     /** @var Blueprint&MockInterface $table */
     $table = Mockery::mock(Blueprint::class);
-    $table->shouldReceive('string')->andReturn($column);
+    // Nessuna colonna presente: updateColumns le aggiunge tutte e due
+    $table->shouldReceive('string')->twice()->andReturn($column);
 
     /** @var XotBaseMigration&MockInterface $migration */
     $migration = Mockery::mock(XotBaseMigration::class);
     $migration->shouldReceive('hasColumn')->andReturn(false);
 
     TestEnum::updateColumns($table, $migration);
+
+    $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
 });
 
 it('drops columns', function (): void {
     /** @var Blueprint&MockInterface $table */
     $table = Mockery::mock(Blueprint::class);
-    $table->shouldReceive('dropColumn')->with(['alpha', 'beta']);
+    $table->shouldReceive('dropColumn')->with(['alpha', 'beta'])->once();
 
     TestEnum::dropColumns($table);
+
+    $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
 });
 
 it('gets column names', function (): void {

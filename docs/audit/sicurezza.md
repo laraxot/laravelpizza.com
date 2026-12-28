@@ -11,6 +11,14 @@ updated: 2026-12-26
 
 Metodo: lettura del codice e di `vendor`, `route:list` e `tinker` su una copia con `APP_ENV=production`, `composer audit`, `npm audit`. Nessun test contro sistemi in esecuzione. Stack: Laravel 13.49, Filament 5.12.0, Livewire 4.4, Passport 13.14, PHP 8.4. Superficie in produzione: 462 rotte; i 16 pannelli Filament richiedono un ruolo.
 
+## Dipendenze (#621, 27/12/2026)
+
+- `fruitcake/laravel-debugbar` 4.4.6 (advisory sulle richieste salvate dietro un reverse proxy): risolto.
+- `tecnickcom/tcpdf` < 7 (SSRF via redirect, GHSA-w76r-cf73-c2vx): TCPDF 7 non installabile, lo blocca
+  `spipu/html2pdf` (unico motore PDF di Xot, `^6.11` in ogni versione; con alias si rompe su `TCPDF_COLORS`).
+  Mitigato con `K_CURLOPTS` (nessun redirect, solo HTTP/HTTPS) in `XotServiceProvider`. Dettagli e strade per
+  chiuderlo: `laravel/Modules/Xot/docs/tcpdf-security.md`. `composer audit` segnala solo questo.
+
 ## Problemi e stato
 
 | # | Gravità | Problema | Stato |

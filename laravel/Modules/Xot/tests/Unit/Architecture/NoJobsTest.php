@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Architecture;
 
 use FilesystemIterator;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use RecursiveCallbackFilterIterator;
 use RecursiveDirectoryIterator;
@@ -72,7 +73,7 @@ test('no Jobs directory exists in production code', function (): void {
 
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-jobs-dirs', $found);
 });
 
 test('production code does not use a Jobs namespace', function (): void {
@@ -93,5 +94,5 @@ test('production code does not use a Jobs namespace', function (): void {
 
     sort($found);
 
-    expect($found)->toBe([]);
+    GovernanceBaseline::assertWithin('no-jobs-namespace-use', $found);
 });

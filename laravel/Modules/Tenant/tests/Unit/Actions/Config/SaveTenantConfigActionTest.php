@@ -17,7 +17,7 @@ uses(TestCase::class);
 it('saves tenant config by merging with existing data', function (): void {
     /** @var TestCase $this */
     $this->mockService(GetTenantFilePathAction::class, static function (MockInterface $mock): void {
-        $mock->allows(['execute' => '/path/to/tenant/database.php']);
+        $mock->allows(['executeForWrite' => '/path/to/tenant/database.php']);
     });
 
     File::shouldReceive('exists')
@@ -54,7 +54,7 @@ it('saves tenant config by merging with existing data', function (): void {
 it('saves tenant config when file does not exist', function (): void {
     /** @var TestCase $this */
     $this->mockService(GetTenantFilePathAction::class, static function (MockInterface $mock): void {
-        $mock->allows(['execute' => '/path/to/tenant/app.php']);
+        $mock->allows(['executeForWrite' => '/path/to/tenant/app.php']);
     });
 
     File::shouldReceive('exists')
@@ -78,7 +78,7 @@ it('saves tenant config when file does not exist', function (): void {
 it('replaces lists instead of merging them by index', function (): void {
     /** @var TestCase $this */
     $this->mockService(GetTenantFilePathAction::class, static function (MockInterface $mock): void {
-        $mock->allows(['execute' => '/path/to/tenant/progressioni.php']);
+        $mock->allows(['executeForWrite' => '/path/to/tenant/progressioni.php']);
     });
 
     File::shouldReceive('exists')

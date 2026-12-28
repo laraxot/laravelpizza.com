@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 return [
     // classi in un namespace Services (regola No Services, DCP-270); NoServicesTest le vede come cartelle
-    'services' => [
-        'Modules\Seo\Services\MetatagService',
-    ],
+    // Vuota da #621: MetatagService non esiste piu' (Seo/app/Services e' vuota)
+    'services' => [],
 ];

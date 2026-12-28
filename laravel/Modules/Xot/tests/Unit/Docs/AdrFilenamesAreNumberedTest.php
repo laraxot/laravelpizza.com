@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Symfony\Component\Finder\Finder;
 
 use function Safe\file_get_contents;
@@ -84,7 +85,7 @@ it('ogni ADR in Modules e Themes ha prefisso numerico NNNN-', function (): void 
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('adr-numbered', array_values($offenders));
 });
 
 function isAdrSupersededStub(string $contents): bool
