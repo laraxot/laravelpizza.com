@@ -8,20 +8,17 @@ use Modules\Meetup\Actions\Event\DeleteEventAction;
 use Modules\Meetup\Models\Event;
 use Modules\Meetup\Models\EventUser;
 use Modules\Meetup\Tests\TestCase;
+use Modules\User\Models\User;
 
 uses(TestCase::class);
 
+/** Utente autenticato vero (non salvato): il registro attivita' risolve l'autore dal gestore di autenticazione. */
 function fakeDeleteAuth(string|int|null $id): void
 {
-    app()->instance('auth', new class($id)
-    {
-        public function __construct(private readonly string|int|null $id) {}
-
-        public function id(): string|int|null
-        {
-            return $this->id;
-        }
-    });
+    auth()->forgetGuards();
+    if ($id !== null) {
+        auth()->setUser(User::factory()->make()->forceFill(['id' => (string) $id]));
+    }
 }
 
 test('it deletes event and returns true', function () {

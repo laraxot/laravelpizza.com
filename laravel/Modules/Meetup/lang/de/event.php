@@ -198,4 +198,8 @@ return [
         'heading' => 'Keine Events',
         'description' => 'Erstelle das nächste Meetup.',
     ],
+    // Registro attività (DeleteEventAction)
+    'activity' => [
+        'deleted' => 'Veranstaltung gelöscht',
+    ],
 ];

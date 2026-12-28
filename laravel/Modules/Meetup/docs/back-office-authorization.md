@@ -63,3 +63,8 @@ Nessuna migrazione: `events.organizer_id` esiste già (`2026_03_04_000001_add_or
 `tests/Feature/Admin/BackOfficeAuthorizationTest.php` (lista, badge, URL di modifica 404, policy, azioni multiple,
 iscritti, dashboard, super-admin, scelta dell'organizzatore) e `tests/Feature/Admin/CatalogBackOfficeTest.php`
 (eliminazione nel catalogo condiviso).
+
+## Eliminazione di un evento
+
+`DeleteEventAction` cancella anche iscrizioni e associazioni, quindi prima lascia nel registro attività (`event`,
+`deleted`) chi ha eliminato, titolo, organizzatore e quante iscrizioni c'erano. Test: `BackOfficeSecurityTest`.

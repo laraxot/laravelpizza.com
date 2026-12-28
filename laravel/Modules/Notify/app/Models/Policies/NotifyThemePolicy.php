@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Models\Policies;
 
-class NotifyThemePolicy extends NotifyBasePolicy {}
+use Modules\Xot\Models\Policies\Concerns\DeniesUndeclaredCrudAbilities;
+
+/**
+ * @see Modules/Xot/docs/panel-authorization.md
+ */
+class NotifyThemePolicy extends NotifyBasePolicy
+{
+    use DeniesUndeclaredCrudAbilities;
+}

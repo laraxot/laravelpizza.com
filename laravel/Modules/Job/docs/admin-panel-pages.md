@@ -60,3 +60,8 @@ Default generali: `Modules/Xot/docs/back-office-internal-pages.md`.
   e dal Job Monitor; i messaggi di "Riprova tutti" ed "Elimina tutti" sono tradotti (prima in inglese).
 
 Test: `tests/Feature/Filament/JobMonitorTest.php`; pagine aperte dal test dei pannelli tecnici del progetto.
+
+## Widget che eseguono comandi (laraxot/laravelpizza.com#627)
+
+`ScheduleCrudWidget`, `ScheduleStatusWidget`, `QueueListenWidget`, `ClockWidget` avviano comandi sul server: solo
+super-admin, con `canView()` e con `abort_unless()` in ogni metodo pubblico (`Modules/Xot/docs/panel-authorization.md`).

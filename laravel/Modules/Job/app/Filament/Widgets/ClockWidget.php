@@ -8,10 +8,13 @@ declare(strict_types=1);
 namespace Modules\Job\Filament\Widgets;
 
 use Illuminate\Support\Facades\Process;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 
 class ClockWidget extends XotBaseWidget
 {
+    use SuperAdminOnlyTrait;
+
     public string $time = '---';
 
     public bool $run = false;
@@ -26,8 +29,15 @@ class ClockWidget extends XotBaseWidget
         $this->beginProcess();
     }
 
+    /**
+     * I metodi pubblici sono chiamabili dal client Livewire: il controllo sta qui, non solo nella vista.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
     public function beginProcess(): void
     {
+        abort_unless(static::canAccess(), 403);
+
         $this->time = '';
         $process = Process::path(base_path())->start('php artisan queue:listen --timeout=0');
         while ($process->running()) {
@@ -54,5 +64,16 @@ class ClockWidget extends XotBaseWidget
     public function beginStream(): void
     {
         throw new \LogicException('ClockWidget::beginStream() non implementato');
+    }
+
+    /**
+     * Esegue comandi sul server: visibile al solo super-admin.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
+    #[\Override]
+    public static function canView(): bool
+    {
+        return static::canAccess();
     }
 }

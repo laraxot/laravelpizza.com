@@ -15,6 +15,7 @@ use Filament\Support\Colors\Color;
 use Modules\Tenant\Actions\Config\SaveTenantConfigAction;
 use Modules\Xot\Datas\MetatagData;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * @property Schema $form
@@ -22,6 +23,7 @@ use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 class MetatagPage extends XotBasePage
 {
     use NavigationLabelTrait;
+    use SuperAdminOnlyTrait;
 
     public array $data = [];
 

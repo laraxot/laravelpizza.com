@@ -11,13 +11,12 @@ declare(strict_types=1);
 
     $fullAddress = data_get($record, 'full_address');
     if (is_string($fullAddress) && $fullAddress !== '') {
-        $fullAddress = str_replace(' - ', '<br/>', $fullAddress);
-        $parts[] = $fullAddress;
+        $parts[] = str_replace(' - ', '<br/>', e($fullAddress));
     } else {
         foreach (['address', 'city', 'province', 'postal_code', 'country'] as $field) {
             $value = data_get($record, $field);
             if (is_string($value) && $value !== '') {
-                $parts[] = $value;
+                $parts[] = e($value);
             }
         }
     }

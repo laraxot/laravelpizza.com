@@ -6,9 +6,14 @@ namespace Modules\Lang\Models\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Models\Policies\Concerns\DeniesUndeclaredFilamentAbilities;
 
+/**
+ * @see Modules/Xot/docs/panel-authorization.md
+ */
 abstract class LangBasePolicy
 {
+    use DeniesUndeclaredFilamentAbilities;
     use HandlesAuthorization;
 
     public function before(UserContract $user, string $ability): ?bool

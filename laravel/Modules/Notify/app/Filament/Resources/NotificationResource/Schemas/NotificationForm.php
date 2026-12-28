@@ -22,7 +22,8 @@ class NotificationForm extends XotBaseResourceForm
             'notifiable_type' => TextInput::make('notifiable_type')->required()->label('Notifiable Type'),
             'notifiable_id' => TextInput::make('notifiable_id')
                 ->required()
-                ->numeric()
+                // UUID, non numero: con numeric() un id come "96e9…" diventava INF e la pagina rispondeva 500.
+                ->maxLength(36)
                 ->label('Notifiable ID'),
             'data' => Textarea::make('data')->label('Notification Data')->columnSpanFull(),
             'read_at' => DateTimePicker::make('read_at')->label('Read At')->nullable(),

@@ -67,7 +67,7 @@ return [
         ],
         'deactivate' => [
             'label' => 'Disattiva',
-            'tooltip' => 'Toglie l\'accesso: l\'utente viene eliminato (ripristinabile dal cestino)',
+            'tooltip' => 'Toglie l\'accesso: l\'utente non può più entrare, e si può riattivare',
             'icon' => 'deactivate',
         ],
         'edit' => [

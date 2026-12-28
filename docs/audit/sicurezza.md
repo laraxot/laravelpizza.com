@@ -60,7 +60,7 @@ Corretti allora: bozze pubbliche (S-01), JSON-LD con `JSON_HEX_TAG` (S-03), sovr
 | Rotte e superficie esposta | 90% | 95% |
 | Autenticazione e sessioni | 85% | 90% |
 | Autorizzazioni front office (Livewire, Volt, MCP) | 85% | 85% |
-| Autorizzazioni Filament | 65% | 75% |
+| Autorizzazioni Filament ([audit del back office](back-office-sicurezza.md)) | 90% | 90% |
 | XSS e upload | 80% | 85% |
 | Segreti e configurazione | 85% | 90% |
 | Dipendenze | 90% | 70% |

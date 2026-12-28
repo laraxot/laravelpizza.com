@@ -430,7 +430,13 @@ trait HasXotTable
             array_intersect_key($actions, array_flip($primary)),
         );
         $grouped = [];
-        foreach (array_diff_key($actions, $visible) as $action) {
+        foreach (array_diff_key($actions, $visible) as $key => $action) {
+            // Il genitore ha gia' raggruppato le sue: si uniscono le voci, altrimenti compare un "⋮" dentro il "⋮".
+            if ($key === 'more' && $action instanceof ActionGroup) {
+                $grouped = [...$grouped, ...array_values($action->getActions())];
+
+                continue;
+            }
             $grouped[] = $action instanceof Action ? $action->grouped() : $action;
         }
 

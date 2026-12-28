@@ -12,10 +12,15 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
+use Modules\User\Actions\Audit\LogUserAdministrationAction;
 use Modules\User\Filament\Actions\Header\AttachRoleAction;
 use Modules\User\Models\Role;
+use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
 
+/**
+ * @see Modules/User/docs/user-administration-security.md
+ */
 class RolesRelationManager extends XotBaseRelationManager
 {
     protected static string $relationship = 'roles';
@@ -61,7 +66,8 @@ class RolesRelationManager extends XotBaseRelationManager
         return array_merge(
             $parentActions,
             [
-                'attach' => AttachRoleAction::make(),
+                'attach' => AttachRoleAction::make()
+                    ->after(fn (Role $record) => $this->logRole('added', $record)),
             ]
         );
     }
@@ -98,7 +104,21 @@ class RolesRelationManager extends XotBaseRelationManager
                     }
 
                     return $me->canDetach($record);
-                }),
+                })
+                ->after(fn (Role $record) => $this->logRole('removed', $record)),
         ];
+    }
+
+    /**
+     * @param  'added'|'removed'  $change
+     *
+     * @see Modules/User/docs/user-administration-security.md
+     */
+    private function logRole(string $change, Role $role): void
+    {
+        $user = $this->getOwnerRecord();
+        if ($user instanceof UserContract) {
+            app(LogUserAdministrationAction::class)->execute($user, 'roles_changed', [$change => [$role->name]]);
+        }
     }
 }

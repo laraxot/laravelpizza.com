@@ -132,12 +132,16 @@ class PasswordData extends Data
 
     /**
      * Get the password form component.
+     *
+     * @see Modules/User/docs/user-administration-security.md
      */
     public function getPasswordFormComponent(string $field_name): FormsTextInput
     {
         return FormsTextInput::make($field_name)
             ->password()
             ->required()
+            // Prima la regola era solo nel testo d'aiuto: dal back office passava qualsiasi password.
+            ->rule($this->getPasswordRule())
             ->validationMessages($this->getValidationMessages())
             ->helperText($this->getHelperText());
     }

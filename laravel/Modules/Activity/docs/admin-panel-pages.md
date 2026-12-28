@@ -36,3 +36,10 @@ Default generali (azioni, filtri, date, etichette): `Modules/Xot/docs/back-offic
   messaggio a 200 caratteri (il testo intero resta nel dettaglio).
 
 Test: `tests/Feature/Filament/LogViewerPageTest.php`.
+
+## Cosa arriva nel registro dal back office (laraxot/laravelpizza.com#627)
+
+- `user-administration`: operazioni sugli utenti (`Modules/User/docs/user-administration-security.md`).
+- `event`, evento `deleted`: titolo, organizzatore e numero di iscrizioni dell'evento eliminato.
+
+Log di sistema: etichette collegate a ricerca e tendine, testo secondario con contrasto da WCAG AA.

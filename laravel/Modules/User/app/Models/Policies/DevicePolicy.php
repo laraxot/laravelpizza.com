@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\User\Models\Policies;
 
-class DevicePolicy extends UserBasePolicy {}
+use Modules\Xot\Models\Policies\Concerns\DeniesUndeclaredCrudAbilities;
+
+/**
+ * @see Modules/Xot/docs/panel-authorization.md
+ */
+class DevicePolicy extends UserBasePolicy
+{
+    use DeniesUndeclaredCrudAbilities;
+}

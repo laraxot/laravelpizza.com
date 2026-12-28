@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Job\Filament\Widgets;
 
 use Illuminate\Support\Facades\Artisan;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 
 /**
@@ -12,6 +13,8 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
  */
 class ScheduleStatusWidget extends XotBaseWidget
 {
+    use SuperAdminOnlyTrait;
+
     public string $out = '';
 
     /** @var view-string */
@@ -19,8 +22,15 @@ class ScheduleStatusWidget extends XotBaseWidget
 
     protected int|string|array $columnSpan = 'full';
 
+    /**
+     * I metodi pubblici sono chiamabili dal client Livewire: il controllo sta qui, non solo nella vista.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
     public function artisan(string $cmd): void
     {
+        abort_unless(static::canAccess(), 403);
+
         if (! in_array($cmd, $this->getAllowedCommands(), true)) {
             return;
         }
@@ -45,5 +55,16 @@ class ScheduleStatusWidget extends XotBaseWidget
             'schedule-monitor:sync',
             'schedule-monitor:list',
         ];
+    }
+
+    /**
+     * Esegue comandi sul server: visibile al solo super-admin.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
+    #[\Override]
+    public static function canView(): bool
+    {
+        return static::canAccess();
     }
 }

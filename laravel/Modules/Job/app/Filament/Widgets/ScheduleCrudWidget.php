@@ -10,6 +10,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
 use Modules\Job\Actions\ExecuteTaskAction;
 use Modules\Job\Models\Task;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 use Symfony\Component\Console\Command\Command;
 use Webmozart\Assert\Assert;
@@ -22,6 +23,8 @@ use Webmozart\Assert\Assert;
  */
 class ScheduleCrudWidget extends XotBaseWidget
 {
+    use SuperAdminOnlyTrait;
+
     /** @var view-string */
     protected string $view = 'job::filament.widgets.schedule-crud';
 
@@ -87,10 +90,28 @@ class ScheduleCrudWidget extends XotBaseWidget
         $this->dispatch('modal.open', 'modal.schedule.create');
     }
 
+    /**
+     * I metodi pubblici sono chiamabili dal client Livewire: il controllo sta qui, non solo nella vista.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
     public function executeTask(string $task_id): void
     {
+        abort_unless(static::canAccess(), 403);
+
         app(ExecuteTaskAction::class)->execute($task_id);
 
         session()->flash('message', 'task ['.$task_id.'] executed at '.now());
+    }
+
+    /**
+     * Esegue comandi sul server: visibile al solo super-admin.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
+    #[\Override]
+    public static function canView(): bool
+    {
+        return static::canAccess();
     }
 }

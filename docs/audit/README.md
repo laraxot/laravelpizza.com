@@ -26,19 +26,21 @@ Come usarla: prima di lavorare su un'area leggi il suo report; quando correggi u
 | UI/UX del front office (redesign) | [ui-ux-front-office.md](ui-ux-front-office.md) | ~85% | ~85% | story [7-10](../stories/7-10-ui-ux-front-office.md): voto impeccable 11/20 → 18/20; aperti foto vere degli incontri, Livewire sulle pagine statiche, registrazione corta e redirect `/my-events` e `/profile` fatti in story [7-13](../stories/7-13-registrazione-e-account.md) |
 | Back office (Filament, UI/UX) | [ui-ux-back-office.md](ui-ux-back-office.md) | 85% | 85% | story [7-11](../stories/7-11-filament-back-office.md) (#617): scritture di lingua a runtime fermate, hub `/admin`, pannelli e pagine per tenant, menu Utenti, area organizzatori (tab, modulo a due colonne, dashboard, notifiche), marchio; Nielsen Meetup 27→34/40, pannelli tecnici 14→23/40; aperti moduli relatori/sponsor/sedi, stati vuoti e pagine interne dei pannelli tecnici |
 | Pagine interne dei pannelli tecnici | [ui-ux-back-office-pagine-interne.md](ui-ux-back-office-pagine-interne.md) | 85% | 85% | story [7-14](../stories/7-14-pannelli-tecnici-pagine-interne.md) (#620): sei pagine in 500/404 corrette, registri di Activity in sola lettura, default XotBase per elenchi, moduli e schede, etichette tradotte, smoke test di 8 pannelli; Nielsen per pannello da 12-22/40 a 25-30/40; aperti pagine custom di Job, alcune colonne, factory dei moduli |
+| Back office (permessi, utenti, registro) | [back-office-sicurezza.md](back-office-sicurezza.md) | ~80% | ~85% | story [7-18](../stories/7-18-audit-back-office-sicurezza.md) (#627): 12 problemi corretti su 19 (super-admin assegnabile da `user::admin`, utenti non attivi che entravano, "Disattiva" che cancellava, policy vuote, registro); aperti verifica in due passaggi, password scaduta, registro eliminabile |
 | Documentazione | [documentazione.md](documentazione.md) | 90% (numeri) / 40% (contenuto storico) | 85% | riorganizzazione fatta: `docs/` da 7 260 a 691 `.md`, 0 cartelle oltre 100, 0 coppie di maiuscole, 0 link rotti in `docs/`, manuale ripristinato, Action di controllo; aperti digest dei moduli fuori perimetro; prompt di `bashscripts` allineati (laraxot/bashscripts_fila5#61) |
 | Candidatura open source | [../claude-for-open-source-eligibility.md](../claude-for-open-source-eligibility.md) | 90% | 85% | story [8-1](../stories/8-1-candidatura-claude-for-open-source.md): installazione da zero riparata, workflow e dipendenze messi in sicurezza ([dettagli](../quality/supply-chain-security.md)), guida riscritta; aperti prove di uso reale, protezione di `dev`, 15 contributor esterni |
 
-**Conoscenza complessiva del progetto: ~75%. Confidenza complessiva: ~85%.** Le zone meno note sono le autorizzazioni dei 16 pannelli Filament, i moduli condivisi in profondità (User, Cms, Notify), il comportamento mobile reale (non provato in un browser) e la configurazione di produzione.
+**Conoscenza complessiva del progetto: ~75%. Confidenza complessiva: ~85%.** Le zone meno note sono i moduli condivisi in profondità (User, Cms, Notify), il comportamento mobile reale (non provato in un browser) e la configurazione di produzione.
 
 ## Priorità aperte (in ordine)
 
 1. **Sicurezza #1 e #2**: `verified` per token e MCP, revoca dei token al reset password; `composer update` di Filament, symfony/http-foundation, medialibrary, power-joins, guzzle e `composer audit` in CI.
 2. **Database P-04**: anonimizzazione completa e idempotente con purge pianificato.
 3. **Sicurezza #3-#7**: niente SVG nelle copertine, policy degli organizzatori (decisione di prodotto), limiti sulle email Livewire, `AuthenticateSession`, `Password::defaults()` ovunque.
-4. **Operatività**: backup automatico fuori dal server e prova di ripristino.
-5. **Architettura**: codice morto di Meetup, header e footer guidati dal CMS, chiave post-login unica, icone SVG in file con test di guardia.
-6. **Docs**: digest dei moduli fuori perimetro, 85 story in `*/docs/bmad/stories/`, prompt condivisi di `bashscripts`.
+4. **Back office**: verifica in due passaggi per gli amministratori (decisione di prodotto) e password scaduta o temporanea.
+5. **Operatività**: backup automatico fuori dal server e prova di ripristino.
+6. **Architettura**: codice morto di Meetup, header e footer guidati dal CMS, chiave post-login unica, icone SVG in file con test di guardia.
+7. **Docs**: digest dei moduli fuori perimetro, 85 story in `*/docs/bmad/stories/`, prompt condivisi di `bashscripts`.
 
 ## Altri documenti in questa cartella
 

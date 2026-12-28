@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Notify\Models\Policies;
 
-use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Models\Policies\Concerns\DeniesUndeclaredCrudAbilities;
 
+/**
+ * @see Modules/Xot/docs/panel-authorization.md
+ */
 class MailTemplatePolicy extends NotifyBasePolicy
 {
-    public function viewAny(UserContract $user): bool
-    {
-        return false;
-    }
+    use DeniesUndeclaredCrudAbilities;
 }

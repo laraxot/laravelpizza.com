@@ -36,4 +36,8 @@ return [
         'heading' => 'Aucun événement',
         'description' => 'Créez le prochain meetup.',
     ],
+    // Registro attività (DeleteEventAction)
+    'activity' => [
+        'deleted' => 'Événement supprimé',
+    ],
 ];

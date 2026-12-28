@@ -10,6 +10,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Modules\Notify\Enums\NotificationTypeEnum;
+use Modules\UI\Filament\Components\SafeImageUpload;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class NotificationTemplateForm extends XotBaseResourceForm
@@ -63,7 +64,7 @@ class NotificationTemplateForm extends XotBaseResourceForm
                 ->multiple()
                 ->maxFiles(5)
                 ->maxSize(5120)
-                ->acceptedFileTypes(['application/pdf', 'image/*'])
+                ->acceptedFileTypes(['application/pdf', ...SafeImageUpload::MIME_TYPES])
                 ->columnSpan(['lg' => 3])
                 ->helperText(__('notify::template.form.attachments.helper'))];
     }

@@ -19,6 +19,18 @@ class RolePolicy extends UserBasePolicy
     use DeniesUndeclaredFilamentAbilities;
 
     /**
+     * Solo il super-admin. `XotBasePolicy::before()` fa passare anche `user::admin`, che da qui potrebbe aggiungersi al
+     * ruolo super-admin o cambiare i permessi di un ruolo: per ruoli e permessi quel bypass non vale.
+     *
+     * @see Modules/User/docs/user-administration-security.md
+     */
+    #[\Override]
+    public function before(UserContract $user, string $_ability): ?bool
+    {
+        return $user->hasRole('super-admin') ? true : null;
+    }
+
+    /**
      * Determine whether the user can view any models.
      */
     public function viewAny(UserContract $user): bool

@@ -63,9 +63,9 @@ $formatTimestamp = static function (?string $timestamp): string {
             <x-filament::section>
                 <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;">
                     <div style="flex:1 1 12rem;min-width:0;">
-                        <label style="{{ $labelStyle }}">{{ __('activity::log_viewer.fields.window') }}</label>
+                        <label for="log-viewer-window" style="{{ $labelStyle }}">{{ __('activity::log_viewer.fields.window') }}</label>
                         <x-filament::input.wrapper>
-                            <x-filament::input.select wire:model.live="window">
+                            <x-filament::input.select id="log-viewer-window" wire:model.live="window">
                                 @foreach ($state->windows as $kb)
                                     <option value="{{ $kb }}">{{ __('activity::log_viewer.window_option', ['size' => Number::fileSize($kb * 1024)]) }}</option>
                                 @endforeach
@@ -74,9 +74,9 @@ $formatTimestamp = static function (?string $timestamp): string {
                     </div>
 
                     <div style="flex:1 1 10rem;min-width:0;">
-                        <label style="{{ $labelStyle }}">{{ __('activity::log_viewer.fields.level') }}</label>
+                        <label for="log-viewer-level" style="{{ $labelStyle }}">{{ __('activity::log_viewer.fields.level') }}</label>
                         <x-filament::input.wrapper>
-                            <x-filament::input.select wire:model.live="level">
+                            <x-filament::input.select id="log-viewer-level" wire:model.live="level">
                                 <option value="">{{ __('activity::log_viewer.placeholders.all_levels') }}</option>
                                 @foreach ($state->levels as $levelCase)
                                     <option value="{{ $levelCase->value }}">{{ $levelCase->getLabel() }}</option>
@@ -86,9 +86,10 @@ $formatTimestamp = static function (?string $timestamp): string {
                     </div>
 
                     <div style="flex:2 1 14rem;min-width:0;">
-                        <label style="{{ $labelStyle }}">{{ __('activity::log_viewer.fields.search') }}</label>
+                        <label for="log-viewer-search" style="{{ $labelStyle }}">{{ __('activity::log_viewer.fields.search') }}</label>
                         <x-filament::input.wrapper>
                             <x-filament::input
+                                id="log-viewer-search"
                                 type="search"
                                 wire:model.live.debounce.500ms="search"
                                 :placeholder="__('activity::log_viewer.placeholders.search')"

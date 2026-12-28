@@ -28,7 +28,7 @@ $iconStyle = 'width:1.1rem;height:1.1rem;flex:none;';
             <x-filament::icon :icon="$isOpen ? 'heroicon-o-chevron-down' : 'heroicon-o-chevron-right'" style="{{ $iconStyle }}opacity:.6;" />
             <x-filament::icon :icon="$isOpen ? 'heroicon-o-folder-open' : 'heroicon-o-folder'" style="{{ $iconStyle }}" />
             <span style="min-width:0;word-break:break-all;">{{ $folder->name }}</span>
-            <span style="opacity:.55;font-size:.75rem;margin-left:auto;padding-left:.5rem;">{{ $folder->count }}</span>
+            <span style="opacity:.75;font-size:.75rem;margin-left:auto;padding-left:.5rem;">{{ $folder->count }}</span>
         </button>
 
         @if ($isOpen)
@@ -51,6 +51,6 @@ $iconStyle = 'width:1.1rem;height:1.1rem;flex:none;';
         <span style="{{ $iconStyle }}"></span>
         <x-filament::icon icon="heroicon-o-document-text" style="{{ $iconStyle }}" />
         <span style="min-width:0;word-break:break-all;">{{ $item->name }}</span>
-        <span style="opacity:.55;font-size:.75rem;margin-left:auto;padding-left:.5rem;white-space:nowrap;">{{ \Illuminate\Support\Number::fileSize($item->size) }}</span>
+        <span style="opacity:.75;font-size:.75rem;margin-left:auto;padding-left:.5rem;white-space:nowrap;">{{ \Illuminate\Support\Number::fileSize($item->size) }}</span>
     </button>
 @endforeach

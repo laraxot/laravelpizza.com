@@ -14,7 +14,9 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
@@ -35,6 +37,8 @@ class UserForm extends XotBaseResourceForm
      *  `->dehydrateStateUsing(Hash::make)` → la Resource riceve l'hash pronto.
      *
      * @return array<int|string, SchemaComponent>
+     *
+     * @see Modules/User/docs/user-administration-security.md
      */
     public function getFormSchema(): array
     {
@@ -43,20 +47,21 @@ class UserForm extends XotBaseResourceForm
                 ->schema([
                     'worker' => UserSection::make('worker')
                         ->heading(static fn (): string => (string) __('user::user_section.heading'))
-                        ->description('Who this person is. The display name is shown across the panel.')
+                        ->description((string) __('user::user_admin.person_description'))
                         ->icon('heroicon-o-user')
                         ->schema([
                             Grid::make(['default' => 1, 'sm' => 2])->schema([
                                 TextInput::make('first_name')->autocomplete('given-name'),
                                 TextInput::make('last_name')->autocomplete('family-name'),
                                 TextInput::make('name')
-                                    ->label('Display name')
-                                    ->helperText('Optional. If left empty on creation, the email address is used.')
+                                    ->label((string) __('user::user_admin.display_name'))
+                                    ->helperText((string) __('user::user_admin.display_name_help'))
                                     ->columnSpanFull(),
                             ]),
                         ]),
-                    'signin' => Section::make('Sign-in')
-                        ->description('Credentials used to access the panel.')
+                    'signin' => Section::make('signin')
+                        ->heading((string) __('user::user_admin.signin'))
+                        ->description((string) __('user::user_admin.signin_description'))
                         ->icon('heroicon-o-key')
                         ->columns(['default' => 1, 'sm' => 2])
                         ->schema([
@@ -65,15 +70,17 @@ class UserForm extends XotBaseResourceForm
                                 ->required()
                                 ->unique(ignoreRecord: true)
                                 ->maxLength(255)
-                                ->helperText('Must be unique. Used to sign in.')
+                                ->helperText((string) __('user::user_admin.email_help'))
                                 ->columnSpanFull(),
                             TextInput::make('password')
                                 ->password()
                                 ->revealable()
                                 ->autocomplete('new-password')
                                 ->helperText(fn ($livewire) => $livewire instanceof CreateUser
-                                    ? 'Temporary password: the user must change it at first sign-in. Use 12+ characters mixing upper and lower case, digits and symbols.'
-                                    : 'Leave empty to keep the current password.')
+                                    ? (string) __('user::user_admin.password_create_help')
+                                    : (string) __('user::user_admin.password_edit_help'))
+                                // Stessa regola della registrazione: prima un amministratore poteva salvare una password di un carattere.
+                                ->rule(Password::default())
                                 ->dehydrateStateUsing(function (?string $state): ?string {
                                     if (! is_string($state) || empty($state)) {
                                         return null;
@@ -84,12 +91,15 @@ class UserForm extends XotBaseResourceForm
                                 ->required(fn (LivewireComponent $livewire) => $livewire instanceof CreateUser)
                                 ->columnSpanFull(),
                         ]),
-                    'access' => Section::make('Access')
-                        ->description('Roles decide which areas of the panel this user can open. Pick one or more.')
+                    'access' => Section::make('access')
+                        ->heading((string) __('user::user_admin.access'))
+                        ->description((string) __('user::user_admin.access_description'))
                         ->icon('heroicon-o-shield-check')
                         ->schema([
                             CheckboxList::make('roles')
-                                ->relationship('roles', 'name')
+                                // Il super-admin lo assegna solo un super-admin. Il filtro vale anche per il valore ricevuto dal
+                                // client: Filament accetta e salva solo le opzioni di questa query.
+                                ->relationship('roles', 'name', static fn (Builder $query): Builder => Role::restrictAssignableBy($query, Auth::user()))
                                 ->getOptionLabelFromRecordUsing(static fn (Model $record): string => Role::displayName(SafeStringCastAction::cast($record->getAttribute('name'))))
                                 ->columns(['default' => 1, 'sm' => 2])
                                 ->bulkToggleable(),
@@ -98,14 +108,18 @@ class UserForm extends XotBaseResourceForm
                 ->columnSpan(['default' => 1, 'lg' => 8]),
             'side' => Grid::make(1)
                 ->schema([
-                    'status' => Section::make('Status')
+                    'status' => Section::make('status')
+                        ->heading((string) __('user::user_admin.status'))
                         ->icon('heroicon-o-power')
                         ->schema([
                             Toggle::make('is_active')
                                 ->default(true)
-                                ->helperText('Inactive users cannot sign in.'),
+                                // Nessuno si chiude fuori da solo.
+                                ->disabled(static fn (?Model $record): bool => $record !== null && $record->getKey() === Auth::id())
+                                ->helperText((string) __('user::user_admin.is_active_help')),
                         ]),
-                    'record_info' => Section::make('Record')
+                    'record_info' => Section::make('record')
+                        ->heading((string) __('user::user_admin.record'))
                         ->hiddenOn('create')
                         ->icon('heroicon-o-clock')
                         ->schema([

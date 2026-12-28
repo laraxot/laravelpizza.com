@@ -11,7 +11,6 @@ use Modules\User\Models\Policies\OauthAccessTokenPolicy;
 use Modules\User\Models\Traits\HasSpatiePermission;
 use Modules\User\Tests\TestCase;
 use PHPUnit\Framework\Assert;
-use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 
 uses(TestCase::class);
 
@@ -51,22 +50,15 @@ describe('HasSpatiePermission::hasPermissionToOrCreate', function (): void {
         );
     });
 
-    test('hasPermissionTo standard continua a esplodere se il permesso manca', function (): void {
+    test('hasPermissionTo standard nega un permesso mancante senza crearlo', function (): void {
         $user = UserFactory::new()->createOne();
 
+        // Prima lanciava PermissionDoesNotExist: nelle policy dei pannelli era un errore 500 invece di un accesso negato.
+        Assert::assertFalse($user->hasPermissionTo('still.missing.permission'));
         Assert::assertNull(
             Permission::query()->where('name', 'still.missing.permission')->first(),
+            'hasPermissionTo() non deve auto-creare, solo hasPermissionToOrCreate()',
         );
-
-        $threw = false;
-
-        try {
-            $user->hasPermissionTo('still.missing.permission');
-        } catch (PermissionDoesNotExist) {
-            $threw = true;
-        }
-
-        Assert::assertTrue($threw, 'hasPermissionTo() normale non deve auto-creare, solo hasPermissionToOrCreate()');
     });
 
     test('permesso auto-creato è poi assegnabile e funziona normalmente', function (): void {

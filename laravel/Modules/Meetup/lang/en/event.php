@@ -181,4 +181,8 @@ return [
         'heading' => 'No events here',
         'description' => 'Create the next meetup: title, date, venue and seats are enough to get started.',
     ],
+    // Registro attività (DeleteEventAction)
+    'activity' => [
+        'deleted' => 'Event deleted',
+    ],
 ];

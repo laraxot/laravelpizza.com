@@ -12,10 +12,17 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Modules\User\Actions\Audit\LogUserAdministrationAction;
+use Modules\User\Actions\Auth\RevokeUserAccessAction;
 use Modules\User\Datas\PasswordData;
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Filament\Actions\XotBaseAction;
 
+/**
+ * Cambio password di un altro utente dal back office.
+ *
+ * @see Modules/User/docs/user-administration-security.md
+ */
 final class ChangePasswordAction extends XotBaseAction
 {
     protected function setUp(): void
@@ -38,6 +45,9 @@ final class ChangePasswordAction extends XotBaseAction
                 $record->update([
                     'password' => Hash::make($newPassword),
                 ]);
+                // Come dopo un reset: chi era entrato con la password vecchia resta fuori.
+                app(RevokeUserAccessAction::class)->execute($record);
+                app(LogUserAdministrationAction::class)->execute($record, 'password_changed');
                 Notification::make()
                     ->success()
                     ->title(__('user::notifications.password_changed_successfully.title'))

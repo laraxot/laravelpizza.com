@@ -20,7 +20,7 @@ declare(strict_types=1);
                         {{ __('notify::preview_mail_template.sections.html_version.title') }}
                     </h4>
                     <div class="mt-2 prose dark:prose-invert max-w-none">
-                        {!! $this->record->body_html !!}
+                        {!! str((string) $this->record->body_html)->sanitizeHtml() !!}
                     </div>
                 </div>
 

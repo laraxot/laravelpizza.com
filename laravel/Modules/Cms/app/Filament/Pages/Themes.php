@@ -13,12 +13,15 @@ use Illuminate\Support\Facades\File;
 use Modules\Cms\Datas\ThemeData;
 use Modules\Tenant\Actions\Config\SaveTenantConfigAction;
 use Modules\Xot\Filament\Pages\XotBasePage;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Webmozart\Assert\Assert;
 
 use function Safe\json_decode;
 
 class Themes extends XotBasePage
 {
+    use SuperAdminOnlyTrait;
+
     /** @var array<int, array<string, mixed>> */
     public array $themes = [];
 
