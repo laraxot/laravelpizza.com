@@ -1449,12 +1449,12 @@ related:
   - ../architecture/form-field-label-and-xls-path-home.md
   - ./rating-data-export-methods.story.md
   - ./18.60-rating-xls-fields-catalog.story.md
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
 ~~~
 
 </details>
 
-> **SUPERSEDED 2026-09-23 da [5.232](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md).**
+> **SUPERSEDED 2026-09-23 da [5.232](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md).**
 > Il verdetto "resta trait" sotto è stato ribaltato da correzione esplicita
 > dell'utente: mai chiamare `TraitName::staticMethod()` (vedi
 > `docs/wiki/rules/no-trait-static-calls-use-data-class.md`), a prescindere dal
@@ -1515,7 +1515,7 @@ related:
   - ../../../IndennitaResponsabilita/app/Filament/Resources/IndennitaResponsabilitaResource.php
   - ../../../IndennitaResponsabilita/docs/bmad/stories/5.179-rating-xls-fields-reusable-component.story.md
   - ./18.60-rating-xls-fields-catalog.story.md
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
 ~~~
 
 </details>
@@ -1545,7 +1545,7 @@ related:
 | "User API `RatingData::getXlsFields`" | **Valida**: firma statica, `$ratingClass` esplicito, testabile senza istanza. |
 | "getClassName risolve da static" | **Falso**: documentato come trappola: `ratingClass` required. |
 | "RatingData ha già 2 concetti" | **Vero**, ma questo è il terzo: è un debito esistente, non da peggiorare a 4. |
-| "formFieldLabel/ratingXlsValuePath restano nel trait" | **Ribaltato in [5.232](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md)**: l'argomento "layout host" non regge: nessuno dei due usa `$this`, sono funzioni pure di `$rating`; e chiamarli via `HasRatingsTrait::metodo()` è la violazione che 5.232 vieta a prescindere dal dominio. |
+| "formFieldLabel/ratingXlsValuePath restano nel trait" | **Ribaltato in [5.232](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md)**: l'argomento "layout host" non regge: nessuno dei due usa `$this`, sono funzioni pure di `$rating`; e chiamarli via `HasRatingsTrait::metodo()` è la violazione che 5.232 vieta a prescindere dal dominio. |
 
 ## Fix
 
@@ -1622,7 +1622,7 @@ Contraddiceva direttamente `rating-xls-fields-ratingclass-required.story.md`
 `debug_backtrace`. Fragile anche nella call chain reale: l'export Filament
 asincrono (`XotBaseExporter::resolveColumns()`) ricostruisce lo stack dopo la
 deserializzazione del job: non porta il frame originale del Resource.
-Vedi [`5.232`](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md)
+Vedi [`5.232`](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md)
 per la decisione finale: `$ratingClass` required, `resolveRatingClassFromCaller()`
 rimosso.
 
@@ -1652,7 +1652,7 @@ related:
   - ../architecture/rating-entity-helpers-home-in-ratingdata.md
   - ../architecture/ratingdata-getxlsfields-caller-resolve.md
   - ./5.230-ratingdata-resolve-caller-static.story.md
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
   - ../../../../IndennitaResponsabilita/docs/bmad/stories/5.179-rating-xls-fields-reusable-component.story.md
   - ../../../../../../bashscripts/ai/wiki/memories/ratingdata-move-requires-caller-sweep.md
 ~~~
@@ -1720,14 +1720,14 @@ related:
   - ../../../app/Models/BaseRating.php
   - ./5.230-ratingdata-resolve-caller-static.story.md
   - ../../../../IndennitaResponsabilita/docs/bmad/stories/5.179-rating-xls-fields-reusable-component.story.md
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
 ~~~
 
 </details>
 
 # 5.232: `getXlsFields`: verifica via `RatingContract`, non via `BaseRating` (storico, vedi nota)
 
-> **SUPERSEDED 2026-09-23 da [5.234](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md).**
+> **SUPERSEDED 2026-09-23 da [5.234](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md).**
 > Stesso numero story (`5.232`) assegnato in parallelo da due sessioni sullo
 > stesso ordine utente: collisione di processo, non di contenuto: il punto
 > `Assert::implementsInterface(RatingContract)` qui descritto e' corretto e resta
@@ -1793,7 +1793,7 @@ created: 2026-09-23
 updated: 2026-09-23
 qmd: "superseded duplicate draft ratingdata ratingclass required revert"
 related:
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
 ~~~
 
 </details>
@@ -1805,7 +1805,7 @@ di due story già esistenti sul disco (`5.232-ratingcontract-check-getxlsfields.
 `5.233-formfieldlabel-ratingcontract-typehint.story.md`): collisione di numero
 per edit concorrenti. Marcata `done` prematuramente (prima di scrivere il
 codice), poi corretta. Contenuto pieno, root-cause del processo e AC onesti
-sono in [`5.234-ratingdata-ratingclass-required-revert-backtrace.story.md`](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md).
+sono in [`5-234-ratingdata-ratingclass-required-revert-backtrace.story.md`](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md).
 File mantenuto (non cancellato) per lo storico dei link già scritti da altre
 story/rule; nessun contenuto tecnico nuovo qui.
 

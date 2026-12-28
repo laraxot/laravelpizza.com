@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Modules\Job\Filament\Pages;
 
 use Modules\Job\Filament\Widgets\FailedJobsWidget;
-use Modules\Job\Filament\Widgets\LatestJobRunsWidget;
 use Modules\Job\Filament\Widgets\JobMonitorOverviewWidget;
+use Modules\Job\Filament\Widgets\LatestJobRunsWidget;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Override;

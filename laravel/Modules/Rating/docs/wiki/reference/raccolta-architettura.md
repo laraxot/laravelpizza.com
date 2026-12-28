@@ -2072,7 +2072,7 @@ related:
   - ../../../../../../bashscripts/ai/wiki/skills/prefer-contracts-over-abstract-classes.md
   - ../../../../../../bashscripts/ai/wiki/memories/prefer-contracts-over-abstract-classes.md
   - ../../bmad/architecture/rating-entity-helpers-home-in-ratingdata.md
-  - ../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
   - ../../bmad/stories/5.240-ratingcontract-closures-not-baserating.story.md
   - ../../bmad/stories/5.241-prefer-contracts-over-abstract-classes-second-brain.story.md
   - ../../../app/Models/Contracts/RatingContract.php

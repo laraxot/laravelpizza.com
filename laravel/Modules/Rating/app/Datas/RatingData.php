@@ -32,7 +32,7 @@ use Webmozart\Assert\Assert;
  * affidabile da `debug_backtrace` nella call chain reale — l'export Filament
  * asincrono (`XotBaseExporter::resolveColumns()`) ricostruisce lo stack dopo
  * la deserializzazione del job, senza il frame originale del Resource.
- * Canon: `docs/bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md`.
+ * Canon: `docs/bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md`.
  *
  * @see Modules/Rating/docs/wiki/rules/rating-contract-over-baserating.md
  */

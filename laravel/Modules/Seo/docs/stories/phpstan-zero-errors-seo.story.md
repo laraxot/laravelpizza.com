@@ -40,4 +40,4 @@ Swarm PHPStan sui Modules (baseline 1600 errori): zero errori nel modulo Seo ris
 - Issue: TODO (gh non installato su questa macchina)
 - Discussion: TODO
 
-Dev story: [phpstan-zero-errors-seo.dev.md](./phpstan-zero-errors-seo.dev.md)
+Dev story: [phpstan-zero-errors-seo-dev.md](./phpstan-zero-errors-seo-dev.md)

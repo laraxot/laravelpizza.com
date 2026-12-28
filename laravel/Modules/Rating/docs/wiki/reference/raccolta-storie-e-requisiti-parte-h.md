@@ -1820,7 +1820,7 @@ status: draft
 </details>
 
 > **SUPERSEDED (2026-09-23)**: bozza pre-correzione dello stesso lavoro.
-> Canon: [`5.232-ratingcontract-check-getxlsfields`](raccolta-storie-e-requisiti-parte-f.md#5-232-ratingcontract-check-getxlsfields-story-d46cbd58e9) (Assert::implementsInterface), [`5.233-formfieldlabel-ratingcontract-typehint`](raccolta-storie-e-requisiti-parte-f.md#5-233-formfieldlabel-ratingcontract-typehint-story-395f0b8485) (RatingContract sulle firme), [`5.234-ratingdata-ratingclass-required-revert-backtrace`](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md) ($ratingClass required, no backtrace).
+> Canon: [`5.232-ratingcontract-check-getxlsfields`](raccolta-storie-e-requisiti-parte-f.md#5-232-ratingcontract-check-getxlsfields-story-d46cbd58e9) (Assert::implementsInterface), [`5.233-formfieldlabel-ratingcontract-typehint`](raccolta-storie-e-requisiti-parte-f.md#5-233-formfieldlabel-ratingcontract-typehint-story-395f0b8485) (RatingContract sulle firme), [`5.234-ratingdata-ratingclass-required-revert-backtrace`](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md) ($ratingClass required, no backtrace).
 
 # BMAD: ratingdata-ratingcontract-assert-subclass
 **Status**: done + review

@@ -296,7 +296,7 @@ updated: 2026-09-23
 qmd: "memory wiki stale RatingData ratingClass required backtrace resolve sweep second brain"
 related:
   - ./5.237-ratingdata-export-ssot-architecture-reconcile.story.md
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
   - ./5.239-orchestrator-forgot-bmad-stories-root-cause.story.md
   - ../architecture/rating-entity-helpers-home-in-ratingdata.md
   - ../architecture/ratingdata-getxlsfields-caller-resolve.md
@@ -468,7 +468,7 @@ created: 2026-09-23
 updated: 2026-09-23
 qmd: "handoff RatingContract BaseRating swarm verification gate Pest PHPStan sprint-status continua domani"
 related:
-  - ./5.234-ratingdata-ratingclass-required-revert-backtrace.story.md
+  - ./5-234-ratingdata-ratingclass-required-revert-backtrace.story.md
   - ./5.240-ratingcontract-closures-not-baserating.story.md
   - ./5.241-prefer-contracts-over-abstract-classes-second-brain.story.md
   - ./5.238-rating-export-early-stories-supersede.story.md

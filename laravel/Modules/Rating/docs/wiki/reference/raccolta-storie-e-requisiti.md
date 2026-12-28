@@ -2605,7 +2605,7 @@ related:
 > chiamare `TraitName::staticMethod()` va evitato "come la peste" a prescindere dal
 > dominio del metodo: i due helper sono spostati in `RatingData` con type hint
 > `RatingContract` (non `BaseRating`). Vedi
-> [story 5.232](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md)
+> [story 5.232](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md)
 > per il verdetto finale e la contro-analisi dei punti 1-3 sotto. Documento
 > mantenuto come storico del dibattito, non più normativo.
 

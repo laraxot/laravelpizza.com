@@ -617,7 +617,7 @@ related:
 </details>
 
 > **Superseded (2026-09-23)**: vedi
-> [`5.232`](../../bmad/stories/5.234-ratingdata-ratingclass-required-revert-backtrace.story.md).
+> [`5.232`](../../bmad/stories/5-234-ratingdata-ratingclass-required-revert-backtrace.story.md).
 > `$ratingClass` torna required, `resolveRatingClassFromCaller()` rimosso:
 > il backtrace non porta il frame originale nella call chain asincrona
 > (`XotBaseExporter::resolveColumns()` dopo deserializzazione job).

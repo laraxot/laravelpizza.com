@@ -46,7 +46,7 @@ Una riga per file. Il modulo presenta se stesso in [README.md](./README.md); l'i
 
 Numerate per modulo (`NNNN-titolo.story.md`, Xot ADR 0040); elenco completo nella cartella [stories/](./stories/).
 
-- [stories/0003-phpstan-cleanup-seo.story.md](./stories/0003-phpstan-cleanup-seo.story.md) e le [note di sviluppo](./stories/0003-phpstan-cleanup-seo.dev.md): pulizia PHPStan.
+- [stories/0003-phpstan-cleanup-seo.story.md](./stories/0003-phpstan-cleanup-seo.story.md) e le [note di sviluppo](./stories/0003-phpstan-cleanup-seo-dev.md): pulizia PHPStan.
 - [stories/0005-services-to-actions-seo.story.md](./stories/0005-services-to-actions-seo.story.md): conversione di `MetatagService` in Adapter e Action.
 - [stories/0006-fo-audit-seo-path-aliases-fixcity.story.md](./stories/0006-fo-audit-seo-path-aliases-fixcity.story.md): audit del front office e alias di pagina.
 - [stories/0007-audit-qualita.story.md](./stories/0007-audit-qualita.story.md): audit di qualita' del modulo.

@@ -37,4 +37,4 @@ Le asserzioni del test sono invariate.
 - Issue: TODO (gh non installato su questa macchina)
 - Discussion: TODO
 
-Dev story: [0003-phpstan-cleanup-seo.dev.md](./0003-phpstan-cleanup-seo.dev.md)
+Dev story: [0003-phpstan-cleanup-seo-dev.md](./0003-phpstan-cleanup-seo-dev.md)
