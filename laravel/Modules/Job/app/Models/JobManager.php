@@ -28,9 +28,9 @@ use Override;
  * @property string|null $exception_message
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property ProfileContract|null $creator
- * @property string $status
- * @property ProfileContract|null $updater
+ * @property-read ProfileContract|null $creator
+ * @property-read string $status
+ * @property-read ProfileContract|null $updater
  *
  * @method static JobManagerFactory factory($count = null, $state = [])
  * @method static Builder<static> newModelQuery()
@@ -49,13 +49,11 @@ use Override;
  * @method static Builder<static>|JobManager whereStartedAt($value)
  * @method static Builder<static>|JobManager whereUpdatedAt($value)
  *
- * @mixin \Eloquent
- */
-/**
- * @property-read ProfileContract|null $creator
- * @property-read string $status
- * @property-read ProfileContract|null $updater
  * @property-read ProfileContract|null $deleter
+ *
+ * @mixin \Eloquent
+ *
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class JobManager extends BaseModel
 {
@@ -114,6 +112,20 @@ class JobManager extends BaseModel
         $failed = $this->attributes['failed'] ?? false;
 
         return (bool) $failed;
+    }
+
+    /**
+     * Durata dell'esecuzione in secondi, `null` se non e' ancora finita (o non e' mai partita).
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
+    public function getDurationInSeconds(): ?int
+    {
+        if ($this->started_at === null || $this->finished_at === null) {
+            return null;
+        }
+
+        return (int) $this->started_at->diffInSeconds($this->finished_at, true);
     }
 
     public function hasSucceeded(): bool

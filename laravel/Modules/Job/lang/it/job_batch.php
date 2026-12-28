@@ -16,7 +16,7 @@ return [
     ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
             'tooltip' => 'Identificativo unico del job batch',
             'placeholder' => 'ID del Batch',
             'helper_text' => '',
@@ -30,28 +30,28 @@ return [
             'description' => '',
         ],
         'total_jobs' => [
-            'label' => 'Jobs Totali',
+            'label' => 'Job totali',
             'tooltip' => 'Numero totale di jobs nel batch',
             'placeholder' => 'Numero di jobs totali',
             'helper_text' => '',
             'description' => '',
         ],
         'pending_jobs' => [
-            'label' => 'Jobs in Attesa',
+            'label' => 'In attesa',
             'tooltip' => 'Numero di jobs ancora in attesa di elaborazione',
             'placeholder' => 'Jobs in attesa',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_jobs' => [
-            'label' => 'Jobs Falliti',
+            'label' => 'Falliti',
             'tooltip' => 'Numero di jobs che hanno fallito',
             'placeholder' => 'Jobs falliti',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_job_ids' => [
-            'label' => 'ID Jobs Falliti',
+            'label' => 'Id dei job falliti',
             'tooltip' => 'Identificativo dei jobs che hanno fallito',
             'placeholder' => 'ID dei jobs falliti',
             'helper_text' => '',
@@ -65,21 +65,21 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Creato il',
+            'label' => 'Partito il',
             'tooltip' => 'Data di creazione del job batch',
             'placeholder' => 'Data creazione',
             'helper_text' => '',
             'description' => '',
         ],
         'cancelled_at' => [
-            'label' => 'Cancellato il',
+            'label' => 'Annullato il',
             'tooltip' => 'Data di cancellazione del batch',
             'placeholder' => 'Data cancellazione',
             'helper_text' => '',
             'description' => '',
         ],
         'finished_at' => [
-            'label' => 'Terminato il',
+            'label' => 'Finito il',
             'tooltip' => 'Data di terminazione del batch',
             'placeholder' => 'Data di terminazione',
             'helper_text' => '',
@@ -129,6 +129,12 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
+        ],
+        'status' => [
+            'label' => 'Stato',
+        ],
+        'progress' => [
+            'label' => 'Avanzamento',
         ],
     ],
     'actions' => [
@@ -181,7 +187,9 @@ return [
             'color' => 'danger',
         ],
         'prune_batches' => [
-            'label' => 'prune_batches',
+            'label' => 'Elimina lotti vecchi',
+            'description' => 'Elimina i lotti finiti da più di 24 ore. Non si può annullare.',
+            'success' => 'Lotti vecchi eliminati.',
         ],
         'profile' => [
             'label' => 'profile',
@@ -216,4 +224,14 @@ return [
     ],
     'label' => 'Job Batch',
     'plural_label' => 'Job Batch (Plurale)',
+    'status_values' => [
+        'running' => 'In corso',
+        'with_failures' => 'Con errori',
+        'completed' => 'Completato',
+        'cancelled' => 'Annullato',
+    ],
+    'empty_state' => [
+        'heading' => 'Nessun lotto di job',
+        'description' => 'I lotti nascono quando l\'applicazione accoda più job insieme (Bus::batch).',
+    ],
 ];

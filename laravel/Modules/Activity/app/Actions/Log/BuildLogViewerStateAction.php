@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Activity\Actions\Log;
 
+use Modules\Activity\Datas\LogEntryData;
 use Modules\Activity\Datas\LogViewerStateData;
 use Modules\Activity\Enums\LogLevelEnum;
 use Modules\Activity\Exceptions\InvalidLogFileException;
@@ -50,13 +51,16 @@ class BuildLogViewerStateAction
         $tail = null;
         $modifiedAt = null;
         $error = null;
+        $levelCounts = [];
 
         if ($file !== '') {
             try {
                 $resolved = app(GetLogFilePathAction::class)->execute($file);
                 $tail = app(ReadLogTailAction::class)->execute($resolved->absolutePath, $this->windowBytes($window));
+                $parsed = app(ParseLogEntriesAction::class)->execute($tail->content);
+                $levelCounts = $this->countLevels($parsed);
                 $filtered = app(FilterLogEntriesAction::class)->execute(
-                    app(ParseLogEntriesAction::class)->execute($tail->content),
+                    $parsed,
                     $this->validLevel($level),
                     $search,
                     FilterLogEntriesAction::DEFAULT_LIMIT,
@@ -70,6 +74,7 @@ class BuildLogViewerStateAction
                 $entries = [];
                 $total = 0;
                 $tail = null;
+                $levelCounts = [];
                 // $modifiedAt resta null: filemtime() e' l'ultima istruzione del try e lancia prima di assegnare.
                 $message = __('activity::log_viewer.messages.file_unavailable');
                 $error = is_string($message) ? $message : null;
@@ -86,7 +91,29 @@ class BuildLogViewerStateAction
             tail: $tail,
             modifiedAt: $modifiedAt,
             error: $error,
+            levelCounts: $levelCounts,
         );
+    }
+
+    /**
+     * Voci per livello (dal piu' grave, come LogLevelEnum), solo i livelli presenti: il riepilogo in cima alla pagina.
+     *
+     * @param  list<LogEntryData>  $entries
+     * @return array<string, int>
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
+     */
+    private function countLevels(array $entries): array
+    {
+        $counts = array_count_values(array_filter(array_map(static fn (LogEntryData $entry): ?string => $entry->level, $entries), is_string(...)));
+        $ordered = [];
+        foreach (LogLevelEnum::cases() as $case) {
+            if (isset($counts[$case->value])) {
+                $ordered[$case->value] = $counts[$case->value];
+            }
+        }
+
+        return $ordered;
     }
 
     private function windowBytes(string $window): int

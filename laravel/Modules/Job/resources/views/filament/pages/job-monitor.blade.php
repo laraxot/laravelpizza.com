@@ -2,6 +2,5 @@
 
 declare(strict_types=1);
 ?>
-<x-filament::page>
-    @livewire(\Modules\Job\Filament\Widgets\JobStatusWidget::class)
-</x-filament::page>
+{{-- Il contenuto sono i widget della pagina (riepilogo, job falliti, ultime esecuzioni): vedi JobMonitor. --}}
+<x-filament-panels::page />

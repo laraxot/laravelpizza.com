@@ -12,6 +12,8 @@ use Filament\Actions\Exports\Models\Export as BaseExport;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Modules\Job\Database\Factories\ExportFactory;
+use Modules\Xot\Models\Traits\HasXotFactory;
 
 /**
  * @property string $id
@@ -51,11 +53,17 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|Export whereUpdatedBy($value)
  * @method static Builder<static>|Export whereUserId($value)
  * @method static Builder<static>|Export whereUserType($value)
+ * @method static ExportFactory factory($count = null, $state = [])
  *
  * @mixin Eloquent
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class Export extends BaseExport
 {
+    /** Estende il modello di Filament (non BaseModel del modulo): la factory va agganciata qui. */
+    use HasXotFactory;
+
     protected $connection = 'job';
 
     protected $fillable = [

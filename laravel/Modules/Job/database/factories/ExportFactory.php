@@ -8,7 +8,11 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\Job\Models\Export;
 
 /**
+ * Esportazione Filament completata (`exports`): file CSV, classe dell'exporter, righe elaborate e riuscite.
+ *
  * @extends Factory<Export>
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class ExportFactory extends Factory
 {
@@ -20,18 +24,22 @@ class ExportFactory extends Factory
     protected $model = Export::class;
 
     /**
-     * Define the model's default state.
+     * @return array<string, mixed>
+     *
+     * @see Modules/Job/docs/factories.md
      */
     public function definition(): array
     {
+        $total = fake()->numberBetween(1, 500);
+
         return [
-            // 'id' => $this->faker->randomNumber(5, false),
-            // 'queue' => $this->faker->word,
-            // 'payload' => $this->faker->text,
-            // 'attempts' => $this->faker->boolean,
-            // 'reserved_at' => $this->faker->randomNumber(5, false),
-            // 'available_at' => $this->faker->randomNumber(5, false),
-            // 'created_at' => $this->faker->randomNumber(5, false),
+            'completed_at' => now(),
+            'file_disk' => 'local',
+            'file_name' => 'export-'.fake()->numberBetween(1, 9999).'-events',
+            'exporter' => 'App\\Filament\\Exports\\EventExporter',
+            'processed_rows' => $total,
+            'total_rows' => $total,
+            'successful_rows' => $total,
         ];
     }
 }

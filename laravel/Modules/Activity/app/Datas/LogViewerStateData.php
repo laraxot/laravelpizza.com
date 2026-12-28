@@ -20,6 +20,9 @@ final class LogViewerStateData extends Data
      * @param  list<LogLevelEnum>  $levels
      * @param  list<int>  $windows  finestre di lettura selezionabili, in KB
      * @param  list<LogEntryData>  $entries
+     * @param  array<string, int>  $levelCounts  voci per livello nella parte letta, prima di filtro e ricerca
+     *
+     * @see Modules/Activity/docs/admin-panel-pages.md
      */
     public function __construct(
         public readonly array $files,
@@ -31,5 +34,6 @@ final class LogViewerStateData extends Data
         public readonly ?LogTailData $tail,
         public readonly ?int $modifiedAt,
         public readonly ?string $error,
+        public readonly array $levelCounts = [],
     ) {}
 }

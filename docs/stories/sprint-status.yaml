@@ -103,6 +103,7 @@ development_status:
   7-13-registrazione-e-account: review
   7-14-pannelli-tecnici-pagine-interne: review
   7-15-qualita-test-e-dipendenze: review
+  7-16-factory-e-pagine-job: review
   epic-7-retrospective: optional
 
 # Note 2026-11-11 (Claude, sessione di completamento):
@@ -143,3 +144,6 @@ development_status:
 # Note 2026-12-27 (Claude): story 7-15 (#621). Suite Xot da 110 a 0 fallimenti (debito dei moduli in
 # docs/quality/governance-baseline.json), test senza scritture su file versionati, badge in cache, TCPDF 7 bloccato
 # da html2pdf (mitigazione K_CURLOPTS), Livewire sulle pagine statiche misurato (piano in docs/audit/front-office.md).
+# Note 2026-12-27 (Claude): story 7-16 (#623, #625). Factory dei moduli funzionanti (colonne mancanti con migrazioni
+# additive, modelli Job allineati alle tabelle di Laravel), test per factory, dati demo del pannello Job; Job Monitor a
+# widget senza comandi all'apertura, Job Status con comandi descritti, lotti/esecuzioni/caricamenti e log rivisti.

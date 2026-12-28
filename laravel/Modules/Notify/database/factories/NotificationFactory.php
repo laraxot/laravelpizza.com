@@ -5,14 +5,16 @@ declare(strict_types=1);
 namespace Modules\Notify\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
+use Modules\Notify\Enums\NotificationStatusEnum;
 use Modules\Notify\Models\Notification;
 use Modules\User\Models\User;
 
-use function Safe\json_encode;
-
 /**
+ * Notifica salvata dal canale `database` di SendNotificationAction: stesse colonne, stessi valori.
+ *
  * @extends Factory<Notification>
+ *
+ * @see Modules/Notify/docs/factories.md
  */
 class NotificationFactory extends Factory
 {
@@ -22,18 +24,28 @@ class NotificationFactory extends Factory
     protected $model = Notification::class;
 
     /**
-     * Define the model's default state.
+     * `data` passa come array: il modello lo serializza con il cast (una stringa JSON verrebbe codificata due volte).
      *
      * @return array<string, mixed>
+     *
+     * @see Modules/Notify/docs/factories.md
      */
     public function definition(): array
     {
+        $userId = fake()->uuid();
+
         return [
-            'id' => (string) Str::uuid(),
-            'type' => 'App\\Notifications\\TestNotification',
+            'id' => fake()->uuid(),
+            'type' => 'generic',
             'notifiable_type' => User::class,
-            'notifiable_id' => (string) Str::uuid(),
-            'data' => json_encode(['message' => $this->faker->sentence()]),
-            'read_at' => null];
+            'notifiable_id' => $userId,
+            'user_id' => $userId,
+            'message' => $this->faker->sentence(),
+            'channels' => ['database'],
+            'status' => NotificationStatusEnum::SENT->value,
+            'sent_at' => now(),
+            'data' => ['subject' => $this->faker->sentence(4), 'body_text' => $this->faker->sentence()],
+            'read_at' => null,
+        ];
     }
 }

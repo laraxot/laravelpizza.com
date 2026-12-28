@@ -23,6 +23,20 @@ $maxBodyChars = 20000;
 $headChars = 12000;
 $tailChars = 8000;
 $labelStyle = 'display:block;font-size:.875rem;font-weight:500;margin-bottom:.25rem;';
+$shown = array_slice($state->entries, 0, $this->visible);
+// Data della voce nel formato del tenant (app.date_format + ora); se non si riconosce resta com'è nel file.
+$formatTimestamp = static function (?string $timestamp): string {
+    if ($timestamp === null) {
+        return '—';
+    }
+    try {
+        $format = config('app.date_format');
+
+        return Carbon::parse($timestamp)->format((is_string($format) && $format !== '' ? $format : 'd/m/Y').' H:i:s');
+    } catch (\Throwable) {
+        return $timestamp;
+    }
+};
 ?>
 <x-filament-panels::page>
     <style>
@@ -84,6 +98,23 @@ $labelStyle = 'display:block;font-size:.875rem;font-weight:500;margin-bottom:.25
                 </div>
             </x-filament::section>
 
+            @if ($state->levelCounts !== [])
+                {{-- Riepilogo per livello della parte letta: il badge filtra, di nuovo click toglie il filtro. --}}
+                <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">
+                    <span style="font-size:.875rem;font-weight:500;">{{ __('activity::log_viewer.messages.levels_summary') }}</span>
+                    @foreach ($state->levelCounts as $levelName => $count)
+                        @php
+                            $levelCase = LogLevelEnum::tryFrom($levelName);
+                        @endphp
+                        <button type="button" wire:click="filterLevel('{{ $levelName }}')" style="border:0;background:transparent;padding:0;cursor:pointer;" @if ($this->level === $levelName) aria-pressed="true" @endif>
+                            <x-filament::badge :color="$levelCase?->getColor() ?? 'gray'" :icon="$this->level === $levelName ? 'heroicon-m-funnel' : null">
+                                {{ $levelCase?->getLabel() ?? $levelName }}: {{ $count }}
+                            </x-filament::badge>
+                        </button>
+                    @endforeach
+                </div>
+            @endif
+
     <x-filament::section>
         <p style="font-size:.8125rem;opacity:.75;margin-bottom:.75rem;">{{ __('activity::log_viewer.messages.sensitive') }}</p>
 
@@ -112,18 +143,18 @@ $labelStyle = 'display:block;font-size:.875rem;font-weight:500;margin-bottom:.25
                 <p style="margin-top:1rem;">{{ __('activity::log_viewer.messages.no_entries') }}</p>
             @else
                 <p style="font-size:.875rem;margin:.75rem 0;font-weight:500;">
-                    {{ __('activity::log_viewer.messages.summary', ['shown' => count($state->entries), 'total' => $state->total]) }}
+                    {{ __('activity::log_viewer.messages.summary', ['shown' => count($shown), 'total' => $state->total]) }}
                 </p>
 
                 <div style="display:flex;flex-direction:column;gap:.5rem;">
-                    @foreach ($state->entries as $entry)
+                    @foreach ($shown as $entry)
                         <details style="border:1px solid rgba(128,128,128,.35);border-radius:.5rem;" @if ($state->total <= 3) open @endif>
                             <summary style="cursor:pointer;padding:.5rem .75rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;font-size:.875rem;">
-                                <span style="opacity:.7;white-space:nowrap;">{{ $entry->timestamp ?? '—' }}</span>
+                                <span style="opacity:.7;white-space:nowrap;">{{ $formatTimestamp($entry->timestamp) }}</span>
                                 @if ($entry->level !== null)
-                                    <x-filament::badge :color="LogLevelEnum::tryFrom($entry->level)?->getColor() ?? 'gray'">{{ $entry->level }}</x-filament::badge>
+                                    <x-filament::badge :color="LogLevelEnum::tryFrom($entry->level)?->getColor() ?? 'gray'">{{ LogLevelEnum::tryFrom($entry->level)?->getLabel() ?? $entry->level }}</x-filament::badge>
                                 @endif
-                                <span style="word-break:break-word;min-width:0;flex:1 1 20rem;">{{ mb_substr($entry->message, 0, 300) }}@if (mb_strlen($entry->message) > 300)…@endif</span>
+                                <span style="word-break:break-word;min-width:0;flex:1 1 20rem;">{{ mb_substr($entry->message, 0, 200) }}@if (mb_strlen($entry->message) > 200)…@endif</span>
                             </summary>
                             @php
                                 $bodyLength = mb_strlen($entry->body);
@@ -137,6 +168,14 @@ $labelStyle = 'display:block;font-size:.875rem;font-weight:500;margin-bottom:.25
                         </details>
                     @endforeach
                 </div>
+
+                @if (count($shown) < count($state->entries))
+                    <div style="margin-top:1rem;text-align:center;">
+                        <x-filament::button color="gray" wire:click="showMore" icon="heroicon-o-chevron-down">
+                            {{ __('activity::log_viewer.actions.show_more.label', ['count' => min(\Modules\Activity\Filament\Pages\LogViewer::PAGE_SIZE, count($state->entries) - count($shown))]) }}
+                        </x-filament::button>
+                    </div>
+                @endif
             @endif
         @endif
     </x-filament::section>

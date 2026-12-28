@@ -30,6 +30,9 @@ return [
         'download' => [
             'label' => 'Descargar el archivo',
         ],
+        'show_more' => [
+            'label' => 'Mostrar :count entradas más',
+        ],
     ],
     'messages' => [
         'no_files' => 'No se encontraron archivos de registro en storage/logs.',
@@ -41,5 +44,6 @@ return [
         'partial_read' => 'Solo se han leído los últimos :read de :size. La búsqueda y los filtros se aplican a esta parte: usa «Descargar el archivo» para obtenerlo completo o amplía «Parte a leer».',
         'entry_omitted' => '... :count caracteres omitidos en el centro: usa «Descargar el archivo» para el texto completo ...',
         'sensitive' => 'Atención: los registros pueden contener datos personales (correos electrónicos, teléfonos) y otra información confidencial.',
+        'levels_summary' => 'En la parte leída:',
     ],
 ];

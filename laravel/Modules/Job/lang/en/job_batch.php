@@ -16,7 +16,7 @@ return [
     ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
             'tooltip' => 'Unique job batch identifier',
             'placeholder' => 'Batch ID',
             'helper_text' => '',
@@ -30,28 +30,28 @@ return [
             'description' => '',
         ],
         'total_jobs' => [
-            'label' => 'Total Jobs',
+            'label' => 'Total jobs',
             'tooltip' => 'Total number of jobs in the batch',
             'placeholder' => 'Total number of jobs',
             'helper_text' => '',
             'description' => '',
         ],
         'pending_jobs' => [
-            'label' => 'Pending Jobs',
+            'label' => 'Pending',
             'tooltip' => 'Number of jobs still waiting to be processed',
             'placeholder' => 'Pending jobs',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_jobs' => [
-            'label' => 'Failed Jobs',
+            'label' => 'Failed',
             'tooltip' => 'Number of jobs that failed',
             'placeholder' => 'Failed jobs',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_job_ids' => [
-            'label' => 'Failed Job IDs',
+            'label' => 'Failed job ids',
             'tooltip' => 'IDs of the jobs that failed',
             'placeholder' => 'Failed job IDs',
             'helper_text' => '',
@@ -65,14 +65,14 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Created at',
+            'label' => 'Started at',
             'tooltip' => 'Job batch creation date',
             'placeholder' => 'Creation date',
             'helper_text' => '',
             'description' => '',
         ],
         'cancelled_at' => [
-            'label' => 'Deleted at',
+            'label' => 'Cancelled at',
             'tooltip' => 'Batch deletion date',
             'placeholder' => 'Deletion date',
             'helper_text' => '',
@@ -130,6 +130,12 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'status' => [
+            'label' => 'Status',
+        ],
+        'progress' => [
+            'label' => 'Progress',
+        ],
     ],
     'actions' => [
         'import' => [
@@ -180,6 +186,11 @@ return [
             'icon' => 'trash',
             'color' => 'danger',
         ],
+        'prune_batches' => [
+            'label' => 'Delete old batches',
+            'description' => 'Deletes batches finished more than 24 hours ago. This cannot be undone.',
+            'success' => 'Old batches deleted.',
+        ],
     ],
     'messages' => [
         'no_failed_jobs' => 'No failed jobs',
@@ -207,4 +218,14 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'status_values' => [
+        'running' => 'Running',
+        'with_failures' => 'With failures',
+        'completed' => 'Completed',
+        'cancelled' => 'Cancelled',
+    ],
+    'empty_state' => [
+        'heading' => 'No job batches',
+        'description' => 'Batches appear when the application queues several jobs together (Bus::batch).',
+    ],
 ];

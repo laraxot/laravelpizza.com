@@ -51,10 +51,18 @@ use Override;
  * @property-read ProfileContract|null $deleter
  *
  * @mixin \Eloquent
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class JobBatch extends BaseModel
 {
     public const ?string UPDATED_AT = null;
+
+    /**
+     * `job_batches` e' la tabella del Bus di Laravel: `created_at`, `cancelled_at`, `finished_at` sono interi (Unix).
+     * Con il formato di default i cast `datetime` scrivevano «2026-12-27 18:30:00»: "Data truncated".
+     */
+    protected $dateFormat = 'U';
 
     public $incrementing = false;
 
@@ -142,6 +150,22 @@ class JobBatch extends BaseModel
     public function cancelled(): bool
     {
         return $this->cancelled_at !== null;
+    }
+
+    /**
+     * Stato del lotto per badge e filtri: `cancelled`, `running` (non finito), `with_failures`, `completed`.
+     * Le stesse regole, in SQL, stanno nel filtro per stato di `JobBatchesTable`.
+     *
+     * @see Modules/Job/docs/admin-panel-pages.md
+     */
+    public function getStatus(): string
+    {
+        return match (true) {
+            $this->cancelled() => 'cancelled',
+            ! $this->finished() => 'running',
+            $this->hasFailures() => 'with_failures',
+            default => 'completed',
+        };
     }
 
     private function integerAttribute(string $attribute): int

@@ -8,10 +8,37 @@ return [
             'label' => 'Created at',
         ],
         'id' => [
-            'label' => 'ID',
+            'label' => 'Id',
         ],
         'name' => [
-            'label' => 'Name',
+            'label' => 'Job',
+        ],
+        'queue' => [
+            'label' => 'Queue',
+        ],
+        'status' => [
+            'label' => 'Result',
+        ],
+        'started_at' => [
+            'label' => 'Started at',
+        ],
+        'finished_at' => [
+            'label' => 'Finished at',
+        ],
+        'duration' => [
+            'label' => 'Duration',
+        ],
+        'exception_message' => [
+            'label' => 'Error',
+        ],
+        'attempt' => [
+            'label' => 'Attempt',
+        ],
+        'progress' => [
+            'label' => 'Progress',
+        ],
+        'job_id' => [
+            'label' => 'Job id',
         ],
     ],
 ];

@@ -34,6 +34,12 @@ return [
         'profile' => [
             'label' => 'profile',
         ],
+        'download' => [
+            'label' => 'Scarica il file',
+        ],
+        'show_more' => [
+            'label' => 'Mostra altre :count voci',
+        ],
     ],
     'messages' => [
         'no_files' => 'Nessun file di log trovato in storage/logs.',
@@ -45,5 +51,6 @@ return [
         'partial_read' => 'Letti solo gli ultimi :read di :size. Ricerca e filtri valgono su questa parte: usa «Scarica il file» per averlo completo o allarga «Parte da leggere».',
         'entry_omitted' => '... :count caratteri omessi al centro: usa «Scarica il file» per il testo completo ...',
         'sensitive' => 'Attenzione: i log possono contenere dati personali (email, telefoni) e altre informazioni riservate.',
+        'levels_summary' => 'Nella parte letta:',
     ],
 ];

@@ -4,139 +4,42 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'name' => 'Stato Jobs',
-        'plural' => 'Stati Jobs',
-        'group' => [
-            'name' => 'Sistema',
-            'description' => 'Monitoraggio dello stato dei jobs',
-        ],
-        'label' => 'Stato Jobs',
-        'sort' => '73',
-        'icon' => 'job-status-animated',
+        'label' => 'Job-Status',
+        'group' => 'System',
+        'icon' => 'heroicon-o-command-line',
+        'sort' => 73,
     ],
-    'fields' => [
-        'name' => [
-            'label' => 'Nome',
-            'tooltip' => 'Nome del job monitorato',
-            'placeholder' => 'Inserisci nome del job',
-            'helper_text' => '',
-            'description' => '',
-        ],
-        'guard_name' => [
-            'label' => 'Guard',
-            'tooltip' => 'Guard associato al job',
-            'placeholder' => 'Seleziona guard',
-            'helper_text' => '',
-            'description' => '',
-        ],
-        'permissions' => [
-            'label' => 'Permessi',
-            'tooltip' => 'Permessi associati al job',
-            'placeholder' => 'Seleziona permessi',
-            'helper_text' => '',
-            'description' => '',
-        ],
-        'updated_at' => [
-            'label' => 'Aggiornato il',
-            'tooltip' => 'Data dell\'ultimo aggiornamento dello stato del job',
-            'placeholder' => 'Data di aggiornamento',
-            'helper_text' => '',
-            'description' => '',
-        ],
-        'first_name' => [
-            'label' => 'Nome',
-            'tooltip' => 'Nome dell\'utente che ha creato o gestisce il job',
-            'placeholder' => 'Nome responsabile',
-            'helper_text' => '',
-            'description' => '',
-        ],
-        'last_name' => [
-            'label' => 'Cognome',
-            'tooltip' => 'Cognome dell\'utente che ha creato o gestisce il job',
-            'placeholder' => 'Cognome responsabile',
-            'helper_text' => '',
-            'description' => '',
+    'title' => 'Warteschlangen: Konfiguration und Befehle',
+    'config' => [
+        'connection' => 'Verbindung',
+        'failed' => 'Fehlgeschlagene Jobs',
+        'batches' => 'Batches',
+        'retry_after' => 'Erneut nach',
+        'retry_after_hint' => 'Ein hängender Job kommt nach dieser Zeit zurück in die Warteschlange',
+        'driver_hints' => [
+            'sync' => 'Synchron: Jobs laufen sofort, kein Worker',
+            'database' => 'Datenbank-Warteschlange: braucht einen laufenden Worker',
+            'redis' => 'Redis-Warteschlange: braucht einen laufenden Worker',
+            'sqs' => 'Amazon-SQS-Warteschlange: braucht einen laufenden Worker',
         ],
     ],
-    'actions' => [
-        'start' => [
-            'label' => 'Avvia',
-            'modal' => [
-                'heading' => 'Avvia Job Status',
-                'description' => 'Vuoi avviare il monitoraggio per questo job?',
-            ],
-            'messages' => [
-                'success' => 'Monitoraggio avviato con successo',
-            ],
-            'icon' => 'play',
-            'color' => 'primary',
-        ],
-        'pause' => [
-            'label' => 'Pausa',
-            'modal' => [
-                'heading' => 'Pausa Job Status',
-                'description' => 'Vuoi mettere in pausa il monitoraggio di questo job?',
-            ],
-            'messages' => [
-                'success' => 'Monitoraggio messo in pausa con successo',
-            ],
-            'icon' => 'pause',
-            'color' => 'warning',
-        ],
-        'resume' => [
-            'label' => 'Riprendi',
-            'modal' => [
-                'heading' => 'Riprendi Job Status',
-                'description' => 'Vuoi riprendere il monitoraggio di questo job?',
-            ],
-            'messages' => [
-                'success' => 'Monitoraggio ripreso con successo',
-            ],
-            'icon' => 'redo',
-            'color' => 'success',
-        ],
-        'stop' => [
-            'label' => 'Ferma',
-            'modal' => [
-                'heading' => 'Ferma Job Status',
-                'description' => 'Sei sicuro di voler fermare il monitoraggio di questo job?',
-            ],
-            'messages' => [
-                'success' => 'Monitoraggio fermato con successo',
-            ],
-            'icon' => 'stop',
-            'color' => 'danger',
-        ],
-        'export' => [
-            'label' => 'Esporta',
-            'modal' => [
-                'heading' => 'Esporta Dati Job Status',
-                'description' => 'Seleziona il formato per esportare i dati del job',
-            ],
-            'messages' => [
-                'success' => 'Dati esportati con successo',
-            ],
-            'icon' => 'download',
-            'color' => 'info',
-        ],
-        'label' => 'Stato Jobs',
-        'sort' => '73',
-        'icon' => 'job-status-animated',
+    'commands_heading' => 'Warteschlangen-Befehle',
+    'commands_description' => 'Rote Befehle löschen Daten und fragen nach Bestätigung. Die Ausgabe erscheint unten.',
+    'commands' => [
+        'queue_retry_all' => 'Alle fehlgeschlagenen Jobs erneut versuchen',
+        'queue_failed' => 'Fehlgeschlagene Jobs auflisten',
+        'queue_restart' => 'Worker nach dem aktuellen Job neu starten',
+        'worker_check' => 'Worker starten, falls er nicht läuft',
+        'route_list' => 'Routenliste',
+        'queue_prune_batches' => 'Batches löschen, die vor mehr als 24 Stunden beendet wurden',
+        'queue_prune_failed' => 'Fehlgeschlagene Jobs älter als 24 Stunden löschen',
+        'queue_flush' => 'Alle fehlgeschlagenen Jobs löschen',
+        'queue_clear' => 'Warteschlange leeren',
     ],
-    'messages' => [
-        'no_jobs' => 'Nessun job monitorato al momento',
-        'job_started' => 'Monitoraggio del job avviato',
-        'job_paused' => 'Monitoraggio del job messo in pausa',
-        'job_resumed' => 'Monitoraggio del job ripreso',
-        'job_stopped' => 'Monitoraggio del job fermato',
-        'job_exported' => 'Dati esportati correttamente',
-    ],
-    'title' => 'Job-Status',
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
-    'widget' => [
-        'heading' => 'Job-Status',
-        'queue_connection' => 'Queue-Verbindung',
-        'dummy_action' => '1000 Testaktionen',
+    'confirm' => 'Dieser Befehl löscht Daten und kann nicht rückgängig gemacht werden. Fortfahren?',
+    'output' => 'Ausgabe des Befehls',
+    'groups' => [
+        'safe' => 'Wartung',
+        'danger' => 'Bereinigung: löschen Daten',
     ],
 ];

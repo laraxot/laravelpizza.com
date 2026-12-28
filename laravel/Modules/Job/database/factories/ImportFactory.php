@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace Modules\Job\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Database\Eloquent\Model;
 use Modules\Job\Models\Import;
 
 /**
+ * Importazione Filament completata (`imports`): file caricato, classe dell'importer, righe elaborate e riuscite.
+ *
  * @extends Factory<Import>
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class ImportFactory extends Factory
 {
@@ -21,18 +24,23 @@ class ImportFactory extends Factory
     protected $model = Import::class;
 
     /**
-     * Define the model's default state.
+     * @return array<string, mixed>
+     *
+     * @see Modules/Job/docs/factories.md
      */
     public function definition(): array
     {
+        $total = fake()->numberBetween(1, 500);
+        $fileName = 'venues-'.fake()->numberBetween(1, 9999).'.csv';
+
         return [
-            // 'id' => $this->faker->randomNumber(5, false),
-            // 'queue' => $this->faker->word,
-            // 'payload' => $this->faker->text,
-            // 'attempts' => $this->faker->boolean,
-            // 'reserved_at' => $this->faker->randomNumber(5, false),
-            // 'available_at' => $this->faker->randomNumber(5, false),
-            // 'created_at' => $this->faker->randomNumber(5, false),
+            'completed_at' => now(),
+            'file_name' => $fileName,
+            'file_path' => 'filament_imports/'.$fileName,
+            'importer' => 'App\\Filament\\Imports\\VenueImporter',
+            'processed_rows' => $total,
+            'total_rows' => $total,
+            'successful_rows' => $total,
         ];
     }
 }

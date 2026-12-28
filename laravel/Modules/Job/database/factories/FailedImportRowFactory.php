@@ -6,9 +6,14 @@ namespace Modules\Job\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\Job\Models\FailedImportRow;
+use Modules\Job\Models\Import;
 
 /**
+ * Riga scartata da un'importazione (`failed_import_rows`): dati della riga ed errore di validazione.
+ *
  * @extends Factory<FailedImportRow>
+ *
+ * @see Modules/Job/docs/factories.md
  */
 class FailedImportRowFactory extends Factory
 {
@@ -20,18 +25,18 @@ class FailedImportRowFactory extends Factory
     protected $model = FailedImportRow::class;
 
     /**
-     * Define the model's default state.
+     * `import_id` ha la chiave esterna verso `imports`: senza importazione la riga non si inserisce.
+     *
+     * @return array<string, mixed>
+     *
+     * @see Modules/Job/docs/factories.md
      */
     public function definition(): array
     {
         return [
-            // 'id' => $this->faker->randomNumber(5, false),
-            // 'queue' => $this->faker->word,
-            // 'payload' => $this->faker->text,
-            // 'attempts' => $this->faker->boolean,
-            // 'reserved_at' => $this->faker->randomNumber(5, false),
-            // 'available_at' => $this->faker->randomNumber(5, false),
-            // 'created_at' => $this->faker->randomNumber(5, false),
+            'import_id' => Import::factory(),
+            'data' => ['name' => fake()->company(), 'city' => fake()->city()],
+            'validation_error' => 'Il campo email non è un indirizzo valido.',
         ];
     }
 }

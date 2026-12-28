@@ -31,3 +31,4 @@ document_type: index
 | [Story 7.13: Registrazione corta, indirizzi dell'area personale e Passport senza password grant](7-13-registrazione-e-account.md) | review |
 | [Story 7.14: Pagine interne dei pannelli tecnici](7-14-pannelli-tecnici-pagine-interne.md) | review |
 | [Story 7.15: Suite Xot verde, test senza effetti collaterali e dipendenze sicure](7-15-qualita-test-e-dipendenze.md) | review |
+| [Story 7.16: Factory dei moduli e pagine del pannello Job](7-16-factory-e-pagine-job.md) | review |
