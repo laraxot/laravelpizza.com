@@ -13,7 +13,10 @@ Già nel repository, attivo se ci sono i moduli (ogni blocco è dentro `IfModule
 - `mod_brotli` e `mod_deflate`: comprimono HTML, CSS, JS, JSON, XML, SVG e manifest. Il browser riceve brotli se lo accetta, altrimenti gzip.
 - `mod_headers`:
   - CSS, JS e `woff2` sotto `/themes/<Tema>/assets/` hanno l'hash nel nome (Vite): `Cache-Control: public, max-age=31536000, immutable`, un anno;
+  - CSS, JS e font di Filament (`/js`, `/css`, `/fonts`) con la versione nell'indirizzo (`?v=5.12.7.0`): un anno. Senza `v` nessuna cache lunga;
   - immagini: 30 giorni.
+
+Apache serve i file `.js` come `text/javascript`: il tipo deve stare nell'elenco della compressione insieme ad `application/javascript`, altrimenti i 260 KB di JavaScript di Filament partono non compressi (era così fino a #626).
 
 Attivare i moduli (Debian/Ubuntu): `a2enmod brotli deflate headers rewrite && systemctl reload apache2`. Su hosting condiviso di solito sono già attivi.
 
@@ -50,20 +53,30 @@ index index.php;
 # Sicurezza, come public_html/.htaccess (issue #606)
 add_header X-Content-Type-Options "nosniff" always;
 add_header X-Frame-Options "SAMEORIGIN" always;
+# solo direttive che non toccano gli script: Alpine e Livewire usano script inline (#626)
+add_header Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
 add_header Strict-Transport-Security "max-age=31536000" always;
 
 gzip on;
 gzip_vary on;
-gzip_types text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json;
+gzip_types text/plain text/css text/xml application/xml text/javascript application/javascript application/json image/svg+xml application/manifest+json;
 # brotli solo se il modulo ngx_brotli è installato
 # brotli on;
-# brotli_types text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json;
+# brotli_types text/plain text/css text/xml application/xml text/javascript application/javascript application/json image/svg+xml application/manifest+json;
 
 location ~ ^/themes/[^/]+/assets/.*\.(css|js|woff2)$ {
     # add_header in un location annulla quelli del server: vanno ripetuti, o messi in un file con include
     add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+}
+
+# Filament: la versione è nell'indirizzo (?v=), cambia a ogni aggiornamento
+location ~ ^/(js|css|fonts)/.*\.(css|js|woff2)$ {
+    set $filament_cache "";
+    if ($arg_v) { set $filament_cache "public, max-age=31536000, immutable"; }
+    add_header Cache-Control $filament_cache;
     try_files $uri =404;
 }
 

@@ -499,6 +499,7 @@ class Event extends BaseModel
             'status_label' => __('meetup::event_form.fields.status.options.'.$this->status),
             'title' => $this->title,
             'description' => $this->description,
+            'lang' => $this->foreignLanguage(),
             // Formati ISO dipendenti dalla lingua corrente: "17 novembre 2026" / "November 17, 2026", "19:00" / "7:00 PM"
             'date' => $localStart->isoFormat('LL'),
             'date_string' => $localStart->isoFormat('LL'),
@@ -523,6 +524,19 @@ class Event extends BaseModel
             'is_free' => (bool) $this->is_accessible_for_free,
             'venue_name' => $this->venue?->name,
         ];
+    }
+
+    /**
+     * Lingua di titolo e descrizione quando non è quella della pagina, per l'attributo `lang` (WCAG 3.1.2): un lettore
+     * di schermo pronuncia in italiano il titolo italiano dentro la pagina inglese. Null se coincide o non è indicata.
+     *
+     * @see Modules/Meetup/docs/event-presentation-data.md
+     */
+    public function foreignLanguage(): ?string
+    {
+        $language = str_replace('_', '-', trim((string) $this->in_language));
+
+        return $language === '' || Str::before($language, '-') === app()->getLocale() ? null : $language;
     }
 
     /**

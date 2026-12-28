@@ -2,7 +2,11 @@
     "id": "home",
     "title": {
         "it": "Meetup Laravel gratuiti in Italia",
-        "en": "Free Laravel meetups in Italy"
+        "en": "Free Laravel meetups in Italy",
+        "de": "Kostenlose Laravel-Meetups in Italien",
+        "es": "Meetups de Laravel gratuitos en Italia",
+        "fr": "Meetups Laravel gratuits en Italie",
+        "ru": "Бесплатные Laravel-митапы в Италии"
     },
     "slug": "home",
     "middleware": null,
@@ -97,6 +101,186 @@
                     "view": "pub_theme::components.blocks.cta.next-event"
                 }
             }
+        ],
+        "de": [
+            {
+                "type": "hero",
+                "slug": "hero-next-event",
+                "data": {
+                    "view": "pub_theme::components.blocks.hero.next-event"
+                }
+            },
+            {
+                "type": "events",
+                "slug": "home-upcoming-events",
+                "data": {
+                    "view": "pub_theme::components.blocks.events.list",
+                    "title": "{{ trans('pub_theme::site.upcoming.title') }}",
+                    "events_source": "public",
+                    "timing": "upcoming",
+                    "show_search": false,
+                    "limit": 3,
+                    "skip": 1,
+                    "hide_when_empty": true,
+                    "heading_level": "h2"
+                }
+            },
+            {
+                "type": "evening",
+                "slug": "home-evening",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.evening"
+                }
+            },
+            {
+                "type": "community",
+                "slug": "home-community",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.community"
+                }
+            },
+            {
+                "type": "cta",
+                "slug": "final-cta",
+                "data": {
+                    "view": "pub_theme::components.blocks.cta.next-event"
+                }
+            }
+        ],
+        "es": [
+            {
+                "type": "hero",
+                "slug": "hero-next-event",
+                "data": {
+                    "view": "pub_theme::components.blocks.hero.next-event"
+                }
+            },
+            {
+                "type": "events",
+                "slug": "home-upcoming-events",
+                "data": {
+                    "view": "pub_theme::components.blocks.events.list",
+                    "title": "{{ trans('pub_theme::site.upcoming.title') }}",
+                    "events_source": "public",
+                    "timing": "upcoming",
+                    "show_search": false,
+                    "limit": 3,
+                    "skip": 1,
+                    "hide_when_empty": true,
+                    "heading_level": "h2"
+                }
+            },
+            {
+                "type": "evening",
+                "slug": "home-evening",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.evening"
+                }
+            },
+            {
+                "type": "community",
+                "slug": "home-community",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.community"
+                }
+            },
+            {
+                "type": "cta",
+                "slug": "final-cta",
+                "data": {
+                    "view": "pub_theme::components.blocks.cta.next-event"
+                }
+            }
+        ],
+        "fr": [
+            {
+                "type": "hero",
+                "slug": "hero-next-event",
+                "data": {
+                    "view": "pub_theme::components.blocks.hero.next-event"
+                }
+            },
+            {
+                "type": "events",
+                "slug": "home-upcoming-events",
+                "data": {
+                    "view": "pub_theme::components.blocks.events.list",
+                    "title": "{{ trans('pub_theme::site.upcoming.title') }}",
+                    "events_source": "public",
+                    "timing": "upcoming",
+                    "show_search": false,
+                    "limit": 3,
+                    "skip": 1,
+                    "hide_when_empty": true,
+                    "heading_level": "h2"
+                }
+            },
+            {
+                "type": "evening",
+                "slug": "home-evening",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.evening"
+                }
+            },
+            {
+                "type": "community",
+                "slug": "home-community",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.community"
+                }
+            },
+            {
+                "type": "cta",
+                "slug": "final-cta",
+                "data": {
+                    "view": "pub_theme::components.blocks.cta.next-event"
+                }
+            }
+        ],
+        "ru": [
+            {
+                "type": "hero",
+                "slug": "hero-next-event",
+                "data": {
+                    "view": "pub_theme::components.blocks.hero.next-event"
+                }
+            },
+            {
+                "type": "events",
+                "slug": "home-upcoming-events",
+                "data": {
+                    "view": "pub_theme::components.blocks.events.list",
+                    "title": "{{ trans('pub_theme::site.upcoming.title') }}",
+                    "events_source": "public",
+                    "timing": "upcoming",
+                    "show_search": false,
+                    "limit": 3,
+                    "skip": 1,
+                    "hide_when_empty": true,
+                    "heading_level": "h2"
+                }
+            },
+            {
+                "type": "evening",
+                "slug": "home-evening",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.evening"
+                }
+            },
+            {
+                "type": "community",
+                "slug": "home-community",
+                "data": {
+                    "view": "pub_theme::components.blocks.home.community"
+                }
+            },
+            {
+                "type": "cta",
+                "slug": "final-cta",
+                "data": {
+                    "view": "pub_theme::components.blocks.cta.next-event"
+                }
+            }
         ]
     },
     "sidebar_blocks": {
@@ -106,7 +290,7 @@
         "it": []
     },
     "created_at": "2025-01-06T15:30:00.000000Z",
-    "updated_at": "2025-01-06T15:30:00.000000Z",
+    "updated_at": "2026-12-28T12:00:00.000000Z",
     "created_by": null,
     "updated_by": "01985ae8-8039-71ea-88c7-54ebce6295b0"
 }

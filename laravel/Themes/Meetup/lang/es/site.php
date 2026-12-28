@@ -11,6 +11,7 @@ return [
         'toggle' => 'Tema oscuro',
     ],
     'next' => [
+        'registered' => 'Estás inscrito',
         'label' => 'Próximo encuentro',
         'save_seat' => 'Reserva tu plaza',
         'all_events' => 'Todos los eventos',

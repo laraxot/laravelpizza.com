@@ -17,7 +17,7 @@ let total = 0;
 for (const path of paths) {
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.addScriptTag({ content: axeSource });
-    const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }));
+    const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }));
     total += result.violations.length;
     console.log(`${result.violations.length === 0 ? '✓' : '✗'} ${path}: ${result.violations.length} violazioni`);
     for (const v of result.violations) {

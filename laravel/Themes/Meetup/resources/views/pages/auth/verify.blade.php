@@ -73,7 +73,7 @@ new class extends Component
             <div class="space-y-6">
                 @if ($resent)
                     <div class="flex items-start gap-3 rounded-[var(--radius-control)] border border-ok p-4 text-sm text-ok" role="status">
-                        <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-ok" aria-hidden="true" />
+                        <x-heroicon-o-check-circle class="h-5 w-5 shrink-0 text-ok" />
                         <p>{{ __('pub_theme::auth.verify.resent') }}</p>
                     </div>
                 @endif

@@ -12,6 +12,7 @@ return [
         'toggle' => 'Tema scuro',
     ],
     'next' => [
+        'registered' => 'Sei iscritto',
         'label' => 'Prossimo incontro',
         'save_seat' => 'Prenota il posto',
         'all_events' => 'Tutti gli eventi',

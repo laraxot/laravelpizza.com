@@ -16,7 +16,7 @@
                     "view": "pub_theme::components.blocks.legal.article",
                     "title": "Informativa sulla privacy",
                     "subtitle": "Come trattiamo i tuoi dati quando usi Laravel Pizza Meetups (art. 13 GDPR).",
-                    "last_updated": "Ultimo aggiornamento: 11 novembre 2026",
+                    "last_updated": "Ultimo aggiornamento: 28 dicembre 2026",
                     "sections": [
                         {
                             "title": "Chi tratta i dati",
@@ -29,7 +29,7 @@
                             "title": "Quali dati raccogliamo",
                             "paragraphs": [],
                             "items": [
-                                "Account: nome, cognome, indirizzo email e password (salvata solo in forma cifrata, non leggibile da nessuno).",
+                                "Account: indirizzo email e password (salvata solo in forma cifrata, non leggibile da nessuno). Nome, cognome, foto e biografia sono facoltativi: li aggiungi tu dal profilo.",
                                 "Consensi: l'accettazione di questa informativa e dei termini, con data e ora, ed eventuale consenso alle comunicazioni facoltative.",
                                 "Iscrizioni agli eventi: a quali eventi ti sei iscritto e quando.",
                                 "Messaggi dal modulo Contatti: nome, email e testo, inoltrati per email agli organizzatori.",
@@ -88,7 +88,8 @@
                             "value": "Modulo contatti",
                             "url": "/it/contact"
                         }
-                    ]
+                    ],
+                    "text_lang": "it"
                 }
             }
         ],
@@ -100,7 +101,7 @@
                     "view": "pub_theme::components.blocks.legal.article",
                     "title": "Privacy notice",
                     "subtitle": "How we process your data when you use Laravel Pizza Meetups (art. 13 GDPR).",
-                    "last_updated": "Last updated: 11 November 2026",
+                    "last_updated": "Last updated: 28 December 2026",
                     "sections": [
                         {
                             "title": "Who processes the data",
@@ -113,7 +114,7 @@
                             "title": "What data we collect",
                             "paragraphs": [],
                             "items": [
-                                "Account: first name, last name, email address and password (stored only in hashed form, readable by no one).",
+                                "Account: email address and password (stored only in hashed form, readable by no one). First name, last name, photo and bio are optional: you add them yourself from your profile.",
                                 "Consents: acceptance of this notice and of the terms, with date and time, and any consent to optional communications.",
                                 "Event registrations: which events you signed up for and when.",
                                 "Messages from the contact form: name, email and text, forwarded by email to the organisers.",
@@ -172,7 +173,8 @@
                             "value": "Contact form",
                             "url": "/en/contact"
                         }
-                    ]
+                    ],
+                    "text_lang": "en"
                 }
             }
         ]
@@ -188,5 +190,5 @@
         "de": []
     },
     "created_at": "2025-01-06T15:30:00.000000Z",
-    "updated_at": "2025-01-06T15:30:00.000000Z"
+    "updated_at": "2026-12-28T00:00:00.000000Z"
 }

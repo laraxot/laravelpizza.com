@@ -11,6 +11,7 @@ return [
         'toggle' => 'Dark theme',
     ],
     'next' => [
+        'registered' => 'You\'re in',
         'label' => 'Next meetup',
         'save_seat' => 'Save your seat',
         'all_events' => 'All events',

@@ -13,7 +13,7 @@ L'accessibilita' non e' una fase finale: i criteri sotto valgono per ogni blocco
 ## Obiettivo e verifica
 
 - Livello obiettivo: **WCAG 2.2 AA** (richiesto anche dall'European Accessibility Act). I report storici parlano di AAA e di "2.1 AA": la linea operativa e' AA; si prende l'AAA (contrasto 7:1, nessun limite di tempo) dove costa poco, mai come requisito bloccante.
-- Verifica automatica: `npm run a11y` (`scripts/a11y-audit.mjs`, axe-core con i tag `wcag2a, wcag2aa, wcag21a, wcag21aa`) sulle pagine pubbliche principali, `BASE_URL` per cambiare host, exit 1 se ci sono violazioni; l'audit del front office (`npm run audit:fo`) ripete axe da ospite e da loggato ([testing](testing.md)). axe non basta: serve anche una passata a tastiera e con screen reader.
+- Verifica automatica: `npm run a11y` (`scripts/a11y-audit.mjs`, axe-core con i tag `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`) sulle pagine pubbliche principali, `BASE_URL` per cambiare host, exit 1 se ci sono violazioni; l'audit del front office (`npm run audit:fo`) ripete axe da ospite e da loggato, in tema chiaro e scuro, e prova le pagine a 320 px con la spaziatura del testo aumentata ([testing](testing.md)). axe non basta: serve anche una passata a tastiera e con screen reader.
 
 ## Regole del tema (applicate nel codice o da rispettare nei nuovi componenti)
 
@@ -27,6 +27,10 @@ L'accessibilita' non e' una fase finale: i criteri sotto valgono per ogni blocco
 - **Immagini e icone**: `alt` descrittivo sulle immagini informative, `aria-hidden="true"` su SVG/icone decorative; i link-logo hanno nome accessibile (`aria-label`); icone come file SVG ([svg-icons-no-hardcoded-blade](svg-icons-no-hardcoded-blade.md)). I link `target="_blank"` dicono "si apre in una nuova scheda" (`gdpr::register.consents.opens_new_tab` per i consensi).
 - **Form**: ogni campo ha una `label` programmatica (non solo placeholder), errori associati con `aria-describedby` e annunciati (`aria-live="polite"`), `autocomplete` corretto (name, email, current/new-password), niente affidamento sul solo colore per gli stati; messaggi di errore con l'etichetta visibile del campo.
 - **Bersagli tattili**: minimo 44x44 px su telefono; nessuno scroll orizzontale a 320 px (controllato da `audit:fo`).
+- **Focus mai coperto (2.4.11)**: `html { scroll-padding-top }` tiene conto dell'header fisso e, dove c'è la barra "Prenota il posto", `scroll-padding-bottom`. Un nuovo elemento fisso va aggiunto lì.
+- **Dopo un invio con errori** il focus va sul primo campo sbagliato (`initInvalidFieldFocus()` in `app.js`), sia nei form Livewire sia in quelli di Filament: basta che il campo abbia `aria-invalid="true"`.
+- **Bordi dei campi** con `border-control`, non `border-line` (1.4.11, almeno 3:1).
+- **Lingua delle parti (3.1.2)**: titoli e testi di un evento in un'altra lingua, e le pagine legali che ripiegano sull'inglese, portano l'attributo `lang` (`Event::foreignLanguage()`, chiave `text_lang` nel JSON delle pagine legali).
 - **Pagine di errore** (403/404/419/429/500/503) tradotte e dentro il layout (`resources/views/errors/page.blade.php`), con `h1`.
 
 ## Contrasto: numeri da ricordare

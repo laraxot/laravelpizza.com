@@ -24,6 +24,7 @@ Partire da `laravel/.env.example`. Valori obbligatori in produzione:
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://laravelpizza.com        # determina il tenant: config/com/laravelpizza -> local/laravelpizza (symlink)
+# APP_URL decide anche i nomi ammessi: un Host diverso (o l'IP) riceve 400, quindi health check con il nome del sito
 APP_KEY=                                # php artisan key:generate --force (una volta sola)
 
 DB_CONNECTION=mysql
@@ -185,7 +186,9 @@ php artisan optimize:clear && php artisan optimize && php artisan up
 - [ ] `/meetup/admin`: elenco eventi, modifica di un evento, scheda Iscritti con "Scarica CSV"
 - [ ] `php artisan health:list` tutto OK; `php artisan schedule:list` mostra i comandi della tabella del §5
 - [ ] DevTools → Rete: nessuna richiesta a domini terzi al primo caricamento (niente Google Fonts)
-- [ ] Accessibilità: `cd laravel/Themes/Meetup && BASE_URL=https://laravelpizza.com npm run a11y` → 0 violazioni WCAG 2.1 AA
+- [ ] `curl -s https://laravelpizza.com/.well-known/security.txt`: contatto giusto e `Expires` nel futuro (scade il 27/12/2027, da rinnovare ogni anno in `public_html/.well-known/security.txt`)
+- [ ] `curl -s -o /dev/null -w '%{http_code}' -H 'Host: esempio.test' https://laravelpizza.com/it` → non 200 (il sito risponde solo al suo nome)
+- [ ] Accessibilità: `cd laravel/Themes/Meetup && BASE_URL=https://laravelpizza.com npm run a11y` → 0 violazioni WCAG 2.2 AA
 - [ ] Audit del front office (ospite e loggato, desktop e mobile): `BASE_URL=https://laravelpizza.com USER_EMAIL=... USER_PASSWORD=... npm run audit:fo` → "Nessun problema trovato" (`laravel/Themes/Meetup/docs/front-office-audit.md`)
 - [ ] Passport (API e server MCP `/api/mcp`): `php artisan passport:keys` (oppure `PASSPORT_PRIVATE_KEY`/`PASSPORT_PUBLIC_KEY` nell'ambiente) e, una volta, `php artisan passport:client --personal --name="Laravel Pizza MCP" --provider=users`. Senza chiavi ogni richiesta con `auth:api` risponde 500 invece di 401. Verifica: `curl -X POST -H 'Accept: application/json' https://<dominio>/api/mcp` → 401 con `WWW-Authenticate: Bearer` (senza l'intestazione `Accept` risponde 302 verso la pagina di accesso, che è normale per un browser)
 - [ ] Assistente AI (solo se è impostata `GROQ_API_KEY` o `OPENROUTER_API_KEY`): il modulo `AI` è attivo in `modules_statuses.json`, `php artisan migrate --force` ha creato `ai_agent_messages` e `ai_agent_runs`; da loggato compare "Chiedi all'assistente" in basso a destra, la domanda "Che meetup ci sono a Bologna?" mostra le schede, "Iscrivimi" chiede conferma prima di iscrivere (`laravel/Modules/Meetup/docs/assistant.md`)

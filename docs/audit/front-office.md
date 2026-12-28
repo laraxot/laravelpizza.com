@@ -9,7 +9,7 @@ updated: 2026-12-26
 
 # Audit del front office
 
-Ambito: `laravel/Themes/Meetup`, pagine CMS in `laravel/config/local/laravelpizza/database/content`, componenti Livewire pubblici di Meetup, User e Gdpr. Metodo: analisi statica (chiavi di traduzione confrontate con script, mappa dei componenti usati, href confrontati con pagine e alias, contrasti WCAG calcolati, manuale confrontato col codice). Il sito non era servito in locale.
+Ambito: `laravel/Themes/Meetup`, pagine CMS in `laravel/config/local/laravelpizza/database/content`, componenti Livewire pubblici di Meetup, User e Gdpr. Metodo: analisi statica (chiavi di traduzione confrontate con script, mappa dei componenti usati, href confrontati con pagine e alias, contrasti WCAG calcolati, manuale confrontato col codice). Il sito non era servito in locale: le misure dal vivo sono in [front-office-verifica-dal-vivo.md](front-office-verifica-dal-vivo.md).
 
 Quasi tutte le correzioni di impatto alto e medio sono nel commit `defb11d26` (merge `b5e7dfb34`).
 
@@ -30,12 +30,12 @@ Quasi tutte le correzioni di impatto alto e medio sono nel commit `defb11d26` (m
 | B6 | Medio | Colonna laterale sticky sotto l'header | corretto |
 | B7 | Medio | Particelle animate che ignorano "riduci movimento" | corretto |
 | B8 | Medio | "I miei eventi" vuoto senza invito agli eventi | corretto |
-| B9 | Medio | Lista eventi senza badge "Posti esauriti" | aperto |
+| B9 | Medio | Lista eventi senza badge "Posti esauriti" | corretto; chi è iscritto vede "Sei iscritto" (#626) |
 | B10 | Medio | Informativa privacy che non nomina l'assistente AI e Gravatar | Gravatar tolto; testo sull'assistente aperto (serve il nome del fornitore) |
 | B11 | Medio | Due pulsanti uguali nell'hero da collegati | corretto |
 | B12 | Medio | Copy della home vago o contraddittorio ("di tutto il mondo" vs "in Italia") | aperto (scelta di copy) |
 | B13 | Medio | Blocchi chiari dentro un sito scuro ("Chi siamo") | corretto |
-| B14 | Medio | de/es/fr/ru ripiegano sull'italiano; "Pусский" con P latina | "Русский" corretto; traduzioni ampliate; `fallback_locale` aperto |
+| B14 | Medio | de/es/fr/ru ripiegano sull'italiano; "Pусский" con P latina | "Русский" corretto; traduzioni completate in #626; `fallback_locale` aperto (pesa solo sulle pagine legali) |
 | C1-C26 | Basso | Pulizia e coerenza: marchio scritto in tre modi, JSON di header/footer morti, viste mai usate, service worker rotto, `<script>` prima di `<head>`, SVG inline, ARIA incompleta, alt duplicati, pagine d'errore 401/402/405 non a tema, capitoli del manuale cancellati | viste morte, service worker e SVG della registrazione corretti in `defb11d26`; capitoli del manuale ripristinati in `9d9f13776`; resto aperto |
 
 ## Livewire sulle pagine statiche (#621, misurato il 27/12/2026)
@@ -61,7 +61,8 @@ non c'e' un modo pulito con il layout attuale.
 
 Piano (story dedicata, tocca le pagine del tema):
 1. pagine statiche come Folio puro: `[slug]` passa gia' `$slug` da solo; `index` calcola `hasSidebar` con
-   `Laravel\Folioender()`; la logica di `[container0]/[slug0]` (evento visibile, sotto-pagina CMS) in una Action;
+   `Laravel\Folio
+ender()`; la logica di `[container0]/[slug0]` (evento visibile, sotto-pagina CMS) in una Action;
 2. `@livewireScripts` fuori da `layouts/main.blade.php`: Livewire si inietta solo dove c'e' un componente (form
    contatti, iscrizione all'evento, widget di accesso);
 3. in `resources/js/app.js` Alpine (`alpinejs` e' gia' tra le dipendenze del tema) importato e avviato solo se

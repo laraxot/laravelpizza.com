@@ -13,6 +13,18 @@ return [
     'label' => 'Событие',
     'plural_label' => 'События',
     'fields' => [
+        'event_details' => [
+            'label' => 'О событии',
+        ],
+        'registration_opens_at' => [
+            'label' => 'Запись открывается',
+        ],
+        'audience' => [
+            'label' => 'Аудитория',
+        ],
+        'typical_age_range' => [
+            'label' => 'Возраст',
+        ],
         'date' => [
             'label' => 'Дата',
             'placeholder' => 'Выберите дату',
@@ -199,6 +211,18 @@ return [
         'label' => 'К сожалению, событие, которое вы ищете, не существует или было удалено.',
     ],
     'messages' => [
+        'registration_open_soon' => [
+            'label' => 'Онлайн-запись скоро откроется',
+        ],
+        'sold_out' => [
+            'label' => 'На это событие мест нет.',
+        ],
+        'no_one_joined_yet' => [
+            'label' => 'Пока никто не записался',
+        ],
+        'be_the_first_to_join' => [
+            'label' => 'Вы можете быть первым.',
+        ],
         'no_registrations' => [
             'label' => 'Вы пока не записались ни на одно мероприятие',
         ],

@@ -42,7 +42,7 @@
                 <div class="p-6 lg:p-7">
                     <p class="text-sm font-semibold text-brand-ink">{{ __('pub_theme::site.next.label') }}</p>
                     <h2 class="mt-1.5 font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-ink md:text-[1.75rem]">
-                        <a href="{{ $next['url'] }}" class="after:absolute after:inset-0 group-hover:underline decoration-2 underline-offset-4">{{ $next['title'] }}</a>
+                        <a href="{{ $next['url'] }}" @if($next['lang'] ?? null) lang="{{ $next['lang'] }}" @endif class="after:absolute after:inset-0 group-hover:underline decoration-2 underline-offset-4">{{ $next['title'] }}</a>
                     </h2>
                     <p class="mt-3 text-base font-medium text-ink first-letter:uppercase tabular-nums">
                         <time datetime="{{ $nextModel?->start_date?->toIso8601String() }}">{{ $next['date_label'] }} · {{ $next['start_time'] }}</time>

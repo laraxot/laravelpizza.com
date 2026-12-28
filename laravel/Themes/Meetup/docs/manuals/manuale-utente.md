@@ -109,12 +109,13 @@ Sezioni nell'ordine visto nello screenshot, da `config/local/laravelpizza/databa
 ![Cookie policy](assets/fo-cookie-policy-it.webp)
 
 - Sezione «Solo cookie tecnici»: il sito non usa cookie di profilazione, pubblicità o statistica di terze parti.
-- Elenco dei cookie tecnici: `laravel-pizza-meetups-session` (sessione, fino a 2 ore di inattività), `XSRF-TOKEN` (protezione CSRF), `cookie_consent` (ricorda la chiusura del banner, durata 1 anno).
+- Elenco dei cookie tecnici: `laravel-pizza-meetups-session` (sessione, fino a 2 ore di inattività), `XSRF-TOKEN` (protezione CSRF).
+- La preferenza chiaro/scuro resta nella memoria locale del browser, non in un cookie.
 - Sezione «Come gestirli»: cancellazione o blocco dal browser.
 
 ### Banner cookie
 
-Compare in basso alla prima visita, con testo «Questo sito usa solo cookie tecnici…», link «Maggiori informazioni» e pulsante «Ho capito». Il banner è il componente `Modules/Gdpr/resources/views/cookie-consent/index.blade.php`, collegato a `ui/cookiebar.blade.php` del tema.
+Non c'è: il sito usa solo cookie tecnici, che non chiedono consenso. Le informazioni sono nella cookie policy, linkata in fondo a ogni pagina. Nelle catture più vecchie di questo manuale la barra si vede ancora.
 
 ## Non documentato in questo manuale
 

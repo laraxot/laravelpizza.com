@@ -24,7 +24,7 @@ name('register');
                 <ul class="mt-8 space-y-4" role="list">
                     @foreach(['seat', 'email', 'free'] as $benefit)
                         <li class="flex items-start gap-3 text-ink">
-                            <x-heroicon-o-check class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" aria-hidden="true" />
+                            <x-heroicon-o-check class="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" />
                             <span>{{ __('pub_theme::site.register.benefits.'.$benefit) }}</span>
                         </li>
                     @endforeach

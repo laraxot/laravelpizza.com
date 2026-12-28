@@ -4,7 +4,7 @@ type: index
 document_type: index
 issue: 608
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Audit di LaravelPizza: il second brain del progetto
@@ -21,7 +21,8 @@ Come usarla: prima di lavorare su un'area leggi il suo report; quando correggi u
 | Database e modelli | [database.md](database.md) | ~75% | ~88% | 7 su 19 corretti (migrazione AI su SQLite, cancellazione account unica, promemoria, import, build-test-sqlite, indice composto, file sqlite); connessione `user` su SQLite corretta (story 8-1); aperti anonimizzazione completa, FK, migrazioni `create_*` duplicate |
 | Sicurezza | [sicurezza.md](sicurezza.md) | ~80% | ~85% | 10 su 14 corretti (98b26eaef, 0b94f486c): i due "Alta" chiusi (token MCP solo con email verificata e revoca al reset; dipendenze da 27 pacchetti con advisory a 1, resta tecnickcom/tcpdf), upload SVG, limiti email, politica password, sessioni; aperti policy per organizzatori e limiti del modulo AI; password grant di Passport spento (story 7-13) |
 | Test, CI e operatività | [test-e-ci.md](test-e-ci.md) | 75% | 85% | 7 su 15 corretti (CI verde, test organizzatore e concorrenza, SeedEventsTest, health check e prune, workflow, manuale); aperti backup automatico, valori della dashboard, script del DB di test, story tutte in `review` |
-| Front office (UX, accessibilità, i18n) | [front-office.md](front-office.md) | 75% | 85% | tutti gli A e quasi tutti i B corretti (`defb11d26`); aperti badge "posti esauriti", privacy dell'assistente AI, `fallback_locale`, pulizie C |
+| Front office (UX, accessibilità, i18n) | [front-office.md](front-office.md) | 75% | 85% | tutti gli A e quasi tutti i B corretti (`defb11d26`); aperti privacy dell'assistente AI, `fallback_locale`, pulizie C |
+| Front office, misure dal vivo | [front-office-verifica-dal-vivo.md](front-office-verifica-dal-vivo.md) | 90% | 95% (corretti) / 70% (prestazioni reali) | story [7-17](../stories/7-17-audit-dal-vivo-front-office.md) (#626): 19 problemi corretti (host falsi, JavaScript non compresso, pagine `noindex` in 4 lingue, focus, contrasti, traduzioni); aperti fornitore AI nella privacy, testi legali in 4 lingue, CSP degli script, lettori di schermo veri |
 | UI/UX del front office (redesign) | [ui-ux-front-office.md](ui-ux-front-office.md) | ~85% | ~85% | story [7-10](../stories/7-10-ui-ux-front-office.md): voto impeccable 11/20 → 18/20; aperti foto vere degli incontri, Livewire sulle pagine statiche, registrazione corta e redirect `/my-events` e `/profile` fatti in story [7-13](../stories/7-13-registrazione-e-account.md) |
 | Back office (Filament, UI/UX) | [ui-ux-back-office.md](ui-ux-back-office.md) | 85% | 85% | story [7-11](../stories/7-11-filament-back-office.md) (#617): scritture di lingua a runtime fermate, hub `/admin`, pannelli e pagine per tenant, menu Utenti, area organizzatori (tab, modulo a due colonne, dashboard, notifiche), marchio; Nielsen Meetup 27→34/40, pannelli tecnici 14→23/40; aperti moduli relatori/sponsor/sedi, stati vuoti e pagine interne dei pannelli tecnici |
 | Pagine interne dei pannelli tecnici | [ui-ux-back-office-pagine-interne.md](ui-ux-back-office-pagine-interne.md) | 85% | 85% | story [7-14](../stories/7-14-pannelli-tecnici-pagine-interne.md) (#620): sei pagine in 500/404 corrette, registri di Activity in sola lettura, default XotBase per elenchi, moduli e schede, etichette tradotte, smoke test di 8 pannelli; Nielsen per pannello da 12-22/40 a 25-30/40; aperti pagine custom di Job, alcune colonne, factory dei moduli |

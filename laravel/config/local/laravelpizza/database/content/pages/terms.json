@@ -70,7 +70,8 @@
                             "value": "Modulo contatti",
                             "url": "/it/contact"
                         }
-                    ]
+                    ],
+                    "text_lang": "it"
                 }
             }
         ],
@@ -136,7 +137,8 @@
                             "value": "Contact form",
                             "url": "/en/contact"
                         }
-                    ]
+                    ],
+                    "text_lang": "en"
                 }
             }
         ]

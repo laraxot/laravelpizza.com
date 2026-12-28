@@ -28,6 +28,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Docs: Modules/User/docs/auth-security.md
         $middleware->web(append: [AuthenticateSession::class]);
 
+        // Solo il dominio di APP_URL (e i sottodomini): con un Host inventato i link assoluti, compreso quello del
+        // reset password, punterebbero a un altro sito. Laravel non lo applica in locale e nei test.
+        // Docs: Modules/User/docs/auth-security.md
+        $middleware->trustHosts();
+
         // Laravel Localization middleware aliases for Laravel 11+
         // These are used in FolioVoltServiceProvider for route localization
         $middleware->alias([

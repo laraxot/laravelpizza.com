@@ -35,6 +35,8 @@
     --color-surface: #ffffff;
     --color-surface-2: #f3ede4;
     --color-line: #e6ded2;
+    /* Bordo dei campi: 3,5-4,1:1 sui tre fondi (WCAG 1.4.11). --color-line e' solo per i separatori */
+    --color-control: #877c71;
     --color-ink: #1c1714;
     --color-muted: #6b6158;
     --color-brand: var(--color-tomato-600);
@@ -94,6 +96,7 @@
     --color-surface: #211b17;
     --color-surface-2: #2b241f;
     --color-line: #3a312a;
+    --color-control: #857a6f;
     --color-ink: #f4efe8;
     --color-muted: #a89d92;
     --color-brand-ink: var(--color-tomato-400);
@@ -109,6 +112,8 @@
 @layer base {
     html {
         background-color: var(--color-bg);
+        /* L'header fisso (4rem) non copre il controllo che riceve il focus ne' l'arrivo di un'ancora (WCAG 2.4.11) */
+        scroll-padding-top: 5.5rem;
         -webkit-text-size-adjust: 100%;
     }
 
@@ -142,6 +147,14 @@
 /* Pulsanti: 44px, raggio unico, nessun gradiente, ombra colorata o spostamento in hover */
 @utility btn {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] px-5 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-60;
+
+    /* A 320 px con la spaziatura del testo aumentata (WCAG 1.4.12) l'etichetta va a capo invece di uscire dallo schermo */
+    @media (width < 22.5rem) {
+        height: auto !important;
+        min-height: 2.75rem;
+        padding-block: 0.5rem;
+        white-space: normal;
+    }
 }
 
 @utility btn-primary {
@@ -179,7 +192,7 @@
 
 /* Campi dei form del tema e dei componenti Livewire del modulo Meetup */
 @utility field {
-    @apply block h-11 w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 text-base text-ink placeholder:text-muted;
+    @apply block h-11 w-full rounded-[var(--radius-control)] border border-control bg-surface px-3 text-base text-ink placeholder:text-muted;
 }
 
 @utility field-label {
@@ -205,6 +218,29 @@ textarea.field {
 /* Moduli Filament nelle pagine pubbliche (login, password dimenticata): stessi raggi e colori, nessun movimento */
 .fi-input-wrp {
     border-radius: var(--radius-control);
+}
+
+/* Stesso bordo dei campi del tema (WCAG 1.4.11); l'errore e il focus tengono l'anello di Filament */
+.fi-input-wrp:not(.fi-invalid, :focus-within) {
+    --tw-ring-color: var(--color-control);
+}
+
+.fi-checkbox-input:not(:checked, :indeterminate, .fi-invalid, :focus) {
+    --tw-ring-color: var(--color-control);
+}
+
+/*
+ * Barra "Prenota il posto" fissa su mobile (dettaglio evento): lo spazio in fondo alla pagina e quello di scorrimento
+ * tengono fuori dalla barra il footer e il controllo con il focus (WCAG 2.4.11).
+ */
+@media (width < 64rem) {
+    html:has([data-sticky-cta]:not([hidden])) {
+        scroll-padding-bottom: 6rem;
+    }
+
+    body:has([data-sticky-cta]) {
+        padding-bottom: 5rem;
+    }
 }
 
 .fi-btn {
@@ -277,7 +313,7 @@ html .gdpr-cookiebar .gdpr-btn.gdpr-btn:hover {
 .lp-user-menu .bg-slate-800 { background-color: var(--color-surface); }
 .lp-user-menu :is(.border-slate-700, .border-slate-700\/50) { border-color: var(--color-line); }
 .lp-user-menu a:hover, .lp-user-menu button:hover { background-color: var(--color-surface-2); }
-.lp-user-menu .bg-gradient-to-br { background: var(--color-brand); }
+.lp-user-menu .bg-gradient-to-br { background: var(--color-brand); color: var(--color-on-brand); }
 
 /* Unico momento animato: la conferma dell'iscrizione ("si stampa" da sinistra). Con reduce-motion appare e basta. */
 @keyframes lp-stamp {

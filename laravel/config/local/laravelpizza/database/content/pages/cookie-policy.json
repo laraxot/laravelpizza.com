@@ -16,7 +16,7 @@
                     "view": "pub_theme::components.blocks.legal.article",
                     "title": "Cookie policy",
                     "subtitle": "Quali cookie usa questo sito e perché.",
-                    "last_updated": "Ultimo aggiornamento: 11 novembre 2026",
+                    "last_updated": "Ultimo aggiornamento: 28 dicembre 2026",
                     "sections": [
                         {
                             "title": "Solo cookie tecnici",
@@ -31,8 +31,15 @@
                             "items": [
                                 "laravel-pizza-meetups-session: mantiene la sessione e l'accesso; dura fino a 2 ore di inattività.",
                                 "XSRF-TOKEN: protegge i moduli da invii fraudolenti (CSRF); stessa durata della sessione.",
-                                "cookie_consent: ricorda che hai chiuso l'avviso sui cookie, per non mostrarlo di nuovo; dura 1 anno."
+                                "Nessun avviso da chiudere: con i soli cookie tecnici basta questa informativa, quindi non salviamo nemmeno un cookie per ricordare la tua scelta."
                             ]
+                        },
+                        {
+                            "title": "Memoria del browser",
+                            "paragraphs": [
+                                "Se cambi il tema chiaro o scuro con l'interruttore in alto, la preferenza resta nella memoria locale del tuo browser (voce theme_dark). Non viene inviata al sito e la cancelli svuotando i dati del browser."
+                            ],
+                            "items": []
                         },
                         {
                             "title": "Come gestirli",
@@ -53,7 +60,8 @@
                             "value": "Modulo contatti",
                             "url": "/it/contact"
                         }
-                    ]
+                    ],
+                    "text_lang": "it"
                 }
             }
         ],
@@ -65,7 +73,7 @@
                     "view": "pub_theme::components.blocks.legal.article",
                     "title": "Cookie policy",
                     "subtitle": "Which cookies this website uses and why.",
-                    "last_updated": "Last updated: 11 November 2026",
+                    "last_updated": "Last updated: 28 December 2026",
                     "sections": [
                         {
                             "title": "Technical cookies only",
@@ -80,8 +88,15 @@
                             "items": [
                                 "laravel-pizza-meetups-session: keeps your session and login; lasts until 2 hours of inactivity.",
                                 "XSRF-TOKEN: protects forms from forged submissions (CSRF); same duration as the session.",
-                                "cookie_consent: remembers that you closed the cookie notice so it is not shown again; lasts 1 year."
+                                "No notice to dismiss: with technical cookies only this page is enough, so we do not even store a cookie to remember your choice."
                             ]
+                        },
+                        {
+                            "title": "Browser storage",
+                            "paragraphs": [
+                                "If you switch between light and dark theme with the button at the top, the preference stays in your browser's local storage (item theme_dark). It is never sent to the website and you remove it by clearing your browser data."
+                            ],
+                            "items": []
                         },
                         {
                             "title": "How to manage them",
@@ -102,7 +117,8 @@
                             "value": "Contact form",
                             "url": "/en/contact"
                         }
-                    ]
+                    ],
+                    "text_lang": "en"
                 }
             }
         ]
@@ -116,7 +132,7 @@
         "en": []
     },
     "created_at": "2026-11-11T09:00:00.000000Z",
-    "updated_at": "2026-11-11T09:00:00.000000Z",
+    "updated_at": "2026-12-28T00:00:00.000000Z",
     "created_by": null,
     "updated_by": null
 }

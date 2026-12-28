@@ -1,6 +1,17 @@
 <?php
 
 return [
+    'status' => [
+        'all' => [
+            'label' => 'Все события',
+        ],
+        'upcoming' => [
+            'label' => 'Предстоящие',
+        ],
+        'past' => [
+            'label' => 'Прошедшие',
+        ],
+    ],
     'no_events_found' => 'События не найдены',
     'check_back_later' => 'Загляните позже',
     'search' => [

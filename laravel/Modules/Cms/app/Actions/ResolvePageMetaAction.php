@@ -18,7 +18,7 @@ use Modules\Cms\Models\Page as PageModel;
  * successiva nei test o con worker di lunga durata.
  *
  * Priorità: il modello mostrato dalla pagina (es. l'evento di /events/{slug}), poi il titolo del JSON
- * della pagina; la descrizione viene dal modello o dal primo blocco che ha `description` o `subtitle`.
+ * della pagina; la descrizione viene dal modello o dal primo blocco che ha `description`, `subtitle` o `lead`.
  *
  * @see Modules/Cms/docs/page-title-and-description.md
  * @see Modules/Cms/docs/contracts/page-meta-resolution-action.md
@@ -59,7 +59,8 @@ final class ResolvePageMetaAction
 
         if ($description === null) {
             foreach ($blocks as $block) {
-                $description = $this->clean($block->data['description'] ?? null) ?? $this->clean($block->data['subtitle'] ?? null);
+                $description = $this->clean($block->data['description'] ?? null) ?? $this->clean($block->data['subtitle'] ?? null)
+                    ?? $this->clean($block->data['lead'] ?? null);
                 if ($description !== null) {
                     break;
                 }
@@ -87,13 +88,19 @@ final class ResolvePageMetaAction
         $attributes->set(self::DESCRIPTION, $meta['description']);
     }
 
+    /**
+     * Testo semplice: i valori dei blocchi arrivano già passati da Blade (`d&#039;une`), e senza la decodifica
+     * `<x-metatags>` li codificherebbe una seconda volta (`d&amp;#039;une`).
+     *
+     * @see Modules/Cms/docs/page-title-and-description.md
+     */
     private function clean(mixed $value): ?string
     {
         if (! is_string($value)) {
             return null;
         }
 
-        $text = Str::of(strip_tags($value))->squish()->toString();
+        $text = Str::of(html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8'))->squish()->toString();
 
         return $text === '' ? null : $text;
     }

@@ -13,6 +13,18 @@ return [
     'label' => 'Événement',
     'plural_label' => 'Événements',
     'fields' => [
+        'event_details' => [
+            'label' => 'Détails de l\'événement',
+        ],
+        'registration_opens_at' => [
+            'label' => 'Inscriptions ouvertes à partir du',
+        ],
+        'audience' => [
+            'label' => 'Public',
+        ],
+        'typical_age_range' => [
+            'label' => 'Tranche d\'âge',
+        ],
         'date' => [
             'label' => 'Date',
             'placeholder' => 'Sélectionner la date',
@@ -199,6 +211,18 @@ return [
         'label' => 'Désolé, l\'événement que vous recherchez n\'existe pas ou a été supprimé.',
     ],
     'messages' => [
+        'registration_open_soon' => [
+            'label' => 'Inscription en ligne bientôt disponible',
+        ],
+        'sold_out' => [
+            'label' => 'Complet pour cet événement.',
+        ],
+        'no_one_joined_yet' => [
+            'label' => 'Aucun participant confirmé pour le moment',
+        ],
+        'be_the_first_to_join' => [
+            'label' => 'Soyez le premier à réserver votre place.',
+        ],
         'no_registrations' => [
             'label' => 'Vous n\'êtes encore inscrit à aucun événement',
         ],

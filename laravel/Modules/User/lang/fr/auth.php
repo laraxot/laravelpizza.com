@@ -66,4 +66,9 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'login' => [
+        'submit' => [
+            'text' => 'Se connecter',
+        ],
+    ],
 ];

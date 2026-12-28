@@ -76,6 +76,8 @@
         'few_spots_left' => (bool) ($event['few_spots_left'] ?? false),
         'is_full' => (bool) ($event['is_full'] ?? false),
         'is_free' => (bool) ($event['is_free'] ?? false),
+        // Lingua del testo se diversa da quella della pagina (attributo lang, WCAG 3.1.2)
+        'lang' => is_string($event['lang'] ?? null) ? $event['lang'] : null,
     ]), array_values(array_filter($eventsData, 'is_array')));
     $counts = [
         'all' => count($events),
@@ -178,6 +180,9 @@
                             <x-event-cover :event="$event" :eager="$index < 3" />
                             @if($event['timing_status'] === 'ongoing')
                                 <span class="badge absolute top-3 right-3 bg-ok text-on-ok">{{ __('pub_theme::event.status.ongoing.label') }}</span>
+                            @elseif($event['timing_status'] === 'upcoming' && $source === 'user_subscribed')
+                                {{-- "I miei eventi": chi ha il posto non deve leggere "Posti esauriti" --}}
+                                <span class="badge absolute top-3 right-3 bg-ok text-on-ok">{{ __('pub_theme::site.next.registered') }}</span>
                             @elseif($event['timing_status'] === 'upcoming' && $event['is_full'])
                                 <span class="badge absolute top-3 right-3 bg-ink text-bg">{{ __('pub_theme::site.next.full') }}</span>
                             @elseif($event['timing_status'] === 'past' && $source !== 'public')
@@ -187,17 +192,17 @@
                         <div class="flex flex-1 flex-col p-5">
                             <p class="text-sm font-semibold text-brand-ink first-letter:uppercase tabular-nums">{{ $event['date_label'] }}</p>
                             <{{ $cardHeading }} class="mt-1 font-display text-xl leading-snug font-semibold tracking-[-0.01em] text-ink">
-                                <a href="{{ $event['url'] }}" class="decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{{ $event['title'] }}</a>
+                                <a href="{{ $event['url'] }}" @if($event['lang']) lang="{{ $event['lang'] }}" @endif class="decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{{ $event['title'] }}</a>
                             </{{ $cardHeading }}>
                             <p class="mt-2 text-sm text-muted tabular-nums">
                                 {{ collect([$event['location'], $event['time']])->filter()->implode(' · ') }}
                             </p>
                             @if($event['description'])
-                                <p class="mt-3 line-clamp-2 text-[0.9375rem] text-muted">{{ $event['description'] }}</p>
+                                <p class="mt-3 line-clamp-2 text-[0.9375rem] text-muted" @if($event['lang']) lang="{{ $event['lang'] }}" @endif>{{ $event['description'] }}</p>
                             @endif
                             <div class="mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
                                 <span class="flex flex-wrap items-center gap-2 text-ink tabular-nums">
-                                    @if($event['timing_status'] !== 'past' && $event['spots_left'] !== null && ! $event['is_full'])
+                                    @if($event['timing_status'] !== 'past' && $event['spots_left'] !== null && ! $event['is_full'] && $source !== 'user_subscribed')
                                         @if($event['few_spots_left'])
                                             <span class="badge bg-accent-fill text-on-accent">{{ trans_choice('pub_theme::site.next.few_left', $event['spots_left'], ['count' => $event['spots_left']]) }}</span>
                                         @else

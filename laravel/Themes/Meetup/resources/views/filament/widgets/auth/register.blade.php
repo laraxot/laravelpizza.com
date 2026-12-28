@@ -54,8 +54,8 @@
                 {{-- Mostra/nascondi nel browser, senza richiesta al server: vale per entrambi i campi password --}}
                 <button type="button" x-on:click="show = ! show" class="-my-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink"
                     aria-controls="password{{ $confirmPassword ? ' password_confirmation' : '' }}" x-bind:aria-pressed="show ? 'true' : 'false'" aria-pressed="false">
-                    <x-heroicon-o-eye class="h-5 w-5" aria-hidden="true" x-show="! show" />
-                    <x-heroicon-o-eye-slash class="h-5 w-5" aria-hidden="true" x-show="show" x-cloak />
+                    <x-heroicon-o-eye class="h-5 w-5" x-show="! show" />
+                    <x-heroicon-o-eye-slash class="h-5 w-5" x-show="show" x-cloak />
                     <span x-show="! show">{{ __('gdpr::register.form.show_password') }}</span>
                     <span x-show="show" x-cloak>{{ __('gdpr::register.form.hide_password') }}</span>
                 </button>
@@ -83,11 +83,11 @@
                             @endphp
                             <li class="flex items-start gap-2" @if($check) x-data="{ get ok() { return {{ $check }} } }" x-bind:class="ok && 'text-ink'" @endif data-password-rule="{{ $rule }}">
                                 @if($check)
-                                    <x-heroicon-o-check-circle class="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" x-show="ok" x-cloak />
-                                    <x-heroicon-o-minus-circle class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" x-show="! ok" />
+                                    <x-heroicon-o-check-circle class="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" x-show="ok" x-cloak />
+                                    <x-heroicon-o-minus-circle class="mt-0.5 h-4 w-4 shrink-0" x-show="! ok" />
                                     <span>{{ $text }}<span class="sr-only" x-text="ok ? {{ \Illuminate\Support\Js::from(' ('.__('gdpr::register.password_rules.met').')') }} : {{ \Illuminate\Support\Js::from(' ('.__('gdpr::register.password_rules.not_met').')') }}"></span></span>
                                 @else
-                                    <x-heroicon-o-shield-check class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                                    <x-heroicon-o-shield-check class="mt-0.5 h-4 w-4 shrink-0" />
                                     <span>{{ $text }}</span>
                                 @endif
                             </li>
@@ -113,7 +113,7 @@
             @foreach($consents as $field => $consent)
                 <div>
                     <label for="{{ $field }}" class="flex cursor-pointer items-start gap-3 text-sm text-ink">
-                        <input type="checkbox" id="{{ $field }}" wire:model.live="{{ $field }}" class="mt-0.5 h-5 w-5 shrink-0 rounded border-line text-brand"
+                        <input type="checkbox" id="{{ $field }}" wire:model.live="{{ $field }}" class="mt-0.5 h-5 w-5 shrink-0 rounded border-control text-brand"
                             @if($consent['required']) required aria-required="true" @endif
                             @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
                         <span>

@@ -37,7 +37,7 @@
 
             <div>
                 <label for="profile-email" class="{{ $label }}">{{ __('meetup::profile_edit.fields.email') }}</label>
-                <input id="profile-email" type="email" value="{{ $email }}" readonly aria-describedby="profile-email-help" class="{{ $input }} cursor-not-allowed opacity-70">
+                <input id="profile-email" type="email" value="{{ $email }}" readonly autocomplete="email" aria-describedby="profile-email-help" class="{{ $input }} cursor-not-allowed opacity-70">
                 <p id="profile-email-help" class="mt-2 text-sm text-muted">{{ __('meetup::profile_edit.help.email') }}</p>
             </div>
 
@@ -64,7 +64,7 @@
                 <button type="submit" wire:loading.attr="disabled" wire:target="saveProfile" class="{{ $primary }}">{{ __('meetup::profile_edit.actions.save_profile') }}</button>
                 <a href="{{ $publicProfileUrl }}" class="link text-sm">{{ __('meetup::profile_edit.actions.view_public') }}</a>
                 @if($saved === 'profile')
-                    <p class="{{ $savedClass }}" role="status"><x-heroicon-o-check-circle class="h-5 w-5" aria-hidden="true" /> {{ __('meetup::profile_edit.saved.profile') }}</p>
+                    <p class="{{ $savedClass }}" role="status"><x-heroicon-o-check-circle class="h-5 w-5" /> {{ __('meetup::profile_edit.saved.profile') }}</p>
                 @endif
             </div>
         </form>
@@ -101,7 +101,7 @@
                         <button type="button" wire:click="removePhoto" wire:loading.attr="disabled" class="{{ $secondary }}">{{ __('meetup::profile_edit.actions.remove_photo') }}</button>
                     @endif
                     @if($saved === 'photo')
-                        <p class="{{ $savedClass }}" role="status"><x-heroicon-o-check-circle class="h-5 w-5" aria-hidden="true" /> {{ __('meetup::profile_edit.saved.photo') }}</p>
+                        <p class="{{ $savedClass }}" role="status"><x-heroicon-o-check-circle class="h-5 w-5" /> {{ __('meetup::profile_edit.saved.photo') }}</p>
                     @endif
                 </div>
             </form>
@@ -135,7 +135,7 @@
             <div class="flex flex-wrap items-center gap-4">
                 <button type="submit" wire:loading.attr="disabled" wire:target="changePassword" class="{{ $primary }}">{{ __('meetup::profile_edit.actions.change_password') }}</button>
                 @if($saved === 'password')
-                    <p class="{{ $savedClass }}" role="status"><x-heroicon-o-check-circle class="h-5 w-5" aria-hidden="true" /> {{ __('meetup::profile_edit.saved.password') }}</p>
+                    <p class="{{ $savedClass }}" role="status"><x-heroicon-o-check-circle class="h-5 w-5" /> {{ __('meetup::profile_edit.saved.password') }}</p>
                 @endif
             </div>
         </form>
@@ -172,7 +172,7 @@
             </div>
             <div>
                 <label class="flex items-start gap-3 text-sm text-ink">
-                    <input type="checkbox" wire:model="delete_confirmed" class="mt-0.5 h-5 w-5 shrink-0 rounded border-line text-brand">
+                    <input type="checkbox" wire:model="delete_confirmed" class="mt-0.5 h-5 w-5 shrink-0 rounded border-control text-brand">
                     <span>{{ __('meetup::profile_edit.delete.confirm') }}</span>
                 </label>
                 @error('delete_confirmed') <p class="{{ $error }}">{{ $message }}</p> @enderror

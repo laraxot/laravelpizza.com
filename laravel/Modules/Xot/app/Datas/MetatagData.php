@@ -170,8 +170,16 @@ class MetatagData extends Data implements Wireable
      */
     private static ?self $instance = null;
 
+    /** Lingua in cui è stata letta la descrizione dell'istanza. */
+    private static ?string $descriptionLocale = null;
+
     /**
      * Creates or returns the singleton instance.
+     *
+     * L'istanza nasce al boot, prima che il middleware imposti la lingua dell'URL: la descrizione tradotta si rilegge
+     * quando la lingua cambia, altrimenti /en, /de... pubblicavano la meta description italiana.
+     *
+     * @see Modules/Xot/docs/metatag-description-locale.md
      */
     public static function make(): self
     {
@@ -180,6 +188,10 @@ class MetatagData extends Data implements Wireable
             $data = app(GetTenantConfigArrayAction::class)->execute('metatag');
             $data['description'] = app(TranslateTenantKeyAction::class)->execute('metatag.description');
             self::$instance = self::from($data);
+            self::$descriptionLocale = app()->getLocale();
+        } elseif (self::$descriptionLocale !== app()->getLocale()) {
+            self::$descriptionLocale = app()->getLocale();
+            self::$instance->description = app(TranslateTenantKeyAction::class)->execute('metatag.description');
         }
 
         return self::$instance;

@@ -61,6 +61,13 @@ la password hashata, presi dai dati validati.
 La firma è `execute(Modules\Xot\Contracts\UserContract $user)`: i confini del modulo controllano il contratto, non
 `BaseUser` (guardia `tests/Unit/Contracts/UserContractBoundaryTest.php`).
 
+## Nomi di dominio ammessi
+
+Con l'intestazione `Host` falsa il sito costruiva canonical, redirect e link delle email (reset della password) sul dominio
+dell'attaccante. `bootstrap/app.php` attiva `$middleware->trustHosts()`: fuori da `local` e dai test rispondono solo il
+dominio di `APP_URL` e i suoi sottodomini, gli altri ricevono 400 (#626). Conseguenze: `APP_URL` deve essere giusto prima
+del rilascio, e i controlli di salute vanno fatti con il nome del sito, non con l'IP.
+
 ## Test
 
 - `Modules/Meetup/tests/Feature/Security/AccountSecurityTest.php` (reset e cambio password revocano token e sessioni,

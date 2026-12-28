@@ -1,6 +1,9 @@
 {{-- Pagine legali (privacy, termini, cookie). Stile del design system: Themes/Meetup/docs/design-system.md --}}
 @php
     $pageTitle = $title ?? '';
+    // `text_lang` nel JSON = lingua in cui il testo e' scritto: su /de, /es... ripiega sull'inglese e va dichiarato (WCAG 3.1.2).
+    // Non si chiama `lang`: quel nome, nelle view, e' gia' la lingua della pagina.
+    $textLang = is_string($text_lang ?? null) && $text_lang !== app()->getLocale() ? $text_lang : null;
     $pageSubtitle = $subtitle ?? '';
     $pageDescription = $description ?? '';
     $pageLastUpdated = $last_updated ?? null;
@@ -8,7 +11,7 @@
     $pageContacts = isset($contacts) && is_array($contacts) ? $contacts : [];
 @endphp
 
-<section class="border-b border-line bg-bg text-ink">
+<section class="border-b border-line bg-bg text-ink" @if($textLang) lang="{{ $textLang }}" @endif>
     <div class="container-site max-w-5xl py-14 md:py-20">
         <div class="max-w-3xl">
 
@@ -42,7 +45,7 @@
 <section class="bg-bg py-14 text-ink">
     <div class="container-site max-w-5xl">
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
-            <article class="card p-6 sm:p-8 lg:p-10">
+            <article class="card p-6 sm:p-8 lg:p-10" @if($textLang) lang="{{ $textLang }}" @endif>
                 @foreach($pageSections as $section)
                     @php
                         $sectionTitle = is_array($section) ? (string) ($section['title'] ?? '') : '';
@@ -92,7 +95,7 @@
                         {{ __('pub_theme::legal.article.contact_intro.message') }}
                     </p>
 
-                    <dl class="mt-5 space-y-4">
+                    <dl class="mt-5 space-y-4" @if($textLang) lang="{{ $textLang }}" @endif>
                         @foreach($pageContacts as $contact)
                             @php
                                 $contactLabel = is_array($contact) ? (string) ($contact['label'] ?? '') : '';

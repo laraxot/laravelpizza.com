@@ -13,7 +13,7 @@ In ordine di priorità:
 |---|---|---|
 | Attributi `title` / `description` del layout | login, registrazione, pagine password, pagine di errore | `<x-layouts.app :title="..." :description="...">` (anche come slot `<x-slot name="title">`) |
 | Modello mostrato dalla pagina | dettaglio evento, profilo | `title`/`description` del modello in `$data['item']` di `<x-page>`; il profilo imposta il nome in `[id].blade.php` |
-| JSON della pagina CMS | home, eventi, chi siamo, contatti, privacy… | `title` tradotto del JSON; descrizione dal primo blocco con `description` o `subtitle` |
+| JSON della pagina CMS | home, eventi, chi siamo, contatti, privacy… | `title` tradotto del JSON; descrizione dal primo blocco con `description`, `subtitle` o `lead` |
 | Default del tenant | tutte le altre | `config/local/<tenant>/metatag.php` (`title`) e `config/local/<tenant>/lang/<lingua>/metatag.php` (`description`) |
 
 Il titolo finale è `Pagina - Sito`; se il titolo della pagina contiene già il nome del sito (i JSON del CMS
@@ -35,9 +35,15 @@ statico. Nei test (molte richieste nello stesso processo) e con worker di lunga 
 pagina resterebbe attaccato alla successiva. Per lo stesso motivo la descrizione predefinita è tradotta al
 momento del rendering: il singleton viene spesso creato prima che il middleware imposti la lingua.
 
+## Testo già codificato
+
+I valori dei blocchi possono contenere `{{ trans(...) }}`: arrivano all'Action già passati da Blade (`autour d&#039;une pizza`).
+`ResolvePageMetaAction::clean()` li decodifica una volta, altrimenti `<x-metatags>` li codifica di nuovo e Google mostra
+`d&#039;une` nel risultato (trovato dall'audit dal vivo, #626). L'uscita resta sicura: la vista fa sempre l'escape.
+
 ## Aggiungere una pagina
 
-- Pagina CMS: basta il `title` tradotto nel JSON; per la descrizione, un `description` o `subtitle` nel primo
+- Pagina CMS: basta il `title` tradotto nel JSON; per la descrizione, un `description`, `subtitle` o `lead` nel primo
   blocco (di solito l'hero).
 - Pagina Folio con layout proprio: `<x-layouts.app :title="__('...')">`.
 - Pagina che mostra un modello senza `<x-page>`: nel `mount()` del componente Volt,
@@ -48,4 +54,7 @@ momento del rendering: il singleton viene spesso creato prima che il middleware 
 `BuildPageSchemaAction` non mette più l'email nella `Person` del profilo pubblico: il JSON-LD è letto dai
 crawler come il resto della pagina.
 
-Test: `Modules/Meetup/tests/Feature/FrontOfficePrivacyAndSeoTest.php`.
+Una lingua entra in sitemap, `hreflang` e indice solo se il JSON della pagina ha `title` e `content_blocks` per quella
+lingua: tradurre solo i file `lang` del tema non basta (home, chi siamo e contatti erano `noindex` in quattro lingue).
+
+Test: `Modules/Meetup/tests/Feature/FrontOfficePrivacyAndSeoTest.php` e `FrontOfficeLiveAuditTest.php`.

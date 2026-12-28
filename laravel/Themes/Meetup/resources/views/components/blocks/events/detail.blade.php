@@ -137,10 +137,10 @@
 <div class="bg-bg">
     @if($eventModel)
         <section class="border-b border-line">
-            <div class="container-site grid gap-8 py-8 md:py-12 lg:grid-cols-[1fr_26rem] lg:items-end lg:gap-12">
+            <div class="container-site grid grid-cols-1 gap-8 py-8 md:py-12 lg:grid-cols-[1fr_26rem] lg:items-end lg:gap-12">
                 <div>
                     <a href="{{ $eventsIndexUrl }}" class="mb-6 inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-muted hover:text-ink">
-                        <x-heroicon-o-chevron-left class="h-4 w-4" aria-hidden="true" />
+                        <x-heroicon-o-chevron-left class="h-4 w-4" />
                         {{ __('pub_theme::event.actions.back_to_events.label') }}
                     </a>
                     <div class="mb-4 flex flex-wrap gap-2">
@@ -157,7 +157,7 @@
                             <span class="badge border border-line text-ink">{{ __('pub_theme::event.fields.free_entry.label') }}</span>
                         @endif
                     </div>
-                    <h1 class="font-display text-[clamp(2.1rem,1.4rem+2.8vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.03em] text-ink">
+                    <h1 class="font-display text-[clamp(2.1rem,1.4rem+2.8vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.03em] text-ink" @if($card['lang'] ?? null) lang="{{ $card['lang'] }}" @endif>
                         {{ $eventModel->title }}
                     </h1>
                     <p class="mt-4 text-lg font-medium text-ink first-letter:uppercase tabular-nums">
@@ -173,7 +173,7 @@
             </div>
         </section>
 
-        <div class="container-site grid gap-8 py-10 pb-28 lg:grid-cols-[1fr_24rem] lg:gap-12 lg:pb-16">
+        <div class="container-site grid grid-cols-1 gap-8 py-10 pb-28 lg:grid-cols-[1fr_24rem] lg:gap-12 lg:pb-16">
             {{-- Quando e dove: una riga per cella, data e orario insieme --}}
             <dl class="card grid gap-6 p-6 sm:grid-cols-2 lg:col-start-1">
                 <div>
@@ -274,7 +274,7 @@
                 @if($eventModel->description)
                     <section aria-labelledby="about-title">
                         <h2 id="about-title" class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">{{ __('pub_theme::event.fields.about_this_event.label') }}</h2>
-                        <div class="mt-3 max-w-[65ch] text-lg leading-relaxed text-ink">
+                        <div class="mt-3 max-w-[65ch] text-lg leading-relaxed text-ink" @if($card['lang'] ?? null) lang="{{ $card['lang'] }}" @endif>
                             {!! nl2br(e($eventModel->description)) !!}
                         </div>
                     </section>

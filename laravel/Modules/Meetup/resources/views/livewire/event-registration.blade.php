@@ -15,7 +15,7 @@
     @if ($isRegistered)
         {{-- Unico momento animato del sito: la conferma "si stampa" (lp-stamp, ferma con reduce-motion). Themes/Meetup/docs/design-system.md --}}
         <p class="lp-stamp flex items-center gap-2 font-display text-lg font-bold text-ok">
-            <x-heroicon-o-check-circle class="h-6 w-6 shrink-0" aria-hidden="true" />
+            <x-heroicon-o-check-circle class="h-6 w-6 shrink-0" />
             {{ __('meetup::event_registration.state.registered') }}
         </p>
         <button
@@ -74,10 +74,11 @@
                         class="mt-0.5 h-5 w-5 shrink-0 rounded border-line text-brand"
                         @error('consentsAccepted') aria-invalid="true" aria-describedby="event-signup-consents-error" @enderror
                     />
+                    @php($newTab = '<span class="sr-only"> ('.e(__('pub_theme::navigation.footer.opens_in_new_tab.label')).')</span>')
                     <span>
                         {!! __('meetup::event_registration.signup.consents', [
-                            'privacy' => '<a href="'.e($privacyUrl).'" class="link" target="_blank">'.e(__('meetup::event_registration.signup.privacy')).'</a>',
-                            'terms' => '<a href="'.e($termsUrl).'" class="link" target="_blank">'.e(__('meetup::event_registration.signup.terms')).'</a>',
+                            'privacy' => '<a href="'.e($privacyUrl).'" class="link" target="_blank" rel="noopener">'.e(__('meetup::event_registration.signup.privacy')).$newTab.'</a>',
+                            'terms' => '<a href="'.e($termsUrl).'" class="link" target="_blank" rel="noopener">'.e(__('meetup::event_registration.signup.terms')).$newTab.'</a>',
                         ]) !!}
                     </span>
                 </label>

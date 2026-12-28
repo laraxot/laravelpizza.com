@@ -32,4 +32,5 @@ document_type: index
 | [Story 7.14: Pagine interne dei pannelli tecnici](7-14-pannelli-tecnici-pagine-interne.md) | review |
 | [Story 7.15: Suite Xot verde, test senza effetti collaterali e dipendenze sicure](7-15-qualita-test-e-dipendenze.md) | review |
 | [Story 7.16: Factory dei moduli e pagine del pannello Job](7-16-factory-e-pagine-job.md) | review |
+| [Story 7.17: Audit dal vivo del front office](7-17-audit-dal-vivo-front-office.md) | review |
 | [Story 8.1: Repository pronto per la candidatura a Claude for Open Source](8-1-candidatura-claude-for-open-source.md) | review |

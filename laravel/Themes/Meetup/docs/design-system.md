@@ -3,7 +3,7 @@ title: "Design system del tema Meetup: Forno e pomodoro"
 type: reference
 status: active
 theme: Meetup
-updated: 2026-12-26
+updated: 2026-12-28
 story: docs/stories/7-10-ui-ux-front-office.md
 qmd: "design system token colori palette tipografia bricolage inter tema chiaro scuro pulsanti card copertina evento motion reduce-motion cookie banner"
 ---
@@ -26,6 +26,7 @@ I valori chiari sono in `@theme` e diventano utility Tailwind (`bg-bg`, `text-in
 | `surface` | `#ffffff` | `#211b17` | card, form |
 | `surface-2` | `#f3ede4` | `#2b241f` | fasce alternate, footer, copertine dei passati |
 | `line` | `#e6ded2` | `#3a312a` | bordi da 1px |
+| `control` | `#877c71` | `#857a6f` | bordo di campi e caselle (almeno 3,5:1 su tutti i fondi, WCAG 1.4.11); `line` resta solo per le divisioni |
 | `ink` | `#1c1714` | `#f4efe8` | testo principale |
 | `muted` | `#6b6158` | `#a89d92` | testo secondario |
 | `brand` | `#c8281c` | `#c8281c` | fondi pieni: pulsante primario, fascia CTA, copertine |
@@ -137,6 +138,8 @@ Nel dettaglio di un evento futuro, con posti liberi e utente non iscritto: barra
 ## Banner dei cookie
 
 Il banner è del modulo Gdpr (solo cookie tecnici, nessuna scelta da fare). Il tema lo ridisegna in `custom.css` con `html .gdpr-cookiebar` (vince sullo `<style>` iniettato dal modulo): fondo `ink`, testo `bg`, pulsante pomodoro, titolo solo per i lettori di schermo, 13px su mobile. Il testo resta quello del modulo.
+
+**Spento dal 28/12/2026** (`info_banner => false` in `config/local/laravelpizza/gdpr.php`, #626): con soli cookie tecnici il Garante non chiede il banner, basta la cookie policy, e la barra spostava la pagina al caricamento (CLS 0,132 su telefono, ora 0). Se il sito dichiara un cookie che chiede il consenso, la barra del consenso torna da sola.
 
 ## Prestazioni
 

@@ -3,6 +3,7 @@
 // - menu mobile dell'header;
 // - interruttore del tema chiaro/scuro (Themes/Meetup/docs/design-system.md);
 // - barra di iscrizione fissa su mobile nel dettaglio evento, nascosta quando il riquadro dell'iscrizione è visibile;
+// - focus sul primo campo sbagliato dopo un invio non valido;
 // - chat dell'assistente AI, caricata solo dove c'è.
 // La validazione dei form la fanno Livewire/Filament (messaggi tradotti), lo scorrimento morbido
 // verso le ancore lo fa il CSS (`scroll-smooth` sul tag html).
@@ -86,10 +87,45 @@ function initStickyEventCta() {
     }, { rootMargin: '0px 0px -25% 0px' }).observe(target);
 }
 
+// Invio con errori (Livewire/Filament): il pulsante si disabilita durante la richiesta e il focus cade sul body, quindi chi
+// usa la tastiera o un lettore di schermo non sa cosa correggere. Quando arrivano gli errori il focus va al primo campo
+// sbagliato (WCAG 3.3.1). Themes/Meetup/docs/accessibility.md
+function initInvalidFieldFocus() {
+    const invalid = '[aria-invalid="true"], .fi-invalid input, .fi-invalid textarea, .fi-invalid select';
+
+    document.addEventListener('submit', ({ target: form }) => {
+        const root = form.closest('[wire\\:id]');
+
+        if (!root) {
+            return;
+        }
+
+        const stop = () => {
+            observer.disconnect();
+            clearTimeout(timeout);
+        };
+        const observer = new MutationObserver(() => {
+            // Finché la richiesta è in corso gli errori sullo schermo sono quelli del tentativo precedente
+            if (form.querySelector('button[type="submit"]:disabled')) {
+                return;
+            }
+            // Se nel frattempo la persona si è spostata su un altro campo non le si toglie il focus
+            if (document.activeElement === document.body || document.activeElement?.matches('button[type="submit"]')) {
+                form.querySelector(invalid)?.focus();
+            }
+            stop();
+        });
+        const timeout = setTimeout(stop, 15000);
+
+        observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['disabled', 'aria-invalid', 'class'] });
+    }, true);
+}
+
 function init() {
     initMobileMenu();
     initThemeToggle();
     initStickyEventCta();
+    initInvalidFieldFocus();
 }
 
 if (document.readyState === 'loading') {

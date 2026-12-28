@@ -86,7 +86,7 @@
                             href="{{ \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl('/profile/edit') }}"
                             class="btn-secondary"
                         >
-                            <x-heroicon-o-pencil-square class="h-4 w-4" aria-hidden="true" />
+                            <x-heroicon-o-pencil-square class="h-4 w-4" />
                             {{ __('meetup::profile_edit.link') }}
                         </a>
                     @endif

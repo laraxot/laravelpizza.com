@@ -1,6 +1,6 @@
 ---
 title: Dati di presentazione degli eventi per il front office
-updated: 2026-12-26
+updated: 2026-12-28
 story: docs/stories/7-10-ui-ux-front-office.md
 ---
 
@@ -26,6 +26,11 @@ Oltre ai campi storici (`title`, `date`, `time`, `location`, `image`, `url`, `ti
 | `is_full` | `false` | "Posti esauriti" al posto della CTA |
 | `is_free` | `true` | "Gratis" |
 | `venue_name` | `Talent Garden Calabiana` | riga del luogo (relazione `venue`, caricata in anticipo da `SearchPublicEventsAction`) |
+| `lang` | `null` / `it` | lingua dei testi scritti dall'organizzatore, solo se diversa da quella della pagina |
+
+`lang` viene da `Event::foreignLanguage()` (colonna `in_language`). Le viste lo mettono come attributo `lang` su titolo e
+descrizione: su `/de/events` un lettore di schermo legge "Livewire 4 in produzione" con la voce italiana e non tedesca
+(WCAG 3.1.2). Quando la lingua è la stessa il valore è `null` e l'attributo non c'è.
 
 Le parti della data seguono la lingua corrente (`isoFormat` con il locale dell'app), il punto finale delle abbreviazioni
 (`gen.`, `Thu.`) viene tolto.
@@ -51,4 +56,4 @@ eventi pubblicati, 'cities' => città distinte]`. La vista nasconde le voci a ze
 
 ## Test
 
-`Modules/Meetup/tests/Feature/FrontOfficeDesignSystemTest.php`.
+`Modules/Meetup/tests/Feature/FrontOfficeDesignSystemTest.php` e `FrontOfficeLiveAuditTest.php`.

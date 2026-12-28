@@ -12,6 +12,14 @@ return [
         'submitting' => 'Création de votre compte...',
     ],
     'form' => [
+        'first_name' => 'Prénom',
+        'last_name' => 'Nom',
+        'email' => 'E-mail',
+        'password' => 'Mot de passe',
+        'hide_password' => 'Masquer le mot de passe',
+        'show_password' => 'Afficher le mot de passe',
+        'password_confirmation' => 'Confirmer le mot de passe',
+        'submit' => 'Créer le compte',
         'profile_later' => 'Vous pourrez ajouter votre nom, votre photo et votre bio plus tard, depuis votre profil.',
         'cta_title' => 'Créez votre compte',
         'cta_subtitle' => 'Saisissez vos données et acceptez les consentements obligatoires.',
@@ -64,6 +72,9 @@ return [
         'registration_form' => 'Formulaire d\'inscription',
     ],
     'consents' => [
+        'privacy_policy_link' => 'Lire la politique de confidentialité',
+        'terms_link' => 'Lire les conditions d\'utilisation',
+        'opens_new_tab' => 's\'ouvre dans un nouvel onglet',
         'single_label' => 'J\'ai lu la politique de confidentialité et j\'accepte les conditions d\'utilisation',
         'single_required' => 'Pour créer le compte, vous devez accepter la politique de confidentialité et les conditions d\'utilisation.',
         'title' => 'Consentements Confidentialité',
@@ -111,5 +122,9 @@ return [
         'uncompromised' => 'ne doit pas figurer dans une fuite de données connue',
         'met' => 'critère respecté',
         'not_met' => 'critère manquant',
+    ],
+    'already_have_account' => 'Vous avez déjà un compte ?',
+    'links' => [
+        'and' => 'et',
     ],
 ];

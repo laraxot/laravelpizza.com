@@ -11,6 +11,7 @@ return [
         'toggle' => 'Dunkles Design',
     ],
     'next' => [
+        'registered' => 'Du bist angemeldet',
         'label' => 'Nächstes Treffen',
         'save_seat' => 'Platz reservieren',
         'all_events' => 'Alle Events',

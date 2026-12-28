@@ -1,6 +1,7 @@
 // Audit completo del front office: ospite e utente loggato, desktop e mobile (docs/front-office-audit.md).
 // Per ogni pagina: HTTP, errori console/rete, richieste a siti terzi, chiavi di traduzione grezze, immagini rotte,
-// numero di h1, <title>, meta description, overflow orizzontale su mobile, violazioni axe WCAG 2.1 AA.
+// numero di h1, <title>, meta description, overflow orizzontale su mobile, violazioni axe WCAG 2.2 AA
+// (tema chiaro e scuro), testo che esce dallo schermo a 320 px con la spaziatura aumentata (WCAG 1.4.10 e 1.4.12).
 // Prova anche il logout dal menu mobile. Screenshot in ./audit-shots (ignorata da git).
 //
 // Uso (dati demo del seeder): npm run audit:fo
@@ -25,9 +26,12 @@ const guestPaths = ['/it', '/en', '/de', '/fr', '/es', '/ru', '/it/events', '/en
   '/it/events/my', '/it/pagina-che-non-esiste', '/it/events/evento-inesistente', '/en/xyz', '/it/login',
   ...(ORGANIZER_ID ? [`/it/profile/${ORGANIZER_ID}`] : [])];
 const userPaths = ['/it', '/it/events', `/it/events/${SLUG}`, '/it/events/my', '/en/events/my', '/it/auth/login', '/it/auth/register', '/it/contact',
-  ...(USER_ID ? [`/it/profile/${USER_ID}`] : []), ...(ORGANIZER_ID ? [`/it/profile/${ORGANIZER_ID}`] : []), '/it/auth/password/confirm', '/it/auth/verify', '/it/profile/edit', '/en/profile/edit', '/it/events/past'];
+  ...(USER_ID ? [`/it/profile/${USER_ID}`] : []), ...(ORGANIZER_ID ? [`/it/profile/${ORGANIZER_ID}`] : []), '/it/auth/password/confirm', '/it/auth/verify', '/it/profile/edit', '/en/profile/edit', '/it/profile/assistants', '/it/events/past'];
 fs.mkdirSync(SHOTS, { recursive: true });
 const report = [];
+const NARROW = '320px';
+const TEXT_SPACING = '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
+const mainPaths = ['/it', '/it/events', `/it/events/${SLUG}`, '/it/contact', '/it/auth/login', '/it/auth/register', '/it/privacy', '/it/pagina-che-non-esiste'];
 async function audit(ctx, label, path, mobile) {
   const page = await ctx.newPage();
   const errs = [];
@@ -37,6 +41,7 @@ async function audit(ctx, label, path, mobile) {
   page.on('response', r => { if (r.status() >= 400 && r.url() !== B + path) errs.push(`${r.status()} ${r.url().replace(B, '')}`); });
   let status = 0;
   try { const r = await page.goto(B + path, { waitUntil: 'networkidle', timeout: 30000 }); status = r.status(); } catch (e) { errs.push('goto: ' + e.message.slice(0, 100)); }
+  if (label.endsWith(NARROW)) await page.addStyleTag({ content: TEXT_SPACING });
   await page.waitForTimeout(400);
   const info = await page.evaluate(() => {
     const txt = document.body.innerText;
@@ -48,7 +53,7 @@ async function audit(ctx, label, path, mobile) {
   let axeV = [];
   if (!mobile) {
     await page.addScriptTag({ content: axe });
-    const r = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }));
+    const r = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }));
     axeV = r.violations.map(v => `${v.id}(${v.nodes.length}): ${v.nodes[0].target.join(' ')}`);
   }
   const name = `${label}${mobile ? '-m' : ''}${path.replace(/\W+/g, '_')}`;
@@ -65,6 +70,11 @@ async function audit(ctx, label, path, mobile) {
   for (const p of guestPaths) await audit(guest, 'guest', p, false);
   const gm = await b.newContext({ ...devices['iPhone 13'], locale: 'it-IT' });
   for (const p of ['/it', '/it/events', `/it/events/${SLUG}`, '/it/contact', '/it/auth/login', '/it/auth/register']) await audit(gm, 'guest', p, true);
+  const dark = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'it-IT' });
+  await dark.addInitScript(() => localStorage.setItem('theme_dark', 'true'));
+  for (const p of mainPaths) await audit(dark, 'guest-dark', p, false);
+  const narrow = await b.newContext({ viewport: { width: 320, height: 640 }, locale: 'it-IT' });
+  for (const p of mainPaths) await audit(narrow, `guest-${NARROW}`, p, true);
   const user = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'it-IT' });
   const lp = await user.newPage();
   await lp.goto(B + '/it/auth/login', { waitUntil: 'networkidle' });
