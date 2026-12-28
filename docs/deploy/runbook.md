@@ -69,6 +69,7 @@ Mai committare `.env`. I file `.env.*` presenti nel repository sono solo per svi
 git clone git@github.com:laraxot/laravelpizza.com.git && cd laravelpizza.com/laravel
 git checkout dev            # o il ramo di rilascio
 cp .env.example .env        # poi completare .env (§2) PRIMA di composer: i suoi script avviano l'app
+composer install --no-dev --no-plugins --no-scripts --no-autoloader   # solo al primo install: vedi sotto
 composer install --no-dev --optimize-autoloader   # esegue anche package:discover e filament:upgrade (asset Filament in public_html)
 php artisan key:generate --force
 php artisan migrate --force # database vuoti: crea tutte le tabelle (223 migrazioni il 3/12/2026)
@@ -77,6 +78,8 @@ php artisan passport:keys   # chiavi OAuth per API e server MCP: senza, /api/mcp
 php artisan passport:client --personal --name="Laravel Pizza MCP" --provider=users --no-interaction
 php artisan optimize        # config, route, view, eventi in cache
 ```
+
+**Perché due `composer install`.** Quando `vendor/` è vuota, `composer-merge-plugin` si installa insieme al resto e subito dopo ricalcola le dipendenze: riscrive `composer.lock` e installa versioni diverse da quelle provate (34 pacchetti il 28/12/2026). Il primo passaggio senza plugin installa le versioni del lockfile, il secondo completa autoloader e script. Controllo: `git status --short composer.lock` non deve mostrare nulla. Nei rilasci successivi basta un solo install.
 
 **Primo amministratore.** Registrarsi dal sito (`/it/auth/register`), poi:
 

@@ -29,6 +29,7 @@
         "setup": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"array_map('touch', ['database/db_data.sqlite', 'database/db_user.sqlite']);\"",
+            "composer install --no-plugins --no-scripts --no-autoloader",
             "composer install",
             "@php artisan key:generate",
             "@php artisan migrate --force",

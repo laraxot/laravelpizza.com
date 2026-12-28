@@ -30,6 +30,8 @@ Per l'hash di un tag annotato serve la riga con `^{}`: `git ls-remote https://gi
 
 `laravel/Themes/Meetup/package.json` forza `postcss-selector-parser` 6.1.6 dentro `@tailwindcss/typography` con `overrides`, perché il plugin dichiara una versione vulnerabile. Si toglie quando il plugin si aggiorna.
 
+**Il lockfile PHP vale solo con due install su una copia nuova.** Al primo `composer install` con `vendor/` vuota, `composer-merge-plugin` ricalcola le dipendenze e riscrive `composer.lock`: la CI provava versioni diverse da quelle dichiarate. Ora CI, `composer setup` e [runbook](../deploy/runbook.md) installano prima con `--no-plugins`, e la CI fallisce se il lockfile cambia (story [7.18](../stories/7-18-audit-back-office-sicurezza.md)).
+
 Controllo: `npm audit --package-lock-only` in ogni cartella, `composer audit --locked` in `laravel/`.
 
 ## Risultati Scorecard ancora aperti
