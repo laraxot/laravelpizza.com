@@ -6,14 +6,14 @@
             @if(isset($icon) && $icon)
                 <i class="{{ $icon }}"></i>
             @endif
-            {{ $label ?? 'Vai' }}
+            {{ $label ?? __('pub_theme::common.actions.go.label') }}
         </a>
     @else
         <button class="{{ $class ?? 'btn btn-primary' }}" disabled>
             @if(isset($icon) && $icon)
                 <i class="{{ $icon }}"></i>
             @endif
-            {{ $label ?? 'Vai' }}
+            {{ $label ?? __('pub_theme::common.actions.go.label') }}
         </button>
     @endif
 </div>

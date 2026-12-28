@@ -53,6 +53,9 @@ return [
         'search' => [
             'label' => 'Cerca',
         ],
+        'go' => [
+            'label' => 'Vai',
+        ],
     ],
     'fields' => [
         'email' => [

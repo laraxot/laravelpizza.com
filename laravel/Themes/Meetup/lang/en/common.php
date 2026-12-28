@@ -53,6 +53,9 @@ return [
         'search' => [
             'label' => 'Search',
         ],
+        'go' => [
+            'label' => 'Go',
+        ],
     ],
     'fields' => [
         'email' => [
