@@ -5,24 +5,24 @@ declare(strict_types=1);
 return [
     'actions' => [
         'activeLocale' => [
-            'label' => 'activeLocale',
+            'label' => 'Lingua',
         ],
         'edit' => [
-            'label' => 'edit',
+            'label' => 'Modifica',
         ],
         'delete' => [
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'change_closed_at' => [
-            'label' => 'change_closed_at',
+            'label' => 'Change closed at',
         ],
     ],
     'fields' => [
         'closed_at' => [
-            'label' => 'closed_at',
-            'description' => 'closed_at',
-            'helper_text' => 'closed_at',
-            'placeholder' => 'closed_at',
+            'label' => 'Chiusura',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
     ],
 ];

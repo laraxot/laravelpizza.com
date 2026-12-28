@@ -14,6 +14,10 @@ return [
     'name' => 'Meetup',
     'description' => 'Modulo per la gestione eventi e meetup',
     'icon' => 'heroicon-o-calendar-days',
+    // Ordine fra i pannelli di modulo, nell'hub di /admin e nel menu del pannello principale (GetModulesNavigationItems,
+    // default 1): l'area organizzatori e' il lavoro di tutti i giorni, quindi viene prima.
+    // Vedi Modules/Meetup/docs/back-office-panels.md
+    'navigation_sort' => 0,
 
     /*
     |--------------------------------------------------------------------------

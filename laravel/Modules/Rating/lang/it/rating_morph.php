@@ -128,7 +128,7 @@ return [
                 'error' => 'Errore durante l\'eliminazione',
             ],
             'icon' => 'delete',
-            'tooltip' => 'delete',
+            'tooltip' => 'Elimina',
         ],
         'edit' => [
             'label' => 'Modifica',
@@ -138,7 +138,7 @@ return [
                 'error' => 'Errore durante il salvataggio',
             ],
             'icon' => 'edit',
-            'tooltip' => 'edit',
+            'tooltip' => 'Modifica',
         ],
         'create' => [
             'label' => 'Nuovo voto',
@@ -148,20 +148,20 @@ return [
                 'error' => 'Errore durante la creazione',
             ],
             'icon' => 'create',
-            'tooltip' => 'create',
+            'tooltip' => 'Crea',
         ],
         'logout' => [
-            'tooltip' => 'logout',
+            'tooltip' => 'Esci',
             'icon' => 'logout',
-            'label' => 'logout',
+            'label' => 'Esci',
         ],
         'view' => [
-            'label' => 'view',
+            'label' => 'Visualizza',
             'icon' => 'view',
-            'tooltip' => 'view',
+            'tooltip' => 'Visualizza',
         ],
         'layout' => [
-            'label' => 'layout',
+            'label' => 'Layout',
             'icon' => 'layout',
             'tooltip' => 'layout',
         ],
@@ -196,13 +196,16 @@ return [
             'tooltip' => 'resetColumnManager',
         ],
         'profile' => [
-            'label' => 'profile',
+            'label' => 'Profilo',
         ],
         'cancel' => [
-            'label' => 'cancel',
+            'label' => 'Annulla',
         ],
         'createAnother' => [
             'label' => 'createAnother',
+        ],
+        'reorderRecords' => [
+            'label' => 'Riordina',
         ],
     ],
     'label' => 'rating morph',

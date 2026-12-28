@@ -195,7 +195,7 @@ portato dentro cio' che l'altro aveva di buono: `extends HasRecursiveRelationshi
 `app/Contracts/` e' stato rimosso: zero consumatori, verificato con `grep` prima di toccarlo.
 
 Il perche', la convenzione e le sue eccezioni stanno in
-[`docs/wiki/concepts/dove-vive-un-contratto.md`](../wiki/concepts/dove-vive-un-contratto.md).
+[`docs/wiki/concepts/dove-vive-un-contratto.md`](../wiki/reference/raccolta-conoscenza.md#dove-vive-un-contratto-84e966822d).
 
 ### La misura che smentisce la motivazione facile
 

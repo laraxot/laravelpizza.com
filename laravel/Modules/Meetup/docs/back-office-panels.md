@@ -23,20 +23,28 @@ qui c'è cosa LaravelPizza ne fa. Audit e prima/dopo: `docs/audit/ui-ux-back-off
 
 | File | Chiave | Valore | Perché |
 |---|---|---|---|
-| `xot.php` | `auto_label.write` | `false` | Navigare i pannelli non scrive più file di lingua |
+| `xot.php` / `laravel/config/lang.php` | `auto_label.write` = `false` (Xot con AutoLabel che scrive) / `save_missing_translations` assente (Xot attuale, spento di default in Lang) | — | Navigare i pannelli non scrive file di lingua ([Xot: scritture di lingua](../../Xot/docs/auto-label-write.md)) |
 | `xra.php` | `disabled_panels` | AI, Rating, Seo, Tenant, UI | Moduli installati ma non usati dal sito: niente pannelli vuoti |
 | `xra.php` | `hidden_panel_components` | mappe di prova di Geo, test di Notify e Media, OAuth/Passport/Socialite/SSO/Team/Tenant di User | Pagine di prova e integrazioni di altri progetti |
-| `xra.php` | `admin_hub` | Meetup, User, Cms, Notify, Activity | Ordine delle schede in `/admin` |
-| `xra.php` | `panels_spa` | `true` | Cambio pagina senza ricaricare |
+| `xra.php` | `admin_hub` (Xot precedente) | Meetup, User, Cms, Notify, Activity | Ordine delle schede in `/admin`; con lo Xot attuale l'ordine viene da `navigation_sort` dei moduli (sotto) |
+| `xra.php` | `panels_spa` (Xot precedente) / `filament.spa`, `filament.unsaved_changes_alerts` (Xot attuale, `FilamentFeaturesData`) | `true` | Cambio pagina senza ricaricare; avviso se si esce da un form modificato |
 | `metatag.php` | `favicon` | `/favicon.svg` | Percorso assoluto (prima 404 sulle pagine interne) |
 | `metatag.php` | `panel_logo`, `panel_logo_dark`, `panel_logo_height` | `meetup::svg/panel-logo.svg`, `...-dark.svg`, `2rem` | Fetta con il nome; variante chiara per il tema scuro |
 
 Il colore primario resta `filament_primary = red` e il font Inter locale (servito da `public_html/fonts/filament`), come il sito.
 
+Hub di `/admin`: l'area organizzatori è la prima scheda (`navigation_sort = 0` in `config/config.php`); nome e descrizione
+del pannello da `lang/*/module.php` (`name`, `description`), la stessa traduzione usata per la voce di menu, il titolo
+della sidebar e il sottotitolo del login. Lo Xot precedente legge invece `lang/*/panel.php` (`sidebar_title`,
+`hub_card.title|description|icon`), con gli stessi testi: il modulo tiene entrambi i file finché tutti i progetti non
+usano lo Xot attuale (allineamento delle copie: laraxot/laravelpizza.com#622).
+
 ## Area organizzatori (`/meetup/admin`)
 
-- **Pannello**: titolo della sidebar "Area organizzatori" (`lang/*/panel.php`, `sidebar_title`), nessun gruppo nel menu
-  (quattro voci), campanella delle notifiche (`AdminPanelProvider::$databaseNotifications`).
+- **Pannello**: titolo della sidebar "Area organizzatori" (`lang/*/module.php`, `name`; `lang/*/panel.php`,
+  `sidebar_title` per lo Xot precedente), nessun gruppo nel menu (quattro voci), campanella delle notifiche sempre
+  accesa (`AdminPanelProvider::hasDatabaseNotifications()` per lo Xot attuale, `$databaseNotifications` per il
+  precedente: il provider dichiara entrambi).
 - **Dashboard** (`MeetupStatsOverviewWidget` + `GetOrganizerDashboardStatsAction`): iscrizioni degli ultimi 30 giorni con
   grafico e confronto coi 30 giorni prima, posti liberi nei prossimi eventi pubblicati, prossimo evento (link alla
   modifica, o "Crea il prossimo meetup"), bozze da pubblicare (arancio se ce ne sono). Grigio per l'informazione.

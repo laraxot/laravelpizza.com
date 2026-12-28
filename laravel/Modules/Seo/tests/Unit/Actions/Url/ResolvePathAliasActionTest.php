@@ -49,6 +49,9 @@ it('declares aliases that end on a final page, never on another alias', function
 
 it('keeps the JSON of every alias and of every canonical page', function (): void {
     $pages = dirname(__DIR__, 5).'/TechPlanner/config/database/content/pages/';
+    if (! is_dir($pages)) {
+        $this->markTestSkipped('Pagine del modulo TechPlanner assenti: gli alias di default sono quelli di TechPlanner.');
+    }
 
     foreach (SeoConfigData::from([])->pathAliases() as $alias => $target) {
         Assert::assertFileExists($pages.$alias.'.json', "{$alias}.json is missing: aliases are never deleted");

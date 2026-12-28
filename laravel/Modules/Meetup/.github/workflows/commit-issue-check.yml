@@ -1,0 +1,49 @@
+# Ogni commit di un AGENTE AI deve citare la GitHub issue (regola di Marco); i commit delle persone passano sempre.
+# Sostituisce l'hook commit-msg: niente hook git nei progetti, i controlli sono GitHub Actions (bashscripts_fila5#54).
+# Sorgente unica: bashscripts/templates/github/commit-issue-check.yml (copiare identico in .github/workflows/).
+# Logica: git/guard-commit-issue.sh in bashscripts, oppure .github/scripts/guard-commit-issue.sh negli altri repo.
+name: commit-issue-check
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+
+      - name: Commit di agente con issue
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          guard=git/guard-commit-issue.sh
+          [ -f "$guard" ] || guard=.github/scripts/guard-commit-issue.sh
+          if [ ! -f "$guard" ]; then echo "::warning::guard-commit-issue.sh assente: controllo saltato"; exit 0; fi
+
+          if [ -n "$BASE" ]; then range="$BASE..$HEAD"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then range="$AFTER~1..$AFTER"
+          else range="$BEFORE..$AFTER"; fi
+
+          bad=0
+          msg="$RUNNER_TEMP/msg"
+          for c in $(git rev-list --no-merges "$range"); do
+            git log -1 --format=%B "$c" > "$msg"
+            if ! bash "$guard" "$msg" >/dev/null 2>&1; then
+              echo "::error::$(git log -1 --format='%h %s' "$c"): commit di agente senza GitHub issue (Refs #<n>)"
+              bad=$((bad + 1))
+            fi
+          done
+          echo "Commit controllati in $range, senza issue: $bad"
+          [ "$bad" -eq 0 ]

@@ -7,8 +7,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_knowledge_entries';
-
     /**
      * Base di conoscenza dell'assistente: coppie domanda/risposta verificate dal proprietario.
      *

@@ -58,3 +58,9 @@ saade/filament-fullcalendar package.
 ## Usage
 
 The module is automatically integrated into the Filament admin panel when enabled.
+
+## Confini
+Eventi, calendario, partecipanti e sedi Laravel Pizza: contenuti/pagine in Cms, notifiche in Notify, documenti in Media.
+
+## Documentazione
+Manuali per tipo di utente in [`docs/manuals/`](docs/manuals/).

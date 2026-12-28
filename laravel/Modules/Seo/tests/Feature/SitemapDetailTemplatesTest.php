@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Modules\Seo\Contracts\SitemapPathsContract;
 use Modules\Seo\Tests\TestCase;
@@ -12,6 +13,21 @@ use PHPUnit\Framework\Assert;
 use function Safe\simplexml_load_string;
 
 uses(TestCase::class);
+
+// Gli articoli di prova si salvano sulla connessione `blog` (MySQL dei test): senza transazione restavano nel database
+// e facevano fallire i test di Blog che contano gli articoli pubblicati. La richiesta a /sitemap.xml gira nello stesso
+// processo e vede le righe non ancora confermate. Senza Blog la connessione non c'e' e i test si saltano.
+beforeEach(function (): void {
+    if (config('database.connections.blog') !== null) {
+        DB::connection('blog')->beginTransaction();
+    }
+});
+
+afterEach(function (): void {
+    if (config('database.connections.blog') !== null) {
+        DB::connection('blog')->rollBack();
+    }
+});
 
 /*
  * sitemap.xml (front-office completeness audit, item 1): the `{container}.view` CMS pages are detail templates with no record
@@ -34,8 +50,8 @@ function seoSitemapArticle(string $contentType): string
     if (! $article instanceof Model) {
         Assert::markTestSkipped('Modules\\Blog is not installed.');
     }
-    // Senza un modulo che registri i suoi percorsi sotto SitemapPathsContract::TAG (questo progetto non lo fa per Blog)
-    // gli articoli non possono arrivare nella sitemap: il caso non si applica.
+    // Senza un modulo che registri i suoi percorsi sotto SitemapPathsContract::TAG gli articoli non possono arrivare
+    // nella sitemap: il caso non si applica (un progetto con Blog lo registra in BlogServiceProvider).
     if (iterator_count(app()->tagged(SitemapPathsContract::TAG)) === 0) {
         Assert::markTestSkipped('No module provides SitemapPathsContract paths in this project.');
     }

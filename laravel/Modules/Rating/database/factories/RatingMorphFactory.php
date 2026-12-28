@@ -14,8 +14,12 @@ class RatingMorphFactory extends Factory
 
     public function definition(): array
     {
+        // colonne vere di `rating_morph` (prima `name`, che la tabella non ha: ogni create() falliva)
         return [
-            'name' => $this->faker->word(),
+            'value' => $this->faker->randomFloat(2, 1, 10),
+            'note' => $this->faker->sentence(),
+            'is_winner' => false,
+            'reward' => 0,
         ];
     }
 }

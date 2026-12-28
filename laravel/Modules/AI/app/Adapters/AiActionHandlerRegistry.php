@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\AI\Adapters;
 
 use Modules\AI\Contracts\AiActionHandlerContract;
+use Modules\AI\Contracts\AiActionHandlerLabelContract;
 
 /**
  * Singleton registry mapping AiActionProposal::type → AiActionHandlerContract.
@@ -32,6 +33,16 @@ final class AiActionHandlerRegistry
     public function get(string $type): ?AiActionHandlerContract
     {
         return $this->handlers[$type] ?? null;
+    }
+
+    /**
+     * Nome leggibile del tipo: quello dell'handler se lo fornisce, altrimenti la chiave.
+     */
+    public function label(string $type): string
+    {
+        $handler = $this->get($type);
+
+        return $handler instanceof AiActionHandlerLabelContract ? $handler->label() : $type;
     }
 
     /**

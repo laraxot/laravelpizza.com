@@ -34,13 +34,24 @@ return [
     ],
     'statuses' => [
         'pending' => 'Pending',
-        'cancelled' => 'Cancelled',
+        'cancelled' => 'Rejected',
         'confirmed' => 'Confirmed',
         'executed' => 'Executed',
         'failed' => 'Failed',
     ],
     'actions' => [
         'confirm' => 'Confirm',
-        'cancel' => 'Cancel',
+        'cancel' => 'Reject',
+        'confirm_heading' => 'Confirm the proposal?',
+        'confirm_description' => 'The action proposed by the AI will run immediately and cannot be undone. Check the preview and sources before confirming.',
+        'cancel_heading' => 'Reject the proposal?',
+        'cancel_description' => 'Nothing will be executed. You can decide manually.',
+        'confirmed' => 'Proposal executed',
+        'failed' => 'The proposal was not executed',
+        'rejected' => 'Proposal rejected',
+    ],
+    'details' => [
+        'sources' => 'Sources consulted',
+        'explanation' => 'Explanation',
     ],
 ];

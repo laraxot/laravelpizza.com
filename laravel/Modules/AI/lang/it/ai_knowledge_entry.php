@@ -52,12 +52,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
-        'profile' => [
-            'label' => 'profile',
-        ],
-        'logout' => [
-            'label' => 'logout',
-        ],
         'createAnother' => [
             'label' => 'createAnother',
         ],

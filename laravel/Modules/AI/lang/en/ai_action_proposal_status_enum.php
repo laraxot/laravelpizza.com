@@ -16,10 +16,10 @@ return [
             'description' => 'Proposal awaiting human confirmation',
         ],
         'cancelled' => [
-            'label' => 'Cancelled',
+            'label' => 'Rejected',
             'color' => 'gray',
             'icon' => 'heroicon-o-x-circle',
-            'description' => 'Proposal cancelled by a user',
+            'description' => 'Proposal rejected by a user: it will not be executed',
         ],
         'confirmed' => [
             'label' => 'Confirmed',

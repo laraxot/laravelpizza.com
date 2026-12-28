@@ -30,7 +30,7 @@ use Modules\Rating\Models\Traits\HasRatingsTrait;
  *
  * @see HasRatingsTrait::getRatingsFormSchema()
  * @see ../../docs/wiki/concepts/schema-form-dai-rating.md
- * @see ../../docs/stories/5.92.get-ratings-form-schema-nel-trait.story.md
+ * @see Modules/Rating/docs/stories/0110-get-ratings-form-schema-nel-trait.story.md
  */
 interface RatingsFormCallerContract
 {

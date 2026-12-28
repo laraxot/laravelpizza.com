@@ -15,14 +15,14 @@ use Modules\Rating\Filament\Resources\RatingResource\Tables\BaseRatingsTable;
  * deduce la Resource dal namespace; lo stub vive in `Tests\Fixtures`, quindi dichiara la
  * Resource a cui appartiene `BaseRatingsTable` invece di aggirare l'asserzione.
  *
- * @see Modules/Rating/docs/filament-table-architecture.md
+ * @see Modules/Rating/docs/testing-and-coverage.md
  */
 final class BaseRatingsTableStub extends BaseRatingsTable
 {
     /**
      * @return class-string<RatingResource>
      *
-     * @see Modules/Rating/docs/filament-table-architecture.md
+     * @see Modules/Rating/docs/testing-and-coverage.md
      */
     public static function getResource(): string
     {

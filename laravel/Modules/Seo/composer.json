@@ -1,6 +1,6 @@
 {
     "name": "laraxot/module_seo_fila5",
-    "description": "Modulo SEO per l'ottimizzazione dei contenuti",
+    "description": "Modulo SEO per Laraxot: sitemap e robots.txt dinamici, canonical, metatag, Open Graph e IndexNow automatici. Laravel 13, Filament 5.",
     "homepage": "https://github.com/laraxot/module_seo_fila5",
     "license": "MIT",
     "authors": [
@@ -15,9 +15,7 @@
             "providers": [
                 "Modules\\Seo\\Providers\\SeoServiceProvider"
             ],
-            "aliases": {
-
-            }
+            "aliases": {}
         }
     },
     "autoload": {
@@ -34,18 +32,6 @@
     },
     "require": {
         "spatie/laravel-sitemap": "^8.2"
-    },
-    "require-dev_comment": {
-        "laravel/pint": "^1.13",
-        "nunomaduro/phpinsights": "^2.11",
-        "larastan/larastan": "*",
-        "vimeo/psalm": "^5.17",
-        "psalm/plugin-laravel": "^2.8",
-        "enlightn/enlightn": "^2.7",
-        "driftingly/rector-laravel": "^0.26.2",
-        "symplify/phpstan-rules": "*",
-        "rector/rector": "^0.18.12",
-        "thecodingmachine/phpstan-safe-rule": "^1.2"
     },
     "repositories": [
         {
@@ -66,5 +52,19 @@
             "php-http/discovery": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
-    }
+    },
+    "keywords": [
+        "seo",
+        "sitemap",
+        "robots-txt",
+        "metatags",
+        "open-graph",
+        "indexnow",
+        "canonical",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ]
 }

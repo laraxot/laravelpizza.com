@@ -3,12 +3,30 @@ title: "Modulo Seo"
 type: documentation
 status: active
 tags: [seo, sitemap, robots, metatag, indexnow, documentation]
+created: 2026-09-26
+updated: 2026-11-19
 qmd: "seo modulo presentazione sitemap robots metatag canonical alias indexnow social share"
 issues: [64]
 discussions: []
 ---
 
 # Modulo Seo
+
+Presentazione del modulo. L'indice completo della documentazione e' **[index.md](./index.md)** (unico indice di `docs/`).
+
+## Cosa fa
+
+| Funzione | Dove | Note |
+|----------|------|------|
+| `/sitemap.xml` | `app/Actions/Sitemap/BuildSitemapAction.php` | Pagine pubbliche in tutte le lingue, con `<lastmod>`; altri moduli aggiungono percorsi registrandosi sotto `SitemapPathsContract::TAG` |
+| `/robots.txt` | `app/Actions/Robots/BuildRobotsTxtAction.php` | Chiude le aree private in ogni lingua e dichiara la sitemap con URL assoluto |
+| `php artisan seo:robots` | `app/Console/Commands/WriteRobotsTxtCommand.php` | Scrive nella document root lo stesso `robots.txt` servito dalla rotta (`--dry-run` lo stampa soltanto) |
+| Redirect canonico 301 | `app/Http/Middleware/RedirectToCanonicalPath.php` | Lingua minuscola, niente doppio slash o slash finale, alias di pagina (`SeoConfigData::pathAliases()`); solo GET/HEAD |
+| Metatag della pagina | facade `Metatag` -> `app/Adapters/MetatagFacadeAdapter.php` | Stato per richiesta in `MetatagState`, letto e scritto dalle Action in `app/Actions/Metatag/` |
+| Condivisione social | `app/Actions/GenerateSocialShareLinksAction.php`, `SocialShareWidget` | Dati in `app/Datas/SocialShareData.php` |
+| Impostazioni | `app/Filament/Pages/SettingPage.php`, `app/Datas/SeoConfigData.php` | File `seo` del tenant |
+
+Le lingue gestite sono quelle di `config('laravellocalization.supportedLocales')`.
 
 Rende il sito trovabile: sitemap e `robots.txt` dinamici, redirect canonici, metatag della pagina, link di
 condivisione social e notifica IndexNow. Senza modelli ne' migrazioni: lo stato vive per richiesta (metatag) o nel
@@ -50,4 +68,8 @@ cd laravel
 ```
 
 Dettaglio dei gate e delle cause radice chiuse: [testing-and-quality.md](./testing-and-quality.md). Audit e lavoro in
-corso: [stories/audit-qualita.story.md](./stories/audit-qualita.story.md).
+corso: [stories/0007-audit-qualita.story.md](./stories/0007-audit-qualita.story.md).
+
+## Raccolte tematiche
+
+- [Conoscenza](wiki/reference/raccolta-conoscenza.md) · 5 fonti

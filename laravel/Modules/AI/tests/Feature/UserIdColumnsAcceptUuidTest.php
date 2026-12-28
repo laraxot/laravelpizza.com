@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Schema;
+use Modules\AI\Models\AiThread;
+use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
 
 /*
  * In questa base l'id utente e' un UUID di 36 caratteri. Una colonna intera lo
@@ -16,8 +19,12 @@ use PHPUnit\Framework\Assert;
  * Le colonne stanno in un unico test e non in un dataset: ogni riga di dataset
  * fa ripartire l'applicazione, e su una suite intera si pagano minuti per una
  * verifica che costa millisecondi.
+ *
+ * Tipi accettati: `varchar`/`text` (come create dalle migrazioni del modulo) e `char`/`uuid`
+ * (come le lascia XotBaseMigration su MySQL e MariaDB, che hanno un tipo uuid nativo).
  */
 it('stores user ids as strings, not integers', function (): void {
+    $schema = (new AiThread)->getConnection()->getSchemaBuilder();
     $columns = [
         ['ai_threads', 'created_by_user_id'],
         ['ai_action_proposals', 'proposed_by_user_id'],
@@ -25,15 +32,16 @@ it('stores user ids as strings, not integers', function (): void {
         ['ai_messages', 'user_id'],
         ['ai_tool_logs', 'user_id'],
     ];
+    $stringTypes = ['string', 'varchar', 'char', 'uuid', 'text'];
 
     $numeric = [];
     foreach ($columns as [$table, $column]) {
         Assert::assertTrue(
-            Schema::hasColumn($table, $column),
+            $schema->hasColumn($table, $column),
             "La colonna {$table}.{$column} non esiste",
         );
 
-        if (! in_array(Schema::getColumnType($table, $column), ['string', 'varchar', 'text'], true)) {
+        if (! in_array($schema->getColumnType($table, $column), $stringTypes, true)) {
             $numeric[] = $table.'.'.$column;
         }
     }

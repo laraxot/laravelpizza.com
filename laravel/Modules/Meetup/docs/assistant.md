@@ -17,7 +17,7 @@ la logica sta nelle Action, il server MCP (story 7-4, [mcp-server.md](mcp-server
 
 | Dove | Cosa |
 |---|---|
-| `Modules/AI` (condiviso, agnostico) | `XotBaseAgent`, `StreamAgentRunAction` (endpoint AG-UI in SSE), `McpToolAdapter`, `ResolveAgentProviderAction`, tabelle `ai_agent_messages` e `ai_agent_runs` — vedi `Modules/AI/docs/agents.md` |
+| `Modules/AI` (condiviso, agnostico) | `XotBaseAgent`, `StreamAgentRunAction` (endpoint AG-UI in SSE), `McpToolAdapter`, `GetAgentProviderAction`, tabelle `ai_agent_messages` e `ai_agent_runs` — vedi `Modules/AI/docs/agents.md` |
 | `Modules/Meetup/app/Neuron/Agents/MeetupAssistant.php` | istruzioni e tool: `search_events`, `show_event`, `my_events` liberi; `join_event` e `leave_event` con approvazione |
 | `Modules/Meetup/app/Actions/Assistant/` | `RunMeetupAssistantAction` (rotta), `GetAssistantThreadIdAction` (thread in sessione), `IsAssistantAvailableAction` (mostra il pulsante solo se c'è un fornitore) |
 | `POST /meetup/assistant` | `web` + `auth` + `throttle:20,1`; 401 da ospite, 403 su un thread di un altro utente, 422 senza messaggio, 503 se il fornitore non risponde |

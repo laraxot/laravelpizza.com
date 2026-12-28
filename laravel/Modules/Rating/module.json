@@ -1,17 +1,18 @@
 {
     "name": "Rating",
     "alias": "rating",
-    "description": "Modulo per valutazioni e recensioni (rating) di entità del sistema, con gestione Filament e attributi schemaless",
+    "description": "Valutazioni e recensioni con criteri configurabili e gestione Filament",
     "keywords": [],
     "priority": 0,
-    "active": 1,
-    "order": 20,
     "providers": [
         "Modules\\Rating\\Providers\\RatingServiceProvider",
         "Modules\\Rating\\Providers\\Filament\\AdminPanelProvider"
     ],
-    "aliases": {},
+    "aliases": [],
     "files": [],
-    "requires": ["Xot", "Media"],
+    "requires": [
+        "Xot",
+        "Media"
+    ],
     "phpVersion": "^8.3"
 }

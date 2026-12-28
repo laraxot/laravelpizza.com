@@ -10,7 +10,6 @@ return new class extends XotBaseMigration
     /**
      * Table name following Laraxot philosophy.
      */
-    protected ?string $table_name = 'ai_messages';
 
     /**
      * Run the migration following AI module naming standards.

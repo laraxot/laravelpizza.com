@@ -4,18 +4,44 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-        'id' => ['label' => 'id'],
-        'title' => ['label' => 'title'],
-        'slug' => ['label' => 'slug'],
-        'rule' => ['label' => 'rule'],
-        'is_disabled' => ['label' => 'is_disabled'],
-        'is_readonly' => ['label' => 'is_readonly'],
-        'order_column' => ['label' => 'order_column'],
-        'created_at' => ['label' => 'created_at'],
-        'updated_at' => ['label' => 'updated_at'],
+        'id' => [
+            'label' => 'ID',
+        ],
+        'title' => [
+            'label' => 'Titolo',
+        ],
+        'slug' => [
+            'label' => 'Indirizzo (slug)',
+        ],
+        'rule' => [
+            'label' => 'Regola',
+        ],
+        'is_disabled' => [
+            'label' => 'Disattivato',
+        ],
+        'is_readonly' => [
+            'label' => 'Is readonly',
+        ],
+        'order_column' => [
+            'label' => 'Order column',
+        ],
+        'created_at' => [
+            'label' => 'Creato il',
+        ],
+        'updated_at' => [
+            'label' => 'Aggiornato il',
+        ],
     ],
     'actions' => [
-        'edit' => ['label' => 'edit', 'icon' => 'edit', 'tooltip' => 'edit'],
-        'delete' => ['label' => 'delete', 'icon' => 'delete', 'tooltip' => 'delete'],
+        'edit' => [
+            'label' => 'Modifica',
+            'icon' => 'edit',
+            'tooltip' => 'Modifica',
+        ],
+        'delete' => [
+            'label' => 'Elimina',
+            'icon' => 'delete',
+            'tooltip' => 'Elimina',
+        ],
     ],
 ];

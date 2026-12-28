@@ -121,7 +121,8 @@ class RatingData extends Data
     {
         // `txt` vuoto (non null) su alcuni criteri: `??` non ripiegava sul titolo e
         // l'intestazione XLS diventava "Rating {id}".
-        $txt = strip_tags((string) ($rating->txt ?? ''));
+        // vuoto o solo spazi: si ripiega sul titolo
+        $txt = trim(strip_tags((string) ($rating->txt ?? '')));
 
         return $txt !== '' ? $txt : strip_tags((string) ($rating->title ?? ''));
     }
@@ -148,6 +149,48 @@ class RatingData extends Data
             ->values();
         $ratings->loadMissing('children');
 
+        return self::criteriaToXlsFields($ratings);
+    }
+
+    /**
+     * Campi XLS dei criteri di un anno, facoltativamente di un solo tipo (un foglio per tipo di lavoratore).
+     *
+     * @param  class-string<BaseRating>  $ratingClass
+     * @return array<string, string>
+     *
+     * @see Modules/Rating/docs/adr/0004-xls-one-sheet-per-worker-type.md
+     */
+    public static function getXlsFieldsForYear(int|string $anno, string $ratingClass, ?string $type = null): array
+    {
+        $where = ['anno' => $anno];
+        if ($type !== null && $type !== '') {
+            $where['type'] = $type;
+        }
+
+        return self::getXlsFields($where, $ratingClass);
+    }
+
+    /**
+     * Campi XLS di tutti i tipi dell'anno: il tipo e' una colonna, non un prefisso dell'intestazione.
+     *
+     * @param  class-string<BaseRating>  $ratingClass
+     * @return array<string, string>
+     *
+     * @see Modules/Rating/docs/adr/0005-xls-fields-grouped-by-type.md
+     */
+    public static function getXlsFieldsGroupedByType(int $anno, string $ratingClass): array
+    {
+        return self::getXlsFieldsForYear($anno, $ratingClass);
+    }
+
+    /**
+     * @param  iterable<int, RatingContract>  $ratings
+     * @return array<string, string>
+     *
+     * @see Modules/Rating/docs/adr/0005-xls-fields-grouped-by-type.md
+     */
+    public static function criteriaToXlsFieldsByType(iterable $ratings): array
+    {
         return self::criteriaToXlsFields($ratings);
     }
 

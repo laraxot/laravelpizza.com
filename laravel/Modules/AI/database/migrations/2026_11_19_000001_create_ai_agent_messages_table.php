@@ -7,8 +7,6 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
 
 return new class extends XotBaseMigration
 {
-    protected ?string $table_name = 'ai_agent_messages';
-
     /**
      * Messaggi degli agenti neuron-ai (EloquentMessageStore): formato completo di neuron
      * (blocchi di contenuto, chiamate ai tool, metadati), che ai_messages non puo' contenere senza

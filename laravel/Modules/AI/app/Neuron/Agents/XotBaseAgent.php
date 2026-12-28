@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Neuron\Agents;
 
-use Modules\AI\Actions\Agent\ResolveAgentProviderAction;
+use Modules\AI\Actions\Agent\GetAgentProviderAction;
 use NeuronAI\Agent\Agent;
 use NeuronAI\Chat\History\MessageStoreInterface;
 use NeuronAI\Providers\AIProviderInterface;
@@ -15,7 +15,7 @@ use Throwable;
  * Base degli agenti neuron-ai dei progetti Laraxot. Il progetto scrive solo istruzioni e tool
  * (di solito tool MCP avvolti da McpToolAdapter); qui fornitore, memoria e run in pausa:
  *
- * - fornitore: ResolveAgentProviderAction (Groq, poi OpenRouter);
+ * - fornitore: GetAgentProviderAction (Groq, poi OpenRouter);
  * - conversazione: tabella ai_agent_messages; run in pausa per le approvazioni: ai_agent_runs
  *   (binding in AIServiceProvider);
  * - un tool che fallisce risponde al modello con l'errore invece di interrompere il run.
@@ -31,7 +31,7 @@ abstract class XotBaseAgent extends Agent
 
     protected function provider(): AIProviderInterface
     {
-        return app(ResolveAgentProviderAction::class)->execute();
+        return app(GetAgentProviderAction::class)->execute();
     }
 
     protected function messageStore(): MessageStoreInterface

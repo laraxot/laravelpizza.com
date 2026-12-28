@@ -21,6 +21,7 @@ return [
         'icon' => 'heroicon-o-star',
     ],
     'fields' => [
+        'txt' => ['label' => 'Testo'],
         'brand' => [
             'label' => 'Marca',
         ],

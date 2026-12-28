@@ -15,7 +15,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'create',
+            'label' => 'Crea',
         ],
     ],
 ];

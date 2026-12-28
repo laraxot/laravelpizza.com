@@ -21,8 +21,13 @@ uses(TestCase::class);
  * `SitemapPathsContract::TAG` nel proprio provider. Doc: Modules/Seo/docs/bmad/architecture-sitemap-ownership.md.
  */
 
-/** Moduli che Seo puo' importare; allungare la lista e' una decisione di architettura, non una comodita'. */
-const SEO_ALLOWED_MODULES = ['Seo', 'Xot', 'Cms'];
+/**
+ * Moduli che Seo puo' importare; allungare la lista e' una decisione di architettura, non una comodita'.
+ * AI e Notify (2026-11, story promotion-without-spam): moduli di servizio, non fonti della sitemap. AI scrive le bozze
+ * di post ed email di outreach (richiesta esplicita: "il modulo Seo utilizzando il modulo AI"), Notify invia il post
+ * Telegram approvato. Le fonti degli URL (Predict, Blog...) restano fuori: parlano con Seo solo tramite i contratti.
+ */
+const SEO_ALLOWED_MODULES = ['Seo', 'Xot', 'Cms', 'AI', 'Notify'];
 
 it('builds the sitemap only inside the Seo module', function (): void {
     $roots = [];

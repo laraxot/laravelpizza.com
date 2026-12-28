@@ -6,11 +6,11 @@ namespace Modules\AI\Tests\Unit\Actions;
 
 use Modules\AI\Actions\ConfirmAiActionProposalAction;
 use Modules\AI\Adapters\AiActionHandlerRegistry;
-use Modules\AI\Contracts\AiActionHandlerContract;
 use Modules\AI\Enums\AiActionProposalStatusEnum;
 use Modules\AI\Models\AiActionProposal;
 use Modules\AI\Tests\TestCase;
 use PHPUnit\Framework\Assert;
+use RuntimeException;
 
 uses(TestCase::class);
 
@@ -31,26 +31,9 @@ function confirmableProposal(string $type): AiActionProposal
     return $proposal;
 }
 
-function confirmHandler(string $type, ?\Throwable $failure = null): AiActionHandlerContract
+function confirmHandler(string $type, ?\Throwable $failure = null): ConfirmTestHandler
 {
-    return new class($type, $failure) implements AiActionHandlerContract
-    {
-        public function __construct(private readonly string $type, private readonly ?\Throwable $failure) {}
-
-        public function type(): string
-        {
-            return $this->type;
-        }
-
-        public function handle(AiActionProposal $proposal): array
-        {
-            if ($this->failure !== null) {
-                throw $this->failure;
-            }
-
-            return ['done' => true];
-        }
-    };
+    return new ConfirmTestHandler($type, $failure);
 }
 
 test('_confirms_with_the_uuid_of_the_user_and_executes_the_registered_handler', function (): void {
@@ -77,10 +60,34 @@ test('_marks_the_proposal_failed_when_no_handler_is_registered_for_its_type', fu
 })->group('AI-CONFIRM-INV-3');
 
 test('_stores_the_handler_error_instead_of_throwing_it', function (): void {
-    $registry = (new AiActionHandlerRegistry)->register(confirmHandler('boom', new \RuntimeException('dominio non disponibile')));
+    $registry = (new AiActionHandlerRegistry)->register(confirmHandler('boom', new RuntimeException('dominio non disponibile')));
 
     $proposal = (new ConfirmAiActionProposalAction($registry))->execute(confirmableProposal('boom'), 'user-1');
 
     Assert::assertSame(AiActionProposalStatusEnum::FAILED, $proposal->status);
     Assert::assertSame('dominio non disponibile', $proposal->getAttribute('error'));
 })->group('AI-CONFIRM-INV-3', 'AI-CONFIRM-INV-4');
+
+/**
+ * @see ConfirmAiActionProposalAction::execute() — una proposta non PENDING non deve invocare l'handler
+ */
+test('_rejects_confirm_when_proposal_is_not_pending_to_prevent_replay', function (): void {
+    $handler = confirmHandler('noop');
+    $registry = (new AiActionHandlerRegistry)->register($handler);
+
+    $proposal = new AiActionProposal;
+    $proposal->forceFill([
+        'type' => 'noop',
+        'payload' => ['x' => 1],
+        'status' => AiActionProposalStatusEnum::EXECUTED,
+    ]);
+
+    try {
+        (new ConfirmAiActionProposalAction($registry))->execute($proposal, 'user-1');
+        Assert::fail('Expected RuntimeException for non-PENDING confirm');
+    } catch (RuntimeException $e) {
+        Assert::assertStringContainsString('only PENDING is allowed', $e->getMessage());
+    }
+
+    Assert::assertSame(0, $handler->calls);
+})->group('AI-CONFIRM-INV-5', 'AI-PROSPECTING-INV-42');

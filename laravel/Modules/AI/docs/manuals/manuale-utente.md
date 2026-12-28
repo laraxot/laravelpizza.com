@@ -4,7 +4,7 @@ type: user-manual
 status: active
 module: AI
 screenshot: assets/ai-login.webp
-updated: 2026-11-25
+updated: 2026-12-01
 qmd: "manuale utente ai pannello filament proposte base di conoscenza completion fine-tuning impostazioni"
 ---
 
@@ -143,3 +143,18 @@ Nella cattura il form mostra, dall'alto: **Modello di completion** (GPT-3.5 Turb
 - `laravel/Modules/AI/lang/it/` (etichette)
 - `php artisan route:list --path=ai/admin --json`
 - Screenshot e manifest in `assets/` e [screenshots.json](screenshots.json)
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Modules/AI/app/Filament/Resources/AiActionProposalResource.php
+@see laravel/Modules/AI/app/Filament/Resources/AiKnowledgeEntryResource.php
+@see laravel/Modules/AI/app/Filament/Pages/Completion.php
+@see laravel/Modules/AI/app/Filament/Pages/FineTuning.php
+@see laravel/Modules/AI/app/Filament/Pages/SettingPage.php
+@see laravel/Modules/AI/app/Filament/Pages/Dashboard.php
+@see laravel/Modules/AI/lang/it/ai_action_proposal_form.php
+@see laravel/Modules/AI/lang/it/ai_knowledge_entry_form.php
+@see laravel/Modules/AI/lang/it/ai_knowledge_entries.php
+@see laravel/Modules/AI/lang/it/setting.php
+@see laravel/Modules/AI/docs/manuals/screenshots.json
+@see laravel/Modules/Xot/app/Actions/Filament/AutoLabelAction.php

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\AI\Actions;
 
+use Modules\AI\Datas\AIConfigData;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\preg_split;
@@ -39,14 +40,17 @@ class ContextCompressorAction
     private static function tryOpenAiCompression(string $text, int $targetChars): ?string
     {
         try {
-            $apiKey = getenv('OPENAI_API_KEY');
+            // Mai getenv() fuori da config: con config:cache il .env non e'
+            // caricato e la chiave risultava assente (#410). Stessa lettura
+            // di MakeAIRequestAction.
+            $apiKey = config('ai.openai_api_key') ?: config('services.openai.api_key', '');
             if (! class_exists(\OpenAI::class) || ! is_string($apiKey) || $apiKey === '') {
                 return null;
             }
 
             $prompt = "Compress the following text preserving key facts and meaning. Target characters: {$targetChars}\n\n".$text;
             $response = \OpenAI::client($apiKey)->responses()->create([
-                'model' => 'gpt-4o-mini',
+                'model' => AIConfigData::make()->chat_model,
                 'input' => $prompt,
                 'max_output_tokens' => 3200,
             ]);

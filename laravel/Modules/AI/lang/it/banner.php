@@ -29,18 +29,18 @@ return [
             'label' => 'Immagine',
         ],
         'file' => [
-            'label' => 'file',
+            'label' => 'File',
         ],
         'fileContent' => [
-            'label' => 'fileContent',
+            'label' => 'FileContent',
         ],
     ],
     'actions' => [
         'create' => [
-            'label' => 'create',
+            'label' => 'Crea',
         ],
         'import' => [
-            'label' => 'import',
+            'label' => 'Importa',
         ],
     ],
 ];

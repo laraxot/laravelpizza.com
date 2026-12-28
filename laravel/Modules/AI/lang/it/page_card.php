@@ -5,16 +5,16 @@ declare(strict_types=1);
 return [
     'fields' => [
         'page_id' => [
-            'label' => 'page_id',
-            'description' => 'page_id',
-            'helper_text' => 'page_id',
-            'placeholder' => 'page_id',
+            'label' => 'Page id',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
         'text' => [
-            'label' => 'text',
-            'description' => 'text',
-            'helper_text' => 'text',
-            'placeholder' => 'text',
+            'label' => 'Testo',
+            'description' => '',
+            'helper_text' => '',
+            'placeholder' => '',
         ],
     ],
 ];

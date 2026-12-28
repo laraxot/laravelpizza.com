@@ -61,11 +61,3 @@ it('accetta un turno con il messaggio dell\'utente (role e content non vanno per
 it('valida il RunAgentInput', function (): void {
     app(StreamAgentRunAction::class)->execute(agUiRequest(['runId' => 'r1']), testAgent(), 'operator-1-');
 })->throws(ValidationException::class);
-
-final class TestXotAgent extends XotBaseAgent
-{
-    protected function instructions(): string
-    {
-        return 'test';
-    }
-}

@@ -22,7 +22,7 @@ use Modules\Xot\Traits\EnumTrait;
  * piu' di questi, il posto giusto non e' un caso in piu' qui ma un dato del criterio.
  *
  * @see ../../../IndennitaResponsabilita/docs/stories/8.22.ruleenum-zerosix-zerofour-per-art-17.story.md
- * @see ../../docs/stories/8.17.tetto-criterio-come-dato-non-enum.story.md
+ * @see Modules/Rating/docs/stories/0111-tetto-criterio-come-dato-non-enum.story.md
  */
 enum RuleEnum: string implements HasLabel
 {

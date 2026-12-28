@@ -1,8 +1,21 @@
 {
     "name": "Meetup",
     "alias": "meetup",
-    "description": "Event and Meetup Management Module",
-    "keywords": [],
+    "description": "Meetup module for Laravel Pizza: events, calendar, attendees and locations, with Folio/Volt front office and Filament back office.",
+    "keywords": [
+        "meetup",
+        "events",
+        "calendar",
+        "fullcalendar",
+        "attendees",
+        "folio",
+        "volt",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "providers": [
         "Modules\\Meetup\\Providers\\MeetupServiceProvider",

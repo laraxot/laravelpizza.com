@@ -1,0 +1,94 @@
+# Risolve i marcatori di conflitto (<<<<<<< / >>>>>>>) arrivati su dev e pusha la correzione su dev.
+# Sorgente unica: bashscripts/templates/github/conflict-markers-fix.yml
+# Sincronizzazione: bash bashscripts/templates/sync-github-workflows.sh
+# Doc: bashscripts/docs/git-conflict-markers-ai-fix.md
+#
+# Configurazione (Settings > Secrets and variables > Actions, meglio a livello di organizzazione):
+#   secret   OPENROUTER_API_KEY   chiave OpenRouter (senza: solo regole deterministiche e antenato pulito)
+#   variable OPENROUTER_MODELS    opzionale, lista di modelli separati da virgola
+#   variable CONFLICT_FIX_ISSUE   opzionale, numero di issue da citare nei commit
+name: conflict-markers-fix
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: conflict-markers-fix-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 80   # serve al ripiego "antenato pulito"
+
+      - name: Cerca marcatori
+        id: scan
+        run: |
+          n=$(git grep -lIE '^(<{7,}|>{7,})( |$)' -- . | wc -l)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          echo "File con marcatori: $n"
+
+      - name: Risolvi (regole + AI + antenato pulito)
+        if: steps.scan.outputs.count != '0'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+          CF_REPORT: ${{ runner.temp }}/conflict-report.json
+        run: python3 .github/scripts/ai_conflict_resolver.py
+
+      - name: Commit e push su dev
+        if: steps.scan.outputs.count != '0'
+        env:
+          ISSUE: ${{ vars.CONFLICT_FIX_ISSUE }}
+          REPORT: ${{ runner.temp }}/conflict-report.json
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if git diff --cached --quiet; then echo "Niente da committare"; exit 0; fi
+          n=$(git diff --cached --name-only | wc -l)
+          ref=""; [ -n "$ISSUE" ] && ref=" (#$ISSUE)"
+          git commit -q -m "fix(conflitti): risolti marcatori di conflitto in $n file$ref" -m "Generato da conflict-markers-fix: $RUN_URL"
+          for i in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "Push rifiutato, riallineo e riprovo ($i/3)"
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" || { git rebase --abort; echo "Rebase in conflitto: mi fermo"; exit 1; }
+          done
+          exit 1
+
+      - name: Issue per i file non risolti
+        if: steps.scan.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/conflict-report.json
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -f "$REPORT" ] || exit 0
+          body=$(python3 - <<'PY'
+          import json, os
+          r = json.load(open(os.environ["REPORT"]))
+          ko = r["unresolved"]
+          if ko:
+              print("Il workflow `conflict-markers-fix` non ha potuto risolvere questi file:\n")
+              for f in ko:
+                  print(f"- `{f['file']}`: {f['reason']}")
+              print(f"\nEsecuzione: {os.environ['RUN_URL']}")
+          PY
+          )
+          [ -z "$body" ] && exit 0
+          title="Marcatori di conflitto non risolti automaticamente"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"
+          else gh issue create --title "$title" --body "$body" || echo "::warning::issue non creata (Issues disattivate?)"; fi

@@ -12,6 +12,10 @@ use Spatie\QueueableAction\QueueableAction;
 
 /**
  * Creates a new pending `AiActionProposal` for a thread.
+ *
+ * @see docs/contracts/create-ai-action-proposal-action.md
+ *
+ * @contract docs/contracts/create-ai-action-proposal-action.md
  */
 class CreateAiActionProposalAction
 {
@@ -21,7 +25,7 @@ class CreateAiActionProposalAction
      * @param  array<string, mixed>  $payload
      */
     public function execute(
-        AiThread $thread,
+        ?AiThread $thread,
         int|string|null $proposedByUserId,
         string $type,
         array $payload,
@@ -30,7 +34,7 @@ class CreateAiActionProposalAction
         $proposal = new AiActionProposal;
         $proposal->fill([
             'public_id' => Uuid::uuid4()->toString(),
-            'ai_thread_id' => $thread->getKey(),
+            'ai_thread_id' => $thread?->getKey(),
             'proposed_by_user_id' => $proposedByUserId === null ? null : (string) $proposedByUserId,
             'type' => $type,
             'payload' => $payload,

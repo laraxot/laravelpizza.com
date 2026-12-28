@@ -11,12 +11,15 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 test('RuleEnum espone le regole di validazione attese', function (): void {
-    Assert::assertSame('', RuleEnum::Null->value);
-    Assert::assertSame('numeric|min:0|max:4', RuleEnum::ZeroFour->value);
-    Assert::assertSame('numeric|min:0|max:5', RuleEnum::ZeroFive->value);
-    Assert::assertSame('numeric|min:0|max:6', RuleEnum::ZeroSix->value);
-    Assert::assertSame('min:0|max:25|not_in:1,2,3', RuleEnum::ZeroOrMin4Max25->value);
-    Assert::assertSame('nullable|numeric|min:0|max:25', RuleEnum::NullableNumericMin0Max25->value);
+    // Le regole sono salvate nelle valutazioni: cambiarle cambia cosa si accetta sui dati esistenti.
+    Assert::assertSame([
+        'Null' => '',
+        'ZeroFour' => 'numeric|min:0|max:4',
+        'ZeroFive' => 'numeric|min:0|max:5',
+        'ZeroSix' => 'numeric|min:0|max:6',
+        'ZeroOrMin4Max25' => 'min:0|max:25|not_in:1,2,3',
+        'NullableNumericMin0Max25' => 'nullable|numeric|min:0|max:25',
+    ], array_column(RuleEnum::cases(), 'value', 'name'));
 });
 
 /*

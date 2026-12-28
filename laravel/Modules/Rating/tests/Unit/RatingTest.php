@@ -54,7 +54,7 @@ describe('Rating', function (): void {
         ]);
 
         Assert::assertTrue(
-            DB::connection($ratingMorph->getConnectionName())->table($ratingMorph->getTable())
+            DB::connection('rating')->table('rating_morph')
                 ->where('id', $ratingMorph->id)
                 ->where('rating_id', $rating->id)
                 ->exists()

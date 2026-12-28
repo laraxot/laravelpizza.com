@@ -3,53 +3,54 @@
 declare(strict_types=1);
 
 return [
-    'navigation' => [
-        'group' => 'Assistente AI',
-        'label' => 'Proposte di azione AI',
-    ],
     'fields' => [
         'id' => [
-            'label' => 'ID',
+            'label' => 'N.',
         ],
         'thread' => [
+            'label' => 'Conversazione',
             'public_id' => [
                 'label' => 'Conversazione',
             ],
         ],
         'type' => [
-            'label' => 'Tipo',
+            'label' => 'Cosa propone',
         ],
         'status' => [
             'label' => 'Stato',
         ],
         'preview' => [
-            'label' => 'Anteprima',
+            'label' => 'Proposta',
+        ],
+        'payload' => [
+            'label' => 'Dati della proposta',
+        ],
+        'result' => [
+            'label' => 'Esito',
+        ],
+        'error' => [
+            'label' => 'Errore',
+        ],
+        'confirmed_at' => [
+            'label' => 'Confermata il',
+        ],
+        'executed_at' => [
+            'label' => 'Eseguita il',
         ],
         'created_at' => [
-            'label' => 'Creata il',
+            'label' => 'Proposta il',
+        ],
+        'updated_at' => [
+            'label' => 'Aggiornata il',
         ],
     ],
     'actions' => [
-        'create' => [
-            'label' => 'Nuovo',
-        ],
-        'layout' => [
-            'label' => 'Layout',
-        ],
-        'view' => [
-            'label' => 'Visualizza',
-        ],
-        'edit' => [
-            'label' => 'Modifica',
-        ],
-        'delete' => [
-            'label' => 'Elimina',
-        ],
-        'confirm' => [
-            'label' => 'Conferma',
-        ],
-        'cancel' => [
-            'label' => 'Annulla',
-        ],
+        'confirm' => ['label' => 'Conferma'],
+        'cancel' => ['label' => 'Annulla'],
+        'create' => ['label' => 'Nuovo'],
+        'edit' => ['label' => 'Modifica'],
+        'delete' => ['label' => 'Elimina'],
+        'view' => ['label' => 'Apri'],
+        'layout' => ['label' => 'Cambia vista'],
     ],
 ];

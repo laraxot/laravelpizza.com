@@ -1,226 +1,52 @@
 ---
-title: "Rating Module"
-type: note
-qmd: "rating"
----
-# Rating Module
-
-Sistema di valutazione e rating per la piattaforma con supporto per diverse entità e filtraggio avanzato.
-
-## Overview
-
-Il modulo **Rating** fornisce funzionalità di valutazione polimorfiche:
-
-- ⭐ **Rating System** - Valutazioni numeriche (1-5 stelle) su qualsiasi entità
-- 👥 **Gestione Utenti** - Tracking autore rating, prevenzione duplicati
-- 📊 **Aggregazioni** - Media voti, conteggi, trending
-- 🎨 **Interfaccia Filament** - Gestione admin con Filament 5.x
-- 🌐 **Multi-lingua** - Traduzioni IT/EN
-- ✅ **PHPStan Level 9** - Compliance statica completa
-
-## Key Features
-
-### Rating Management
-- Valutazioni numeriche (1-5 stelle)
-- Commenti opzionali per ogni voto
-- Relazioni polimorfiche (rate qualsiasi modello)
-- Prevenzione voti duplicati per utente
-- Update/modifica rating esistente
-
-### Filtering & Analytics
-- Filtro per range voti (es. solo 4-5 stelle)
-- Ordinamento per rating, data, utenti attivi
-- Aggregazioni (media, conteggio, distribuzione)
-- Trend detection (rising products)
-
-### User Experience
-- Widget di rating visuale
-- Responsive design
-- Notifiche per nuovi rating
-- Rating history per utente
-
-## Architecture
-
-```
-Rating/
-├── app/
-│   ├── Models/
-│   │   ├── Rating.php
-│   │   └── RatingEnum.php
-│   ├── Actions/
-│   │   ├── CreateRatingAction.php
-│   │   └── UpdateRatingAction.php
-│   ├── Filament/
-│   │   ├── Resources/
-│   │   └── Pages/
-│   └── Events/
-├── database/
-│   ├── migrations/
-│   ├── factories/
-│   └── seeders/
-├── lang/
-│   ├── it/
-│   └── en/
-└── docs/
-```
-
-**Base Classes**: `XotBaseModel`, `XotBaseResource`
-
-## Core Components
-
-### Models
-- **Rating** - Modello principale per rating
-- **RatingEnum** - Valori numerici (1, 2, 3, 4, 5 stelle)
-- Relazioni polimorfiche (`rateable`)
-- Relation con User (autore del voto)
-
-### Filament Resources
-- **RatingResource** - Gestione admin rating
-- Filtri per entità, valore, autore
-- Bulk actions (approvazione, eliminazione)
-- Column per media e conteggio
-
-### Events
-- `RatingCreated` - Evento creazione rating
-- `RatingUpdated` - Evento aggiornamento rating
-- Trigger aggregazioni e cache invalidation
-
-## Implementation Guide
-
-### Quick Start
-```bash
-# Abilitare il modulo
-php artisan module:enable Rating
-
-# Eseguire migrazioni
-php artisan migrate
-
-# Seeder dati esempio
-php artisan db:seed --class=RatingSeeder
-```
-
-### Creazione Rating
-```php
-$rating = Rating::create([
-    'user_id' => $user->id,
-    'rateable_type' => Product::class,
-    'rateable_id' => $product->id,
-    'rating' => 5,
-    'comment' => 'Ottimo prodotto!',
-]);
-
-// Oppure tramite action
-app(CreateRatingAction::class)->execute([
-    'user_id' => auth()->id(),
-    'rateable_type' => Product::class,
-    'rateable_id' => $product->id,
-    'rating' => 4,
-]);
-```
-
-### Query Aggregazioni
-```php
-// Media rating
-$avgRating = Rating::where('rateable_type', Product::class)
-    ->where('rateable_id', $productId)
-    ->average('rating');
-
-// Distribuzione voti (per histogram)
-$distribution = Rating::where('rateable_type', Product::class)
-    ->where('rateable_id', $productId)
-    ->groupBy('rating')
-    ->selectRaw('rating, count(*) as count')
-    ->get();
-```
-
-## Best Practices
-
-### Data Quality
-- Validate rating value in range [1, 5]
-- Check user authorization prima di allow rating
-- Prevent duplicate rating da stesso user (update existing)
-- Sanitize commenti (no spam, no profanity)
-
-### Performance
-- Index su `rateable_type`, `rateable_id`, `user_id`
-- Cache media rating per entità
-- Paginate rating lists (20 per pagina)
-- Lazy load commenti dettagliati
-
-### User Experience
-- Star UI feedback (hover highlight)
-- Validazione real-time
-- Success message post-submit
-- Loading state durante submit
-
-### Privacy
-- Mostrar nome autore opzionale
-- Option per rating anonimo
-- Respect user privacy settings
-- GDPR compliance (cancellazione dati utente)
-
-## Related Modules
-
-- [User Module](../../User/docs/) - Autori rating
-- [Product Module](../Product/docs/) - Prodotti (se exists)
-- [Activity Module](../../Activity/docs/) - Activity logging
-- [Notify Module](../../Notify/docs/) - Notifiche rating
-- [Xot Module](../../Xot/docs/) - Base classes
-
-## Troubleshooting
-
-**Duplicate rating error**
-- Verificare constraint unique su (user_id, rateable_type, rateable_id)
-- Implementare find-or-create pattern per updates
-- Check model method `hasRatedBy($user)`
-
-**Cache not updating dopo nuovo rating**
-- Invalidare cache in event listener
-- Verificare cache key pattern
-- Force clear: `php artisan cache:clear`
-
-**Rating not visible nel frontend**
-- Check visibility query scopes
-- Verify eager loading relazioni
-- Ensure policy autorizzazione consente read
-
-## Documentation
-
-Vedi anche:
-- [README](README.md) - Panoramica
-- [PRD](bmad/prd.md) - Product requirements
-- [Architecture Rules](architecture-rules.md) - Regole architetturali
-- [Best Practices](best-practices.md) - Pattern consolidati
-- [PHPStan Fixes](phpstan-fixes.md) - Conformità statica
-
+tags: [documentation]
+created: 2026-09-26
+qmd: "index"
+issues: []
+discussions: []
+title: "Rating Module: Documentation Index"
+type: guide
+module: Rating
+updated: 2026-10-23
+status: active
 ---
 
-**Status**: Active Development  
-**PHPStan Level**: Target Level 9  
-**Translation**: IT/EN ✅  
-**Last Updated**: 2026-05-13
+# Rating Module: Index
 
-## Mappa delle cartelle
+Indice operativo: `00-INDEX.md` e `00-index.md` (copie superate) sono stati rimossi. Questo file e' l'hub del lavoro BMAD sul Select "altro" (2026-09-22). Contenuto reale del codice e limiti: [README.md](./README.md).
 
-Elenco generato dall'audit qualita' (issue #64): ogni cartella di `docs/` con il numero di file `.md`.
-Le cartelle di import grezzo (`raw/`, `root-*-files/`), immagini e log sono escluse.
+## Lavoro attivo (BMAD)
 
-| Cartella | File .md |
-|---|---|
-| [`llm-wiki/`](llm-wiki/index.md) | 6 |
-| [`roadmap/`](roadmap/README.md) | 7 |
-| [`wiki/`](wiki/index.md) | 24 |
+→ **[bmad/README.md](wiki/reference/raccolta-storie-e-requisiti.md#readme-5ed3023f34)**: Select «altro» + note (`''` / placeholder `null` / `selectIsOther`).
 
-## Contenuto fuso da `index.md`
+| Pack | Link |
+|------|------|
+| Architecture | [bmad/architecture/rating-select-altro-note.md](wiki/reference/raccolta-storie-e-requisiti-parte-a.md#rating-select-altro-note-bbde84c7e6) |
+| Spec codice | [bmad/architecture/rating-select-altro-implementation-spec.md](wiki/reference/raccolta-storie-e-requisiti-parte-a.md#rating-select-altro-implementation-spec-5700e893c2) |
+| Story 5.99 | [bmad/stories/5.99-select-altro-note-obbligatoria.story.md](wiki/reference/raccolta-storie-e-requisiti-parte-g.md#5-99-select-altro-note-obbligatoria-story-c52a5ff237) |
+| Story 5.141 D-8 | [bmad/stories/5.141-has-rating-values-filter-note.story.md](wiki/reference/raccolta-storie-e-requisiti-parte-e.md#5-141-has-rating-values-filter-note-story-62bec287b0) |
+| Design | [stories/rating-altro-option-conditional-textarea-design.story.md](wiki/reference/raccolta-storie-e-requisiti-parte-m.md#rating-altro-option-conditional-textarea-design-story-edd6eadc06) |
 
-# Documentation Index
+## Altri hub
 
-Modulo: Rating
+- [README.md](README.md)
+- [architecture.md](wiki/reference/raccolta-architettura.md#architecture-4e03c430fc)
+- [criteri-a-scelta-multipla.md](criteri-a-scelta-multipla.md)
+- [wiki/](wiki/)
 
-## File disponibili
+## Debito docs
 
-<!-- auto-generato: elencare i file .md presenti -->
+**2026-09-22: risolto.** I 38 file sotto `docs/` con marker di merge non risolti
+(`<<<<<<<`/`=======`/`>>>>>>>`, incluso `architecture.md`) sono stati fusi e ripuliti
+(verifica: `grep -rl '^<<<<<<< \|^=======$\|^>>>>>>> ' docs/` → nessun risultato).
+Duplicati case-sensitive noti (es. `INDEX.md`/`index.md`, `BEST_PRACTICES.md`/`best_practices.md`)
+non sono stati deduplicati in questo passaggio: sono fuori scope, tracciati in
+`root-files-hygiene.md`.
 
-## ⚠️ Architectural Rules
-
-- **[No Http Controllers — Folio + Actions + Filament](../../../../docs/wiki/rules/no-controllers-rule.md)** — Absolute rule: Rating module must NOT use Http\Controllers. Rating HTTP endpoints use Folio + Actions. Admin uses Filament.
+Ancora aperto (fuori scope per questo cleanup, non toccare qui):
+- root `README.md` del modulo aveva marker di merge non risolti (righe 3-19, 122-133). Verifica del 2026-10-14:
+  `grep -nE '^<<<<<<<|^=======$|^>>>>>>>' laravel/Modules/Rating/README.md` non trova nulla, il punto e' chiuso.
+- regressione pulizia root (`ARCHITECTURE.md`/`CHANGELOG.md`/`LICENSE.md` duplicati in
+  root): vedi `root-files-hygiene.md`.
+- possibile corruzione repo Git (commit mancante, vedi `git fsck`): da investigare
+  prima di qualsiasi rewrite di history su questo modulo.
