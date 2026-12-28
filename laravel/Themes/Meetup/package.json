@@ -29,7 +29,7 @@
         "autoprefixer": "^10.4.22",
         "axe-core": "^4.14.0",
         "axios": "^1.11.0",
-        "concurrently": "^9.0.1",
+        "concurrently": "^10.1.0",
         "daisyui": "^5.1.22",
         "fontaine": "^1.0.1",
         "laravel-vite-plugin": "^2.0.1",
